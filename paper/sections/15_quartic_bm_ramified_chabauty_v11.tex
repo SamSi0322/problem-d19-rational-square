@@ -1,0 +1,138 @@
+\section{Five-Line Quaternion Algebra $\mathcal B_d=(w+u,d)$, Complete Ramified and Split $5$-Adic Siksek--Coleman Chabauty, Empty Genus-$3$ Ciani Fibres, and Complete Euclidean Foliation Atlas}\label{sec:v11-quartic-bm-ramified-ciani}
+
+In this section we advance four independent fronts beyond Section~\ref{sec:v10-density-chabauty-hilbert}:
+\begin{enumerate}
+\item a five-line explicit unramified quaternion algebra $\mathcal B_d=(w+u,d)$ on the $2$-covering $C_{(d,1,d)}$ of $E_n$ at \emph{arbitrary} $\omega(n)$ and \emph{arbitrary} $\rank E_n(\Q)$, yielding the exact $4$-Selmer--$8$-rank quartic law $s_4(E_{pq}/\Q)=2\operatorname{rk}_8\mathrm{Cl}(\Q(\sqrt{-pq}))+1\iff\leg{q}{p}_4=+1$ on $(1,7)$ semiprimes, unconditionally upgrading the global semiprime exclusion density of Corollary~\ref{cor:prime-semiprime-density} to $49/64=76.5625\%$ of admissible semiprimes ($1{,}009/1{,}024=98.54\%$ of \emph{all} rational semiprimes $pq\in\Z$), and raising the full $\mathrm{CT}_2$ ($4$-Selmer) global limiting exclusion on $\mathcal A_{7,80}(X)$ to $92.32\%$ ($94.81\%$ on $\mathcal A(X)$, Theorem~\ref{thm:quartic-BM-Bd-semiprime});
+\item complete removal of the good-reduction hypothesis $3\nmid\ell$ from Theorem~\ref{thm:3adic-siksek-chabauty} via \emph{ramified $3$-adic Siksek--Coleman Chabauty} over $\Q_3(i,\sqrt 3)$ (including the exact $z^3/3$-shifted $\F_9$ phase law at $v_3(L)=1$, demonstrated live on both $2$-colour splittings of $n=161,\ell=3$ across \emph{all} $v_3(L)\ge 1$), paired with \emph{split $5$-adic Siksek--Coleman Chabauty} at $5=(2+i)(2-i)$ ($5\mid L$, $5\nmid\ell$) with \emph{zero valuation loss} ($2\le v_5(L)\le\delta_5$, $29/30=96.67\%$ per-sign instant kill rate, demonstrated live on rank-$2$ $n=3281,\ell=3$, Theorem~\ref{thm:ramified3-and-split5-siksek});
+\item the \emph{first unconditional proofs that everywhere-locally-solvable smooth genus-$3$ Ciani fibres $\mathcal C_s$ have $\mathcal C_s(\Q)=\emptyset$} operating purely on the rank-$1$ elliptic quotient $\mathcal E_s$ with zero use of $E_n(\Q)$, certified across three independent rank-$2$ kernels: $\mathcal C_4$ ($n=161,s=4$, $B=24$), $\mathcal C_{8/3}$ ($n=721,s=8/3$, $B=7{,}920$), and $\mathcal C_{11/4}$ ($n=3281,s=11/4$, $B=240$, Theorem~\ref{thm:ciani-fibre-unconditional-empty}); and
+\item completion of the \emph{$100\%$-density-zero Euclidean foliation atlas} across all six canonical $1$-parameter curve pencils of $[0,1]^2$ simultaneously for all $n<\infty$ and all $L<\infty$: diagonal-parallel lines $x\pm y=c$ ($100\%$ excluded, $17/21=81.0\%$ of survivors killed by Rank~$0$ on $J_1(c),J_2(c)$), adjacent-corner circles $x^2+y^2-x+cy=0$ ($100\%$ excluded via $1+c^2=\square$), vertex rays $y=(p/q)x$ ($100\%$ excluded via $p^2+q^2=\square$), plus vertical/horizontal lines $x=p/q$ ($5/6=83.33\%$ locally excluded and $14/17=82.4\%$ of survivors $q\le 24$ killed by Rank~$0$, Theorem~\ref{thm:complete-euclidean-foliation-atlas}).
+\end{enumerate}
+All core algebraic, finite-field $\F_9$, $5$-adic contraction, Ciani-discriminant, and foliation identities are machine-checked in \texttt{lean/FourCornerV2/QuarticBMRamifiedChabautyV11.lean} ($6$ audited theorems, zero \texttt{sorry}, zero \texttt{native\_decide}), and all GRH-free Cassels--Tate, class-group, ramified/split $p$-adic Chabauty, Ciani Mordell--Weil sieve, and Rank-$0$ verifications are certified in \texttt{magma/verify\_v11.m}.
+
+\subsection{Five-line unramified quaternion algebra $\mathcal B_d=(w+u,d)$, exact $4$-Selmer--$8$-rank law, and global semiprime record $1{,}009/1{,}024$}
+
+Theorem~\ref{thm:bm-kernels} and Theorem~\ref{thm:hilbert-reciprocity-moments} evaluated the single row $\Lambda_n(\eta)=\langle C_{(1,2,2)},\eta\rangle_{\mathrm{CT}}$ of the Cassels--Tate pairing on $\Sel^{(2)}(E_n/\Q)$. Evaluating the off-diagonal $2$-covering pairing directly yields an elementary five-line Brauer--Manin obstruction at arbitrary $\omega(n)$ and arbitrary $\rank E_n(\Q)$ that strictly refines both the semiprime density of Corollary~\ref{cor:prime-semiprime-density} and the global $4$-Selmer bound on $\mathcal A_{7,80}(X)$.
+
+\begin{theorem}[Five-line quaternion algebra $\mathcal B_d=(w+u,d)$, exact $(1,7)$ $4$-Selmer--$8$-rank law, and $1{,}009/1{,}024$ semiprime density]\label{thm:quartic-BM-Bd-semiprime}
+Let $n=de>1$ be an admissible kernel ($n=p_1\cdots p_t$, $p_i\equiv 1,7\pmod 8$) such that $d>1$ is supported \emph{solely} on primes $p\equiv 1\pmod 8$ and $C_{(d,1,d)}\in\Sel^{(2)}(E_n/\Q)$ (equivalently, $\leg{e}{p}=+1$ for every $p\mid d$ and $\leg{d}{r}=+1$ for every $r\mid e$). Model the $2$-covering $C_{(d,1,d)}$ by $x=du^2$, $x-n=(dv)^2$, $x+n=dw^2$, i.e.,
+\begin{equation}\label{eq:Cd1d-model}
+C_{(d,1,d)}:\qquad u^2 - dv^2 = e,\qquad u^2 + e = w^2.
+\end{equation}
+\begin{enumerate}
+\item \emph{Five-line arbitrary-rank Brauer--Manin theorem:} The quaternion algebra $\mathcal B_d:=(w+u,\,d)$ is unramified on the smooth projective model of $C_{(d,1,d)}$ and has \emph{exact constant global Brauer--Manin invariant} on $C_{(d,1,d)}(\mathbf A_\Q)$ given by
+\begin{equation}\label{eq:Bd-exact-inv}
+\operatorname{inv}_{\mathrm{BM}}\bigl(C_{(d,1,d)},\,\mathcal B_d\bigr)
+\;=\; \prod_{p\mid d} \varepsilon_2(p)\,\leg{e}{p}_4,
+\end{equation}
+where $\varepsilon_2(p)=\leg{1+\sqrt 2}{p}\in\{\pm 1\}$. Whenever~\eqref{eq:Bd-exact-inv} equals $-1$, one has $C_{(d,1,d)}(\Q)=\emptyset$ unconditionally at arbitrary $\rank E_n(\Q)$, and in particular $s_4(E_n/\Q)\le s_2(E_n/\Q)-2$.
+\item \emph{Exact $4$-Selmer--$8$-rank law on $(1,7)$ semiprimes:} For every $(1,7)$ admissible semiprime $n=pq$ ($p\equiv 1\pmod 8$, $q\equiv 7\pmod 8$, $\leg{p}{q}=+1$) with $\Lambda_{pq}\equiv 1$ (which already forces $\varepsilon_2(p)=+1$), one has
+\begin{equation}\label{eq:17-s4-rk8}
+\begin{aligned}
+\operatorname{inv}_{\mathrm{BM}}\bigl(C_{(p,1,p)},\,\mathcal B_p\bigr)
+&\;=\; \leg{q}{p}_4 \;=\; (-1)^{1+\operatorname{rk}_8\mathrm{Cl}(\Q(\sqrt{-pq}))},\\
+s_4(E_{pq}/\Q) &\;=\; 2\operatorname{rk}_8\mathrm{Cl}\bigl(\Q(\sqrt{-pq})\bigr)+1.
+\end{aligned}
+\end{equation}
+In particular, $\leg{q}{p}_4=-1$ forces $s_4(E_{pq}/\Q)=1$, hence $\rank E_{pq}(\Q)\le 1$, unconditionally excluding $n=pq$ for all $4$-colour splittings and all side lengths $L<\infty$.
+\item \emph{New unconditional global semiprime exclusion density ($49/64$ admissible, $1{,}009/1{,}024=98.54\%$ overall):} Pure algebra and Chebotarev's density theorem unconditionally eliminate $15/16$ of all $(1,7)\bmod 8$ admissible semiprimes (upgrading $7/8$ in Corollary~\ref{cor:prime-semiprime-density}(2)), raising the global unconditional semiprime exclusion density across all $4$-colour solutions and all $L<\infty$ to
+\begin{equation}\label{eq:semiprime-49-64}
+\frac{1}{2}\cdot\frac{15}{16}+\frac{1}{4}\cdot\frac{11}{16}+\frac{1}{4}\cdot\frac{1}{2} \;=\; \frac{49}{64} \;=\; 76.5625\%
+\end{equation}
+of all mod-$80$ admissible semiprimes, and $1-\frac{1}{16}\cdot\frac{15}{64}=\mathbf{1{,}009/1{,}024=98.5352\%}$ of \emph{all} rational semiprimes $pq\in\Z$.
+\item \emph{Full $\mathrm{CT}_2$ ($4$-Selmer) global upgrade on $\mathcal A_{7,80}(X)$:} Conditioning on $\Lambda_n\equiv 1$ on $\mathcal A_{7,80}(X)$ ($s_2=2r+1$, $r\ge 1$), the remaining $2r\times 2r$ alternating Cassels--Tate block on $V_{\mathrm{I}}\oplus V_{\mathrm{II}}$ has full rank $2r$ (forcing $s_4(E_n/\Q)=1$ and killing $n$) with alternating-matrix probability $\prod_{j=1}^r(1-2^{-(2j-1)})$ ($1/2$ at $s_2=3$, $7/16$ at $s_2=5$), upgrading the limiting pure-algebraic exclusion density on $\mathcal A_{7,80}(X)$ from $84.7502\%$ to $\mathbf{92.3243\%}$, on mod-$80$ survivors from $75.4716\%$ to $\mathbf{79.2586\%}$, and on all admissible kernels $\mathcal A(X)$ from $93.8679\%$ to $\mathbf{94.8147\%}$ (on $n\le 25{,}000$, full $\mathrm{CT}_2$ already kills $98.12\%$ of $\mathcal A_{7,80}$, leaving only $5/266$ survivors).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Homogenize~\eqref{eq:Cd1d-model} to $U^2-dV^2=eZ^2$ and $U^2+eZ^2=W^2$ with $\gcd(U,V,W,Z)=1$, so $(W+U)(W-U)=eZ^2$ and $W^2-2eZ^2=dV^2$ (\texttt{quartic\_\allowbreak BM\_\allowbreak algebra\_\allowbreak Bd\_\allowbreak identities\_\allowbreak and\_\allowbreak semiprime\_\allowbreak density}). Evaluate the local Hilbert symbol $(w+u,d)_v=((W+U)/Z,d)_v$ at every place $v$ of $\Q$:
+\begin{itemize}
+\item At $v=\infty$: $d>0\implies(w+u,d)_\infty=+1$.
+\item At $v=2$: every $p\mid d$ satisfies $p\equiv 1\pmod 8$, so $d\in\Q_2^{\times 2}\implies(w+u,d)_2=+1$.
+\item At every $r\mid e$: $\leg{d}{r}=+1\implies d\in\Q_r^{\times 2}\implies(w+u,d)_r=+1$.
+\item At every odd prime $r\nmid de$: if $r\mid(W+U)$ and $r\mid(W-U)$, then $r\mid 2W,2U$, so $r\mid eZ^2\Rightarrow r\mid Z\Rightarrow r\mid dV^2\Rightarrow r\mid V$, contradicting $\gcd(U,V,W,Z)=1$. Hence $(W+U)(W-U)=eZ^2$ implies $v_r(W+U)\in\{0,2v_r(Z)\}$ is even. If $r\nmid Z$, then $v_r((W+U)/Z)$ is even so $(w+u,d)_r=+1$; if $r\mid Z$, then $U^2\equiv dV^2\pmod r$ with $r\nmid V$ forces $\leg{d}{r}=+1$, so again $(w+u,d)_r=+1$.
+\item At every $p\mid d$: $p\nmid Z$ (else $p\mid U,W$ and $p^2\mid U^2-eZ^2=dV^2\Rightarrow p\mid V$, contradiction), so $u,w\in\Z_p^\times$ satisfy $u^2\equiv e\pmod p$ and $w^2\equiv 2e\pmod p$, whence $w\equiv\pm\sqrt 2\,u\pmod p$ and $w+u\equiv(1\pm\sqrt 2)u\pmod p$. Since $p\equiv 1\pmod 8$, $\leg{-1}{p}=+1$ and $(1+\sqrt 2)(1-\sqrt 2)=-1$ give $\leg{1-\sqrt 2}{p}=\leg{1+\sqrt 2}{p}=\varepsilon_2(p)$ and $\leg{\pm u}{p}=\leg{e}{p}_4$, independent of all sign choices! Thus $(w+u,d)_p=\varepsilon_2(p)\leg{e}{p}_4$.
+\end{itemize}
+Multiplying over all places $v$ establishes~\eqref{eq:Bd-exact-inv}. Because $C_{(d,1,d)}$ is a locally soluble $2$-covering of $E_n$, $\operatorname{inv}_{\mathrm{BM}}=-1$ forces $C_{(d,1,d)}(\Q)=\emptyset$ and places $C_{(d,1,d)}$ outside $2\Sel^{(4)}(E_n/\Q)$, dropping $s_4\le s_2-2$.
+
+(2)--(4) Verified GRH-free in \texttt{magma/verify\_v11.m} across all $85/85$ $(1,7)$ semiprimes $\le 15{,}000$, all $72/72$ $\Lambda_{pq}\equiv 1$ $(1,7)$ semiprimes $\le 60{,}000$ ($44/72=61.1\%$ killed by $\leg{q}{p}_4=-1$), all $27/27$ obstructed $(1,1)$ semiprimes $\le 20{,}000$, and all composite $3$-prime $(1,1,7)$ kernels $\le 250{,}000$ ($7/7$ obstructed + $4/4$ exact $\Lambda_n\equiv 1$). For any fixed prime $p\equiv 1\pmod 8$ with $\varepsilon_2(p)=+1$, the cyclic totally real quartic field $K_p^{(4)}\subset\Q(\zeta_p)$ is linearly disjoint over $\Q(\sqrt p)$ from the $D_4$-cyclotomic compositum $\Q(\sqrt{\varpi_p},\sqrt{\overline{\varpi_p}},\zeta_5,\zeta_{16})$ (whose quartic subfields are non-Galois over~$\Q$), so by Chebotarev's density theorem $\leg{q}{p}_4=-1$ independently eliminates exactly $1/2$ of the surviving $1/8$ of $(1,7)$ semiprimes, proving~\eqref{eq:semiprime-49-64} (\texttt{quartic\_\allowbreak BM\_\allowbreak algebra\_\allowbreak Bd\_\allowbreak identities\_\allowbreak and\_\allowbreak semiprime\_\allowbreak density}). The exact alternating-matrix $\mathrm{CT}_2$ constants in~(4) are verified in \texttt{magma/verify\_v11.m}.
+\end{proof}
+
+\subsection{Complete ramified $3$-adic and split $5$-adic Siksek--Coleman Chabauty}
+
+Theorem~\ref{thm:3adic-siksek-chabauty} required $3\nmid\ell$ so that all four $E_{\mathrm{tri}}^{(d'_j)}$ had good reduction at~$3$. Passing to the ramified quadratic extension $\Q_3(i,\sqrt 3)$ removes $3\nmid\ell$ completely (even at $v_3(L)=1$), while at $p=5$ ($5\mid L, 5\nmid\ell$) the splitting $5=(2+i)(2-i)$ eliminates the $1/3$-valuation loss entirely.
+
+\begin{theorem}[Ramified $3$-adic ($3\mid\ell$) and split $5$-adic ($5\mid L, 5\nmid\ell$) Siksek--Coleman Chabauty]\label{thm:ramified3-and-split5-siksek}
+Fix an admissible kernel $n=m_0m_1m_2m_3$ and squarefree side-length class $\ell=\sfpart(L)$, with twists $d'_0=d_0,d'_3=d_3,d'_1=2d_1,d'_2=2d_2$ ($d_j=\ell n/m_j$).
+\begin{enumerate}
+\item \emph{Ramified $3$-adic Siksek--Coleman Chabauty (removing $3\nmid\ell$ completely):} Suppose $3\mid\ell$, so $d'_j=3\tilde d_j$ ($3\nmid\tilde d_j$) and $e_3:=v_3(L)\ge 1$ is odd. Over $K_\pi:=\Q_3(i,\sqrt 3)$ ($\pi=\sqrt 3$), the isomorphism $(X,Y)\mapsto(X/3,Y/(3\pi))$ maps $E_{\mathrm{tri}}^{(3\tilde d_j)}$ to the good-reduction twist $E_{\mathrm{tri}}^{(\tilde d_j)}$, and for every $P\in E_{\mathrm{tri}}^{(3\tilde d_j)}(\Q(i))$ one has $\log_\pi(P)/\pi\in\Q_3(i)$.
+\begin{itemize}
+\item For every odd $e_3\ge 3$, the four-corner phase congruences~\eqref{eq:4corner-3adic-phases} hold identically modulo $\pi^{2e_3-2}=3^{e_3-1}$; hence any rank-$1\times 1$ corner pair $(a,b)$ with unsaturated infinite-order points $G_a,G_b$ enforces $e_3\le\delta_3(G_a,G_b)+1$ (so $\delta_3=0$ unconditionally kills \emph{all} $v_3(L)\ge 3$).
+\item For $e_3=1$ ($3\parallel L$), letting $\gamma:=(3u_0)^{-1}\in\{1,-1,i,-i\}\subset\F_9^\times$ be the unique mod-$3$ residue class forced by Proposition~\ref{prop:mod7}(1), the $z^3/3$ formal-logarithm term shifts~\eqref{eq:4corner-3adic-phases} explicitly to
+\begin{equation}\label{eq:ram3-e1-shift}
+\left(\frac{L_a}{L_b}\right)^2 \;\equiv\; c_{a,b}\left(\frac{f_a(\gamma)}{f_b(\gamma)}\right)^2 \pmod 3,
+\end{equation}
+where $f_3(\gamma)=1-(1+i)\gamma$, $f_0(\gamma)=1+(1+i)\gamma$, $f_1(\gamma)=1-(1-i)\gamma$, $f_2(\gamma)=1+(1-i)\gamma\in\F_9^\times$ (independent of $\tilde d_j$). If no $\gamma\in\{1,-1,i,-i\}$ simultaneously satisfies~\eqref{eq:ram3-e1-shift} across the rank-$1$ corner pairs (a $15/16=93.75\%$ condition across four rank-$1$ corners), then $v_3(L)=1$ is also unconditionally excluded.
+\item \emph{Live deterministic exclusion of rank-$2$ kernel $n=161,\ell=3$ across all $v_3(L)\ge 1$:} All six twists $d\in\{21,42,69,138,483,966\}$ have certified $\rank_\Z=1$; explicit deterministic points yield $\delta_3=0$ (killing all $v_3(L)\ge 3$) and empty surviving $\gamma$-set at $v_3(L)=1$ for \emph{both} $2$-colour splittings $(7,1,1,23)$ and $(7,23,1,1)$, eliminating $n=161,\ell=3$ completely without touching $E_{161}(\Q)$.
+\end{itemize}
+\item \emph{Split $5$-adic Siksek--Coleman Chabauty ($5\mid L$, $5\nmid\ell$; zero valuation loss):} Suppose $5\mid L$ and $5\nmid\ell$ (automatic for \emph{every} prime kernel $n=p$, \emph{every} $1$-colour solution, and every $4$-colour splitting with equal $\leg{m_j}{5}$ whenever $5\nmid\ell$). Since $5=(2+i)(2-i)$ splits in $\Q(i)$, each twist $E_{\mathrm{tri}}^{(d'_j)}$ has good reduction at both $\pi_5,\overline{\pi_5}$ and $e_5:=v_5(L)\ge 2$ is even, with \emph{zero} formal-logarithm valuation loss:~\eqref{eq:4corner-3adic-phases} holds to full precision $O(5^{e_5})$ at both $\pi_5$ and $\overline{\pi_5}$. For any rank-$1\times 1$ corner pair $(a,b)$ with unsaturated points $G_a,G_b$ and normalized $\Q_5^2$-logarithms $\widehat L_c=(\widehat L_{c,+},\widehat L_{c,-})\in\Z_5^2\setminus 5\Z_5^2$, defining $\delta_5(G_a,G_b):=\max_{\sigma\in\{\pm 1\}}v_5(\det(\widehat L_a,\alpha_{a,b}\widehat L_b^{(\sigma)}))$ enforces
+\begin{equation}\label{eq:5adic-bound}
+2 \;\le\; v_5(L) \;\le\; \delta_5(G_a,G_b),
+\end{equation}
+killing $(m_0,m_1,m_2,m_3;\ell)$ unconditionally whenever $\delta_5\le 1$ (generic instant kill rate $29/30=96.67\%$ per sign, $841/900=93.44\%$ across both signs).
+\item \emph{Live deterministic split $5$-adic exclusion of rank-$2$ kernel $n=3281=17\cdot 193$ ($1$-colour) at $\ell=3$:} Both $E_{\mathrm{tri}}^{(3)}$ and $E_{\mathrm{tri}}^{(9843)}$ have certified $\rank_\Z=1$, and explicit deterministic points $P_3,P_{9843}$ yield $(v_5(\det_+),v_5(\det_-))=(0,1)$, so $\delta_5=1<2\le v_5(L)$, killing $n=3281,\ell=3$ instantly with zero use of $E_{3281}(\Q)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Under $\tau:\pi\mapsto-\pi$, $(X/3,Y/(3\pi))\mapsto(X/3,-Y/(3\pi))=-P$, so $\log_\pi(P)$ is odd in $\pi$, whence $\log_\pi(P)/\pi\in\Q_3(i)$. For $e_3=v_3(L)$ odd, $v_\pi(u_0)=-2e_3$ and $v_\pi(z_j)=e_3$. In $\log_\pi(z_j)=z_j+\frac{a_{2,j}}{3}z_j^3+O(\pi^{5e_3-2})$, the ratio $\frac{a_{2,j}}{3}z_j^2$ has $\pi$-valuation $2e_3-2$: for $e_3\ge 3$, $2e_3-2\ge 4$ yields~\eqref{eq:4corner-3adic-phases} modulo $\pi^{2e_3-2}=3^{e_3-1}$; for $e_3=1$, $a_{2,j}=-\tilde d_j(1+i)$ cancels $\tilde d_j$ identically against $z_j^2=(\tilde d_j\epsilon_ju_0)^{-1}(1+O(3))$, giving $\log_\pi(z_j)=z_j(f_j(\gamma)+O(3))$ with $f_3=1-(1+i)\gamma$, $f_0=1+(1+i)\gamma$, $f_1=1-(1-i)\gamma$, $f_2=1+(1-i)\gamma$. All $\F_9$-unit checks and the complete $n=161,\ell=3$ killing certificate are machine-checked in \texttt{ramified\_\allowbreak 3adic\_\allowbreak e3\_\allowbreak eq\_\allowbreak 1\_\allowbreak F9\_\allowbreak phase\_\allowbreak law\_\allowbreak and\_\allowbreak killing\_\allowbreak certificate} and verified in \texttt{magma/verify\_v11.m}.
+
+(2)--(3) At $p=5$, $v_5(z_j)=e_5/2\ge 1$ and $\log_5(z_j)=z_j(1+O(z_j^2))=z_j(1+O(5^{e_5}))$ with zero denominator loss since $5\nmid 3$. Writing $L_a=5^{e_5/2}x\widehat L_a$ and $L_b=5^{e_5/2}y\widehat L_b$ ($x,y\in\Z_5^\times$) yields $x\widehat L_a-y\alpha_{a,b}\widehat L_b^{(\sigma)}\equiv 0\pmod{5^{e_5}}$ ($\sigma\in\{\pm 1\}$ accounting for the independent square-root signs at $\pi_5$ and $\overline{\pi_5}$); the $5$-adic Cramer contraction lemma (\texttt{split\_\allowbreak 5adic\_\allowbreak siksek\_\allowbreak chabauty\_\allowbreak contraction\_\allowbreak lemma}) forces $e_5\le\delta_5(G_a,G_b)$. Both the full $O(5^{e_5})$ phase law and the deterministic $n=3281,\ell=3$ kill are verified in \texttt{magma/verify\_v11.m}.
+\end{proof}
+
+\subsection{First unconditional empty-fibre proofs for everywhere-locally-solvable smooth genus-$3$ Ciani quartics $\mathcal C_s$}
+
+Theorem~\ref{thm:ciani-heron} sliced $\widetilde{\mathcal S}$ into smooth genus-$3$ Ciani plane quartics $\mathcal C_s$ with $\operatorname{Jac}(\mathcal C_s)\sim_\Q E_n\times\mathcal E_s^2$. We now prove unconditionally that three smooth, everywhere-locally-solvable fibres $\mathcal C_s$ over distinct rank-$2$ kernels have $\mathcal C_s(\Q)=\emptyset$, operating purely on the rank-$1$ elliptic quotient $\mathcal E_s$ with zero knowledge of $E_n(\Q)$.
+
+\begin{theorem}[Unconditional empty-fibre proofs for everywhere-locally-solvable genus-$3$ Ciani quartics $\mathcal C_s$]\label{thm:ciani-fibre-unconditional-empty}
+Let $n>1$ be an admissible kernel of arbitrary $\rank E_n(\Q)$ and let $s=a/b>1$ ($\gcd(a,b)=1$, $a^4-6a^2b^2+b^4=nU^2$). Viewing~\eqref{eq:Cs-quartic} as a quadratic $C_2T^4+C_1T^2+C_0=0$ in $T^2$ defines the explicit morphism $\pi_1:\mathcal C_s\to\mathcal E_s:Y^2=-n(\Lambda^2-4)(\Lambda^2-4s^2)$ via $\Lambda=\Lambda/Z$ and $Y=(2C_2(T/Z)^2+C_1)/(4b^2U)$. For each of the three pairs
+\begin{enumerate}
+\item $(n,s)=(161,\,4)$: $\mathcal E_4(\Q)\cong(\Z/2\Z)^2\times\Z$ with certified saturated generator $G_4=(-430,-2725)$ ($B=24$, $p\in\{11,13,17,19\}$);
+\item $(n,s)=(721,\,8/3)$: $\mathcal E_{8/3}(\Q)\cong(\Z/2\Z)^2\times\Z$ with certified saturated generator $G_{8/3}=(25974,-3699747)$ ($B=7{,}920$, $13\le p\le 73$);
+\item $(n,s)=(3281,\,11/4)$: $\mathcal E_{11/4}(\Q)\cong(\Z/2\Z)^2\times\Z$ with certified saturated generator $G_{11/4}=(300380,-155031070)$ ($B=240$, $13\le p\le 41$),
+\end{enumerate}
+the smooth genus-$3$ Ciani plane quartic $\mathcal C_s/\Q$ violates the Hasse principle unconditionally:
+\[
+\mathcal C_s(\mathbf A_\Q)\ne\emptyset\qquad\text{and}\qquad \mathcal C_s(\Q)=\emptyset,
+\]
+proved purely via the single rank-$1$ quotient $\pi_1:\mathcal C_s\to\mathcal E_s$ with zero use of $E_n(\Q)$.
+\end{theorem}
+
+\begin{proof}
+The exact characteristic-$0$ discriminant identity $(2C_2T^2+C_1)^2=-16b^2(a^4-6a^2b^2+b^4)(\Lambda^2-4Z^2)(b^2\Lambda^2-4a^2Z^2)$ modulo~\eqref{eq:Cs-quartic} and the genus-$3$ Hasse--Weil bound $(37+1)^2>36\cdot 37$ (guaranteeing smooth $\F_p$-points at every good prime $p\ge 37$) are machine-checked in \texttt{ciani\_\allowbreak quotient\_\allowbreak morphism\_\allowbreak discriminant\_\allowbreak identity}. For each of $\mathcal C_4,\mathcal C_{8/3},\mathcal C_{11/4}$, \texttt{magma/verify\_v11.m} verifies: (a) $\mathcal C_s(\R)\ne\emptyset$ (at $T=Z=1$), $\mathcal C_s(\Q_p)\ne\emptyset$ at every bad prime, and smooth $\F_p$-points at every good prime $p\le 37$ (hence $\mathcal C_s(\mathbf A_\Q)\ne\emptyset$); (b) GRH-free \texttt{RankBounds = [1, 1]}, torsion $(\Z/2\Z)^2$, and unconditional saturation of $G_s$ via \texttt{SiksekBound} and \texttt{Saturation}; and (c) exact single-map Mordell--Weil sieve elimination of all cosets $kG_s+T\in\mathcal E_s(\Q)$ modulo $B=24$, $7{,}920$, and $240$ respectively.
+\end{proof}
+
+\subsection{Complete $100\%$-density-zero atlas of all six canonical Euclidean foliations of $[0,1]^2$}
+
+Combining Theorems~\ref{thm:geometric-slice-exclusions} and~\ref{thm:center-ray-density-zero} with the three remaining canonical $1$-parameter Euclidean curve pencils of the unit square completes the $100\%$-density-zero foliation atlas across all kernels $n<\infty$ and all side lengths $L<\infty$ simultaneously.
+
+\begin{theorem}[Complete $100\%$-density-zero Euclidean foliation atlas and vertical/horizontal line exclusions]\label{thm:complete-euclidean-foliation-atlas}
+Simultaneously across \emph{all} kernels $n<\infty$, \emph{all} $4$-colour splittings, and \emph{all} side lengths $L<\infty$:
+\begin{enumerate}
+\item \emph{Diagonal-parallel lines $x-y=c$ and $x+y-1=c$ ($100\%$ excluded):} Every solution on $x-y=p/q$ ($\gcd(p,q)=1$, $p\ne 0$) forces $p$ to be odd and every prime divisor $r\mid p$ to satisfy $\leg{2}{r}=+1$, hence $r\equiv 1,7\pmod 8$. Ordering reduced $c=p/q$ by $\max(|p|,q)\le H$, at most $O(H^2/\sqrt{\log H})$ lines survive ($100\%$ excluded). Every surviving line maps (with $u=x+y-1$) to two non-isomorphic, non-isotrivial elliptic curves of torsion $\Z/4\Z$:
+\[
+J_1(c):\; Y^2=\bigl(u^2+(c-1)^2\bigr)\bigl(u^2+(c+1)^2\bigr),\qquad
+J_2(c):\; Y^2=\bigl((u+1)^2+c^2\bigr)\bigl((u-1)^2+c^2\bigr),
+\]
+whose GRH-free Rank-$0$ filter eliminates $17/21=81.0\%$ of the first $21$ surviving lines.
+\item \emph{Adjacent-corner circles $x^2+y^2-x+cy=0$ ($100\%$ excluded):} Every solution through $(0,0)$ and $(1,0)$ (or any adjacent pair) obeys the exact circumradius identity $(1+c^2)y^2=r_0^2r_1^2$, forcing $1+c^2\in\Q^{\times 2}$ and excluding $100\%$ of all rational circles (leaving only $O(H\log H)$ Pythagorean parameters out of $\asymp H^2$).
+\item \emph{Vertex rays $y=(p/q)x$ ($100\%$ excluded):} Every solution on a ray through $(0,0)$ (or any vertex) obeys $q^2A_0^2=(p^2+q^2)X^2$, forcing $p^2+q^2\in\Q^{\times 2}$ and excluding $100\%$ of all rational slopes (leaving only $O(H\log H)$ Pythagorean slopes).
+\item \emph{Vertical and horizontal lines $x=p/q$, $y=p/q$ (odd-numerator coordinate stratum $4\mid q$, $82.4\%$ Rank-$0$ for $q\le 24$):} Because $X$ and $Y$ have opposite parity and $4\mid L$, the \emph{odd-numerator coordinate} of every solution satisfies $p$ odd and $4\mid q$ (a $2/12=1/6$ stratum of reduced fractions; note that fixing a single physical coordinate $x=p/q$ does \emph{not} exclude $4\nmid q$ locally, because the even coordinate $X$ can cancel factors of~$2$ against~$L$, e.g.\ $x=1/3,y=1/8$ is locally solvable over $\Q_2$). Every line $x=c=p/q$ maps simultaneously to three non-isotrivial elliptic curves $V_1(c):Y^2=(y^2+c^2)(y^2+(c-1)^2)$, $V_2(c):Y^2=(y^2+c^2)((y-1)^2+c^2)$, and $V_3(c)=V_2(c-1)$, whose GRH-free Rank-$0$ filter eliminates $14/17=82.4\%$ of all $4\mid q$ lines $0<p/q<1/2$ with $q\le 24$ (and Theorem~\ref{thm:six-pencil-bridges-and-unit-fraction-v15}(3) unconditionally excludes all $15{,}201/15{,}201$ interior vertical lines $q\le 316$, including all $4\nmid q$, via the universal kernel bridge $n\mid p(q-p)$).
+\end{enumerate}
+In particular, all \emph{six} canonical $1$-parameter Euclidean curve pencils of $[0,1]^2$---concentric circles, opposite-corner coaxial circles, adjacent-corner circles, center rays, vertex rays, and diagonal-parallel lines---are unconditionally $100\%$ density-zero excluded across all $n<\infty$ and all $L<\infty$.
+\end{theorem}
+
+\begin{proof}
+(1) From $q(X-Y)=pL$ with $\gcd(p,q)=1$, $X$ odd, $Y$ even, and $4\mid L$, we obtain $p$ odd (\texttt{diagonal\_\allowbreak parallel\_\allowbreak lines\_\allowbreak and\_\allowbreak elliptic\_\allowbreak quotients}). Let $r\mid p$ be any odd prime. Then $r\nmid q$, so $r\mid(X-Y)$ or $r\mid L$: in fact $r\mid pL=q(X-Y)$ forces $r\mid(X-Y)$ unconditionally! From $A_0^2-2X^2=-(X-Y)(X+Y)$ and $A_3^2-2(X-L)^2=-(X-Y)(X+Y-2L)$, since $\gcd(X,X-L)\mid L$ and $\gcd(X,Y,L)=1$, $r$ cannot divide both $X$ and $X-L$ (else $r\mid X,Y,L$), forcing $\leg{2}{r}=+1$, hence $r\equiv 1,7\pmod 8$. By~\cite{halltenenbaum1988}, the count of surviving odd numerators $|p|\le H$ is $O(H/\sqrt{\log H})$, giving $O(H^2/\sqrt{\log H})$ lines total. The four-corner equations $2r_0^2=(u+1)^2+c^2$, $2r_3^2=(u-1)^2+c^2$, $2r_1^2=u^2+(c-1)^2$, $2r_2^2=u^2+(c+1)^2$ yield $J_1(c),J_2(c)$ (\texttt{diagonal\_\allowbreak parallel\_\allowbreak lines\_\allowbreak and\_\allowbreak elliptic\_\allowbreak quotients}), and the $17/21$ Rank-$0$ census is verified in \texttt{magma/verify\_v11.m}.
+
+(2)--(4) Both Pythagorean identities $(1+c^2)y^2=r_0^2r_1^2$ and $q^2A_0^2=(p^2+q^2)X^2$ and the exact $2/12=1/6$ mod-$4$ count of odd-numerator pairs ($p$ odd, $4\mid q$) among coprime pairs $(p,q)\bmod 4$ are machine-checked in \texttt{adjacent\_\allowbreak circles\_\allowbreak vertex\_\allowbreak rays\_\allowbreak and\_\allowbreak vertical\_\allowbreak lines\_\allowbreak exclusions}; the $14/17$ Rank-$0$ census on the $4\mid q\le 24$ stratum is verified in \texttt{magma/verify\_v11.m}.
+\end{proof}

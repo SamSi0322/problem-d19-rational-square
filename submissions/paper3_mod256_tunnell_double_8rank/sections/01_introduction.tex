@@ -1,0 +1,102 @@
+\begin{abstract}
+For odd squarefree integers $n > 1$ whose prime divisors all satisfy $p \equiv \pm 1 \pmod 8$, we study Tunnell's weight-$3/2$ modular coefficient $T(n)$ for the congruent-number elliptic curve $E_n: y^2 = x^3 - n^2 x$ alongside the $2$-Sylow class groups of the imaginary quadratic fields $\Q(\sqrt{-n})$ and $\Q(\sqrt{-2n})$ and the Legendre-symbol Laplacian $A_n \in M_t(\F_2)$ ($t = \omega(n)$). All results are unconditional.
+
+First, we establish the exact $2$-Selmer--R\'edei correspondence $s_2(E_n/\Q) = 2\operatorname{corank}_{\F_2}(A_n) - 1$ for $n \equiv 7 \pmod 8$ and $s_2(E_n/\Q) = 2\operatorname{corank}_{\F_2}(A_n)$ for $n \equiv 1 \pmod 8$, a three-line Jacobi triple-product identity yielding $a(n) = -T(n) = 2h(-4n) - 2A_{EE}(n)$ and an exact arbitrary-power-of-$2$ divisor-sum formula for $2T(n)$, and a descent-depth identity $v_2(T(n)) = 1 + t + \tfrac12\sum_{j\ge 1} s_{2^j}(E_n/\Q)$ (when $T(n)\ne 0$) via the proved rank-zero $2$-part BSD formula for rational CM curves. Second, multiplying explicit unsifted weight-$3/2$ theta polynomials by $\theta_1 \in 1 + 2q\Z[[q]]$ produces integral weight-$2$ modular forms on $\Gamma_H(256)$, $\Gamma_H(512)$, and $\Gamma_H(2048)$, yielding Sturm-certified congruences for $2T(n)$ modulo $64$, $128$, and $256$ for all squarefree $n > 1$ with $n \equiv 1 \pmod 8$, together with a complete arbitrary-$\omega(n)$ UFD classification of the binary theta terms $B_{\mathrm{pure}}(n)$ and $B_{256}(n)$ modulo~$256$.
+
+Third, we prove an arbitrary-corank comparison theorem for the $c \times c$ R\'edei $8$-rank matrices $R_-, R_+$ of discriminants $-4n$ and $-8n$: in compatible bases, $(R_+ + R_-)_{ij} = [d(w_i), 2, m_j]$ in additive R\'edei symbols, whose first column $(d(w_i)-1)/8 \pmod 2$ yields in corank~$1$ the universal arbitrary-$\omega(n)$ class-number congruence $h(-4n) + h(-8n) \equiv 2^{t+1}((\Delta_w(n)-1)/8) \pmod{2^{t+2}}$, and we establish universal arbitrary-corank $2$-adic valuation floors $v_2(h(-8n)) \ge t+c$ completing the single-class-number reduction of $2T(pq)\bmod 128$ across all admissible semiprimes. Fourth, across the full mod-$80$ slice $\mathcal A_{1,80}(100{,}000)$, the test $2T(n) \not\equiv 0 \pmod{256}$ detects all $817/817$ algebraic rank-zero curves ($313/313$ in the $s_4 \ge 2$ stratum; all $174$ zero-$T$ curves carry explicit nontorsion points), its least algebraic rank-zero escape is $n = 149249$ ($T = -128$, $\Sha[2^\infty] \cong (\Z/32\Z)^2$, detected modulo~$512$ by the divisor-sum formula), and the least nonzero multiple of $256$ in the slice is $n = 1073569 = 7\cdot 103\cdot 1489$ ($T = -256$, rank~$0$). We also prove unconditional lower detection proportions $1/2, 1/8, 1/16$ in fixed-factor slices $t = 1, 2, 3$ and record an application to Guy's Problem~D19.
+\end{abstract}
+
+\begingroup\small
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 11G05, 11F37, 11R29; Secondary 11F33, 11D25.\par\nopagebreak\smallskip
+\noindent\textbf{Keywords.} Congruent-number elliptic curves, Tunnell's theorem, weight-$3/2$ modular forms, Sturm bound, $2^k$-Selmer groups, R\'edei reciprocity, $8$-rank of quadratic class groups, Tate--Shafarevich groups.\par
+\endgroup
+
+\section{Introduction}\label{sec:intro}
+
+For a positive squarefree integer~$n$, let
+\[
+E_n \;:\; y^2 \;=\; x^3 - n^2 x
+\]
+denote the congruent-number elliptic curve over~$\Q$. When $n$ is odd, Tunnell's theorem~\cite{tunnell1983} expresses the central $L$-value $L(E_n,1)$ up to an explicit nonzero real period as a rational multiple of the square of the integer coefficient
+\[
+T(n) \;:=\; 2\#\bigl\{(x,y,z)\in\Z^3 : y^2+2x^2+32z^2=n\bigr\}
+           - \#\bigl\{(x,y,z)\in\Z^3 : y^2+2x^2+8z^2=n\bigr\}
+\]
+(twice Tunnell's half-integer normalized coefficient $A(n) = \tfrac12 T(n)$; we also write $a(n) := -T(n)$). By Tunnell~\cite{tunnell1983} together with Coates--Wiles~\cite{coateswiles1977} and Rubin~\cite{rubin1987}, non-vanishing $T(n)\ne 0$ implies $L(E_n,1)\ne 0$, whence $\rank E_n(\Q)=0$ and $\#\Sha(E_n/\Q)<\infty$ unconditionally.
+
+In this paper we study the \emph{admissible} squarefree family
+\[
+\mathcal A \;:=\; \bigl\{n = p_1\cdots p_t > 1 \text{ odd squarefree} : p_j \equiv 1 \text{ or } 7 \pmod 8 \text{ for all } 1\le j\le t\bigr\},
+\]
+partitioned as $\mathcal A = \mathcal A_1 \sqcup \mathcal A_7$ according to $n \bmod 8 \in \{1,7\}$, together with the mod-$80$ slice $\mathcal A_{1,80} := \{n \in \mathcal A : n \equiv 1,49 \pmod{80}\}$ (motivated by the rational-distance square problem in Section~\ref{subsec:d19-application}). On $\mathcal A_1$, every prime factor splits in $\Q(\sqrt 2)$, the global root number of $E_n/\Q$ is $+1$, the everywhere-locally-soluble $2$-covering
+\[
+C_{(1,2,2)} \;:\; w_2^2+w_3^2=w_1^2, \qquad w_3^2-w_2^2=nw_0^2
+\]
+forces pure $2$-Selmer rank $s_2(E_n/\Q) \ge 2$ universally, and substantial strata persist with $s_4(E_n/\Q) \ge 2$, $s_8(E_n/\Q) \ge 2$, and $s_{16}(E_n/\Q) \ge 2$ where nontrivial $2$-primary elements of $\Sha(E_n/\Q)$ obstruct finite $2^k$-descent.
+
+Our aim is twofold: (i) to build a completely explicit, integrally justified hierarchy of weight-$3/2$ modular congruences expressing $2T(n)$ modulo $64$, $128$, and $256$ (and an arbitrary-power-of-$2$ divisor-sum formula) in terms of the paired class numbers $h(-4n)$, $h(-8n)$ and binary theta representations, extending earlier mod-$16$ class-number congruences for $T(n)/2$ (compare Kazalicki~\cite{kazalicki2012}); and (ii) to establish the exact algebraic relationship between the $8$-ranks of $\mathrm{Cl}(-4n)$ and $\mathrm{Cl}(-8n)$ in \emph{arbitrary} corank via R\'edei reciprocity~\cite{stevenhagen2022}.
+
+\subsection{Summary of main results}\label{subsec:overview}
+
+\paragraph{1. Selmer--R\'edei correspondence, Jacobi--Tunnell divisor formula, and descent depth (Section~\ref{sec:redei-jacobi}).}
+For $n = p_1\cdots p_t \in \mathcal A$, let $A_n \in M_t(\F_2)$ be the Legendre-symbol Laplacian~\eqref{eq:laplacian-def} with corank $c := \operatorname{corank}_{\F_2}(A_n) \ge 1$. Theorem~\ref{thm:selmer-redei} establishes the transpose identity $A_n + \operatorname{diag}(v_7) + v_7v_7^T = A_n^T$, the canonical direct-sum decomposition of $\Sel^{(2)}(E_n/\Q)$ modulo $C_{(1,2,2)}$, and
+\[
+s_2(E_n/\Q) \;=\; \begin{cases}
+2c - 1 = 2\operatorname{rk}_4\mathrm{Cl}(\Q(\sqrt{-n})) + 1 & \text{if } n\in\mathcal A_7,\\
+2c & \text{if } n\in\mathcal A_1.
+\end{cases}
+\]
+Theorem~\ref{thm:jacobi-tunnell} gives a three-line Jacobi triple-product proof of $a(n) = 2h(-4n) - 2A_{EE}(n)$ for all squarefree $n > 1$ with $n \equiv 1 \pmod 8$, yielding $a(n) \equiv 2h(-4n) \pmod{32}$ when $n = p = a^2 + 64b^2 \equiv 1 \pmod{16}$ is prime or $S_7(n) \ne \emptyset$, and Corollary~\ref{cor:divisor-sum-mod2k} converts this into an exact divisor-sum formula for $2T(n)$ valid modulo every power of~$2$. Using the proved rank-zero $2$-part BSD formula for rational CM elliptic curves~\cite{burungaleflach2024,burungaletian2026} and the alternating Cassels--Tate pairing, Proposition~\ref{prop:tunnell-valuation-depth} proves that for squarefree $n > 1$ with $n \equiv 1 \pmod 8$ and $T(n) \ne 0$,
+\[
+v_2\bigl(T(n)\bigr) \;=\; 1 + t + \tfrac12 v_2\bigl(\#\Sha(E_n/\Q)\bigr) \;=\; 1 + t + \tfrac12\sum_{j\ge 1} s_{2^j}(E_n/\Q),
+\]
+implying in particular that $2T(n) \not\equiv 0 \pmod{256}$ can never succeed on $\mathcal A_1$ when $t + c + s_4/2 \ge 6$ (hence never for $s_4 \ge 2$ and $t \ge 4$), certifying exact $2$-primary Tate--Shafarevich structures $(\Z/2^e\Z)^2$ whenever $s_2 = 2$, and yielding an exact three-prime criterion $2T(n)\not\equiv 0\pmod{256} \iff s_2=s_4=2,\ s_8=0$ via the CM $2$-converse~\cite{burungaletian2025}.
+
+\paragraph{2. Weight-$3/2$ Sturm congruences modulo $64$, $128$, and $256$ (Section~\ref{sec:sturm-tunnell}).}
+Writing $U = \theta_1 - \theta_4$ to isolate the progression $1 \pmod 8$ directly without black-box sifting, Lemma~\ref{lem:levels-sturm} proves via Shimura's transformation law~\cite{shimura1973} that the weight-$2$ forms $F_{64}, F_{128}, F_{256}$ belong to $M_2(\Gamma_H(N);\Z)$ for $N = 256, 512, 2048$ (indices $768, 1536, 6144$; Sturm bounds $128, 256, 1024$; Table~\ref{tab:sturm-hierarchy}). Dividing by the $\Z[[q]]$-unit $\theta_1$ proves (Theorems~\ref{thm:sturm-tunnell-mod64-mod128}, \ref{thm:s8-wall-and-arbitrary-omega}, and~\ref{thm:mod256-sturm-tunnell}):
+\begin{itemize}
+\item $T(n) \equiv 2H(4n) + 4H(8n) \pmod{32}$ for every non-square $n \equiv 1 \pmod 8$ (yielding $\rank E_p(\Q) = 0$ on a relative-density-$1/2$ subfamily of Friedlander--Iwaniec primes $p = a^2 + 256c^4 \equiv 1 \pmod{16}$ via Milovi\'c~\cite{milovic2017});
+\item $2T(n) \equiv 4h(-4n) + 8h(-8n) + B_{\mathrm{pure}}(n) \pmod{128}$ for squarefree $n > 1$ with $n \equiv 1 \pmod 8$, where $B_{\mathrm{pure}}(n) \equiv 0 \pmod{128}$ for all $n \in \mathcal A_1$ with $\omega(n) \ge 3$ or $S_7(n) \ne \emptyset$, certifying rank~$0$ on primes with $\Sha(E_p)[2^\infty] \cong (\Z/8\Z)^2$;
+\item for every squarefree $n > 1$ with $n \equiv 1 \pmod 8$,
+\[
+2T(n) \;\equiv\; 4h(-4n) + 8h(-8n) + B_{\mathrm{pure}}(n) + 2\!\sum_{\substack{k\ge 4\\ 4\mid k,\, k^2<n}}\! B_{\mathrm{pure}}(n-k^2) + B_{256}(n) \pmod{256},
+\]
+which detects the four $s_{16} = 2$ primes $\{27329,29761,39521,49201\}$ ($\Sha[2^\infty] \cong (\Z/16\Z)^2$) and all seven rank-zero $s_4 \ge 2$ three-prime products in $\mathcal A_{1,80}(100{,}000)$.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Weight-$2$ Sturm forms on $\Gamma_H(N) = \{\gamma\in\Gamma_0(N): d(\gamma)\equiv\pm 1\pmod 8\}$ certifying congruences for $2T(n)$ on squarefree $n > 1$, $n \equiv 1 \pmod 8$.}\label{tab:sturm-hierarchy}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Form & Subgroup & $[\mathrm{SL}_2(\Z):\Gamma_H(N)]$ & $B_{\mathrm{Sturm}}$ & Effective Congruence \\
+\midrule
+$F_{64}\equiv 0\pmod{64}$   & $\Gamma_H(256)$  & $768$   & $128$     & $2T(n)\bmod 64$ (i.e.\ $T(n)\bmod 32$) \\
+$F_{128}\equiv 0\pmod{128}$ & $\Gamma_H(512)$  & $1{,}536$ & $256$     & $2T(n)\bmod 128$ (i.e.\ $T(n)\bmod 64$) \\
+$F_{256}\equiv 0\pmod{256}$ & $\Gamma_H(2048)$ & $6{,}144$ & $1{,}024$ & $2T(n)\bmod 256$ (i.e.\ $T(n)\bmod 128$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{3. Arbitrary-corank R\'edei $8$-rank matrix comparison (Section~\ref{sec:double-8rank}).}
+Theorem~\ref{thm:redei-matrix-comparison} proves that for \emph{every} $n \in \mathcal A_1$ of arbitrary corank $c = \dim\ker(A_n) \ge 1$, choosing bases $w_1,\dots,w_c$ of $\ker(A_n^T)$ and $m_1 = 2$, $m_j = m(u_j)$ ($j \ge 2$) of $\mathrm{Cl}[2]\cap 2\mathrm{Cl}$, the $c \times c$ R\'edei $8$-rank matrices $R_-, R_+$ for discriminants $-4n, -8n$ satisfy
+\[
+r_8(-4n) = c - \operatorname{rank} R_-, \qquad
+r_8(-8n) = c - \operatorname{rank} R_+, \qquad
+(R_+ + R_-)_{ij} = [d(w_i), 2, m_j]
+\]
+in additive R\'edei symbols~\cite{stevenhagen2022}, with explicit first column $(d(w_i)-1)/8 \pmod 2$. In corank~$1$ this recovers the universal arbitrary-$\omega(n)$ sum congruence
+\[
+h(-4n) + h(-8n) \;\equiv\; 2^{t+1}\,\frac{\Delta_w(n)-1}{8} \pmod{2^{t+2}}
+\]
+across all $t \ge 1$ and all mixed $(1,7)\bmod 8$ signatures (Corollary~\ref{cor:double8-corank1}), specializing to the explicit semiprime laws of Theorem~\ref{thm:double-8rank-semiprimes}. For $c \ge 2$, the non-dyadic columns explain why identical mod-$16$ signatures and Legendre matrices can yield distinct $8$-ranks (illustrated by $7081 = 73\cdot 97$ vs.\ $8633 = 89\cdot 97$).
+
+\paragraph{4. Corank floors, UFD Mod-$256$ theory, finite census, first escapes, and fixed-factor densities (Section~\ref{sec:corank-ufd256}).}
+Theorem~\ref{thm:arbitrary-corank-floors} establishes the arbitrary-corank $2$-adic floors $v_2(h(-8n)) \ge t+c$ and $v_2(h(-4n)) \ge t+c$ (for $n\in\mathcal A_1$) or $t+c-2$ (for $n\in\mathcal A_7$), eliminating $h(-8pq)$ from the Mod-$64$ Tunnell test across all admissible semiprimes. Theorem~\ref{thm:ufd-mod256-classification} classifies $B_{\mathrm{pure}}(n)$ and $B_{256}(n)$ modulo~$256$ for all admissible $n \in \mathcal A_1$ (giving an exact lookup table for $t = 1,2$, exact indicators $128\,\mathbf 1_{k_2=2}$ and $128\,\mathbf 1_{k_2=3}$ at $t = 3$, and vanishing modulo~$256$ for all $t \ge 4$).
+
+Theorem~\ref{thm:mod256-completeness-100k} records the complete algebraic-rank census on $\mathcal A_{1,80}(100{,}000)$: among all $991$ eligible integers, $2T(n) \not\equiv 0 \pmod{256}$ detects all $817/817$ curves of rank~$0$ ($513+276+28$ by $\omega(n)$; $313/313$ in the $s_4 \ge 2$ stratum), while all $174$ zero-$T$ curves carry certified rational points of infinite order. Corollary~\ref{cor:first-escapes} proves that the least algebraic rank-zero escape of $2T(n)\bmod 256$ in $\mathcal A_{1,80}$ is $n = 149249$ ($T = -128$, $\Sha[2^\infty] \cong (\Z/32\Z)^2$, detected modulo~$512$ by Corollary~\ref{cor:divisor-sum-mod2k}), and identifies $n = 1073569 = 7\cdot 103\cdot 1489$ ($T = -256$, rank~$0$) as the least eligible nonzero multiple of~$256$. Propositions~\ref{prop:fixed-omega-A1} and~\ref{prop:fixed-omega-A180} establish unconditional lower detection proportions $1/2, 1/8, 1/16$ for $t = 1,2,3$ in both $\mathcal A_1$ (via Wang~\cite{wang2017}) and $\mathcal A_{1,80}$ (via Chebotarev and P\'olya--Vinogradov). Finally, Section~\ref{subsec:d19-application} records the application to Guy's Problem~D19 conditioned on the external reduction in~\cite{si2026monograph}.
+
+\paragraph{Reproducibility.}
+All finite arithmetic verifications—the Sturm $q$-expansions through $q^{2048}$, the $100{,}000$ census and explicit nontorsion points, the $c = 2,3$ R\'edei pairing matrices, the UFD sign-composition checks, and the prime/semiprime calibrations—are backed by standalone executable Python and PARI/GP scripts documented in the companion verification guide, alongside the pure Lean~4 and Magma archive accompanying~\cite{si2026monograph}.

@@ -1,0 +1,93 @@
+\begin{abstract}
+We study the complex-algebraic geometry, Galois cohomology, symmetric differentials, low-genus curves, and affine topology of the four-distance surface parametrizing points in the plane at rational distance from the four vertices of the unit square $[0,1]^2$ (Guy's Problem~D19), together with its canonical covers and quotients.
+
+Realizing the minimal desingularization $\widetilde{\mathcal S}$ of the $40$-nodal product-quotient model $\overline{\mathcal S}_{\mathrm{pq}}=(C_0\times\overline{C_0})/(\Z/2\Z)^4$ ($K^2=8$, $e=64$, $\chi=6$, $p_g=5$, $q=0$, $\rho=48$, negative Bogomolov invariant $-31<0$), we prove exact low-degree vanishing $h^0(\widetilde{\mathcal S},\operatorname{Sym}^m\Omega^1_{\widetilde{\mathcal S}})=0$ ($2\le m\le 6$), logarithmic Chern numbers $(288,144)$ with boundary-contact lower bound $\max(5,3d+2-2g)$, finite-subgroup Brauer compatibility on the open locus~$\mathcal U$, and identify the sign-reversal K3 quotient $\mathcal K_{\mathrm{all}}$ as a shifted-inversion Kummer surface over~$\Q$ ($\rho_\Q=11$ vs.\ $19$ for standard $\operatorname{Kum}(E_1\times E_1)$). For every fixed canonical kernel~$n$, we classify all complex curves of genus $\le 1$ on the norm double cover $\widetilde Y_{n,\C}$ (exactly $4$ rational $(-2)$-curves and $14$ elliptic curves, all degenerate), determine the rational $\ell$-adic decomposition of $H^2_{\mathrm{\acute et}}(\widetilde{\mathcal S}_{\overline\Q},\Q_\ell)$ and its Galois--Picard ranks $(27,28,47,48)$ purely representation-theoretically, classify involutions of the order-$128$ symmetry group (exhibiting the smooth $\Q$-defined Enriques surface $\mathcal E_{\mathrm{D19}}$, proving that the naive quaternion symbol $(-1,2(u^2-4))$ ramifies over an $A_1$-node, and analyzing the $14$-nodal diagonal K3 surface $\mathcal K_{\mathrm{diag}}$), and correct the unique orbifold quadratic differential $\omega_2$.
+
+On the Bogomolov-positive bidouble cover $Y_{2,2}\to\widetilde{\mathcal S}$ ($c_1^2=736>704=c_2$, $192$ $(-2)$-curves), we prove $\dim_\C H^0(Y_{2,2},\operatorname{Sym}^2\Omega^1)=1$ across all $64$ characters (including odd-character mixed poles), construct characteristic-$0$ globally regular symmetric $4$- and $6$-differentials verified across all $13$ chart types, prove zero non-degenerate rational curves on $Y_{2,2,\C}$, and use two explicit projective first-jet minors to produce a plane curve of degree at most $6{,}248$ (outside the degree-$15$ boundary arrangement) containing the image of every genus-$0$ or genus-$1$ curve on $Y_{2,2,\C}$---reconciling this explicitly with sixteen hidden rational degree-$6$ curves on the signed surface whose pullback to $Y_{2,2,\C}$ has genus~$17$. Directly on $\widetilde{\mathcal S}_\C$, we prove degree-sensitive corner-incidence floors $\sum M_t\ge\max(d_a,d_b)+4-4g$ and $\sum M_j\ge 5$ ($g=0$), $\ge 1$ ($g=1$). Finally, we prove $\pi_1(X^{\mathrm{aff}}_\C)=\pi_1(X^{\mathrm{res}}_\C)=\pi_1(\widetilde{\mathcal S}_\C)=1$, Schmid constant period maps, $H_1(X^\circ,\Z)\cong(\Z/2\Z)^{10}$, the sharp $24$-node irregularity theorem ($4$ double covers at $24$ nodes, $1$ at $32$ nodes, plus an explicit $24$-node family of unbounded irregularity $q_{\mathrm{irr}}\ge 1+2m^2$), and exact Ru--Vojta $\beta$-constants and boundary effective cone geometry.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 14J29, 14G05, 14F35; Secondary 14C30, 14J28, 11G35, 32Q45.
+
+\noindent\textbf{Keywords.} Four-distance surface, symmetric differentials, low-genus curves, product-quotient surface, Galois--Picard rank, Enriques surface, fundamental group, Schmid period rigidity, Ru--Vojta inequality.
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Problem~D19 in Guy's collection~\cite{guy2004} asks whether there exists a point $(x,y)\in\R^2$ whose four Euclidean distances to the vertices
+\[
+c_0=(0,0),\qquad c_1=(1,0),\qquad c_2=(0,1),\qquad c_3=(1,1)
+\]
+of the unit square $[0,1]^2$ are all rational. Since $x=(1+r_0^2-r_1^2)/2$ and $y=(1+r_0^2-r_2^2)/2$, rationality of the distances forces $(x,y)\in\Q^2$. Homogenizing $r_j=A_j/L$, $x=X/L$, $y=Y/L$ yields the projective complete intersection of four quadrics in $\mathbf P^6_{[X:Y:L:A_0:A_1:A_2:A_3]}$,
+\begin{equation}\label{eq:four-distances}
+X:\quad
+A_0^2=X^2+Y^2,\quad
+A_1^2=(X-L)^2+Y^2,\quad
+A_2^2=X^2+(Y-L)^2,\quad
+A_3^2=(X-L)^2+(Y-L)^2.
+\end{equation}
+Early geometric studies of~\eqref{eq:four-distances} include Berry~\cite{berry1990} and Corvaja, Turchet, and Zannier~\cite{corvajaturchetzannier2025} (who in~\cite[\S5]{corvajaturchetzannier2025} established the genus-$5$ product domination, general-type geometry, and simple connectedness of the compact smooth model); compare also the cuboid surface studied by Stoll and Testa~\cite{stolltesta2010}.
+
+This paper develops the complex-algebraic geometry, Galois cohomology, quotient surfaces, symmetric differentials, low-genus curve classifications, and affine/smooth-locus topology of~\eqref{eq:four-distances} and its canonical covers. Purely arithmetic topics (counting bounds, $p$-adic logarithms, Selmer distributions, and modular congruences) are treated separately in~\cite{si2026monograph}. Except for explicitly marked conditional remarks invoking the Bombieri--Lang conjecture, all geometric and cohomological theorems proved here are unconditional.
+
+\subsection{Birational models, exceptional curves, and Gaussian dictionary}\label{subsec:models-dictionary}
+
+Because different projective completions of the affine four-distance locus have distinct singular loci and canonical degrees, we distinguish all models explicitly from the outset (Table~\ref{tab:birational-models}). Over $K=\Q(i)$, introduce $z=x+iy$, $w=x-iy$ and the Gaussian vertices $c_0=0,c_1=1,c_2=i,c_3=1+i$, so~\eqref{eq:four-distances} becomes
+\begin{equation}\label{eq:four-distances-zw}
+r_j^2 \;=\; (z-c_j)(w-\overline{c_j}) \qquad (j=0,1,2,3).
+\end{equation}
+Let $C_0/K$ be the smooth projective curve of genus~$5$ defined as the $(\Z/2\Z)^4$-cover of $\mathbf P^1_z$,
+\begin{equation}\label{eq:genus5-C0}
+C_0:\qquad s_0^2=z,\qquad s_1^2=z-1,\qquad s_2^2=z-i,\qquad s_3^2=z-(1+i),
+\end{equation}
+branched over $\{0,1,i,1+i,\infty\}$, and let $\overline{C_0}$ be its complex-conjugate curve over $\mathbf P^1_w$ with $t_j^2=w-\overline{c_j}$. The product $C_0\times\overline{C_0}$ has degree $16^2=256$ over $\mathbf P^1_z\times\mathbf P^1_w$. The diagonal sign group $G=(\Z/2\Z)^4=\langle\sigma_0,\dots,\sigma_3\rangle$ acting by $(s_j,t_j)\mapsto(\varepsilon_j s_j,\varepsilon_j t_j)$ fixes the four independent radical products $r_j=s_jt_j$, whose field has degree $16$ over $K(z,w)$, identifying the normal compact \emph{product-quotient surface}
+\begin{equation}\label{eq:product-quotient}
+\overline{\mathcal S}_{\mathrm{pq}} \;:=\; \bigl(C_0\times\overline{C_0}\bigr)/(\Z/2\Z)^4
+\end{equation}
+birationally over~$K$ (and by conjugation descent over~$\Q$) with $X\subset\mathbf P^6$.
+
+\begin{table}[t]
+\centering
+\caption{Birational models and covers of the four-distance surface used in this paper.}\label{tab:birational-models}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Model & Definition / Map & Singularities & Key Invariants \\
+\midrule
+$X\subset\mathbf P^6$ & Complete intersection~\eqref{eq:four-distances} & $32$ affine $A_1$-nodes $+$ $2$ non-$A_1$ & Birational to $\overline{\mathcal S}_{\mathrm{pq}}$; \\
+ & (deg $16$ over $\mathbf P^2$) & circular pts $[1:\pm i:0:\dots:0]$ & $8$ sign conics meet at $I_\pm$ \\
+$\overline{\mathcal S}_{\mathrm{pq}}$ & $(C_0\times\overline{C_0})/(\Z/2\Z)^4$ & $40$ $A_1$-nodes ($32$ aff.\ $+$ $8$ at $\infty$) & Canonical; crepant res.\ $\widetilde{\mathcal S}$ \\
+$\widetilde{\mathcal S}$ & Minimal res.\ of $\overline{\mathcal S}_{\mathrm{pq}}$ & Smooth, minimal & $K^2=8, e=64, \chi=6, p_g=5, \rho=48$ \\
+$X^{\mathrm{aff}}, X^\circ, X^{\mathrm{res}}$ & $X\setminus\{L=0\}$, smooth, res. & $32$ nodes, smooth, smooth & $\pi_1(X^{\mathrm{aff}})=\pi_1(X^{\mathrm{res}})=1$ \\
+$\mathcal K_{\mathrm{all}}$ & Minimal res.\ of $\widetilde{\mathcal S}/\langle\iota_{\mathrm{all}}\rangle$ & Smooth K3 & Shifted $\operatorname{Kum}(E_1\times E_1)$, $\rho_\Q=11$ \\
+$\mathcal E_{\mathrm{D19}}$ & $\mathcal K_{\mathrm{all}}/\langle\bar g\rangle\sim\widetilde{\mathcal S}/\langle g\rangle$ & Smooth Enriques over $\Q$ & $p_g=q=0$, $2K\sim 0$ \\
+$\widetilde Y_n\to A_n$ & Norm double cover (deg $8/(z,w)$) & Smooth ($4$ $(-2)$-curves) & $p_g=q=2, K^2=4, c_2=8$ \\
+$\widetilde{\mathcal X}_n\to A_n$ & Degree-$4$ isogeny pullback & Smooth ($16$ $(-2)$-curves) & $p_g=5, q=2, K^2=16, c_2=32$ \\
+$Y_{2,2}\to\widetilde{\mathcal S}$ & Bidouble cover (deg $64/\mathbf P^2$) & Smooth, minimal ($192$ $(-2)$-curves) & $c_1^2=736, c_2=704, \chi=120$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Observe the crucial difference between $X\subset\mathbf P^6$ and $\overline{\mathcal S}_{\mathrm{pq}}$: on $X$, the $8$ rational sign conics $D_\infty = \{L=0, A_j=\varepsilon_j A_0\}$ at infinity meet at the two circular points $[1:\pm i:0:0:0:0:0]$ where all $A_j=L=0$ and the Jacobian has rank $\le 2$ (non-rational singularities whose resolutions carry elliptic exceptional curves; a complete intersection of four quadrics in $\mathbf P^6$ with exclusively rational double points would have $K^2=16$, not $8$). By contrast, on $\overline{\mathcal S}_{\mathrm{pq}}$ there are $64$ product points with stabilizer of order~$2$ over each of the five equal-inertia pairs $(c_j,\bar c_j)$ ($j=0,1,2,3$) and $(\infty,\infty)$, yielding $5\cdot 8=40$ ordinary $A_1$-nodes. On the minimal resolution $\widetilde{\mathcal S}\to\overline{\mathcal S}_{\mathrm{pq}}$, the $32$ affine nodal $(-2)$-curves and the strict transforms of the $8$ sign conics at infinity form the $40$ exceptional curves of the contraction $\widetilde{\mathcal S}\to\overline{\mathcal S}_{\mathrm{pq}}$.
+
+We denote by $B_{\mathrm{edge}}$ the strict pullback of the four extended edges $x,y\in\{0,1\}$, by $B_{\mathrm{mid}}$ the strict pullback of the two midlines $x,y=\tfrac12$, by $B_{\mathrm{diag}}$ the strict pullback of the two diagonals $y=x, y=1-x$, by $\mathcal U\subset\widetilde{\mathcal S}$ the open complement of the degenerate locus (all $40$ exceptional curves, $B_{\mathrm{edge}}$, $B_{\mathrm{mid}}$, and $B_{\mathrm{diag}}$), and by $\Omega\subset\mathcal U(\R)$ the real interior component $0<x,y<1$ with $r_0,r_1,r_2,r_3>0$. Elementary $2$-descent on the rank-$0$ elliptic curves $E_1:Y^2=X^3-X$ (midlines) and $E_{\mathrm{edge}}:Y^2=X^3-7X-6$ (extended edges), together with $\sqrt 2\notin\Q$ on the diagonals~\cite{si2026monograph}, ensures that every rational solution to~\eqref{eq:four-distances} with $r_0,r_1,r_2,r_3>0$ lies in $\mathcal U(\Q)$.
+
+For any primitive rational point $(x,y)=(X/L,Y/L)\in\mathcal U(\Q)$ ($\gcd(X,Y,L)=1$, $L>0$, $A_j=Lr_j\in\Z_{>0}$), writing $U_j=(X+iY)-Lc_j\in\Z[i]$ and normalizing by swapping $x\leftrightarrow y$ if needed so that $X$ is odd and $4\mid Y$ (whence $8\mid L$ and all $A_j$ are odd), one obtains $U_j=m_jw_j^2$ for pairwise coprime odd positive squarefree integers $m_j=\sfpart(\gcd(|\operatorname{Re}U_j|,|\operatorname{Im}U_j|))$ supported solely on primes $p\equiv\pm 1\pmod 8$~\cite{si2026monograph}. Their product $n:=m_0m_1m_2m_3$ is the \emph{canonical kernel} (squarefree and \emph{admissible}: all prime factors $\equiv\pm 1\pmod 8$). Setting $E_n:Y^2=X^3-n^2X$, the map $x(W)=niU_0/U_3$ sends a solution in $\mathcal U(\Q)$ to $W\in E_n(\Q(i))$ satisfying
+\begin{equation}\label{eq:single-norm-eq}
+\Nm_{\Q(i)/\Q}\bigl(x(W)-ni\bigr) \;=\; 2\,\square \qquad\text{in }\Q^\times,
+\end{equation}
+whose traces $R_+=W+\overline W$ and $R_-=[i](W-\overline W)$ lie in the $2$-descent coset
+\[
+C_{(1,2,2)} \;:=\; \bigl\{R\in E_n(\Q) : x(R)>n,\; x(R)\in\Q^{\times 2},\; x(R)\pm n\in 2\Q^{\times 2}\bigr\}
+\]
+(see~\cite{si2026monograph}). Simultaneously, Kani--Rosen's decomposition of $\operatorname{Jac}(C_0)$ over~$K$ splits into $E_1$ ($j=1728$) and four twists of the non-CM $j=128$ curve
+\begin{equation}\label{eq:Etri-def}
+E_{\mathrm{tri}}:\qquad y^2 \;=\; u(u-1)(u-i).
+\end{equation}
+
+\subsection{Organization and reproducibility}\label{subsec:org-repro}
+
+Section~\ref{sec:invariants-symdiff-brauer-kummer} computes the invariants of $\widetilde{\mathcal S}$, finite-subgroup Brauer compatibility, exact low-degree vanishing $h^0(\widetilde{\mathcal S},\operatorname{Sym}^m\Omega^1)=0$ ($2\le m\le 6$), logarithmic Chern numbers and boundary-contact bounds, and the shifted-inversion Kummer K3 quotient $\mathcal K_{\mathrm{all}}$. Section~\ref{sec:product-motive-quotients} studies the fixed-kernel covers $\widetilde Y_n,\widetilde{\mathcal X}_n$ and classifies all complex curves of genus $\le 1$ on $\widetilde Y_{n,\C}$ ($4$ rational and $14$ elliptic), gives a purely representation-theoretic proof of the $\ell$-adic decomposition and Galois--Picard ranks $(27,28,47,48)$ of $\widetilde{\mathcal S}$, classifies involutions of the order-$128$ symmetry group (including $\mathcal E_{\mathrm{D19}}$, the ramification proof for $(-1,2(u^2-4))$, and $\mathcal K_{\mathrm{diag}}$), and establishes the sign-corrected orbifold quadratic differential $\omega_2$. Section~\ref{sec:bogomolov-ggl-Y22} proves the characteristic-$0$ Chern numbers and $192$ $(-2)$-curves of $Y_{2,2}$, completes the $64$-character classification of $\operatorname{Sym}^2$, proves zero non-degenerate rational curves and the explicit degree-$\le 6{,}248$ containing curve for all genus-$\le 1$ curves on $Y_{2,2,\C}$, and reconciles this with the genus-$17$ lift of the hidden rational sextic~$D$. Section~\ref{sec:corner-incidence} proves degree-sensitive and absolute corner-incidence bounds directly on $\widetilde{\mathcal S}_\C$. Section~\ref{sec:topology-periods-24nodes} determines $\pi_1(X^{\mathrm{aff}}_\C)$, $\pi_1(X^\circ)$, Schmid period rigidity, the sharp $24$-node irregularity theorem, and exact Ru--Vojta $\beta$-constants and boundary effective cone geometry.
+
+All exact characteristic-$0$ chart regularities, $64$-character $\operatorname{Sym}^2$ ranks, projective first-jet resultants, pole-cancellation matrices, and node/quartic checks are independently certified by executable Python, PARI/GP, and C++17 scripts in the companion verification package, complementing the Lean~4 arithmetic-identity modules and Magma archive accompanying~\cite{si2026monograph}.

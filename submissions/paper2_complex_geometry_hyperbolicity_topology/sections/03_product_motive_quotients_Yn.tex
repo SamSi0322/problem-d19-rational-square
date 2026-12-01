@@ -1,0 +1,224 @@
+\section{\texorpdfstring{Product-Surface Factorization, Fixed-Kernel Low-Genus Curves, Galois Cohomology, and Quotient Geometry}{Product surfaces, Galois cohomology, and quotient geometry}}\label{sec:product-motive-quotients}
+
+In this section we study the fixed-kernel abelian covers $\widetilde Y_n,\widetilde{\mathcal X}_n\to A_n=\operatorname{Res}_{\Q(i)/\Q}(E_n)$ and classify every complex curve of genus $0$ or $1$ on $\widetilde Y_{n,\C}$; prove the $\ell$-adic decomposition and Galois--Picard ranks $(27,28,47,48)$ of $\widetilde{\mathcal S}$ purely representation-theoretically; classify involutions of the order-$128$ symmetry group $G_{\mathrm{aut}}$ (exhibiting the smooth $\Q$-defined Enriques surface $\mathcal E_{\mathrm{D19}}$, proving that the naive quaternion symbol $(-1,2(u^2-4))$ ramifies at an $A_1$-node, and analyzing the $14$-nodal quartic K3 surface $\mathcal K_{\mathrm{diag}}$); and establish the sign-corrected orbifold quadratic differential $\omega_2$.
+
+\subsection{\texorpdfstring{Product-surface factorization, two-layer covers $\widetilde Y_n,\widetilde{\mathcal X}_n$, and shifted target coset}{Fixed-kernel product surfaces and shifted target coset}}\label{ssec:product-surface-Yn}
+
+By Theorem~\ref{thm:kummer-collapse}(1), $\mathcal K_{\mathrm{all}}$ has model $w^2=-f(s)f(t)$ ($f(s)=s^4-6s^2+1$). Writing $C_s:u^2=f(s)$ and $C_t:v^2=f(t)$, the rational point $(s,u)=(0,1)$ equips $C_s$ with an explicit $\Q$-isomorphism to $E_1:y^2=x^3-x$:
+\begin{equation}\label{eq:Cs-to-E1-Q}
+s \;=\; \frac{x-1}{y},\qquad u \;=\; \frac{x^2-2x-1}{x(x+1)},\qquad s^2+1 \;=\; \frac{x^2+2x-1}{x(x+1)},
+\end{equation}
+under which the deck involution $(s,u)\mapsto(s,-u)$ acts on $E_1$ by $P\mapsto (1,0)-P$, and $(s^2+1)^2/u^2 = x(2P+(1,0))$.
+
+\begin{theorem}[Product-surface factorization, shifted target coset, and fixed-kernel covers]\label{thm:product-surface-Xn}
+Let $n\ge 1$ be an integer (restricted to admissible squarefree $n>1$ in part~(2)), and set $A_n:=\operatorname{Res}_{\Q(i)/\Q}(E_n)\simeq_{\Q(i)} E_n\times E_n$.
+\begin{enumerate}
+\item \emph{(Characteristic-$0$ product-surface factorization and $C_{\mathrm{D19}}$.)} For generic points $P=(x_1,y_1), Q=(x_2,y_2)\in E_1$ mapped to $(s,u),(t,v)\in C_s\times C_t$ by~\eqref{eq:Cs-to-E1-Q}, one has identically over $\Q(i)$:
+\begin{equation}\label{eq:product-surface-char0}
+\begin{aligned}
+(s^2+1)(t^2+1)+iuv
+&\;=\; (1+i)\frac{(x_1-x_2)^2}{x_1(x_1+1)\,x_2(x_2+1)}\bigl(x(P+Q)-i\bigr)\bigl(x(P-Q)-i\bigr)\\
+&\;=\; (1+i)(s-t)^2\,\frac{x(P+Q)-i}{x(P+Q)-1}\bigl(x(P-Q)-i\bigr).
+\end{aligned}
+\end{equation}
+On the abelian surface $A_{n,\C}\cong E_{n,\C}\times E_{n,\C}$ with coordinates $(W,\overline W)$, the norm double cover $Y_n\to A_n$ is branched over the four-component nodal divisor
+\[
+B_n \;=\; \bigl(\{\pm S_i\}\times E_n\bigr) + \bigl(E_n\times\{\pm\overline{S_i}\}\bigr)
+\]
+(two conjugate pairs over $\Q(i)$, where $x(\pm S_i)=ni$ and $x(\pm\overline{S_i})=-ni$, with $B_n^2=8$ and $4$ ordinary $A_1$-nodes $\mathcal N_n=\{(\pm S_i,\pm\overline{S_i})\}$). Its minimal resolution $\widetilde Y_n$ has $q=2, p_g=2, K^2=4, c_2=8, \chi=1$, and positive orbifold Bogomolov number $K^2-c_2^{\mathrm{orb}}=4-(8-4\cdot\tfrac32)=+2>0$. Geometrically over $\overline\Q$, $\widetilde Y_1$ is dominated by $C_{\mathrm{D19}}\times\overline{C_{\mathrm{D19}}}$ for the smooth $\Q$-defined genus-$2$ curve
+\begin{equation}\label{eq:C-D19-Q}
+C_{\mathrm{D19}}/\Q:\qquad Y^2 \;=\; (w^2+1)(w^4+2w^2+2).
+\end{equation}
+The $\Q$-morphisms $u_+=w^2+1$ and $(u_-,v_-)=(2(1+w^2)/w^2,\, 2Y/w^3)$ map $C_{\mathrm{D19}}$ to
+\[
+E_+:\; v^2=u^3+u\quad(j=1728,\;N=64),\qquad E_-:\; v^2=u^3-2u^2+2u\quad(j=128,\;N=256),
+\]
+inducing $\operatorname{Jac}(C_{\mathrm{D19}})\sim_\Q E_+\times E_-$ (with $E_{\mathrm{tri}}\cong_{\Q(i)} E_{128}^{(1-i)}$ where $E_{128}:y^2=x^3+2x^2+2x$ is the $(-1)$-twist of $E_-$). Since $E_+(\Q)=\{\mathcal O,(0,0)\}$ and $w^2+1=0$ has no rational root, $C_{\mathrm{D19}}(\Q)=\{\infty_+,\infty_-\}$. Pulling $Y_n\to A_n$ back along the degree-$4$ shifted isogeny $(P,Q)\mapsto (P-Q,\, P+Q-(n,0))$ on $E_n\times E_n$ yields the four-diagonal-component cover $\mathcal X_n\to A_n$ (branch divisor $B'_n$ of self-intersection $32$ with $16$ ordinary $A_1$-nodes), whose minimal resolution $\widetilde{\mathcal X}_n$ has $q=2, p_g=5, K^2=16, c_2=32, \chi=4$, and $K^2-c_2^{\mathrm{orb}}=+8>0$, dominated geometrically by $C_5\times C_5$ where $C_5$ is the connected genus-$5$ pullback of $C_{\mathrm{D19}}$ along $[2]:E_1\to E_1$. Furthermore, since $Y_n\to A_n$ and $\mathcal X_n\to A_n$ are finite proper covers of an abelian surface with positive log Kodaira dimension, every entire holomorphic curve $\C\to\widetilde Y_n$ or $\C\to\widetilde{\mathcal X}_n$ is algebraically degenerate by Noguchi--Winkelmann--Yamanoi~\cite{noguchiwinkelmannyamanoi2007}.
+
+\item \emph{(Single-point norm collapse, shifted target coset, and strict converse for squarefree admissible $n>1$.)} Setting $W:=P-Q$ (so $2W=R_+-[i]R_-$ on $E_n(\Q(i))$), Galois descent under $\sqrt n\mapsto-\sqrt n$ and $i\mapsto -i$ forces $W\in E_n(\Q(i))$ and $P+Q=\overline W+(n,0)$, collapsing~\eqref{eq:product-surface-char0} to~\eqref{eq:single-norm-eq} via
+\begin{equation}\label{eq:xW-U-identities}
+x(W)=\frac{inU_0}{U_3},\qquad x(W)-in=-(1-i)n\frac{L}{U_3},\qquad \Nm_{\Q(i)/\Q}\bigl(x(W)-in\bigr)=2\left(\frac{nL}{A_3}\right)^2.
+\end{equation}
+On $E_n(\Q)+[i]E_n(\Q)$, writing $W=R_1+[i]R_2$ with $R_k=(a_k,b_k)\in E_n(\Q)$ obeys
+\begin{equation}\label{eq:EnQ2-norm-law}
+(a_1+a_2)^2\,\Nm_{\Q(i)/\Q}\bigl(x(R_1+[i]R_2)-in\bigr)\;=\;(a_1^2+n^2)(a_2^2+n^2)+4nb_1b_2.
+\end{equation}
+The homomorphism $\theta:E_n(\Q(i))\to E_n(\Q)/2E_n(\Q)$, $W\mapsto W+\overline W\bmod 2E_n(\Q)$, has exact kernel $E_n(\Q)+[i]E_n(\Q)$, so no target point lies in $E_n(\Q)+[i]E_n(\Q)$. Whenever $C_{(1,2,2)}\ne\emptyset$, fixing $P_0=(\rho^2,2\rho uv)\in C_{(1,2,2)}$ ($\rho^2=u^2+v^2$, $n=v^2-u^2$), the explicit point
+\begin{equation}\label{eq:W0-basepoint}
+W_0 \;=\; \bigl(i(u+v)^2,\;(i-1)\rho(u+v)^2\bigr)\;\in\;E_n(\Q(i))
+\end{equation}
+satisfies $W_0+\overline{W_0}=[i](W_0-\overline{W_0})=P_0$, so every target point lies in $W_0+E_n(\Q)+[i]E_n(\Q)$. Conversely, for any squarefree admissible $n>1$, if $W\in W_0+E_n(\Q)+[i]E_n(\Q)$ satisfies $z=x(W)=a+ib\in\Q(i)\setminus\{0,\pm n,in\}$ and $\Nm_{\Q(i)/\Q}(z-in)=2c^2$ ($c\in\Q^\times$), then the pair $\{\pm W\}$ determines via
+\begin{equation}\label{eq:strict-converse}
+x+iy \;:=\; \frac{(1+i)z}{z-in},
+\qquad\text{i.e.,}\qquad
+x=\frac{a^2+b^2-n(a+b)}{a^2+(b-n)^2},\quad
+y=\frac{a^2+b^2+n(a-b)}{a^2+(b-n)^2},
+\end{equation}
+a unique point $(x,y)\in\Q^2$ with four positive rational distances (hence lying in $\mathcal U(\Q)$ by the edge, midline, and diagonal exclusions) whose recovered canonical kernel equals $n$ identically; moreover, $(x,y)\in(0,1)^2$ if and only if
+\begin{equation}\label{eq:interior-ineq}
+b+|a| \;<\; n \qquad\text{and}\qquad a^2+b^2 \;>\; n\bigl(b+|a|\bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Expanding~\eqref{eq:Cs-to-E1-Q} via the elliptic addition identities on $E_1$ establishes~\eqref{eq:product-surface-char0} identically over $\Q(i)$. Over $\overline\Q$, taking independent square roots of $x(P)-i$ and $x(Q)+i$ dominates $Y_1$ by $C_{\mathrm{D19}}\times\overline{C_{\mathrm{D19}}}$, where $z^2=x+i$, $y^2=x^3-x$ transforms via $z=\frac{1-i}{\sqrt 2}w$ into~\eqref{eq:C-D19-Q}. The two quotient maps $(w,Y)\mapsto (u_+,Y)$ to $E_+$ and $(w,Y)\mapsto(u_-,v_-)$ to $E_-$ pull back the invariant differentials $du/v$ to nonzero scalar multiples of $w\,dw/Y$ and $dw/Y$ respectively, which span $H^0(C_{\mathrm{D19}},\Omega^1)$, proving $\operatorname{Jac}(C_{\mathrm{D19}})\sim_\Q E_+\times E_-$ over~$\Q$. Since $E_+(\Q)=\{\mathcal O,(0,0)\}$ and $w^2+1=0$ has no rational root, $C_{\mathrm{D19}}(\Q)=\{\infty_+,\infty_-\}$. Because $C_{\mathrm{D19}}\to E_1$ is a ramified quadratic cover while $[2]:E_1\to E_1$ is \'etale of degree~$4$, they share no nontrivial subcover, so the fibre product $C_5$ is connected of genus~$5$.
+
+On $A_n$, $B_n$ has class $(2,2)$ of self-intersection $8$ with $4$ ordinary double points. Writing $B_n\in|2L|$ ($L^2=2$), the canonical double-cover formulas give $K^2=2L^2=4$, $\chi(\OO)=L^2/2=1$, $c_2=8$, and $q=2$ by Kodaira vanishing for the ample divisor $L$, hence $p_g=2$. Pulling back by the degree-$4$ isogeny $(P,Q)\mapsto(P-Q,P+Q-(n,0))$ multiplies $L^2$ by~$4$ to $L'^2=8$ ($B'^2=32$, $16$ crossings), giving $K^2=16$, $\chi=4$, $c_2=32$, $q=2$, $p_g=5$, and orbifold Bogomolov invariants $+2,+8$. Applying~\cite{noguchiwinkelmannyamanoi2007} to the finite proper morphisms $Y_n\to A_n$ and $\mathcal X_n\to A_n$ (on the nodal canonical models, then lifting off the finite exceptional locus) proves algebraic degeneracy of all entire curves on $\widetilde Y_n$ and $\widetilde{\mathcal X}_n$.
+
+(2) Substituting $P+Q=\overline W+(n,0)$ and $U_0,\dots,U_3$ into~\eqref{eq:product-surface-char0} (scaled by $n$) yields~\eqref{eq:xW-U-identities}--\eqref{eq:EnQ2-norm-law}. Checking $\ker(\theta)=E_n(\Q)+[i]E_n(\Q)$, $W_0\in E_n(\Q(i))$, and $W_0+\overline{W_0}=[i](W_0-\overline{W_0})=P_0$ is direct algebra. For the converse, every $R\in E_n(\Q)$ and $[i]R\in[i]E_n(\Q)$ (away from $2$-torsion, using the standard Kummer replacement values at $x=0,\pm n$) has $\Nm(x),\Nm(x\pm n)\in\Q^{\times 2}$, while $x(W_0)=i(u+v)^2$ has $(\Nm(x),\Nm(x-n),\Nm(x+n))\equiv(1,2,2)\pmod{\Q^{\times 2}}$. By multiplicativity of the $\Q(i)$-Kummer map and norm, every $W\in W_0+E_n(\Q)+[i]E_n(\Q)$ with $z=x(W)\notin\{0,\pm n,in\}$ and $D=\Nm(z-in)=2c^2$ gives
+\[
+r_0^2=\frac{\Nm(z)}{c^2},\qquad r_1^2=\frac{\Nm(z+n)}{2c^2},\qquad r_2^2=\frac{\Nm(z-n)}{2c^2},\qquad r_3^2=\left(\frac{n}{c}\right)^2,
+\]
+all positive squares in $\Q^{\times 2}$. Note that $W$ and $-W$ share the same $x(W)=z$ and hence map to the same $(x,y)$ (with fixed distance signs recovered from the positive roots). If $n'>1$ is its squarefree canonical kernel with image $W'=(z',y')\in E_{n'}(\Q(i))$, then $\frac{(1+i)z}{z-in}=\frac{(1+i)z'}{z'-in'}$ implies $z'=(n'/n)z$ and $y'^2=(n'/n)^3 y^2$, forcing $n'/n\in\Q(i)^{\times 2}\cap\Q_{>0}=\Q^{\times 2}$, hence $n'=n$ since both $n,n'$ are squarefree. Finally, $1-x=n(n+a-b)/D$ and $1-y=n(n-a-b)/D$ are positive iff $b+|a|<n$, while $x,y>0$ iff $a^2+b^2>n(b+|a|)$.
+\end{proof}
+
+\subsection{\texorpdfstring{Complete classification of genus-$0$ and genus-$1$ curves on every $\widetilde Y_{n,\C}$}{Low-genus curves on the fixed-kernel cover}}\label{ssec:Yn-classification}
+
+Note carefully that over~$\C$, the norm cover $\widetilde Y_{n,\C}\to A_{n,\C}\to\mathbf P^1_z\times\mathbf P^1_w$ (via the two elliptic $x$-coordinates and the M\"obius transformations $\zeta=(1+i)x_1/(x_1-ni)$, $\eta=(1-i)x_2/(x_2+ni)$ recovering the plane coordinates $(z,w)=(\zeta,\eta)$) has degree~$8$ over $\mathbf P^1_z\times\mathbf P^1_w$, whereas $X$ has degree~$16$; accordingly there is no dominant rational map $\widetilde Y_n\to X$ commuting with the plane projection, and we define the open locus $\mathcal U_n\subset\widetilde Y_n$ (and $\widetilde{\mathcal X}_n$) directly as the preimage of the non-degenerate plane complement of the vertices, extended edges, midlines, diagonals, and line at infinity.
+
+\begin{theorem}[Complete low-genus curve classification on every fixed-kernel surface $\widetilde Y_{n,\C}$]\label{thm:Yn-complete-genus01}
+For every integer $n\ge 1$, over~$\C$, the minimal smooth surface $\widetilde Y_{n,\C}$ contains \emph{exactly four rational curves and fourteen irreducible elliptic curves}:
+\begin{enumerate}
+\item \emph{(Four rational curves.)} Every non-constant morphism $\mathbf P^1_\C\to\widetilde Y_{n,\C}$ maps into one of the four $(-2)$-exceptional curves resolving $\mathcal N_n$.
+\item \emph{(Fourteen elliptic curves.)} Every irreducible curve of geometric genus~$1$ on $\widetilde Y_{n,\C}$ is one of:
+\begin{itemize}
+\item the \emph{four} strict transforms of the four branch components of $B_n$;
+\item the \emph{ten} non-branch elliptic lifts lying over \emph{eight} $(1,1)$-graphs in $A_{n,\C}=E_{n,\C}\times E_{n,\C}$: the four midline graphs $P_2=\pm P_1+(\pm n,0)$ (each lifting to a connected \'etale double cover, giving $4$ curves), the two shifted diagonal graphs $P_2=[\pm i]P_1+(0,0)$ (each connected, giving $2$ curves), and the two unshifted diagonal graphs $P_2=[\pm i]P_1$ (each splitting into $2$ elliptic components, giving $4$ curves).
+\end{itemize}
+In particular, no irreducible bidegree-$(2,2)$ elliptic curve exists on $\widetilde Y_{n,\C}$; the circumcircle $P_2=P_1$ lifts to genus~$3$ on $\widetilde Y_{n,\C}$; and each extended edge ($x,y\in\{0,1\}$) has geometric genus \emph{exactly~$3$} already on $A_{n,\C}$.
+\item \emph{(Disjointness from $\mathcal U_n$.)} Every rational or elliptic curve on $\widetilde Y_{n,\C}$ (and likewise on $\widetilde{\mathcal X}_{n,\C}$) is disjoint from $\mathcal U_{n,\C}$; equivalently, every irreducible complex curve meeting $\mathcal U_{n,\C}$ has geometric genus $g\ge 2$. (Conditionally on the Bombieri--Lang conjecture, this implies finiteness of rational four-distance points of fixed canonical kernel~$n$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Normalize $n=1$ over~$\C$, where $E_1:y^2=x^3-x$, $T_0=(0,0)$, $T_{\pm 1}=(\pm 1,0)$, and $\pm S_i=(i,\pm(1-i))$, $\pm\overline{S_i}=(-i,\pm(1+i))$ satisfy $2S_i=2\overline{S_i}=T_0$.
+
+(1) Any morphism $\mathbf P^1_\C\to\widetilde Y_{1,\C}\to A_{1,\C}$ is constant, so its image lies in one of the four exceptional $(-2)$-curves.
+
+(2) Let $Z=\pi(E)\subset A_{1,\C}$ be the image of an irreducible genus-$1$ curve $E\subset\widetilde Y_{1,\C}$ not contained in $B_1$. Then $Z=a+\Gamma$ is a translate of an elliptic subgroup $\Gamma\subset A_{1,\C}$ of bidegree $(d_1,d_2)$. If $d_1=0$ or $d_2=0$, $Z$ is a non-branch fibre meeting the two transverse branch fibres smoothly, acquiring $2$ smooth branch points and genus $\ge 2$. Thus $d_1,d_2\ge 1$, and by Riemann--Hurwitz $Z\cap B_1\subseteq\mathcal N_1$, giving $2d_1=\#(Z\cap\mathcal N_1)=2d_2$, so $d_1=d_2\in\{1,2\}$.
+
+If $d_1=d_2=2$, then $Z$ contains all four nodes $\mathcal N_1$, so $\mathcal N_1-(S_i,\overline{S_i})=\{O,T_0\}^2=\ker([1+i]\times[1+i])\subseteq\Gamma$. Hence $\Gamma'=([1+i]\times[1+i])(\Gamma)$ has bidegree $(1,1)$, i.e.\ $\Gamma'=\{(Q_1,[\alpha]Q_1)\}$ ($\alpha\in\{\pm 1,\pm i\}$), whose full preimage under $[1+i]\times[1+i]$ is the disjoint union $\{(P_1,[\alpha]P_1)\}\sqcup\{(P_1,[\alpha]P_1+T_0)\}$, contradicting irreducibility of~$\Gamma$.
+
+Thus $d_1=d_2=1$, so $Z=\{(P_1,[\alpha]P_1+A)\}$ with $\alpha\in\{\pm 1,\pm i\}$ and $A\in E_1[2]$ satisfying $[\alpha]S_i+A\in\{\pm\overline{S_i}\}$. Testing all $16$ pairs leaves exactly $8$ graphs: $(\pm 1,T_{\pm 1})$ and $(\pm i,O), (\pm i,T_0)$. Writing $R=-[\alpha]^{-1}A$ and $S=S_i$, up to squares and constants the covering function on $Z$ is $h=(x(P_1)-i)(x(P_2)+i)$, whose divisor on $E_1$ is $\operatorname{div}(h)=2([S]+[-S]-[O]-[R])$. Over~$\C$, $h$ is a square iff $[S]+[-S]-[O]-[R]$ is principal, i.e.\ iff $R=O\iff A=O$. Hence the two graphs $(\pm i,O)$ each split into $2$ elliptic components ($4$ curves), while the other six graphs each have connected \'etale double covers ($6$ curves); adding the $4$ strict transforms of $B_1$ yields $14$ elliptic curves in total.
+
+To identify plane images, put $a=x(P_1), b=x(P_2)$, $\zeta=(1+i)a/(a-i)$, $\eta=(1-i)b/(b+i)$. The midline graphs have $b=(a+1)/(a-1)$ or $(1-a)/(a+1)$, giving $\zeta+\eta=1$ ($x=\frac12$) and $\zeta-\eta=i$ ($y=\frac12$); the diagonal graphs have $b=-a$ or $b=1/a$, giving $\eta=-i\zeta$ ($x=y$) and $(\zeta+\eta)/2+(\zeta-\eta)/(2i)=1$ ($x+y=1$). For the circumcircle $(\alpha,A)=(+1,O)$, $Z$ meets $B_1$ at $4$ smooth points, giving $g=3$. For the extended edge $x=0$ ($\eta=-\zeta$), the two elliptic factor fields have branch sets $\{0,1,i,1+i\}$ and $\{0,-1,i,-1+i\}$ in~$\zeta$; their squareclasses are independent and their union has $6$ branch points of inertia~$2$, so the normalized lift to $A_{1,\C}$ is connected of degree~$4$ with $2g-2=-8+6\cdot 2=4$, i.e.\ exact genus~$3$ (and all four extended edges follow by $D_4$-symmetry).
+
+(3) Every one of the $4$ rational and $14$ elliptic curves maps into the degenerate boundary disjoint from $\mathcal U_{n,\C}$, and $\widetilde{\mathcal X}_{n,\C}\to\widetilde Y_{n,\C}$ is finite over $\mathcal U_{n,\C}$.
+\end{proof}
+
+\subsection{\texorpdfstring{Rational $\ell$-adic decomposition, Tate conjecture, and Galois--Picard ranks of $\widetilde{\mathcal S}$}{Motivic decomposition and Galois action}}\label{ssec:motivic-modularity}
+
+Let $f_{3,16}\in S_3(\Gamma_0(16),\chi_{-1})$ be the unique normalized weight-$3$ CM newform of level~$16$, and let $E_{128}:y^2=x^3+2x^2+2x$. Let $\mathcal K_3^{(k)}$ ($k=0,1,2,3$) denote the minimal resolution of the $16$-nodal product-quotient surface $(C_{\widehat k}\times\overline{C_{\widehat k}})/(\Z/2\Z)^3$ retaining three corners (birational to $\widetilde{\mathcal S}/\langle s_k\rangle$).
+
+\begin{theorem}[Exact $\ell$-adic decomposition, modularity, Tate conjecture, and Galois--Picard ranks]\label{thm:motive-S-tilde}
+As $\operatorname{Gal}(\overline\Q/\Q)$-representations on rational $\ell$-adic cohomology:
+\begin{enumerate}
+\item For each three-corner K3 surface $\mathcal K_3^{(k)}$ ($k=0,1,2,3$),
+\begin{equation}\label{eq:K3-motive}
+\begin{aligned}
+H^2_{\mathrm{\acute et}}\bigl(\mathcal K_{3,\overline\Q}^{(k)},\Q_\ell\bigr)
+\;\cong\;& \Q_\ell(-1)^{\oplus 13}\oplus\Q_\ell(-1)(\chi_{-1})\oplus\Q_\ell(-1)(\chi_2)^{\oplus 5}\\
+&\;\oplus\;\bigl(\operatorname{Sym}^2 H^1(E_{128})\otimes\chi_{-2}\bigr),
+\end{aligned}
+\end{equation}
+with geometric Picard number $\rho(\mathcal K_3^{(k)})=19$ and non-CM rank-$3$ transcendental $\Q_\ell$-subspace $\operatorname{Sym}^2 H^1(E_{128})\otimes\chi_{-2}$.
+\item For the minimal four-distance surface $\widetilde{\mathcal S}$,
+\begin{equation}\label{eq:Stilde-motive}
+\begin{aligned}
+H^2_{\mathrm{\acute et}}\bigl(\widetilde{\mathcal S}_{\overline\Q},\Q_\ell\bigr)
+\;\cong\;& \Q_\ell(-1)^{\oplus 27}\;\oplus\;\Q_\ell(-1)(\chi_{-1})\;\oplus\;\Q_\ell(-1)(\chi_2)^{\oplus 20}\\
+&\;\oplus\; V_{f_{3,16}}\;\oplus\;\bigl(\operatorname{Sym}^2 H^1(E_{128})\otimes\chi_{-2}\bigr)^{\oplus 4}.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+In particular, $\widetilde{\mathcal S}$ satisfies the divisorial Tate conjecture (every $\Q_\ell(-1)$-summand is spanned by explicit divisors over $\Q(\zeta_8)$), its $L$-function is modular (by modularity of $E_{128}$ and symmetric-square automorphy~\cite{gelbartjacquet1978}), $h^{1,1}(\widetilde{\mathcal S})-\rho(\widetilde{\mathcal S})=52-48=4$, and its Galois-invariant Picard ranks are $\rho_\Q=27$, $\rho_{\Q(i)}=28$, $\rho_{\Q(\sqrt 2)}=47$, and $\rho_{\Q(\zeta_8)}=48$.
+\end{theorem}
+
+\begin{proof}
+Work with the product-quotient model $\overline{\mathcal S}_{\mathrm{pq}}=(C_0\times\overline{C_0})/G$ ($G=(\Z/2\Z)^4$, $K=\Q(i)$). With $\Q_\ell$-coefficients, $H^2_{\mathrm{\acute et}}(\overline{\mathcal S}_{\mathrm{pq}},\Q_\ell)=H^2_{\mathrm{\acute et}}(C_0\times\overline{C_0},\Q_\ell)^G$, and resolving the $40$ ordinary $A_1$-nodes adds one Tate class per node with the Galois permutation action. The two fibre classes contribute $\Q_\ell(-1)\otimes(1\oplus\chi_{-1})$ since complex conjugation swaps the two factors. The $8$ exceptional curves at infinity are indexed by the four signs modulo simultaneous reversal, all defined over~$\Q$ (on $X$, their images are the $8$ conics $L=0, A_j=\varepsilon_j A_0$). At each of the four affine corners, the remaining three signed distances are (up to order) $\pm 1, \pm 1, \pm\sqrt 2$, so each group of $8$ nodes forms four $\Q(\sqrt 2)$-conjugate pairs. Thus the $40$ exceptional curves contribute $\Q_\ell(-1)\otimes(24\cdot 1 + 16\chi_2)$.
+
+In the K\"unneth cross term $\bigl(H^1(C_0)\otimes H^1(\overline{C_0})\bigr)^G$, the character indexed by a nonempty subset $J\subseteq\{0,1,2,3\}$ cuts out $y^2=\prod_{j\in J}(z-c_j)$, whose $H^1$ is nonzero precisely when $|J|=3$ (four triples) or $|J|=4$. For each such character, the $G$-invariant cross term is the tensor product of its $H^1$ with the conjugate factor, with \emph{minus} the tensor swap under complex conjugation (K\"unneth sign in bidegree $(1,1)$).
+\begin{itemize}
+\item For a triple ($|J|=3$), putting $x=(-1+i)z$ identifies the cubic over~$K$ with the twist of $E_{128}$ by $d=1-i$ (and the other three triples are carried to it by $\Q$-defined square symmetries). Since $\sqrt d\,\overline{\sqrt d}=\sqrt 2$ is fixed by conjugation, the tensor twist is $\chi_2$, so writing $H=H^1(E_{128})$ the cross term over~$\Q$ equals $(\operatorname{Sym}^2 H)\otimes\chi_{-2}\oplus\Q_\ell(-1)(\chi_2)$ (where $\chi_{-1}$ comes from the antisymmetric factor swap). Because $E_{128}$ has ordinary Frobenius traces $2$ at $p=3$ and $-2$ at $p=5$, its Frobenius quadratic fields $\Q(\sqrt{-2})$ and $\Q(i)$ are distinct, proving $E_{128}$ is non-CM; hence $\operatorname{Sym}^2 H$ contains no Tate summand over any number field by Serre's open-image theorem, contributing one transcendental $(1,1)$-class per copy.
+\item For $|J|=4$, translating $z'=z-(1+i)/2$ gives $y^2=(z')^4+1/4$ over~$\Q$, whose Jacobian is $E_1:y^2=x^3-x$. Compatibility with the conjugate swap yields $(\operatorname{Sym}^2 H^1(E_1))\otimes\chi_{-1}\oplus\Q_\ell(-1)$. For CM $E_1$, $\operatorname{Sym}^2 H^1(E_1)\cong V_{f_{3,16}}\oplus\Q_\ell(-1)(\chi_{-1})$: the primitive piece is induced from the square of the Gaussian CM Hecke character (sending $(a)\mapsto a^2$ for $a\equiv 1\pmod{(2)}$, conductor $(2)$ as $i$ rules out $(1+i)$, giving level $4\Nm((2))=16$ and invariance under $\chi_{-1}$). Thus the $|J|=4$ cross term contributes $V_{f_{3,16}}\oplus\Q_\ell(-1)^{\oplus 2}$.
+\end{itemize}
+Adding fibres $(1+\chi_{-1})$, exceptional curves $(24\cdot 1+16\chi_2)$, and algebraic cross terms $(2\cdot 1+4\chi_2)$ gives $27\cdot 1 + \chi_{-1} + 20\chi_2$, proving~\eqref{eq:Stilde-motive} and the four Picard ranks $(27,28,47,48)$ purely representation-theoretically (with explicit divisor representatives for all algebraic classes). Repeating with the three generators of $\mathcal K_3^{(k)}$ ($16$ nodes: $4$ rational at the right-angle vertex, $2+2$ conjugate pairs at the other two vertices, and $4$ rational at infinity, giving $12\cdot 1+4\chi_2$, plus fibres $1+\chi_{-1}$ and one triple cross term $\chi_2$) yields $13\cdot 1+\chi_{-1}+5\chi_2$ and~\eqref{eq:K3-motive}.
+\end{proof}
+
+\subsection{\texorpdfstring{Order-$128$ symmetry quotients, Enriques surface $\mathcal E_{\mathrm{D19}}$, and orbifold differential $\omega_2$}{The quotient atlas and an orbifold differential}}\label{ssec:quotient-atlas-enriques-omega2}
+
+\begin{theorem}[Involution atlas of $G_{\mathrm{aut}}$, smooth Enriques surface $\mathcal E_{\mathrm{D19}}$, and diagonal K3 surface $\mathcal K_{\mathrm{diag}}$]\label{thm:quotient-atlas-enriques-Kdiag}
+Let $G_{\mathrm{aut}}=(\Z/2\Z)^4\rtimes D_4$ (order~$128$) be the signed square-symmetry subgroup acting on $\widetilde{\mathcal S}$.
+\begin{enumerate}
+\item \emph{(Involution classification.)} $G_{\mathrm{aut}}$ has $10$ conjugacy classes of involutions, of which exactly three have $p_g^+=1$ (giving K3 quotients): $\iota_{\mathrm{all}}$ ($\mathcal K_{\mathrm{all}}$, class size~$1$), single sign flips $s_k$ ($\mathcal K_3^{(k)}$, class size~$4$), and the diagonal reflections $\tau_{\mathrm{diag}}:(X,Y,L,A_0,A_1,A_2,A_3)\mapsto(L-Y,L-X,L,A_3,A_1,A_2,A_0)$ ($\mathcal K_{\mathrm{diag}}$, class size~$4$).
+\item \emph{(Smooth $\Q$-defined Enriques surface $\mathcal E_{\mathrm{D19}}$.)} The order-$4$ automorphism
+\[
+g:(X,Y,L,A_0,A_1,A_2,A_3)\;\longmapsto\;(L-X,Y,L,-A_1,A_0,-A_3,A_2)
+\]
+satisfies $g^2=\iota_{\mathrm{all}}$ and descends to the \emph{fixed-point-free $\Q$-defined Enriques involution}
+\begin{equation}\label{eq:enriques-involution}
+\bar g:(s,t,w)\;\longmapsto\;\left(-\frac{1}{s},\;\frac{1}{t},\;\frac{w}{s^2t^2}\right)
+\end{equation}
+on $\mathcal K_{\mathrm{all}}$. Thus $\mathcal E_{\mathrm{D19}}:=\mathcal K_{\mathrm{all}}/\langle\bar g\rangle$ is a smooth $\Q$-defined Enriques surface; moreover, by the normal-subgroup field identity $\Q(\widetilde{\mathcal S})^{\langle g\rangle}=(\Q(\widetilde{\mathcal S})^{\langle g^2\rangle})^{\langle\bar g\rangle}$, the minimal smooth model of $\widetilde{\mathcal S}/\langle g\rangle$ is birational to $\mathcal E_{\mathrm{D19}}$ itself.
+\item \emph{(Quartic diagonal K3 surface $\mathcal K_{\mathrm{diag}}$.)} Setting $S:=A_0+A_3$, the quotient $\mathcal K_{\mathrm{diag}}=\widetilde{\mathcal S}/\langle\tau_{\mathrm{diag}}\rangle$ is birational to the $14$-nodal quartic K3 surface in $\mathbf P^3_{[L:A_1:A_2:S]}$ given by
+\begin{equation}\label{eq:Kdiag-quartic}
+\bigl(S^2-A_1^2-A_2^2\bigr)^2 = 2(A_1^2-L^2)^2 + 2(A_2^2-L^2)^2
+\;\Longleftrightarrow\;
+2(A_0A_3)^2 = (A_1^2-L^2)^2 + (A_2^2-L^2)^2,
+\end{equation}
+whose rational transcendental $\Q_\ell$-subspace is isomorphic to $\operatorname{Sym}^2 H^1(E_{128})\otimes\chi_{-2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) Enumerating the $10$ involution classes of $G_{\mathrm{aut}}$ and their traces on the $5$-dimensional space $H^0(\widetilde{\mathcal S},K)$ (\texttt{check\_geometry.py}) isolates precisely the three $p_g^+=1$ classes. On $\mathcal K_{\mathrm{all}}: w^2=-(s^4-6s^2+1)(t^4-6t^2+1)$, $\bar g$ fixes no Kummer node ($s^4-6s^2+1=0$ has no solution with $s=-1/s$, and $t^4-6t^2+1=0$ has none with $t=1/t$), while the four base fixed points $(s,t)=(\pm i,\pm 1)$ satisfy $w^2=32\ne 0$ and $s^2t^2=-1$, so $\bar g(w)=-w$ swaps the two sheets freely. Hence $\mathcal E_{\mathrm{D19}}$ is a smooth $\Q$-defined Enriques surface, and $g^2=\iota_{\mathrm{all}}$ gives $\Q(\widetilde{\mathcal S})^{\langle g\rangle}=\Q(\mathcal E_{\mathrm{D19}})$.
+
+(3) Eliminating $u=X+Y-L$ and $v=X-Y=(A_2^2-A_1^2)/(2L)$ yields~\eqref{eq:Kdiag-quartic}. Testing all $15$ nonempty subsets of the squared coordinates $[L^2:A_1^2:A_2^2:S^2]$ (\texttt{check\_geometry.py}) certifies in characteristic~$0$ that~\eqref{eq:Kdiag-quartic} has exactly $14$ ordinary double points with nondegenerate transverse Hessians. Under $\tau_{\mathrm{diag}}$, among the five nontrivial $H^{2,0}$-carrying character pieces of Theorem~\ref{thm:motive-S-tilde}, $\tau_{\mathrm{diag}}$ swaps two triple-character copies of $\operatorname{Sym}^2 H^1(E_{128})\otimes\chi_{-2}$ (yielding one invariant copy) while leaving $p_g^+=1$, so all other invariant rational Hodge substructures are algebraic, identifying the transcendental $\Q_\ell$-subspace of $\mathcal K_{\mathrm{diag}}$ with $\operatorname{Sym}^2 H^1(E_{128})\otimes\chi_{-2}$.
+\end{proof}
+
+\begin{proposition}[Explicit Enriques model, ramification of $(-1,2(u^2-4))$, and $\Q(i)$ coupling curve]\label{prop:enriques-ramification-coupling}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Explicit Enriques model and nodal ramification of the naive quaternion symbol.)} Under the $\bar g$-equivariant $\Q$-isomorphism $(s',t',w_+)=\bigl(\frac{s-1}{s+1},t,\frac{2w}{(s+1)^2}\bigr)$, the $\bar g$-invariants $u=s'-1/s'$, $v=t'+1/t'$, $Z_1=(s'+1/s')/(t'-1/t')$, $Z_2=(w_+/(s't'))/(t'-1/t')$ realize $\mathcal E_{\mathrm{D19}}$ birationally over~$\Q$ by
+\begin{equation}\label{eq:enriques-explicit}
+\mathcal E_{\mathrm{D19}}:\qquad (v^2-4)Z_1^2 = u^2+4, \qquad (v^2-4)Z_2^2 = (u^2-4)(v^2-8).
+\end{equation}
+The two quaternion symbols $(-1,2(u^2-4))$ and $(-1,2(v^2-8))$ agree in $\operatorname{Br}(\Q(\mathcal E_{\mathrm{D19}}))$, yet their common class is \emph{ramified} on the smooth minimal Enriques model $\mathcal E_{\mathrm{D19}}$ (having nontrivial residue $[-1]\ne 1$ along the exceptional conic resolving the $A_1$-node $(u,v,Z_1,Z_2)=(2,2\sqrt 2,\sqrt 2,0)$ over $\Q(\sqrt 2)$).
+\item \emph{(Direct Gaussian bi-elliptic coupling curve.)} For every canonical kernel $n=m_0m_1m_2m_3$ and corner twist $d_3=\ell n/m_3$ ($\ell=\sfpart(L)$), setting $x(W)=in+(-1+i)d_3 z^2$ defines the even degree-$6$ bi-elliptic genus-$2$ curve over $\Q(i)$,
+\begin{equation}\label{eq:direct-Qi-coupling}
+C_{\mathrm{D19}}^{(n,d_3)}/\Q(i):\qquad Y^2 \;=\; \bigl((-1+i)d_3 z^2 + in\bigr)\Bigl(\bigl((-1+i)d_3 z^2 + in\bigr)^2 - n^2\Bigr),
+\end{equation}
+whose Jacobian splits directly over $\Q(i)$ as $\operatorname{Jac}(C_{\mathrm{D19}}^{(n,d_3)})\sim_{\Q(i)} E_n\times E_{\mathrm{tri}}^{(d_3)}$ (with $j$-invariants $1728$ and~$128$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Put $a=u^2-4$, $b=v^2-8$. From~\eqref{eq:enriques-explicit}, $ab=(v^2-4)Z_2^2$ and $v^2-4=(u^2+4)/Z_1^2$ is a norm from $\Q(i)$, proving $(-1,2a)=(-1,2b)$ in $\operatorname{Br}(\Q(\mathcal E_{\mathrm{D19}}))$. Over the formally real field $k=\Q(\sqrt 2)$, consider the point $(u,v,Z_1,Z_2)=(2,2\sqrt 2,\sqrt 2,0)$ on~\eqref{eq:enriques-explicit}. Since $Z_1=\sqrt 2\ne 0$, the first equation eliminates $Z_1$ in the completed local ring, where $a,b$ are local base parameters and the second equation becomes $ab=(4+b)Z_2^2$. This is an ordinary double point whose blowup exceptional divisor~$E$ is the smooth conic $AB=4Z^2$ over~$k$, with $\ord_E(a)=1$. Since $E$ has a $k$-rational point, $k(E)\cong k(t)$ is formally real, so $-1\notin k(E)^{\times 2}$. Thus the tame residue of $(-1,2a)$ along~$E$ is $[-1]\ne 1\in k(E)^\times/k(E)^{\times 2}$. Because an everywhere unramified class on the proper surface over~$\Q$ would remain unramified after base change to~$k$, $(-1,2(u^2-4))$ does not extend to $\operatorname{Br}(\mathcal E_{\mathrm{D19}})$.
+
+(2) Write $k=(-1+i)d_3$. The map $(z,Y)\mapsto(kz^2+in,Y)$ maps~\eqref{eq:direct-Qi-coupling} onto $E_n$. For the complementary quotient, put $R=n/(kz^2)$ and $Y'=Y/z^3$, obtaining $Y'^2=k^3(1+iR)((1+iR)^2-R^2)$; substituting $R=i+(-1-i)X/2$ yields $Y'^2=(1-i)^2 d_3^3 X(X-1)(X-i)$, which is $E_{\mathrm{tri}}^{(d_3)}$. Since the two quotient maps pull back their invariant differentials to nonzero multiples of $z\,dz/Y$ and $dz/Y$, they induce the stated $\Q(i)$-isogeny of Jacobians.
+\end{proof}
+
+\begin{theorem}[Sign-corrected orbifold quadratic differential $\omega_2$ and inscribed-circle discriminant]\label{thm:unique-omega2-incircle}
+In centered coordinates $u=x-\tfrac12$, $v=y-\tfrac12$ ($Q_0=(u+\tfrac12)^2+(v+\tfrac12)^2,\dots,Q_3=(u-\tfrac12)^2+(v-\tfrac12)^2$), define
+\begin{align*}
+P_{1c}(u,v) &:= u^6+3u^4v^2+3u^2v^4+4u^2v^2+\tfrac{1}{4}u^2+v^6+\tfrac{1}{4}v^2,\\
+P_{2c}(u,v) &:= u^6+3u^4v^2-\tfrac{3}{2}u^4+3u^2v^4+3u^2v^2-\tfrac{3}{4}u^2+v^6+\tfrac{1}{2}v^4+\tfrac{1}{4}v^2-\tfrac{1}{8},
+\end{align*}
+and $P_{0c}(u,v):=P_{2c}(v,u)$. Then the quadratic differential
+\begin{equation}\label{eq:omega2-explicit}
+\omega_2 \;:=\; \frac{1}{Q_0Q_1Q_2Q_3}\left(\frac{2uv\,P_{2c}(u,v)}{u^2-\tfrac{1}{4}}\,du^2 - 4P_{1c}(u,v)\,du\,dv + \frac{2uv\,P_{0c}(u,v)}{v^2-\tfrac{1}{4}}\,dv^2\right)
+\end{equation}
+pulls back to a nonzero globally regular symmetric $2$-differential on the bidouble cover $Y_{2,2}$ of Section~\ref{sec:bogomolov-ggl-Y22} (where it spans the full $1$-dimensional space $H^0(Y_{2,2},\operatorname{Sym}^2\Omega^1_{Y_{2,2}})$ by Lemma~\ref{lem:quadratic-dim-full}; on the intermediate edge cover it has a simple pole at the axis points $[0:1:0],[1:0:0]$ resolved on $Y_{2,2}$). Its exact cleared discriminant over~$\Q$ satisfies
+\begin{equation}\label{eq:disc-omega2}
+\begin{aligned}
+\bigl(u^2-\tfrac{1}{4}\bigr)\bigl(v^2-\tfrac{1}{4}\bigr)\bigl(-4P_{1c}\bigr)^2 &- 4\bigl(2uv\,P_{2c}\bigr)\bigl(2uv\,P_{0c}\bigr)\\
+&\;=\; -4\,Q_0Q_1Q_2Q_3\,(u-v)^2(u+v)^2\Bigl(u^2+v^2-\tfrac{1}{4}\Bigr).
+\end{aligned}
+\end{equation}
+In $\Q(\widetilde{\mathcal S})$, the discriminant of $\omega_2$ therefore has squareclass $-\frac{u^2+v^2-1/4}{(u^2-1/4)(v^2-1/4)}$ (with odd generic valuations along the four edges); after adjoining $\sqrt{(u^2-\tfrac14)(v^2-\tfrac14)}$ on $Y_{2,2}$, its squareclass becomes $-(u^2+v^2-\tfrac14)$, whose affine branch curve on the open complement of the edges and degenerate lines is the inscribed circle $C_{\mathrm{in}}:u^2+v^2=\tfrac14$.
+\end{theorem}
+
+\begin{proof}
+Direct polynomial expansion verifies~\eqref{eq:disc-omega2} identically in $\Z[2u,2v]$. (Note that the minus sign in $-4P_{1c}\,du\,dv$ is forced by regularity along the smooth isotropic lines $Q_j=0$: at $v=1, u=-\frac12+\frac{3i}{2}$ along $(du,dv)=(i,1)$, the `+` sign gives nonzero numerator $60-20i$ and hence a pole even upstairs on $Y_{2,2}$, whereas the `-` sign passes exact characteristic-$0$ regularity on all $13$ chart types in \texttt{check\_sextic\_charts.py --quadratic}, proved in Lemma~\ref{lem:chart-coverage}.)
+\end{proof}

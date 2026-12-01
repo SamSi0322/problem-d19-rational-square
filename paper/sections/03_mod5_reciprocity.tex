@@ -1,0 +1,93 @@
+\section{Global Reciprocity Laws Modulo $16$, $5$, and $13$}\label{sec:mod5}
+
+\subsection{Opposite-pair reciprocity modulo $16$}
+
+For completeness we include a self-contained proof of the opposite-pair mod-$16$ constraint. For any positive integer $s$ supported on primes $p\equiv\pm 1\pmod 8$, define the multiplicative character $\sigma(s)\in\{\pm 1\}$ by $\sigma(s)=1$ if $s\equiv 1,15\pmod{16}$ and $\sigma(s)=-1$ if $s\equiv 7,9\pmod{16}$. For each pair $j\ne k$, set $s_{jk}=m_jm_k$, $d_{jk}=|c_j-c_k|^2\in\{1,2\}$, and $V_{jk}=(A_j+A_k)/2\in\Z_{>0}$.
+
+\begin{theorem}[Opposite-pair mod-$16$ reciprocity]\label{thm:mod16-opposite}
+For every solution $(x,y)\in\Q^2$ to~\eqref{eq:four-distances},
+\[
+m_0m_3\equiv 1\text{ or }15\pmod{16},\qquad m_1m_2\equiv 1\text{ or }15\pmod{16}.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix an opposite pair $(j,k)\in\{(0,3),(1,2)\}$, so $d_{jk}=2$, and write $s=m_jm_k$, $V=V_{jk}$. Setting $Z=w_j\overline{w_k}$, equation~\eqref{eq:Uj-square} gives $\Nm(Z)=A_jA_k/s$ and $Z^2=U_j\overline{U_k}/s$, whence $2\operatorname{Re}(Z)^2=\Nm(Z)+\operatorname{Re}(Z^2)$ yields the identity
+\begin{equation}\label{eq:pair-pell}
+(A_j+A_k)^2-4s\operatorname{Re}(w_j\overline{w_k})^2=|U_j-U_k|^2=2L^2.
+\end{equation}
+We claim every odd prime $p\mid V$ satisfies $p\nmid s$ and $\leg{-s}{p}=1$. If $p\mid m_j$, then $U_j\equiv 0$ and $A_j\equiv 0\pmod p$ with $p\nmid L$, so $A_k^2\equiv 2L^2\not\equiv 0\pmod p$ and $p\nmid V$. If $p\mid L$ and $p\equiv 1\pmod 4$, pick an embedding $K\hookrightarrow\F_p$ where $U_0\not\equiv 0$; then $U_j\equiv U_k\not\equiv 0$, so $(w_j/w_k)^2\equiv m_k/m_j$ gives $\leg{s}{p}=1=\leg{-s}{p}$. If $p\mid L$ and $p\equiv 3\pmod 4$, then $X^2+Y^2\not\equiv 0\pmod p$, so in $\F_{p^2}=\F_p(i)$ the element $h=w_j/w_k$ satisfies $h^2=m_k/m_j$, giving $\Nm(h)=(m_k/m_j)\leg{s}{p}$; comparing with $\Nm(h)=(m_k/m_j)(A_j/A_k)$ and $A_j\equiv -A_k\pmod p$ yields $\leg{s}{p}=-1$, hence $\leg{-s}{p}=1$. Finally, if $p\nmid Ls$, reducing~\eqref{eq:pair-pell} gives $-4s\operatorname{Re}(Z)^2\equiv 2L^2\pmod p$; moreover $p\mid V$ forces $A_j\equiv -A_k\pmod p$, so the point reduces to the diagonal $x+y=1$ or $x=y$ in $\F_p^2$, where the remaining two squared distances are $2x^2$ and $2(x-1)^2$ (or $2y^2$), not both zero, forcing $\leg{2}{p}=1$ and therefore $\leg{-s}{p}=1$.
+
+Next, for any prime $p\mid m_j$, one has $A_j\equiv 0$ and $U_k\equiv L(c_j-c_k)\pmod p$, with $c_j-c_k$ a Gaussian unit times $1+i$. Since $\leg{2}{p}=1$, $\leg{V}{p}=\leg{A_k}{p}$. If $p\equiv 7\pmod 8$, working in $\F_{p^2}$ gives
+\[
+\frac{A_k}{m_k}=\Nm(w_k)=\left(\frac{L(c_j-c_k)}{m_k}\right)^{(p+1)/2}
+\implies A_k\equiv L\leg{Lm_k}{p}z_p\pmod p,
+\]
+where $z_p=(1+i)^{(p+1)/2}\in\F_p$ satisfies $z_p^2=2$ and $\leg{z_p}{p}=(-1)^{(p+1)/8}=\sigma(p)$, so $\leg{A_k}{p}=\leg{m_k}{p}\sigma(p)$. If $p\equiv 1\pmod 8$, fix $K\hookrightarrow\F_p$ and $J\in\F_p$ with $J^2=i$; then $\leg{J}{p}=(-1)^{(p-1)/8}=\sigma(p)$ and $((1+i)/J)^2=2$, while $w_k^2\equiv L(c_j-c_k)/m_k$ gives $\leg{Lm_k}{p}=\leg{1+i}{p}$, and $A_k^2\equiv 2L^2$ again yields $\leg{A_k}{p}=\leg{m_k}{p}\sigma(p)$.
+
+Multiplying $\leg{V}{p}=\leg{m_k}{p}\sigma(p)$ over $p\mid m_j$ and symmetrically over $p\mid m_k$, quadratic reciprocity gives
+\[
+\leg{V}{s}=\leg{m_k}{m_j}\leg{m_j}{m_k}\sigma(s)=(-1)^{e_je_k}\sigma(s),
+\]
+where $m_r\equiv (-1)^{e_r}\pmod 4$, $e_r\in\{0,1\}$. On the other hand, writing $V_{\mathrm{odd}}$ for the odd part of $V$ and $\mathcal G(V):=(-1)^{(V_{\mathrm{odd}}-1)/2}$, the support property $\leg{s}{p}=\leg{-1}{p}$ for all odd $p\mid V$ gives $\leg{s}{V_{\mathrm{odd}}}=\mathcal G(V)$. Since $\leg{2}{s}=1$, quadratic reciprocity yields $\leg{V}{s}=\leg{V_{\mathrm{odd}}}{s}=\mathcal G(V)^{1+e}$, where $e\equiv e_j+e_k\pmod 2$. Hence
+\[
+\mathcal G(V)^{1+e}=(-1)^{e_je_k}\sigma(s).
+\]
+If $e_j\ne e_k$, then $e=1$ and $e_je_k=0$, giving $\sigma(s)=1$ immediately. If $e_j=e_k$, then $A_j\equiv A_k\equiv (-1)^{e_j}\pmod 4$ by~\eqref{eq:Uj-square}, so $V$ is odd and $D=(A_j-A_k)/2$ is even. The identities $A_0^2-A_3^2=2L(X+Y-L)$ and $A_2^2-A_1^2=2L(X-Y)$ with $8\mid L$ and $X+Y-L, X-Y$ odd give $v_2(VD)=v_2(L)-1\ge 2$, hence $4\mid D$ and $V\equiv A_j\equiv (-1)^{e_j}\pmod 4$. Thus $\mathcal G(V)=(-1)^{e_j}=(-1)^{e_je_k}$, while $e=0$, again forcing $\sigma(s)=1$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main-mod5} (Mod-$5$ reciprocity and corner locking)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-mod5}]
+By Lemma~\ref{lem:gaussian-roots}(2), $5\nmid m_j$ for every $j\in\{0,1,2,3\}$. Factor $5=\pi_5\overline{\pi_5}$ in $\Z[i]$ with $\pi_5=2-i$ ($i\equiv 2\pmod{\pi_5}$) and $\overline{\pi_5}=2+i$ ($i\equiv 3\pmod{\overline{\pi_5}}$). For each $j$, $5$ cannot divide $U_j$ in $\Z[i]$: otherwise $5\nmid L$ (by $\gcd(X,Y,L)=1$), so $(x,y)$ reduces to corner $c_j$ modulo~$5$, making the opposite squared distance satisfy $A_{3-j}^2\equiv 2L^2\pmod 5$, impossible since $\leg{2}{5}=-1$. Consequently, for each $j$ at least one prime $\mathfrak p_j\in\{\pi_5,\overline{\pi_5}\}$ does not divide $U_j$. Reducing $U_j=m_jw_j^2$ modulo $\mathfrak p_j$ inside $\Z[i]/\mathfrak p_j\cong\F_5$ yields
+\begin{equation}\label{eq:mod5-leg}
+\leg{m_j}{5}=\leg{U_j\bmod\mathfrak p_j}{5}\in\{\pm 1\}.
+\end{equation}
+
+\emph{Case 1: $5\mid L$.} Since $\gcd(X,Y,L)=1$, at least one prime $\mathfrak p\in\{\pi_5,\overline{\pi_5}\}$ does not divide $U_0=X+iY$. Because $5\mid L$, we have $U_0\equiv U_1\equiv U_2\equiv U_3\not\equiv 0\pmod{\mathfrak p}$. By~\eqref{eq:mod5-leg},
+\[
+\leg{m_0}{5}=\leg{m_1}{5}=\leg{m_2}{5}=\leg{m_3}{5}=\leg{U_0\bmod\mathfrak p}{5},
+\]
+so $\leg{m_0m_3}{5}=\leg{m_1m_2}{5}=1$ and $\leg{n}{5}=(\pm 1)^4=1$. Moreover, modulo $\mathfrak p$, $x(Q)=ni\,U_0/U_3\equiv ni\pmod{\mathfrak p}$, so $Q\equiv\pm S_i\pmod{\mathfrak p}$.
+
+\emph{Case 2: $5\nmid L$.} Let $(\bar x,\bar y)=(XL^{-1},YL^{-1})\in\F_5^2$. All four expressions $\bar x^2+\bar y^2$, $(\bar x-1)^2+\bar y^2$, $\bar x^2+(\bar y-1)^2$, $(\bar x-1)^2+(\bar y-1)^2$ must be squares in $\F_5$. Exhaustive inspection of the $25$ elements of $\F_5^2$ reveals exactly four solutions, namely the mod-$5$ edge midpoints
+\begin{equation}\label{eq:F5-midpoints}
+(\bar x,\bar y)\in\bigl\{(3,0),\,(3,1),\,(0,3),\,(1,3)\bigr\}\subset\F_5^2.
+\end{equation}
+Write $U_j\equiv L u_j\pmod 5$, where $u_j=(\bar x+i\bar y)-c_j\in(\Z[i]/5\Z[i])$. At $(\bar x,\bar y)=(3,0)$, the non-vanishing reductions are
+\[
+u_0\equiv 3\pmod{\pi_5},\quad
+u_1\equiv 2\pmod{\pi_5},\quad
+u_2=3-i\equiv 1\pmod{\pi_5},\quad
+u_3=2-i\equiv 4\pmod{\overline{\pi_5}}
+\]
+(noting $\overline{\pi_5}\mid u_2$ and $\pi_5\mid u_3$). Their Legendre symbols modulo~$5$ are $(-1,-1,+1,+1)$, so by~\eqref{eq:mod5-leg},
+\[
+\left(\leg{m_0}{5},\leg{m_1}{5},\leg{m_2}{5},\leg{m_3}{5}\right)=\leg{L}{5}\,(-1,-1,+1,+1).
+\]
+The remaining three points in~\eqref{eq:F5-midpoints} are $D_4$-images of $(3,0)$, yielding $\leg{L}{5}$ times $(+1,+1,-1,-1)$, $(+1,-1,+1,-1)$, and $(-1,+1,-1,+1)$ respectively. In all four cases,
+\[
+\leg{m_0m_3}{5}=\leg{m_1m_2}{5}=-1,\qquad \leg{n}{5}=(-1)(-1)=1.
+\]
+(Note that exchanging $x$ and $y$ multiplies every $U_j$ by $i$ with $\leg{i\bmod\mathfrak p}{5}=\leg{\pm 2}{5}=-1$, leaving both conclusions invariant.)
+
+Combining $\leg{n}{5}=1$ (i.e.\ $n\equiv 1,4\pmod 5$) with Theorem~\ref{thm:mod16-opposite} ($n\equiv 1,15\pmod{16}$) gives $n\equiv 1,31,49,79\pmod{80}$. Finally, at $(\bar x,\bar y)=(3,0)$, $\pi_5\mid U_3$ and $\overline{\pi_5}\nmid U_3$ while $\overline{\pi_5}\mid U_2$, so $x(Q)=ni\,U_0/U_3$ reduces to $\infty$ at $\pi_5$ and to $n\cdot 3\cdot(3/4)\equiv n\pmod{\overline{\pi_5}}$, giving $(Q\bmod\pi_5,Q\bmod\overline{\pi_5})=(O,(n,0))$; the other three midpoints yield $((0,0),(n,0))$, $((0,0),(-n,0))$, and $((-n,0),O)$ (or with coordinates swapped), all $2$-torsion pairs with $R_+\equiv (\pm n,0)$, $R_-\equiv(\mp n,0)\pmod 5$.
+
+If $n=p$ is prime, then one opposite product is $p$ and the other is $1$, so $\leg{m_0m_3}{5}=\leg{m_1m_2}{5}=1$, ruling out Case~2 and forcing $5\mid L$. Since $8\mid L$ (Lemma~\ref{lem:gaussian-roots}) and $3\mid L$ (as $\F_3^2$ contains no point whose four squared distances are squares modulo~$3$), we obtain $120\mid L$.
+\end{proof}
+
+\begin{remark}[Elliptic interpretation of $n\equiv 1,4\pmod 5$]
+Theorem~\ref{thm:main-mod5}(1) also follows directly from Theorem~\ref{thm:main-reduction}(3): if $5\mid L$, then $S_i\in E_n(\F_5)$ requires $-2in^3\equiv\pm n^3\in\F_5^{\times 2}$, hence $\leg{n}{5}=1$; if $5\nmid L$, then at all four mod-$5$ edge midpoints we have $R_+-R_-\equiv (n,0)-(-n,0)=(0,0)\pmod 5$. Since $R_+-R_-\in 2E_n(\Q)$, this requires $(0,0)\in 2E_n(\F_5)$, which holds if and only if $E_n(\F_5)\cong\Z/4\Z\times\Z/2\Z$ (order~$8$) rather than $\Z/2\Z\times\Z/2\Z$ (order~$4$), again forcing $\leg{n}{5}=1$.
+\end{remark}
+
+\subsection{Mod-$13$ companion theorem and uniqueness of $q=5$}
+
+\begin{proposition}[Mod-$13$ opposite-pair exclusion]\label{prop:mod13}
+If a solution $(x,y)\in\Q^2$ to~\eqref{eq:four-distances} satisfies $\leg{m_0m_3}{13}=\leg{m_1m_2}{13}=1$, then $13\mid L$ and $\leg{m_0}{13}=\leg{m_1}{13}=\leg{m_2}{13}=\leg{m_3}{13}$. In particular, every prime kernel $p\equiv 1,3,4,9,10,12\pmod{13}$ forces $13\mid L$ (hence $1560\mid L$).
+\end{proposition}
+
+\begin{proof}
+Since $\leg{2}{13}=-1$, we have $13\nmid m_j$ and no solution reduces to a corner modulo~$13$. Factor $13=\pi_{13}\overline{\pi_{13}}$ in $\Z[i]$ ($i\equiv 5\pmod{\pi_{13}}$). Direct enumeration of $\F_{13}^2$ yields $8$ non-degenerate solutions, whose opposite-pair Legendre signatures lie in $\{(1,-1),(-1,1)\}$, and $12$ degenerate solutions, whose signatures lie in $\{(1,-1),(-1,1),(-1,-1)\}$ (verified in \texttt{verify\_formal\_and\_local.m}). The signature $(+1,+1)$ never occurs in $\F_{13}^2$, forcing $13\mid L$. The uniformity of $\leg{m_j}{13}$ then follows exactly as in Case~1 of Theorem~\ref{thm:main-mod5}.
+\end{proof}
+
+Exhaustive computation for all split primes $q\equiv 1\pmod 4$ up to $q=61$ shows that $q=5$ is the unique prime imposing a global quadratic-residue congruence on $n$: already at $q=13$ both $\leg{n}{13}=\pm 1$ occur (since $13\mid L$ gives $+1$ and non-degenerate $\F_{13}^2$ points give $-1$), and at $q=29$ degenerate affine points produce $\leg{n}{29}=-1$ while non-degenerate points produce $+1$.

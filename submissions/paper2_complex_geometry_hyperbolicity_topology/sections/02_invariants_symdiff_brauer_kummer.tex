@@ -1,0 +1,180 @@
+\section{Surface Invariants, Brauer Compatibility, Symmetric Differentials, and the Shifted Kummer Collapse}\label{sec:invariants-symdiff-brauer-kummer}
+
+In this section we compute the invariants of the minimal desingularization $\widetilde{\mathcal S}\to\overline{\mathcal S}_{\mathrm{pq}}$, analyze the Brauer group on the non-proper open locus $\mathcal U$, prove exact vanishing $h^0(\widetilde{\mathcal S},\operatorname{Sym}^m\Omega^1_{\widetilde{\mathcal S}})=0$ ($2\le m\le 6$) together with logarithmic Chern numbers and a boundary-contact bound, and determine the canonical map and shifted-inversion Kummer K3 quotient $\mathcal K_{\mathrm{all}}$.
+
+\subsection{Surface invariants, finite-subgroup Brauer compatibility, and explicit low-genus curves}\label{ssec:surface-invariants}
+
+\begin{theorem}[Surface invariants, finite-subgroup Brauer compatibility, and low-genus curves on $\widetilde{\mathcal S}$]\label{thm:surface-curves}
+Let $\widetilde{\mathcal S}\to\overline{\mathcal S}_{\mathrm{pq}}=(C_0\times\overline{C_0})/(\Z/2\Z)^4$ be the minimal smooth resolution of the $40$-nodal product-quotient surface~\eqref{eq:product-quotient}.
+\begin{enumerate}
+\item \emph{(Exact geometric invariants and negative Miyaoka--Bogomolov number.)} The minimal surface of general type $\widetilde{\mathcal S}$ is simply connected ($\pi_1(\widetilde{\mathcal S}_\C)=1$, proved in Theorem~\ref{thm:affine-topology-periods}; cf.~\cite[\S5]{corvajaturchetzannier2025}) and satisfies
+\[
+K_{\widetilde{\mathcal S}}^2=8,\quad e(\widetilde{\mathcal S})=64,\quad \chi(\OO_{\widetilde{\mathcal S}})=6,\quad p_g=5,\quad q=0,\quad h^{1,1}=52,\quad \rho(\widetilde{\mathcal S}_{\overline\Q})=48,
+\]
+with $40$ exceptional $(-2)$-curves coming from the $A_1$-nodes of $\overline{\mathcal S}_{\mathrm{pq}}$. The Miyaoka--Bogomolov node-corrected symmetric-differential coefficient~\cite{miyaoka1984} is strictly negative:
+\[
+c_1(\widetilde{\mathcal S})^2 - c_2(\widetilde{\mathcal S}) + \frac{5}{8}\,n_2 = 8 - 64 + 25 = -31 < 0,
+\]
+so the Miyaoka--Bogomolov asymptotic criterion does not produce a positive lower bound for $h^0(\widetilde{\mathcal S},\operatorname{Sym}^m\Omega_{\widetilde{\mathcal S}}^1)$.
+\item \emph{(Finite-subgroup Brauer compatibility on $\mathcal U$.)} Let $P_0=(3:4:0;\,5,5,5,5)\in D_\infty(\Q)$ be the smooth Pythagorean point at infinity (disjoint from the vertices, edges, midlines, and diagonals). Connecting $P_0$ inside the smooth proper real locus $\widetilde{\mathcal S}(\R)$ to $(x,y)=(3/10,4/10)\in\Omega$ along $(X:Y:L)=(3:4:L)$ ($0\le L\le 10$, positive square roots) and applying Harari's formal lemma~\cite{harari1994} yields, for \emph{every finite subgroup} $B\subset\operatorname{Br}(\mathcal U)$, an adelic point $P=(P_v)_v\in\mathcal U(\mathbf A_\Q)^B$ whose real component $P_\infty$ lies in~$\Omega$.
+\item \emph{(Circumcircle $\mathbf P^1_{\Q(\sqrt 2)}\subset\widetilde{\mathcal S}_{\Q(\sqrt 2)}$.)} Along the circumcircle $x^2+y^2-x-y=0$, parametrized by $(x,y)=\bigl(\frac{t^2+t}{t^2+1},\frac{t^2-t}{t^2+1}\bigr)$, the four squared distances satisfy
+\[
+r_0^2=\frac{2t^2}{t^2+1},\qquad r_1^2=\frac{(t-1)^2}{t^2+1},\qquad r_2^2=\frac{(t+1)^2}{t^2+1},\qquad r_3^2=\frac{2}{t^2+1}.
+\]
+Setting $t^2+1=u^2$ lifts the circumcircle to a smooth rational curve $\mathbf P^1_{\Q(\sqrt 2)}\subset\widetilde{\mathcal S}_{\Q(\sqrt 2)}$ carrying infinitely many non-degenerate $\Q(\sqrt 2)$-solutions with $(x,y)\in\Q^2$ (e.g.\ $t=3/4$ gives $(21/25,-3/25)$ with distances $\frac{3\sqrt 2}{5},\frac{1}{5},\frac{7}{5},\frac{4\sqrt 2}{5}$), while admitting no affine $\Q$-rational four-distance points.
+\item \emph{(Confocal genus-$1$ curves $r_0+r_3=2$ and $r_1+r_2=2$.)} Along the confocal ellipse $r_0+r_3=2$, parametrized on $m\in\mathbf A^1$ by
+\[
+x=\frac{1-2m}{1+2m^2},\qquad y=\frac{2m^2-2m}{1+2m^2}\qquad\Bigl(r_0=\frac{1-2m+2m^2}{1+2m^2},\;\; r_3=\frac{1+2m+2m^2}{1+2m^2}\Bigr),
+\]
+one has $r_1^2=\frac{8m^2(1+m^2)}{(1+2m^2)^2}$ and $r_2^2=\frac{2(1+4m^2)}{(1+2m^2)^2}$. On $m\ne 0$ (at $m=0$, $(x,y)=(1,0)$ has $r_2=\sqrt 2\notin\Q$), rationality of $r_1,r_2$ is equivalent to $2(1+4m^2)=\square$ and $2(1+m^2)=\square$, lifting to the smooth genus-$1$ intersection of two quadrics in $\mathbf P^3$:
+\[
+\mathcal E_{\mathrm{conf}}:\quad 2w_2^2 = w_1^2 + 4w_0^2,\qquad 2w_3^2 = w_1^2 + w_0^2\qquad (m=w_0/w_1).
+\]
+Its Jacobian $E_{\mathrm{conf}}: y^2=x(x+1)(x+4)$ has $j=35152/9$ and $\rank E_{\mathrm{conf}}(\Q)=0$ (with $2$-isogenous quartic quotient $y^2=4(1+4m^2)(1+m^2)$ of $j=1556068/81$), and $\mathcal E_{\mathrm{conf}}(\Q_2)=\emptyset$ unconditionally. By $x\mapsto 1-x$, $r_1+r_2=2$ yields an isomorphic locally empty genus-$1$ curve.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $C_0$ has genus~$5$, the product $C_0\times\overline{C_0}$ has $K^2=8(g-1)^2=128$, $e=4(g-1)^2=64$, and $\chi(\OO)=(g-1)^2=16$. The degree-$16$ quotient $\overline{\mathcal S}_{\mathrm{pq}}=(C_0\times\overline{C_0})/G$ has $40$ $A_1$-nodes arising from $40\cdot 8=320$ isolated fixed points of involutions in~$G$. Since each $A_1$-resolution is crepant and adds $1$ to the Euler characteristic, $K_{\widetilde{\mathcal S}}^2=128/16=8$, $e(\widetilde{\mathcal S})=(64+320)/16+40=64$, $\chi(\OO_{\widetilde{\mathcal S}})=(K^2+e)/12=6$, $q=0$ (as $H^0(C_0\times\overline{C_0},\Omega^1)^G=0$), $p_g=\chi-1=5$, $h^{1,1}=e-2-2p_g=52$, and $\rho(\widetilde{\mathcal S}_{\overline\Q})=48$ (proved in Theorem~\ref{thm:motive-S-tilde}).
+
+(2) On $X\subset\mathbf P^6$, $P_0=(3:4:0;5,5,5,5)\in D_\infty(\Q)$ has Jacobian rank~$4$, so it is a smooth rational point of $\widetilde{\mathcal S}$ disjoint from vertices, edges, midlines, and diagonals. The continuous real path $(X:Y:L)=(3:4:L)$, $0\le L\le 10$, with positive square roots $A_{ef}(L)>0$ stays inside the smooth proper locus $\widetilde{\mathcal S}(\R)$ (even if it crosses removed coordinate lines) and connects $P_0$ to $P_\infty$ at $(3/10,4/10)\in\Omega$. Setting $\widetilde P=(P_\infty,P_0,P_0,\dots)\in\widetilde{\mathcal S}(\mathbf A_\Q)$, local constancy of real invariants along the connected path gives $\operatorname{inv}_\infty(\alpha(P_\infty))=\operatorname{inv}_\infty(\alpha(P_0))$ for every $\alpha\in\operatorname{Br}(\widetilde{\mathcal S})$, so global reciprocity at $P_0\in\widetilde{\mathcal S}(\Q)$ places $\widetilde P\in\widetilde{\mathcal S}(\mathbf A_\Q)^{\operatorname{Br}(\widetilde{\mathcal S})}$. By Harari's formal lemma~\cite{harari1994}, $\mathcal U(\mathbf A_\Q)^B$ is dense in $\widetilde{\mathcal S}(\mathbf A_\Q)^{B\cap\operatorname{Br}(\widetilde{\mathcal S})}$, yielding an adelic point in $\mathcal U(\mathbf A_\Q)^B$ with real component in the open set~$\Omega$.
+
+(3) Direct polynomial expansion. For $t\in\Q\setminus\{0,1\}$, $r_0/r_1=\pm\sqrt 2\,t/(t-1)\notin\Q$; at the vertices $t\in\{0,1,\infty\}$ the opposite corner distance is $\sqrt 2\notin\Q$, and at plane infinity $t^2+1=0$ the points are nonreal.
+
+(4) Substituting $(x,y)$ gives the four exact identities. Clearing denominators $m=w_0/w_1$ yields $\mathcal E_{\mathrm{conf}}$, whose pencil $\det(\lambda Q_1+\mu Q_2)=4\lambda\mu(\lambda+\mu)(4\lambda+\mu)$ transforms via $x=\mu/\lambda$ (scaling $y$ by $2$) to $E_{\mathrm{conf}}:y^2=x(x+1)(x+4)$ ($j=35152/9$, $\rank E_{\mathrm{conf}}(\Q)=0$ by $2$-descent). Any primitive integer solution to $2w_2^2=w_1^2+4w_0^2$, $2w_3^2=w_1^2+w_0^2$ forces $2\mid w_1$, then $2\mid w_0$, then $4\mid 2w_2^2,2w_3^2$, forcing $2\mid w_2,w_3$, contradiction; hence $\mathcal E_{\mathrm{conf}}(\Q_2)=\emptyset$.
+\end{proof}
+
+\begin{remark}[Non-proper quantifier boundary for $\operatorname{Br}(\mathcal U)$ and the line $3Y=4X$]\label{rem:open-br-quantifier}
+\leavevmode
+\begin{enumerate}
+\item Because $\mathcal U$ is non-proper, $\mathcal U(\mathbf A_\Q)$ is non-compact. On $\mathcal U$, the six functions $u=x/(1-x)$, $v=y/(1-y)$, and $s_{ef}=r_{ef}+x-e$ ($e,f\in\{0,1\}$, satisfying $s_{ef}(r_{ef}-x+e)=(y-f)^2$) lie in $\OO(\mathcal U)^\times$. For any $P=(P_w)_w\in\mathcal U(\mathbf A_\Q)^{\operatorname{Br}(\mathcal U)}$, global reciprocity against the cyclic algebras $(\chi_n,g)\in\operatorname{Br}(\mathcal U)$ attached to the $3$-adic cyclotomic tower $\Q(\zeta_{3^n})/\Q$ forces the normalized idele $g(P)/q(g(P))$ (where $q(a):=\operatorname{sgn}(a_\infty)\prod_p p^{v_p(a_p)}\in\Q^\times$) to satisfy $g(P_3)/q(g(P))\equiv 1\pmod{3^n}$ for all $n\ge 1$~\cite[Corollary~3.6]{liuxu2015}, whence $g(P_3)=q(g(P))\in\Q^\times$ for all six units. Recovering $x=u/(1+u)$, $y=v/(1+v)$, and $r_{ef}=(s_{ef}+(y-f)^2/s_{ef})/2$ produces an actual rational point $P_3\in\mathcal U(\Q)$ (and inside~$\Omega$ by the signs of $u,v,s_{ef}$ when $P_\infty\in\Omega$). Thus $\mathcal U(\mathbf A_\Q)^{\operatorname{Br}(\mathcal U)}\ne\emptyset\iff\mathcal U(\Q)\ne\emptyset$.
+\item Along the line $3Y=4X$ ($x=3m,y=4m$) through $P_0$, $r_0=\pm 5m$ splits off, leaving three pairwise-coprime quadratics $25m^2-6m+1$, $25m^2-8m+1$, $25m^2-14m+2$ with six distinct simple roots and unramified infinity; Riemann--Hurwitz ($2g-2=-16+6\cdot 4=8$) gives geometric genus~$5$ for each lift component.
+\end{enumerate}
+\end{remark}
+
+\subsection{Low-degree regular symmetric-differential vanishing, log Chern numbers, and boundary contacts}\label{ssec:symdiff-log-chern}
+
+\begin{theorem}[Low-degree regular symmetric-differential vanishing, adjunction, and log Chern numbers]\label{thm:symdiff-vanishing-log-chern}
+Let $D_{\mathrm{fib}}\subset\widetilde{\mathcal S}$ denote the reduced simple normal-crossings boundary divisor formed by the $10$ branch-fibre pullbacks ($z\in\{0,1,i,1+i,\infty\}$, $w\in\{0,1,-i,1-i,\infty\}$) together with all $40$ exceptional $(-2)$-curves of $\widetilde{\mathcal S}\to\overline{\mathcal S}_{\mathrm{pq}}$.
+\begin{enumerate}
+\item \emph{(Exact regular symmetric-differential vanishing for $2\le m\le 6$.)}
+\begin{equation}\label{eq:symdiff-vanish}
+h^0\bigl(\widetilde{\mathcal S},\,\operatorname{Sym}^m\Omega^1_{\widetilde{\mathcal S}}\bigr) \;=\; 0 \qquad (m = 2, 3, 4, 5, 6).
+\end{equation}
+\item \emph{(Exact adjunction table.)} Smooth strict transforms of the degenerate and low-genus curve families on $\widetilde{\mathcal S}$ satisfy $2g-2=K_{\widetilde{\mathcal S}}\cdot C+C^2$ with the invariants in Table~\ref{tab:surface-adjunction}.
+\item \emph{(Logarithmic Chern numbers.)} The complement $\widetilde{\mathcal S}\setminus D_{\mathrm{fib}}$ is an unramified degree-$16$ cover of $(\mathbf P^1\setminus\{0,1,i,1+i,\infty\})\times(\mathbf P^1\setminus\{0,1,-i,1-i,\infty\})$, yielding
+\begin{equation}\label{eq:log-chern}
+\bar c_1^2(\widetilde{\mathcal S},D_{\mathrm{fib}}) = 288,\qquad
+\bar c_2(\widetilde{\mathcal S},D_{\mathrm{fib}}) = 144,\qquad
+\bar c_1^2 - \bar c_2 = +144 > 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Exact adjunction invariants of smooth strict transforms on $\widetilde{\mathcal S}$ (left) and low-degree pole-cancellation matrix dimensions and ranks at $p=113,257$ (right).}
+\label{tab:surface-adjunction}
+\footnotesize
+\begin{minipage}[t]{0.55\textwidth}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Curve family on $\widetilde{\mathcal S}$ & Count & $g$ & $K\cdot C$ & $C^2$ \\
+\midrule
+$A_1$ $(-2)$-curves (incl.\ $8$ $D_\infty$) & 40 & 0 & 0 & $-2$ \\
+Extended-edge components & 16 & 1 & 4 & $-4$ \\
+Midline components & 8 & 1 & 4 & $-4$ \\
+Diagonal components ($\Q(\sqrt 2)$) & 16 & 0 & 2 & $-4$ \\
+Circumcircle $\mathbf P^1$'s ($\Q(\sqrt 2)$) & 8 & 0 & 2 & $-4$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$m$ & Ambient $G$-inv & Pole rank & $h^0$ \\
+\midrule
+2 & 9 & 9 & 0 \\
+3 & 0 & 0 & 0 \\
+4 & 40 & 40 & 0 \\
+5 & 32 & 32 & 0 \\
+6 & 120 & 120 & 0 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}
+
+\begin{proof}
+(1) For a sign character $e=(e_0,\dots,e_3)\in\{0,1\}^4$ and integer $a\ge 0$, set $h_j=\lfloor(a+e_j)/2\rfloor$. A basis of the character-$e$ eigenspace $H^0(C_0,K_{C_0}^{\otimes a})_e$ consists of
+\[
+z^i(dz)^a\prod_{j=0}^3 s_j^{e_j}(z-c_j)^{-h_j},
+\qquad
+0\le i\le\left\lfloor\frac{2\sum h_j - 3a - \sum e_j}{2}\right\rfloor,
+\]
+since the normalized valuations at $c_j$ and $\infty$ are $a+e_j-2h_j\ge 0$ and $2\sum h_j-3a-\sum e_j-2i\ge 0$, and eigensections differ by rational functions of~$z$. On $C_0\times\overline{C_0}$, $G$-invariance pairs equal characters in degrees $a$ and $b=m-a$. Because the residual sign group is diagonalizable and preserves the extension conditions, we test each character~$e$ separately; for a fixed~$e$, all $8$ sheets over any of the five corner locations give equivalent conditions by residual signs. At a finite corner set $z=c_j+\xi^2, w=\bar c_j+\eta^2$; at infinity set $z=\xi^{-2}, w=\eta^{-2}$. In the blowup chart $X=\xi^2, S=\eta/\xi$ of the $A_1$-node, each monomial $\xi^r\eta^t(d\xi)^a(d\eta)^b$ contributes
+\[
+\binom{b}{k}2^{-(m-k)} S^{t+b-k} X^{(r+t+2k-m)/2} \qquad\text{at } (dX)^{m-k}(dS)^k.
+\]
+All negative powers of~$X$ must vanish. Indexing rows by corner, $k$, $r+t+2k-m<0$, and $t+b-k$ (omitting the nonzero factor $2^{-(m-k)}$ and the character's common radical unit) yields matrices over the localized Gaussian integers whose columns are the basis pairs above. Exact computation in \texttt{check\_sym.py} at both $p=113$ and $p=257$ (where all branch differences are units) produces full column ranks $(9,9), (0,0), (40,40), (32,32), (120,120)$ for $m=2,\dots,6$, forcing full rank in characteristic~$0$ and $h^0=0$.
+
+(2)--(3) Since $C_0\to\mathbf P^1$ has degree~$16$ branched over $5$ points, $K_{\widetilde{\mathcal S}}$ pulls back from the orbifold $\Q$-divisor $(\tfrac12,\tfrac12)$ on $\mathbf P^1_z\times\mathbf P^1_w$. Each extended-edge or midline component has projection bidegree $(4,4)$ ($K\cdot C=4$; $16$ and $8$ components as the sign equations split into degree $4,4$), each diagonal or circumcircle component has bidegree $(2,2)$ ($K\cdot C=2$), and exceptional curves have bidegree $(0,0)$, yielding Table~\ref{tab:surface-adjunction} via adjunction. For the log Chern numbers, $e(\mathbf P^1\setminus B)=-3$ gives $e(C_0\setminus z^{-1}(B))=-48$, upstairs $e=(-48)^2=2{,}304$, and dividing by $|G|=16$ yields $\bar c_2=144$. Because resolving a corner $A_1$-node is toroidal and log crepant for the full boundary $D_{\mathrm{fib}}$, the log canonical class $K_{\widetilde{\mathcal S}}+D_{\mathrm{fib}}$ pulls back from $\OO(3,3)$ on $\mathbf P^1_z\times\mathbf P^1_w$ (since $K_{\mathbf P^1}+5\text{ pts}\sim\OO(3)$), whose self-intersection is $16\cdot(3,3)^2=16\cdot 18=288=\bar c_1^2$.
+\end{proof}
+
+\begin{proposition}[Boundary-contact lower bound for $D_{\mathrm{fib}}$]\label{prop:Dfib-contacts}
+Let $\nu:C\to\widetilde{\mathcal S}_\C$ be the normalization of an irreducible curve not contained in $D_{\mathrm{fib}}$, of geometric genus~$g$. If one of its two branch-coordinate projections $z\circ\nu$ or $w\circ\nu$ has degree $d>0$, then
+\[
+\#\nu^{-1}(D_{\mathrm{fib}}) \;\ge\; \max(5,\; 3d + 2 - 2g).
+\]
+\end{proposition}
+
+\begin{proof}
+The inverse images of the five marked values $\{0,1,i,1+i,\infty\}$ under that projection are disjoint, nonempty, and contained in $\nu^{-1}(D_{\mathrm{fib}})$, immediately giving $\ge 5$. Counting these points without multiplicity subtracts their total ramification (at most the total ramification $2g-2+2d$ on~$C$) from $5d$, yielding $\#\nu^{-1}(D_{\mathrm{fib}})\ge 5d-(2g-2+2d)=3d+2-2g$.
+\end{proof}
+
+\begin{remark}
+Because $D_{\mathrm{fib}}$ includes all finite corner-isotropic fibres, it is strictly larger than the plane infinity locus $D_\infty$. For instance, on a circumcircle component $\mathbf P^1_{\Q(\sqrt 2)}$ of Theorem~\ref{thm:surface-curves}(2), the branch-coordinate projections have degree $d=2$ and the component meets $D_{\mathrm{fib}}$ in $8=\max(5,3\cdot 2+2)$ points ($4$ finite corners $\times\, 2$ branches).
+\end{remark}
+
+\subsection{Canonical map, shifted-inversion Kummer K3 quotient, and naked reduction}\label{ssec:kummer-collapse}
+
+\begin{theorem}[Canonical map, shifted Kummer K3 quotient $\mathcal K_{\mathrm{all}}$, naked $3$-equation system, and GCD law]\label{thm:kummer-collapse}
+Let $\widetilde{\mathcal S}$ be the minimal resolution of $\overline{\mathcal S}_{\mathrm{pq}}$, with $p_g=5$ holomorphic $2$-forms spanned by $W_j=\frac{dx\wedge dy}{\prod_{k\ne j}A_k}$ ($j=0,1,2,3$) and $W_4=\frac{dx\wedge dy}{A_0A_1A_2A_3}$.
+\begin{enumerate}
+\item \emph{(Canonical map and shifted-inversion Kummer K3 quotient $\mathcal K_{\mathrm{all}}$.)} The canonical map $\phi_{|K|}:\widetilde{\mathcal S}\to\Sigma\subset\mathbf P^4_{[L:A_0:A_1:A_2:A_3]}$ is birational onto the degree-$8$ complete intersection
+\[
+\Sigma:\qquad A_0^2+A_3^2=A_1^2+A_2^2,\qquad (L^2+A_0^2-A_1^2)^2+(L^2+A_0^2-A_2^2)^2=4L^2A_0^2.
+\]
+Under the Segre parametrization $A_0=st+1$, $A_1=st-1$, $A_2=s+t$, $A_3=s-t$ of the British-Flag quadric (valid off $A_0=A_1$, where $s=\frac{A_2+A_3}{A_0-A_1}$, $t=\frac{A_2-A_3}{A_0-A_1}$), the minimal smooth model $\mathcal K_{\mathrm{all}}$ of the quotient $\widetilde{\mathcal S}/\langle\iota_{\mathrm{all}}\rangle$ by $\iota_{\mathrm{all}}:(A_0,A_1,A_2,A_3)\mapsto(-A_0,-A_1,-A_2,-A_3)$ has function field
+\begin{equation}\label{eq:Kall-kummer}
+\mathcal K_{\mathrm{all}}:\qquad w^2 \;=\; -f(s)f(t),\qquad f(s):=s^4-6s^2+1,
+\end{equation}
+transformed over~$\Q$ via $s'=(s-1)/(s+1)$, $w'=2w/(s+1)^2$ to $w'^2=f(s')f(t)$, with $\widetilde{\mathcal S}\to\mathcal K_{\mathrm{all}}$ given by $2\lambda^2=(s^2+1)(t^2+1)+w$ ($\lambda=\frac{2L}{A_0-A_1}$). Writing $C:y^2=f(s)\cong_\Q E_1$ and $T=(1,0)\in E_1(\Q)$, the deck involution of $C\to\mathbf P^1_s$ is the \emph{shifted inversion} $P\mapsto T-P$. Thus $\mathcal K_{\mathrm{all}}$ is geometrically isomorphic over $\overline\Q$ to $\operatorname{Kum}(E_1\times E_1)$, but is \emph{not} isomorphic over~$\Q$ to the standard Kummer surface $\operatorname{Kum}(E_1\times E_1)$: its $16$ fixed pairs form eight $\Q(\sqrt 2)$-conjugate pairs, giving rational Picard rank $\rho_\Q(\mathcal K_{\mathrm{all}})=11$, versus $\rho_\Q(\operatorname{Kum}(E_1\times E_1))=19$.
+
+\item \emph{(Naked three-equation reduction on $C_{(1,2,2)}(\Q)^2$.)} Reflecting the square if necessary so that $A_0>A_1$ (giving $s>t>0$ and $st>1$), writing $s=a/b$ and $t=c/d$ in lowest terms ($\gcd(a,b)=\gcd(c,d)=1$, $b,d>0$) maps rational solutions in $\mathcal U(\Q)$ (away from midlines and $f(s)f(t)=0$) with canonical kernel~$n$ to solutions of
+\begin{equation}\label{eq:naked-system}
+a^4-6a^2b^2+b^4 = nU^2,\qquad 6c^2d^2-c^4-d^4 = nV^2,\qquad (a^2+b^2)(c^2+d^2)+nUV = 2\Lambda^2,
+\end{equation}
+where the first two equations give the traces $R_+,R_-\in C_{(1,2,2)}(\Q)$ of~\eqref{eq:single-norm-eq}:
+\begin{equation}\label{eq:Rp-Rm-st}
+x(R_+) \;=\; \frac{n(s^2+1)^2}{s^4-6s^2+1} \;=\; \left(\frac{a^2+b^2}{U}\right)^2,\qquad
+x(R_-) \;=\; \frac{-n(t^2+1)^2}{t^4-6t^2+1} \;=\; \left(\frac{c^2+d^2}{V}\right)^2,
+\end{equation}
+and the $90^\circ$ square rotation $(s,t)\mapsto\bigl(\frac{t+1}{t-1},\frac{s-1}{s+1}\bigr)$ swaps $R_+\leftrightarrow R_-$ modulo $E_n[2]$.
+
+\item \emph{(Universal squarefree side-length GCD law.)} Let $g:=\gcd(A_0,A_1,A_2,A_3)$. Every odd prime $p\mid g$ satisfies $p\equiv 1\pmod 4$ and $2v_p(g)\le v_p(L)$, and the squarefree part $\ell=\sfpart(L)$ obeys
+\begin{equation}\label{eq:ell-gcd-law}
+\ell \;\Big|\; 2\,\gcd(ab,\;c^2-d^2)\cdot\gcd(cd,\;a^2-b^2).
+\end{equation}
+In particular, every odd prime $q\mid\ell$ satisfies $\leg{n}{q}=+1$ if $q\mid ab$, and $\leg{-n}{q}=+1$ if $q\mid cd$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Eliminating $2XL=L^2+A_0^2-A_1^2$ and $2YL=L^2+A_0^2-A_2^2$ gives $\Sigma$, birational to $\widetilde{\mathcal S}$ on $L\ne 0$. Solving the quadratic $2M^2-2M(A_1^2+A_2^2)+(A_0^2-A_1^2)^2+(A_0^2-A_2^2)^2=0$ in $M=L^2$ has discriminant $-4f(s)f(t)$, yielding~\eqref{eq:Kall-kummer} and $2\lambda^2=(s^2+1)(t^2+1)+w$. Substituting $s'=(s-1)/(s+1), w'=2w/(s+1)^2$ gives $w'^2=f(s')f(t)$. Under the $\Q$-isomorphism $C\cong_\Q E_1$ of~\eqref{eq:Cs-to-E1-Q}, the deck involution $(s,y)\mapsto(s,-y)$ is $P\mapsto T-P$ ($T=(1,0)$). Translating by a half of~$T$ identifies the shifted and standard Kummer involutions over $\overline\Q$. Over~$\Q$, however, the $16$ fixed points of $(P,Q)\mapsto(T-P,T-Q)$ are the ordered pairs of the four roots $\pm 1\pm\sqrt 2$ of~$f$, forming $8$ Galois orbits over $\Q(\sqrt 2)$ (whereas all $16$ ordinary $2$-torsion pairs on $E_1\times E_1$ are $\Q$-rational). In both cases the inherited $\operatorname{NS}(E_1\times E_1)^\Q$ has dimension~$3$ (the two fibres and the diagonal, since $\operatorname{End}_\Q(E_1)=\Z$), and the exceptional classes are independent, giving $\rho_\Q=3+8=11$ versus $3+16=19$.
+
+(2) By triangle inequalities on opposite edges, $A_2+A_3>L>|A_0-A_1|$, so $|s|>1$; reflecting $x\mapsto 1-x$ if needed makes $A_0>A_1$, giving $s>1$, $s>t>0$, and $st>1$ (since $A_0>A_1>0$ and $A_2>A_3>0$ after optional $y\mapsto 1-y$). Then $|s-1/s|>|t-1/t|$ forces $s^4-6s^2+1>0$ and $6t^2-t^4-1>0$ whenever $f(s)f(t)<0$. Clearing denominators $b^2d^2$ yields~\eqref{eq:naked-system} (where the common squarefree factor of $a^4-6a^2b^2+b^4$ and $6c^2d^2-c^4-d^4$ matches the canonical kernel~$n$ via~\eqref{eq:Cs-to-E1-Q} and Theorem~\ref{thm:product-surface-Xn}(2)), and direct rational-function substitution confirms~\eqref{eq:Rp-Rm-st} and the $90^\circ$ rotation formula.
+
+(3) Write $A_0=\frac{g'}{2}(ac+bd)$, $A_1=\frac{g'}{2}(ac-bd)$, $A_2=\frac{g'}{2}(ad+bc)$, $A_3=\frac{g'}{2}(ad-bc)$ ($\gcd(a,b)=\gcd(c,d)=1$, so $g'_{\mathrm{odd}}=g_{\mathrm{odd}}$). If an odd prime $p\mid g$ did not divide~$L$, then $p\mid A_0^2-A_1^2=L(2X-L)$ and $p\mid A_0^2-A_2^2=L(2Y-L)$ would force $X\equiv Y\equiv L/2\pmod p$, giving $A_0^2=X^2+Y^2\equiv L^2/2\not\equiv 0\pmod p$, contradiction. Hence $p\mid L$; primitivity $\gcd(X,Y,L)=1$ then forces $p\nmid X,Y$, so $p\mid(X^2+Y^2)\implies p\equiv 1\pmod 4$, and $L(2X-L)=g'^2abcd$ gives $2v_p(g)\le v_p(L)$. Setting $\Lambda_0:=2L/g'^2$ yields $\Lambda_0(2X-L)=2abcd$ and $\Lambda_0(2Y-L)=\frac12(a^2-b^2)(c^2-d^2)$. Because $g'^2$ is a square and $\gcd(ab,a^2-b^2)=\gcd(cd,c^2-d^2)=1$, any odd prime dividing $\ell=\sfpart(L)=\sfpart(2\Lambda_0)$ divides both $abcd$ and $(a^2-b^2)(c^2-d^2)$, proving~\eqref{eq:ell-gcd-law}. Reducing~\eqref{eq:naked-system} modulo an odd prime $q\mid\ell$ gives $b^4\equiv nU^2\pmod q$ (if $q\mid a$) or $-d^4\equiv nV^2\pmod q$ (if $q\mid c$), proving the quadratic-character law.
+\end{proof}

@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbf{Q}}
+\newcommand{\Z}{\mathbf{Z}}
+\newcommand{\R}{\mathbf{R}}
+\newcommand{\C}{\mathbf{C}}
+\newcommand{\F}{\mathbf{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\DeclareFontFamily{U}{wncy}{}
+\DeclareFontShape{U}{wncy}{m}{n}{<->wncyr10}{}
+\DeclareSymbolFont{mcy}{U}{wncy}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathord}{mcy}{"58}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sfpart}{\operatorname{sf}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+
+\hypersetup{
+  pdftitle={Low-Genus Curves, Galois Cohomology, Affine Topology, and Symmetric Differentials on Covers of the Four-Distance Surface},
+  pdfauthor={Yuan Si}
+}
+
+\title{Low-Genus Curves, Galois Cohomology, Affine Topology, and Symmetric Differentials on Covers of the Four-Distance Surface}
+\author{Yuan Si\\\small University of Waterloo\\\small\texttt{y3si@uwaterloo.ca}}
+\date{}
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+\maketitle
+
+\input{sections/01_introduction}
+\input{sections/02_invariants_symdiff_brauer_kummer}
+\input{sections/03_product_motive_quotients_Yn}
+\input{sections/04_bogomolov_ggl_hyperbolicity_Y22}
+\input{sections/05_corner_incidence_original_surface}
+\input{sections/06_topology_periods_24nodes_twodivisor}
+\input{sections/references}
+
+\end{document}

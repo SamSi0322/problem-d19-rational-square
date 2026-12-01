@@ -1,0 +1,158 @@
+\section{The Hidden Rational Sextic, Hecke $(2,4,\infty)$ Triangle-Orbifold Classification, Curvewise $S$-Integral Finiteness on All Singular Curves, and Sharp Fixed-Support Subspace Bounds (Version~20.0.0)}
+\label{sec:v20-sextic-orbifold-fixed-support}
+
+Pushing directly beyond the smooth-curve and $\delta<1/56$ fixed-prime-support boundaries of Section~\ref{sec:v19-denominator-richelot-cubics}, this section establishes four unconditional theorems (zero GRH, zero BSD, zero height cutoffs):
+\begin{enumerate}
+\item \emph{The Hidden Non-Degenerate Rational Sextic $D$, Complete Complex Half-Sum Fibre Genus Table, and $Y_{2,2}$ Compatibility}: exhibiting the geometrically integral singular plane sextic $D:(T-1)^2(T-3)+U^2V^2=0$ ($U=x+y-1$, $V=y-x$, $T=U^2+V^2$) whose normalization is the pointless conic $M:a^2+b^2=3d^2$, showing that $D$ lifts to \emph{sixteen} non-degenerate geometrically rational degree-$6$ curves on the signed surface $X_\C$ (defined and rational over $\Q(\sqrt 2)$, with infinitely many non-degenerate four-distance points over any field containing $\sqrt 2$ and zero rational four-distance points, its eight affine $\Q$-points being ordinary nodes), classifying all nonzero complex fibres of the signed half-sum pencil ($g\in\{0,2,4,5,6\}$, locating $D$ uniquely at $t=\pm 1/\sqrt 2$ so every $t\in\Q^\times$ has horizontal genus $\ge 4$), and proving exact compatibility with Theorems~\ref{thm:Y22-effective-bogomolov-v15} and~\ref{thm:strong-ggl-hyperbolicity-v16} by showing that the pullback of $M$ to $Y_{2,2,\C}$ has $12$ simple branch points on $B_{\mathrm{mid}}$ ($g=5$), $8$ disjoint simple branch points on $B_{\mathrm{edge}}$ ($g=3$), and exact geometric genus \emph{$g(D_{Y_{2,2}})=17$} (Theorem~\ref{thm:v20-rational-sextic});
+\item \emph{Hecke $(2,4,\infty)$ Triangle-Orbifold Classification of Two-Puncture Genus-$0$ Curves}: proving via exact ramification accounting, a Laurent pole-ratio recurrence forcing $N_0=n/m=4k-1$, and the action of the Hecke triangle group $\Gamma(2,4,\infty)\subset\mathrm{PGL}_2(\Z[1/2])$ on $\mathbf P^1(\Z/p^e\Z)$ ($\frac12\le\frac{2}{p^{e-1}(p+1)}\implies N_0=3$) that \emph{every} irreducible complex genus-$0$ curve on $X^{\mathrm{aff}}_\C$ with at most two geometric points at infinity on its normalization projects onto a diagonal, the circumcircle, or the singular sextic~$D$ (Proposition~\ref{prop:v20-two-puncture-triangle-orbifold});
+\item \emph{Curvewise $S$-Integral Finiteness on Every Plane Curve over~$\Q$ (Smooth or Singular)}: combining Proposition~\ref{prop:v20-two-puncture-triangle-orbifold} with Siegel's theorem~\cite[p.~705]{corvajazannier2004} to prove that for \emph{every} fixed finite prime set $S$ and \emph{every} fixed plane algebraic curve $D_0\subsetneq\mathbf A^2_\Q$---of arbitrary degree and arbitrary singularities, with \emph{no} restriction on $g=\gcd(q,A_{00},A_{10},A_{01},A_{11})$---there are only finitely many rational four-distance points in $D_0(\Q)\cap\Z[S^{-1}]^2$, reducing unrestricted whole-plane fixed-$S$ finiteness solely to Zariski non-density (Theorem~\ref{thm:v20-curvewise-S-integral}); and
+\item \emph{Whole-Plane Fixed-Support Subspace Bounds ($\delta<2/7$ and $g^3\mid q$ / $\kappa<(7+\sqrt{33})/32$)}: introducing the bidegree-$(N,N)$ Gaussian function space $\mathcal V_N$ ($\dim=8N^2+2$) over $K=\Q(i)$ with simultaneous two-flag filtrations, the Version~22.0.0 $8N$ row-dimension cap on weighted jets, and Corvaja--Zannier's number-field Subspace Theorem~\cite[p.~721]{corvajazannier2004} to raise the whole-plane fixed-$S$ finiteness threshold sixteen-fold from $g\le H^\delta$ ($\delta<1/56$, Theorem~\ref{thm:v19-three-prime-and-subspace}(2)) to \emph{$\delta<2/7$}, and proving a separate place-by-place threshold $v_p(g)\le\kappa\,v_p(q)$ for every $p\mid q$ and any fixed $\kappa<(7+\sqrt{33})/32\approx 0.39827$ (sharpened from $(4\sqrt 7-7)/9\approx 0.3981$)---in particular $g^3\mid q$ suffices---alongside the sharp $p=37$ local witness attaining $v_{37}(g)/v_{37}(q)=1/2$ (Theorem~\ref{thm:v20-fixed-S-whole-plane}).
+\end{enumerate}
+
+\begin{remark}[Verification and references]
+\label{rem:v20-attribution}
+The proofs and identities in this section build on~\cite{corvajazannier2004,ibrahimouyayenie2011} and are certified GRH-free in \texttt{magma/verify\_v20.m} and Lean~4 Module~25, including the $Y_{2,2}$-pullback factorization proving $g(D_{Y_{\mathrm{mid}}})=5$, $g(D_{Y_{\mathrm{edge}}})=3$, and $g(D_{Y_{2,2}})=17$ (Theorem~\ref{thm:v20-rational-sextic}(4)), which reconciles the sixteen rational curves on $X_\C$ with Theorems~\ref{thm:Y22-effective-bogomolov-v15} and~\ref{thm:strong-ggl-hyperbolicity-v16}.
+\end{remark}
+
+\subsection{The Hidden Rational Sextic $D$, Half-Sum Complex Fibres, and $Y_{2,2}$ Compatibility}
+\label{subsec:v20-rational-sextic}
+
+Throughout this section, let $X\subset\mathbf P^6_{[1:x:y:r_{00}:r_{10}:r_{01}:r_{11}]}$ denote the projective signed four-distance surface defined by homogenizing $r_v^2=(x-e)^2+(y-f)^2$ ($v=(e,f)\in\{0,1\}^2$), with affine part $X^{\mathrm{aff}}$. For a rational four-distance point $(x,y)=(X_0/q,Y_0/q)$ ($q>0$, $\gcd(X_0,Y_0,q)=1$, allowing arbitrary signs on $r_v$), set $H=\max(q,|X_0|,|Y_0|)$, $A_v=qr_v\in\Z$, and $g=\gcd(q,A_{00},A_{10},A_{01},A_{11})$.
+
+\begin{theorem}[Non-Degenerate Rational Sextic on $X$, Half-Sum Fibre Genera, and $Y_{2,2}$ Pullback]
+\label{thm:v20-rational-sextic}
+Set $U=x+y-1$, $V=y-x$, and $T=U^2+V^2$. Consider the plane sextic
+\begin{equation}
+\label{eq:v20-sextic}
+D:\qquad (T-1)^2(T-3) + U^2V^2 \;=\; 0.
+\end{equation}
+\begin{enumerate}
+\item \emph{(Normalization, sixteen rational lift components, and $\Q(\sqrt 2)$-splitting.)}
+The sextic $D$ is geometrically integral of arithmetic genus~$10$ and geometric genus~$0$, with smooth projective normalization $M:a^2+b^2=3d^2$ via $U=a(a^2-2)$, $V=b(2-b^2)$ on $d=1$ and rational inverse $a=U(T-2)/(1-V^2)$, $b=V(T-2)/(U^2-1)$. It lifts to \emph{sixteen} distinct non-degenerate genus-$0$ degree-$6$ curves on $X_\C$, defined and rational over $\Q(\sqrt 2)$, with four signed distances given by $(A,B,C,E)/\sqrt 2$ where
+\begin{equation}
+\label{eq:v20-sextic-roots}
+A=a^2-a-2,\quad B=a^2+a-2,\quad C=b^2+b-2,\quad E=b^2-b-2,\qquad A+B+C+E=-2.
+\end{equation}
+For any number field~$L$, $D$ carries an affine point with all four signed distances in~$L$ if and only if $\sqrt 2\in L$; when $\sqrt 2\in L$, there are infinitely many non-degenerate such points.
+
+\item \emph{(Rational nodes, cusps, and $\F_p$-counts.)}
+The conic $M$ has no $\Q_3$-points, and the affine $\Q$-points of $D$ are precisely the eight ordinary nodes $\{(\pm 1,0),(0,\pm 1),(\pm 1,\pm 1)\}$ (with Hessians $-32$ at $(1,0)$ and $-80$ at $(1,1)$), none of which has four rational distances. The two places $d=0$ of $M$ map to two ordinary cusps at infinity, and for every prime $p>5$,
+\begin{equation}
+\label{eq:v20-sextic-Fp}
+\#D(\F_p) \;=\; p + 1 - 4\leg{2}{p} - 4\leg{5}{p}.
+\end{equation}
+
+\item \emph{(Complete complex fibre classification of the signed half-sum pencil.)}
+For $t\in\C^\times$ in the signed half-sum pencil $C_t$ of Theorem~\ref{thm:signed-halfsum-cyclic-quartic-v18}(1) (with $U_\pm=2t^2\pm 4t+1$), the horizontal component dominating the $s$-line has branch-place count $b$ and geometric genus $g=b-3$ classified exhaustively by
+\[
+(b,g) \;=\;
+\begin{cases}
+(3,0), & 2t^2=1,\\
+(5,2), & U_-U_+=0,\\
+(7,4), & t^2=1,\\
+(8,5), & t^2=2,\\
+(9,6), & \text{all other } t\in\C^\times.
+\end{cases}
+\]
+The sextic~$D$ (with its sign translates) is precisely the unique genus-$0$ fibre $t=\pm 1/\sqrt 2$, and every nonzero rational parameter $t\in\Q^\times$ has horizontal geometric genus $\ge 4$.
+
+\item \emph{(Exact compatibility with $Y_{2,2}$: pullback genus $17$.)}
+On the smooth minimal bidouble cover $Y_{2,2}\to\widetilde{\mathcal S}$ branched over $B_{\mathrm{edge}}+B_{\mathrm{mid}}$ (Theorems~\ref{thm:Y22-effective-bogomolov-v15} and~\ref{thm:strong-ggl-hyperbolicity-v16}), setting $s=a+b$ and $r=a-b$ on $M$ ($s^2+r^2=6$) yields
+\begin{equation}
+\label{eq:v20-Y22-pullback}
+\begin{gathered}
+U^2-V^2 \;=\; \tfrac14\,sr(5-s^2)(5-r^2), \\
+\bigl((U-V)^2-1\bigr)\bigl((U+V)^2-1\bigr) \;=\; \tfrac{1}{16}\,(s^2-4)(r^2-4)(s^4-6s^2+1)^2.
+\end{gathered}
+\end{equation}
+Hence the pullback of~$M$ acquires $12$ simple branch points on $B_{\mathrm{mid}}$ ($g(D_{Y_{\mathrm{mid}}})=5$), $8$ completely disjoint simple branch points on $B_{\mathrm{edge}}$ ($g(D_{Y_{\mathrm{edge}}})=3$; the eight corner preimages $s^4-6s^2+1=0$ cancel with even multiplicity~$2$), and $20$ simple branch points on the third intermediate double cover ($g=9$), giving exact geometric genus \emph{$g(D_{Y_{2,2}})=5+3+9=17$} on~$Y_{2,2,\C}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) Under $(U,V)=(x+y-1,y-x)$, the corners map to $(\pm 1,0),(0,\pm 1)$ and doubled squared distances become $T\pm 2U+1, T\pm 2V+1$. Modulo $a^2+b^2=3$, substituting $U=a(a^2-2),V=b(2-b^2)$ yields $T=3-a^2b^2$, $(T-1)^2(T-3)+U^2V^2=0$, the inverse identities $(1-V^2)a=U(T-2)$ and $(U^2-1)b=V(T-2)$, the four squared-distance identities $A^2=T-2U+1,\dots,E^2=T+2V+1$, and $A+B+C+E=-2$ (Lean~4 Theorem~25.1; \texttt{magma/verify\_v20.m}, Check~1). The homogenized cubics $(a(a^2-2d^2):b(2d^2-b^2):d^3)$ are base-point-free on~$M$ with $\deg\OO_M(3)=6$, so~\eqref{eq:v20-sextic} defines the irreducible image with normalization~$M$, and the $16$ sign choices on $(A,B,C,E)/\sqrt 2$ produce $16$ distinct base-point-free degree-$6$ curves on~$X_\C$ (conjugation in $\Q(\sqrt 2)/\Q$ negates all four roots). Because $d=0$ maps to $U^2+V^2=0$ at infinity, every affine point of~$D$ (including the nodes) has an affine preimage on~$M$, where~\eqref{eq:v20-sextic-roots} expresses $-\sqrt 2$ as a signed sum of its four physical distances, forcing $\sqrt 2\in L$; conversely, $(1,\sqrt 2)\in M(\Q(\sqrt 2))$ rationalizes~$M$ and yields infinitely many non-degenerate points. Reducing $a^2+b^2=3d^2$ mod~$3$ forces $3\mid a,b,d$, so $M(\Q)=\emptyset$ (Lean~4 Theorem~25.2); the inverse formulas force $U^2=1$ or $V^2=1$ at any affine $\Q$-point of~$D$, giving $V^2(V^2-1)^2=0$ at $U=\pm 1$ and symmetrically the $8$ points $(\pm 1,0),(0,\pm 1),(\pm 1,\pm 1)$ with Hessians $-32,-80$ (Lean~4 Theorem~25.2). Writing $z=U+iV,w=U-iV,s=a+ib$ gives $z=(s^3+3/s)/4$, $w=(s+27/s^3)/4$ (Lean~4 Theorem~25.4), showing two ordinary cusps at $s=\infty,0$ (defect~$2$, accounting with the $8$ nodes for $p_a=10$). Over $\F_p$ ($p>5$), the two preimages of $(1,0)$ are $(-1,\pm\sqrt 2)$ and those of $(1,1)$ are $((1\pm\sqrt 5)/2,(-1\pm\sqrt 5)/2)$, yielding~\eqref{eq:v20-sextic-Fp} (verified for all primes $7\le p\le 73$ in \texttt{magma/verify\_v20.m}, Check~1).
+
+(3) On $P^2=N(s)/D_t(s)$, $Q^2=N(-s)/D_t(s)$ ($N(s)=(2-(s-t)^2)(2ts-1)$, $D_t(s)=s^2+t^2-1$), exact algebra gives $\operatorname{disc}_s N=8U_-^2U_+^2$, $\operatorname{disc}_s D_t=-4(t^2-1)$, $\operatorname{Res}_s(N,D_t)=(2t^2-1)^4$, and $\operatorname{Res}_s(N(s),N(-s))=-64t^3(t^2-2)(2t^2-1)^4$ (Lean~4 Theorem~25.3; \texttt{magma/verify\_v20.m}, Check~3). Outside collisions, $6$ numerator roots, $2$ denominator roots, and $\infty$ yield $b=9$ branch places (each of inertia~$2$). At $t^2=1$ the double denominator root drops ($b=7$); at $t^2=2$ one common numerator root drops ($b=8$); at $U_-U_+=0$ each cubic has a double root ($b=5$); and at $2t^2=1$ the radicands simplify to $3\mp 2ts$ ($b=3$, Lean~4 Theorem~25.3). In every case each radical retains a private simple zero, so the biquadratic cover is irreducible with $g=b-3$ by Riemann--Hurwitz; setting $(a_0,b_0,c_0,d_0)=(B,-E,-C,A)/\sqrt 2$ in~\eqref{eq:v20-sextic-roots} yields $t=-1/\sqrt 2$, identifying $D$ with the $2t^2=1$ fibre.
+
+(4) The exact polynomial factorizations~\eqref{eq:v20-Y22-pullback} modulo $a^2+b^2-3$ are verified in Lean~4 Theorem~25.6 and \texttt{magma/verify\_v20.m} (Check~2). On $s^2+r^2=6$, the roots $s^2\in\{0,5,1,6\}$ of $B_{\mathrm{mid}}$ give $12$ simple points, the roots $s^2\in\{4,2\}$ of $(s^2-4)(r^2-4)$ give $8$ disjoint simple points (since $\{0,1,5,6\}\cap\{2,4\}=\emptyset$), and Kani--Rosen / Riemann--Hurwitz on the biquadratic cover yields $g(D_{Y_{2,2}})=5+3+9=17$.
+\end{proof}
+
+\subsection{Hecke $(2,4,\infty)$ Triangle-Orbifold Classification and Curvewise $S$-Integral Finiteness}
+\label{subsec:v20-triangle-orbifold}
+
+\begin{proposition}[Complete Classification of Complex Genus-$0$ Curves with $\le 2$ Points at Infinity]
+\label{prop:v20-two-puncture-triangle-orbifold}
+In the coordinates $z=U+iV,w=U-iV$ of~\eqref{eq:v20-sextic}, let $C\subset X^{\mathrm{aff}}_\C$ be any closed irreducible complex curve whose smooth projective normalization has genus~$0$ and at most two geometric points at infinity. Then the plane image of $C$ is one of the two diagonals, the circumcircle, or the singular sextic~\eqref{eq:v20-sextic}, and each occurs.
+\end{proposition}
+
+\begin{proof}
+On the normalization $\mathbf P^1_\C$, $z$ and $w$ have all poles inside a set of size $\le 2$, and $(z-c)(w-c^{-1})$ is a square for all $c\in\mu_4$. If one coordinate is constant and the other has degree $d\ge 1$, then at least three finite $\mu_4$-fibres and the pole fibre have all multiplicities even, consuming $\ge 2d>2d-2$ ramification, impossible. If $zw=1$, the image is the circumcircle.
+
+Otherwise set $F=zw-1\not\equiv 0$, $d_z=\deg z$, $d_w=\deg w$, $h_z=\#\operatorname{poles}(z)\le 2$, and let $b_z$ count odd-multiplicity preimages of $\mu_4$ under~$z$. At any such preimage $P$ of $c\in\mu_4$, choosing $c'\in\mu_4\setminus\{c\}$ forces $\ord_P(w)$ to be even, ruling out a pole of~$w$ (which would contradict $(z-c)(w-c^{-1})=\square$); hence $w(P)=c^{-1}$ and $F(P)=0$, giving $b_z\le\deg F\le d_z+d_w$. Off its poles, $z$ has ramification budget $d_z+h_z-2$; since $e-1\ge (e-\mathbf 1_{e\text{ odd}})/2$ (with equality iff $e\in\{1,2\}$), summing over $z^{-1}(\mu_4)$ gives $d_z+h_z-2\ge 2d_z-b_z/2$, whence
+\[
+d_z+d_w \;\ge\; b_z \;\ge\; 2d_z+4-2h_z \;\ge\; 2d_z.
+\]
+By symmetry, $d_z=d_w=d$, $h_z=h_w=2$ (the same two poles, placed at $t=\infty,0$), $b_z=b_w=2d$, and equality holds everywhere: all $2d$ zeros of $F$ are simple and form the common simple $\mu_4$-preimages of $z$ and~$w$, all remaining $\mu_4$-preimages are double, and neither $z$ nor $w$ has any other finite critical value.
+
+With $\partial=t\,d/dt$, $G_z:=F(\partial z)^2/(z^4-1)$ and $G_w:=F(\partial w)^2/(w^4-1)$ have no zeros or poles on $\mathbf G_m$. If $(z,w)$ have pole orders $(n,l)$ at $\infty$ and $(m,j)$ at $0$ ($n+m=l+j=d$), then $G_zG_w$ is constant, equating $(nl)^2$ at $\infty$ with $(mj)^2$ at~$0$, forcing $l=m$ and $j=n$. Assuming $n\ge m>0$ gives $F(\partial z)^2=At^{m-n}(z^4-1)$ and $F(\partial w)^2=Bt^{n-m}(w^4-1)$. Expanding $z=b_0t^n Z(q_0)$, $w=a_0t^m W(q_0)$ ($q_0=1/t$, $Z(0)=W(0)=1$, $\deg Z=\deg W=d$) yields
+\[
+(Z+\partial Z/n)^2 \;=\; \frac{Z^3}{W}\cdot\frac{1-b_0^{-4}q_0^{4n}Z^{-4}}{1-(a_0b_0)^{-1}q_0^d(ZW)^{-1}}
+\]
+and its $(Z,n)\leftrightarrow(W,m)$ companion. At each order $j>0$, the linear part $(W_j-(1+2j/n)Z_j,\,Z_j-(1+2j/m)W_j)$ is invertible (determinant $1-(1+2j/n)(1+2j/m)<0$), and for $1\le j<d$ only $q_0^{4m}$ in the second equation can force nonzero terms, so every nonzero interior index satisfies $4m\mid j$ (and symmetrically $4m\mid(d-j)$ from the pole $t=0$). If $n=m$ ($d=2m$), no interior terms occur; normalizing $z=c(u+u^{-1})/2$ ($u=t^m$) forces $c\in\mu_4$, and evaluating $w=A_1u+B_1/u$ at the two reciprocal preimages of $z=ic$ forces $A_1=B_1$, hence $w=-z/c^2$ (one of the two diagonals). If $n>m$: for $d\le 4m$ we have $z=b_0t^n+c_0t^{-m}$, whose finite critical values form a regular $(d/\gcd(m,n))$-gon in $\mu_4$, forcing $n=3m$; for $d>4m$, the forcing term $-a_0^{-4}$ at $j=4m$ makes $Z_{4m},W_{4m}\ne 0$, whence $4m\mid(d-4m)$ from $t=0$. Thus in every $n>m$ case, $N_0:=n/m=4k-1$ for an integer $k\ge 1$.
+
+Now consider $R=z^4$ and $S_0=w^4$ of degree~$4d$. Both have multiplicity~$4$ over~$0$ (all zeros of $z,w$ are simple), multiplicities~$1$ ($2d$ points) or~$2$ ($d$ points) over~$1$, and poles only at $\{0,\infty\}$ with no other branching. Marking the target $\mathbf P^1$ with cone orders $(4,2,\infty)$ at $(0,1,\infty)$ makes both $R$ and $S_0$ unramified orbifold coverings of the $(2,4,\infty)$ triangle orbifold by the \emph{same} marked source orbifold $\mathcal X$ (having $2d$ order-$2$ cone points at the zeros of $F$ and two cusps). Its uniformizing group is the Hecke triangle group~\cite[pp.~96--97]{ibrahimouyayenie2011}
+\[
+\Gamma \;=\; \langle T,J\rangle \;\subset\; \mathrm{PGL}_2^+(\R), \qquad
+T = \begin{pmatrix}1&1\\0&1\end{pmatrix},\quad J = \begin{pmatrix}0&-1\\2&0\end{pmatrix}
+\]
+(Lean~4 Theorem~25.5), giving index-$4d$ subgroups $H_0,H_1\subset\Gamma$ uniformizing $\mathcal X$ with $g_0H_0g_0^{-1}=H_1$ for some $g_0\in\mathrm{PSL}_2(\R)$. Placing the cusp of smaller width $4m$ (under $H_0$) and its image of width $4n$ (under $H_1$) both at $\infty\in\partial\mathbb H$ forces $g_0(s)=N_0s+\beta$ ($\beta\in\R$). Representing $h\in H_0$ and $g_0hg_0^{-1}\in H_1$ by $M,M'\in\mathrm{GL}_2(\Z[1/2])$ gives $\left(\begin{smallmatrix}N_0&\beta\\0&1\end{smallmatrix}\right)M\left(\begin{smallmatrix}N_0&\beta\\0&1\end{smallmatrix}\right)^{-1}=\lambda M'$ with lower-left entry $M_{21}/N_0=\lambda M'_{21}$ (Lean~4 Theorem~25.5): if $M_{21}\ne 0$, then $\lambda\in\Q^\times$ and determinants force $\lambda\in\Z[1/2]^\times$, so $M_{21}\in N_0\Z[1/2]$ unconditionally. For any odd prime power $p^e\parallel N_0$, $\langle T,JTJ^{-1}\rangle$ reduces to $\mathrm{SL}_2(\Z/p^e\Z)$ and acts transitively on the $p^{e-1}(p+1)$ lines of $\mathbf P^1(\Z/p^e\Z)$, while $H_0$ fixes $[1:0]$. A line $[u:1]$ fixed by $J$ satisfies $2u^2\equiv -1\pmod{p^e}$, which has at most $2$ solutions by Hensel's lemma. Since $J$ fixes precisely half ($2d$ of $4d$) of the cosets $\Gamma/H_0$, equivariant projection to $\mathbf P^1(\Z/p^e\Z)$ yields
+\[
+\frac12 \;\le\; \frac{2}{p^{e-1}(p+1)} \;\implies\; p^{e-1}(p+1)\le 4 \;\implies\; p=3,\; e=1
+\]
+(Lean~4 Theorem~25.5; \texttt{magma/verify\_v20.m}, Check~4), forcing $N_0=3$ uniquely. In the binomial case $n=3m$, $z=b_0u^3+c_0/u$ ($u=t^m$) has critical values in $\mu_4\iff 256b_0c_0^3=27$, normalizing to $z=(u^3+3/u)/4$; cancelling the pole of $w=(1+A'u^{-2}(z^4-1)/(u\,dz/du)^2)/z$ at $u^4=-3$ forces $A'=9$ and $w=(u+27/u^3)/4$ (Lean~4 Theorem~25.4), which is~\eqref{eq:v20-sextic}.
+\end{proof}
+
+\begin{theorem}[Unconditional Curvewise $S$-Integral Finiteness on Every Plane Curve over~$\Q$]
+\label{thm:v20-curvewise-S-integral}
+For every fixed plane algebraic curve $D_0\subsetneq\mathbf A^2_\Q$ (smooth or singular, of arbitrary degree) and every fixed finite set $S$ of rational primes, $D_0(\Q)\cap\Z[S^{-1}]^2$ contains only finitely many rational four-distance points, with \emph{no} restriction on $g=\gcd(q,A_{00},A_{10},A_{01},A_{11})$. Consequently, unrestricted fixed-$S$ finiteness on the entire affine plane reduces strictly to Zariski non-density on~$X$ (and follows in particular for every~$S$ from the Bombieri--Lang conjecture on~$X$).
+\end{theorem}
+
+\begin{proof}
+An infinite set of $S$-denominator four-distance points on $D_0$ has $r_v\in\Z[S^{-1}]$ and lifts to infinitely many rational $S$-integral points on a geometrically integral $\Q$-component $C_0\subset\pi^{-1}(D_0)\subset X^{\mathrm{aff}}$. Enlarging $S$ by finitely many primes clears denominators in the monic integral relations of generators for the normalization $\widetilde C_0\to C_0$, producing infinitely many $S'$-integral points on the smooth affine curve $\widetilde C_0$ after discarding finitely many singular points. By Siegel's theorem~\cite[p.~705]{corvajazannier2004}, the smooth projective completion of $\widetilde C_0$ has genus~$0$ and at most two geometric points at infinity (the poles of $x,y$, as $X^{\mathrm{aff}}\to\mathbf A^2$ is finite). By Proposition~\ref{prop:v20-two-puncture-triangle-orbifold}, the plane image of $C_0$ must be a diagonal, the circumcircle, or the sextic~$D$; the first two are empty of rational four-distance points by Proposition~\ref{prop:degenerate} and Theorem~\ref{thm:v19-all-smooth-plane-curves}(1), and $D$ is empty by Theorem~\ref{thm:v20-rational-sextic}(1)--(2).
+\end{proof}
+
+\subsection{Whole-Plane Fixed-Support Subspace Bounds ($\delta<2/7$ and $g^3\mid q$)}
+\label{subsec:v20-fixed-support}
+
+\begin{theorem}[Sharp Fixed-Denominator-Support Finiteness on the Whole Affine Plane]
+\label{thm:v20-fixed-S-whole-plane}
+Fix any finite set $S$ of rational primes. Each of the following sets of rational four-distance points $(x,y)=(X_0/q,Y_0/q)\in\Q^2$ in the entire affine plane with $\operatorname{supp}(q)\subseteq S$ is finite:
+\begin{enumerate}
+\item all points satisfying $g\le H^\delta$, for any fixed $\delta<\frac{2}{7}$ (improving $\delta<\frac{1}{56}$ in Theorem~\ref{thm:v19-three-prime-and-subspace}(2));
+\item all points satisfying $v_p(g)\le\kappa\,v_p(q)$ for every $p\mid q$, for any fixed $\kappa<\frac{7+\sqrt{33}}{32}\approx 0.39827$ (upgraded in Version~22.0.0 from $\frac{4\sqrt 7-7}{9}\approx 0.3981$ via the sharp $8N$ row-dimension cap on weighted jets). In particular, $g^3\mid q$ suffices unconditionally.
+\end{enumerate}
+By contrast, local solubility alone attains the endpoint $v_p(g)/v_p(q)=1/2$ (for instance at $p=37$ with $i\equiv 6\pmod{37}$, $z=37^{-2m}$, $w=4$ for every $m\ge 1$).
+\end{theorem}
+
+\begin{proof}
+Work over $K=\Q(i)$ in the original Gaussian coordinates $z=x+iy$, $w=x-iy$, $c_j\in\{0,1,i,1+i\}$, $r_j^2=(z-c_j)(w-\bar c_j)$. For any integer $N\ge 2$, consider the $K$-vector space $\mathcal V_N$ spanned by the basis
+\[
+\mathcal B_N \;=\; \bigl\{z^aw^br_I : 0\le a,b\le N-e,\; I\subseteq\{0,1,2,3\},\; |I|=2e\bigr\},
+\]
+of dimension $h=(N+1)^2+6N^2+(N-1)^2=8N^2+2$ (Lean~4 Theorem~25.7). Setting $Z=1/z,W=1/w$, for each sign tuple $\varepsilon\in\{\pm 1\}^4$ the normalized basis functions expand in $K[[Z,W]]$ as $Z^NW^Nz^aw^br_I=Z^{N-a-e}W^{N-b-e}\prod_{j\in I}\varepsilon_j(1-c_jZ)^{1/2}(1-\bar c_jW)^{1/2}$.
+
+Extend the absolute values of~$\Q$ to~$K$ with product-formula weights $d_v=[K_v:\Q_v]/2$ ($d_\infty=1$, $d_v=1$ for $v\mid 2$ or inert $p$, $d_v=1/2$ for split $v\mid p$). For finite $v\mid p$ put $M_v=p^{v_p(q)}$, $D_v=p^{v_p(g)}$, $L_v=M_v/D_v^2$; at $\infty$ put $M_\infty=\max(1,|x|,|y|)$, $D_\infty=1$, $L_\infty=M_\infty$. Then $1\le L_v\le M_v$, $\prod_v M_v^{d_v}=H$, and $\prod_v D_v^{d_v}=g$. At a split prime $p\mid q$, exchanging $z\leftrightarrow w$ if needed gives $|z|_v=M_v=|z-c_j|_v$, so $(M_v/D_v)^2=\max_j|r_j|_v^2=M_v\max(1,|w|_v)$ and hence $L_v=\max(1,|w|_v)$ (which also confirms $\min_j v_p(A_j)\le\frac12 v_p(q)$ and $v_p(g)=\min_j v_p(A_j)$). At inert primes and $p=2$ (by dyadic normalization), $|z|_v=|w|_v=M_v$ and $D_v=1$. The binomial series converge with integral coefficients for $|Z|_v,|W|_v<1$ at odd places, for $|Z|_v,|W|_v<1/4$ at $p=2$, and for large $M_\infty$ at~$\infty$ (smaller $M_v$ at $2,\infty$ lie in bounded ranges absorbed in constants).
+
+(1) Equip $\mathcal V_N$ with two filtrations: the total $(Z,W)$-order truncated at $4N-1$ (weight sum $W_N=\sum_{k=1}^{4N-1}(h-k(k+1)/2)=\frac{2(4N-1)(8N^2-N+3)}{3}$, surplus $B_N:=W_N-2Nh=\frac{2(N-1)(8N^2-4N+3)}{3}$) and the degree flag $A(f):=\max(a+e)$ (weight sum $A_N=\sum_{e=0}^2\binom4{2e}(N-e+1)^2\frac{N+e}{2}=4N^3+4N^2-N+1$, Lean~4 Theorem~25.7). Any two filtrations on a finite-dimensional vector space admit a common adapted basis $\{f_{v,1},\dots,f_{v,h}\}$ (chosen from a finite list indexed by signs and $z\leftrightarrow w$ orientation). For each basis function $f$ at a split place with $L_v>1$, every term $Z^uW^{v'}$ satisfies $u+v'\ge k(f)$ and $u\ge N-A(f)$, so $|Z|_v^u|W|_v^{v'}\le L_v^{-k(f)}(L_v/M_v)^{N-A(f)}$ and hence $|f(P)|_v\ll_{N,v}L_v^{2N-k(f)}(M_v/L_v)^{A(f)}$; when $L_v=1<M_v$, the raw basis expression directly gives $|f(P)|_v\ll M_v^{A(f)}$, matching the same formula. Multiplying over $j=1,\dots,h$ and all places $v\in S_K\cup\{\infty\}$ gives
+\[
+\begin{gathered}
+\prod_{v\in S_K\cup\{\infty\}}\prod_{j=1}^h |f_{v,j}(P)|_v^{d_v}
+\;\ll_{N,S}\; \prod_v \bigl(L_v^{-B_N}(M_v/L_v)^{A_N}\bigr)^{d_v}
+\;=\; H^{-B_N}\,g^{2(B_N+A_N)}, \\
+\lim_{N\to\infty}\frac{B_N}{2(B_N+A_N)} \;=\; \frac{2}{7}
+\end{gathered}
+\]
+(Lean~4 Theorem~25.7; \texttt{magma/verify\_v20.m}, Check~5). Since $1\in\mathcal B_N$, the vector $\mathbf F(P)$ is $S'$-integral with sup-norm~$1$ outside $S'=S_K\cup\{\infty\}$ and $H(\mathbf F(P))\ll_N H^{2N}$. For any fixed $\delta<2/7$, choosing $N$ large enough makes the product $O(H(\mathbf F(P))^{-\eta'})$ ($\eta'>0$). By Corvaja--Zannier's number-field Subspace Theorem~\cite[p.~721]{corvajazannier2004}, all solutions lie on finitely many proper curves in~$X$, each of which contains only finitely many $S$-denominator points by Theorem~\ref{thm:v20-curvewise-S-integral}.
+
+(2) For positive integers $a>b$, let $d_{a,b}(k)=\#\{(u,v')\in\Z_{\ge 0}^2:au+bv'<k\}=k^2/(2ab)+O_{a,b}(k+1)$. Truncating the $(au+bv')$-order filtration at $K_N=\lfloor 4N\sqrt{ab}\rfloor$ already gives weight sum $\frac{64}{3}\sqrt{ab}\,N^3+O(N^2)>8(a+b)N^3$ whenever $b/a>(23-8\sqrt 7)/9$ (yielding $\kappa<(4\sqrt 7-7)/9$; for $g^3\mid q$ with $a=3,b=1$, $W'_3-12h_3=+3$, Lean~4 Theorem~25.8). Sharpening this in Version~22.0.0: for each fixed $u\ge 0$, the coefficient of $Z^u$ in $Z^NW^N\mathcal V_N$ spans at most $8N$ linearly independent power series in~$W$ (a row-dimension cap of $8N$, since each of the $8$ parity-weighted subsets $I$ carries degree $\le N$ in~$W$), so the number of independent weighted-jet constraints of $(au+bv')$-order $<k$ is bounded above by $\sum_{u\ge 0}\min\bigl(8N,\,\max(0,\lceil(k-au)/b\rceil)\bigr)$. For $\lambda=b/a\in(0,1/4)$, optimizing the truncation level $K_N\sim cN$ gives positive asymptotic surplus over $(a+b)Nh$ precisely for $\lambda>\frac{9-\sqrt{33}}{16}$, i.e.\ $\kappa=\frac{1-\lambda}{2}<\frac{7+\sqrt{33}}{32}\approx 0.39827$ (verified with exact integer surplus $572{,}678{,}639{,}200>0$ at $\lambda=2035/10000$, $N=10{,}000$ in \texttt{check\_p1a.py}). Given $0\le\kappa<\frac{7+\sqrt{33}}{32}$, choose rational $b/a\in\bigl(\frac{9-\sqrt{33}}{16},\,1-2\kappa\bigr)$. Then at every place $v$ with $M_v>1$, $(\log M_v,\log L_v)=\alpha(1,1)+\beta(a,b)$ lies in the closed cone $\alpha,\beta\ge 0$ (with $L_v\ge M_v^{b/a}>1$ at every split place, so the series converge everywhere). Choosing a common adapted basis for the ordinary $(1,1)$ and weighted $(a,b)$ jet flags produces a local product bound $\ll_{N,v}\exp(-c_0\log M_v)$ with $c_0>0$, yielding $\prod_{v,j}|f_{v,j}(P)|_v^{d_v}\ll_{N,S} H^{-c_0}$, whence the Subspace Theorem~\cite[p.~721]{corvajazannier2004} and Theorem~\ref{thm:v20-curvewise-S-integral} conclude finiteness. Finally, at $p=37$ with $i\equiv 6\pmod{37}$, $z=37^{-2m}$, $w=4$, the units $37^{2m}r_j^2$ reduce modulo~$37$ to $\{4,3,10,9\}\equiv\{2^2,15^2,11^2,3^2\}$ (Lean~4 Theorem~25.8; \texttt{magma/verify\_v20.m}, Check~6), lifting by Hensel's lemma to four local distances with $v_{37}(q)=2m, v_{37}(g)=m$.
+\end{proof}

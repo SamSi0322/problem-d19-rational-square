@@ -1,0 +1,95 @@
+\section{The Hidden Rational Sextic, Hecke \texorpdfstring{$(2,4,\infty)$}{(2,4,infinity)} Triangle-Orbifold Classification, and Curvewise \texorpdfstring{$S$}{S}-Integral Finiteness}\label{sec:sextic-orbifold}
+
+Throughout this section, let $X\subset\mathbf P^6_{[1:x:y:r_{00}:r_{10}:r_{01}:r_{11}]}$ denote the projective signed four-distance surface defined by homogenizing $r_v^2=(x-e)^2+(y-f)^2$ ($v=(e,f)\in\{0,1\}^2$), with affine part $X^{\mathrm{aff}}$.
+
+\subsection{The hidden rational sextic \texorpdfstring{$D$}{D} and complex half-sum fibres}\label{subsec:rational-sextic}
+
+\begin{theorem}[Non-degenerate rational sextic on $X$ and half-sum fibre genera]\label{thm:rational-sextic}
+Set $U=x+y-1$, $V=y-x$, and $T=U^2+V^2$. Consider the plane sextic
+\begin{equation}\label{eq:sextic-D}
+D:\qquad (T-1)^2(T-3) + U^2V^2 \;=\; 0.
+\end{equation}
+\begin{enumerate}
+\item \emph{(Normalization, sixteen rational lift components, and $\Q(\sqrt 2)$-splitting.)}
+The sextic $D$ is geometrically integral of arithmetic genus~$10$ and geometric genus~$0$, with smooth projective normalization $M:a^2+b^2=3d^2$ via $U=a(a^2-2)$, $V=b(2-b^2)$ on $d=1$ and rational inverse $a=U(T-2)/(1-V^2)$, $b=V(T-2)/(U^2-1)$. It lifts to \emph{sixteen} distinct non-degenerate genus-$0$ degree-$6$ curves on $X_\C$, defined and rational over $\Q(\sqrt 2)$, with four signed distances given by $(A,B,C,E)/\sqrt 2$ where
+\begin{equation}\label{eq:sextic-roots}
+A=a^2-a-2,\quad B=a^2+a-2,\quad C=b^2+b-2,\quad E=b^2-b-2,\qquad A+B+C+E=-2.
+\end{equation}
+For any number field~$L$, $D$ carries an affine point with all four signed distances in~$L$ if and only if $\sqrt 2\in L$; when $\sqrt 2\in L$, there are infinitely many non-degenerate such points.
+
+\item \emph{(Rational nodes, cusps, and $\F_p$-counts.)}
+The conic $M$ has no $\Q_3$-points, and the affine $\Q$-points of $D$ are precisely the eight ordinary nodes $\{(\pm 1,0),(0,\pm 1),(\pm 1,\pm 1)\}$ (with Hessians $-32$ at $(1,0)$ and $-80$ at $(1,1)$), none of which has four rational distances. The two places $d=0$ of $M$ map to two ordinary $(2,3)$-cusps at infinity (each contributing $\delta=1$ to the arithmetic genus), and for every prime $p>5$ the projective point count satisfies
+\begin{equation}\label{eq:sextic-Fp}
+\#D(\F_p) \;=\; p + 1 - 4\leg{2}{p} - 4\leg{5}{p}.
+\end{equation}
+
+\item \emph{(Complete complex fibre classification of the signed half-sum pencil.)}
+For $t\in\C^\times$ in the signed half-sum pencil $C_t$ of~\eqref{eq:Ct-model} (with $U_\pm=2t^2\pm 4t+1$), the horizontal component dominating the $s$-line has branch-place count~$b$ and geometric genus $g=b-3$ classified exhaustively by
+\[
+(b,g) \;=\;
+\begin{cases}
+(3,0), & 2t^2=1,\\
+(5,2), & U_-U_+=0,\\
+(7,4), & t^2=1,\\
+(8,5), & t^2=2,\\
+(9,6), & \text{all other } t\in\C^\times.
+\end{cases}
+\]
+The two special parameters $t=\pm 1/\sqrt 2$ both project onto the same underlying plane sextic~$D$ (with opposite distance sign patterns), and every nonzero rational parameter $t\in\Q^\times$ has horizontal geometric genus $\ge 4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) Under $(U,V)=(x+y-1,y-x)$, the corners map to $(\pm 1,0),(0,\pm 1)$ and doubled squared distances become $T\pm 2U+1, T\pm 2V+1$. Modulo $a^2+b^2=3$, substituting $U=a(a^2-2),V=b(2-b^2)$ yields $T=3-a^2b^2$, $(T-1)^2(T-3)+U^2V^2=0$, the inverse identities $(1-V^2)a=U(T-2)$ and $(U^2-1)b=V(T-2)$, the four squared-distance identities $A^2=T-2U+1,\dots,E^2=T+2V+1$, and $A+B+C+E=-2$. The homogenized cubics $(a(a^2-2d^2):b(2d^2-b^2):d^3)$ are base-point-free on~$M$ with $\deg\OO_M(3)=6$, so~\eqref{eq:sextic-D} defines the irreducible image with normalization~$M$, and the $16$ sign choices on $(A,B,C,E)/\sqrt 2$ produce $16$ distinct base-point-free degree-$6$ curves on~$X_\C$ (conjugation in $\Q(\sqrt 2)/\Q$ negates all four roots). Because $d=0$ maps to $U^2+V^2=0$ at infinity, every affine point of~$D$ (including any singular point) has an affine geometric preimage on~$M$; each of its four displayed signed distances $(A,B,C,E)/\sqrt 2$ agrees up to sign with any field-valued distances in~$L$, so~\eqref{eq:sextic-roots} expresses $-\sqrt 2$ as a signed sum of elements of~$L$, forcing $\sqrt 2\in L$. Conversely, $(1,\sqrt 2)\in M(\Q(\sqrt 2))$ rationalizes~$M$ and yields infinitely many non-degenerate points. Reducing $a^2+b^2=3d^2$ mod~$3$ forces $3\mid a,b,d$, so $M(\Q)=\emptyset$; the inverse formulas force $U^2=1$ or $V^2=1$ at any affine $\Q$-point of~$D$, giving $V^2(V^2-1)^2=0$ at $U=\pm 1$ and symmetrically the $8$ ordinary nodes $(\pm 1,0),(0,\pm 1),(\pm 1,\pm 1)$ with Hessians $-32,-80$. Writing $z=U+iV,w=U-iV,s=a+ib$ gives $z=(s^3+3/s)/4$, $w=(s+27/s^3)/4$, exhibiting local projective orders $(2,3)$ at $s=\infty,0$, hence two ordinary cusps at infinity (each contributing $\delta=1$, which together with the $8$ nodes accounts for $p_a=10$). Over $\F_p$ ($p>5$), the two preimages of $(1,0)$ are $(-1,\pm\sqrt 2)$ and those of $(1,1)$ are $((1\pm\sqrt 5)/2,(-1\pm\sqrt 5)/2)$, yielding~\eqref{eq:sextic-Fp} (verified directly through $p\le 97$ in \texttt{check\_p1a.py}).
+
+(3) On $P^2=N_t(s)/D_t(s)$, $Q_0^2=N_t(-s)/D_t(s)$ ($N_t(s)=(2-(s-t)^2)(2ts-1)$, $D_t(s)=s^2+t^2-1$), exact algebra gives $\operatorname{disc}_s N_t=8U_-^2U_+^2$, $\operatorname{disc}_s D_t=-4(t^2-1)$, $\operatorname{Res}_s(N_t,D_t)=(2t^2-1)^4$, and $\operatorname{Res}_s(N_t(s),N_t(-s))=-64t^3(t^2-2)(2t^2-1)^4$. Outside collisions, $6$ numerator roots, $2$ denominator roots, and $\infty$ yield $b=9$ branch places (each of inertia~$2$). At $t^2=1$ the double denominator root is unbranched ($b=7$); at $t^2=2$ the two numerators share a common simple zero $s=0$, counting as one branch place rather than two ($b=8$); at $U_-U_+=0$ each cubic has a double root ($b=5$); and at $2t^2=1$ the radicands simplify to $3\mp 2ts$ ($b=3$). In every case each radical retains a private simple zero, so the biquadratic cover is irreducible with $g=b-3$ by Riemann--Hurwitz; setting $(r_a,r_b,r_c,r_d)=(B,-E,-C,A)/\sqrt 2$ in~\eqref{eq:sextic-roots} yields $t=-1/\sqrt 2$ (and negating signs gives $+1/\sqrt 2$), identifying $D$ with the $2t^2=1$ fibre.
+\end{proof}
+
+\begin{remark}[Compatibility with hyperbolic covers]\label{rem:Y22-compatibility}
+Although $X_\C$ carries these sixteen non-degenerate rational curves over~$D$, they contain no rational four-distance points (since $\sqrt 2\notin\Q$) and lift to curves of geometric genus~$17$ on the smooth bidouble cover $Y_{2,2}\to\widetilde{\mathcal S}$ branched over the extended edges and midlines~\cite{si2026monograph}.
+\end{remark}
+
+\subsection{Hecke \texorpdfstring{$(2,4,\infty)$}{(2,4,infinity)} triangle-orbifold classification and curvewise \texorpdfstring{$S$}{S}-integral finiteness}\label{subsec:triangle-orbifold}
+
+\begin{proposition}[Complete classification of complex genus-$0$ curves with $\le 2$ points at infinity]\label{prop:two-puncture-triangle-orbifold}
+In the centered Gaussian coordinates $z=U+iV,w=U-iV$ of~\eqref{eq:sextic-D}, let $C\subset X^{\mathrm{aff}}_\C$ be any closed irreducible complex curve whose smooth projective normalization has genus~$0$ and at most two geometric points at infinity. Then the plane image of $C$ is one of the two diagonals, the circumcircle, or the singular sextic~\eqref{eq:sextic-D}, and each occurs.
+\end{proposition}
+
+\begin{proof}
+On the normalization $\mathbf P^1_\C$, $z$ and $w$ have all poles inside a set of size $\le 2$, and $(z-c)(w-c^{-1})$ is a square in $\C(t)$ for every $c\in\mu_4$. If one coordinate (say~$w$) is constant and $z$ has degree $d\ge 1$, then at least three finite values $c\in\mu_4$ satisfy $w\ne c^{-1}$, forcing all multiplicities in $z^{-1}(c)$ to be even, while the pole divisor of~$z$ also has all multiplicities even (from $(z-c)(w-c^{-1})=\square$). These four even fibres consume at least $4(d/2)=2d > 2d-2$ ramification, contradicting Riemann--Hurwitz. If $zw=1$, the image is the circumcircle (realized by $z=t^2, w=t^{-2}$ with two poles $0,\infty$ and four square roots $(t^2-c)(t^{-2}-c^{-1})=-c^{-1}(t-c/t)^2$).
+
+Otherwise set $F=zw-1\not\equiv 0$, $d_z=\deg z$, $d_w=\deg w$, $h_z=\#\operatorname{poles}(z)\le 2$, and let $b_z$ count odd-multiplicity preimages of $\mu_4$ under~$z$. At any such preimage $P$ of $c\in\mu_4$, if $w$ had a pole at~$P$ then choosing $c'\in\mu_4\setminus\{c\}$ would force $\ord_P(w)$ even from $(z-c')(w-c'^{-1})=\square$, whereas $(z-c)(w-c^{-1})=\square$ forces $\ord_P(w)$ odd, a contradiction. Hence $w(P)$ is finite and $(z-c)(w-c^{-1})=\square$ forces $w(P)=c^{-1}$, i.e.\ $F(P)=0$, giving $b_z\le\deg F\le d_z+d_w$. Off its poles, $z$ has ramification budget $d_z+h_z-2$; since $e-1\ge (e-\mathbf 1_{e\text{ odd}})/2$ (with equality iff $e\in\{1,2\}$), summing over $z^{-1}(\mu_4)$ gives $d_z+h_z-2\ge 2d_z-b_z/2$, whence
+\[
+d_z+d_w \;\ge\; b_z \;\ge\; 2d_z+4-2h_z \;\ge\; 2d_z.
+\]
+By symmetry, $d_z=d_w=d$, $h_z=h_w=2$ (the same two poles, placed at $t=\infty,0$), $b_z=b_w=2d$, and equality holds everywhere: all $2d$ zeros of $F$ are simple and form the common simple $\mu_4$-preimages of $z$ and~$w$, all remaining $\mu_4$-preimages are double, and neither $z$ nor $w$ has any other finite critical value.
+
+With $\partial=t\,d/dt$, consider $G_z:=F(\partial z)^2/(z^4-1)$ and $G_w:=F(\partial w)^2/(w^4-1)$ on $\mathbf G_m = \mathbf P^1\setminus\{0,\infty\}$. At a simple $\mu_4$-preimage, $F$ and $z^4-1$ both have simple zeros while $\partial z\ne 0$; at a double $\mu_4$-preimage, $F\ne 0$ while $(\partial z)^2$ and $z^4-1$ both vanish to order~$2$; at all other points of $\mathbf G_m$, $F, \partial z, z^4-1$ are all nonzero. Hence $G_z$ and $G_w$ have no zeros or poles on $\mathbf G_m$, so each is a constant multiple of a power of~$t$. If $(z,w)$ have pole orders $(n,l)$ at $\infty$ and $(m,j)$ at $0$ ($n+m=l+j=d$), then $G_zG_w$ has order $0$ at both poles and is constant, equating the leading coefficients $(nl)^2$ at $\infty$ with $(mj)^2$ at~$0$, which together with $n+m=l+j$ forces $l=m$ and $j=n$. Assuming $n\ge m>0$ gives $F(\partial z)^2=At^{m-n}(z^4-1)$ and $F(\partial w)^2=Bt^{n-m}(w^4-1)$. Setting $q_0=1/t$ (so $\partial = -q_0\,d/dq_0$) and expanding $z=b_0t^n Z(q_0)$, $w=a_0t^m W(q_0)$ ($Z(0)=W(0)=1$, $\deg Z=\deg W=d$) yields
+\[
+\bigl(Z - n^{-1} q_0 Z'(q_0)\bigr)^2 \;=\; \frac{Z^3}{W}\cdot\frac{1-b_0^{-4}q_0^{4n}Z^{-4}}{1-(a_0b_0)^{-1}q_0^d(ZW)^{-1}}
+\]
+and its $(Z,n)\leftrightarrow(W,m)$ companion. Writing $Z(q_0)=\sum_{j=0}^d Z_j q_0^j$, $W(q_0)=\sum_{j=0}^d W_j q_0^j$, at each order $j>0$ the linear part $(W_j-(1+2j/n)Z_j,\,Z_j-(1+2j/m)W_j)$ has determinant $1-(1+2j/n)(1+2j/m)<0$ (invertible), and for $1\le j<d$ only $q_0^{4m}$ in the second equation can force nonzero terms, so every nonzero interior index satisfies $4m\mid j$ (and by reversing $t\leftrightarrow t^{-1}$ at the pole $t=0$, also $4m\mid(d-j)$). If $n=m$ ($d=2m$), no interior terms occur; normalizing $z=c(u+u^{-1})/2$ ($u=t^m$) forces $c\in\mu_4$, and evaluating $w=A_1u+B_1/u$ at the two reciprocal preimages of $z=ic$ forces $A_1=B_1$, hence $w=-z/c^2$ (one of the two diagonals, realized with two poles and a single quadratic radical). If $n>m$: for $d\le 4m$ we have $z=b_0t^n+c_0t^{-m}$, whose finite critical values form a regular $(d/\gcd(m,n))$-gon inside $\mu_4$, forcing $d/\gcd(m,n)\mid 4$; since $n>m$ and $d\le 4m$, this forces $d/\gcd(m,n)=4$ and $n=3m$. For $d>4m$, the forcing term $-a_0^{-4}$ at $j=4m$ makes $Z_{4m},W_{4m}\ne 0$, whence $4m\mid(d-4m)$ from $t=0$. Thus in every $n>m$ case, $N_0:=n/m=4k-1$ for an integer $k\ge 1$.
+
+Now consider $R=z^4$ and $S_0=w^4$ of degree~$4d$. Both have multiplicity~$4$ over~$0$ (all zeros of $z,w$ are simple), multiplicities~$1$ ($2d$ points) or~$2$ ($d$ points) over~$1$, and poles only at $\{0,\infty\}$ with no other branching. Marking the \emph{target} $\mathbf P^1$ with cone orders $(4,2,\infty)$ at $(0,1,\infty)$ makes both $R$ and $S_0$ unramified orbifold coverings of the $(2,4,\infty)$ triangle orbifold by the \emph{same} marked source orbifold $\mathcal X$ (having $2d$ order-$2$ cone points at the zeros of $F$ and two cusps). The target orbifold has uniformizing Hecke triangle group~\cite[pp.~96--97]{ibrahimouyayenie2011}
+\[
+\Gamma \;=\; \langle T,J\rangle \;\subset\; \mathrm{PGL}_2^+(\R), \qquad
+T = \begin{pmatrix}1&1\\0&1\end{pmatrix},\quad J = \begin{pmatrix}0&-1\\2&0\end{pmatrix},
+\]
+where $J$ is the order-$2$ elliptic generator over the target cone point~$1$. Thus $R$ and $S_0$ correspond to two index-$4d$ subgroups $H_0,H_1\subset\Gamma$ uniformizing the same $\mathcal X$, so $g_0H_0g_0^{-1}=H_1$ for some $g_0\in\mathrm{PSL}_2(\R)$. Placing the cusp of smaller width $4m$ (under $H_0$) and its image of width $4n$ (under $H_1$) both at $\infty\in\partial\mathbb H$ forces $g_0(s)=N_0s+\beta$ ($\beta\in\R$). Representing $h\in H_0$ and $g_0hg_0^{-1}\in H_1$ by $M,M'\in\mathrm{GL}_2(\Z[1/2])$ gives $\left(\begin{smallmatrix}N_0&\beta\\0&1\end{smallmatrix}\right)M\left(\begin{smallmatrix}N_0&\beta\\0&1\end{smallmatrix}\right)^{-1}=\lambda M'$ with lower-left entry $M_{21}/N_0=\lambda M'_{21}$: if $M_{21}\ne 0$, then $\lambda\in\Q^\times$ and determinants force $\lambda\in\Z[1/2]^\times$, so $M_{21}\in N_0\Z[1/2]$ unconditionally.
+
+For any odd prime power $p^e\parallel N_0$, the two unipotents $T=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$ and $JTJ^{-1}=\bigl(\begin{smallmatrix}1&0\\-2&1\end{smallmatrix}\bigr)$ (with $-2$ a unit mod $p^e$) generate all of $\mathrm{SL}_2(\Z/p^e\Z)$ by elementary row/column elimination, acting transitively on the $p^{e-1}(p+1)$ lines of $\mathbf P^1(\Z/p^e\Z)$, while $H_0$ fixes $[1:0]$. Hence the $\Gamma$-equivariant projection $\Gamma/H_0 \to \mathbf P^1(\Z/p^e\Z)$ has fibres of equal size. Any line $[a:b]\in\mathbf P^1(\Z/p^e\Z)$ fixed by $J$ has both $a,b$ units (since $J[1:0]=[0:1]$ and $2$ is a unit), so it is of the form $[u:1]$ with $2u^2\equiv -1\pmod{p^e}$, which has at most $2$ solutions by Hensel's lemma. Since the fixed cosets of $J$ in $\Gamma/H_0$ correspond precisely to the $2d$ simple preimages of $1$ under~$R$ (proportion $2d/(4d)=1/2$), equivariant projection yields
+\[
+\frac12 \;\le\; \frac{2}{p^{e-1}(p+1)} \;\implies\; p^{e-1}(p+1)\le 4 \;\implies\; p=3,\; e=1,
+\]
+forcing $N_0=3$ uniquely (as $N_0=4k-1$ is odd). In the binomial case $n=3m$, $z=b_0u^3+c_0/u$ ($u=t^m$) has critical values in $\mu_4\iff 256b_0c_0^3=27$, normalizing to $z=(u^3+3/u)/4$; cancelling the pole of $w=(1+A'u^{-2}(z^4-1)/(u\,dz/du)^2)/z$ at $u^4=-3$ forces $A'=9$ and $w=(u+27/u^3)/4$, which is the sextic~\eqref{eq:sextic-D} (realized by Theorem~\ref{thm:rational-sextic}).
+\end{proof}
+
+\begin{theorem}[Unconditional curvewise $S$-integral finiteness on every plane curve over $\Q$]\label{thm:curvewise-S-integral}
+For every fixed plane algebraic curve $D_0\subsetneq\mathbf A^2_\Q$ (smooth or singular, of arbitrary degree) and every fixed finite set $S$ of rational primes, $D_0(\Q)\cap\Z[S^{-1}]^2$ contains only finitely many rational four-distance points, with \emph{no} restriction on $g=\gcd(q,R_0,R_1,R_2,R_3)$. Consequently, unrestricted fixed-$S$ finiteness on the entire affine plane reduces strictly to Zariski non-density of fixed-$S$ four-distance points on~$X$ (and follows in particular for every~$S$ from the Bombieri--Lang conjecture on~$X$).
+\end{theorem}
+
+\begin{proof}
+Suppose $D_0(\Q)\cap\Z[S^{-1}]^2$ contains infinitely many four-distance points. Each has $r_v\in\Z[S^{-1}]$ and lifts to $X^{\mathrm{aff}}(\Q)$. Pass to the reduction of $\pi^{-1}(D_0)\subset X^{\mathrm{aff}}$ and decompose it over~$\overline\Q$; infinitely many of the lifted rational points lie on a single irreducible geometric component~$C_0$. For every $\sigma\in\operatorname{Gal}(\overline\Q/\Q)$, these same infinitely many points lie on $C_0\cap{}^\sigma C_0$; since distinct irreducible curves have finite intersection, $C_0$ is fixed by $\operatorname{Gal}(\overline\Q/\Q)$ and descends to~$\Q$.
+
+Discard the finite singular locus of~$C_0$, so every remaining rational point lifts uniquely to the smooth normalization $\widetilde C_0/\Q$. Choosing a finite set of generators of $\Q[\widetilde C_0]$ integral over $\Q[C_0]$, each satisfies a monic polynomial equation over $\Q[C_0]$; enlarging $S$ to a finite prime set $S'$ clearing all denominators of these finitely many monic equations ensures that evaluation at every smooth $S$-integral point of~$C_0$ yields values integral over $\Z[S'^{-1}]$ and hence in $\Z[S'^{-1}]$ (as they are rational). Thus $\widetilde C_0$ contains infinitely many $S'$-integral points. By Siegel's theorem~\cite[p.~705]{corvajazannier2004}, the smooth projective completion of $\widetilde C_0$ has genus~$0$ and at most two geometric points at infinity (the poles of $x,y$, since $X^{\mathrm{aff}}\to\mathbf A^2$ is finite). By Proposition~\ref{prop:two-puncture-triangle-orbifold}, the plane image of $C_0$ must be a diagonal, the circumcircle, or the sextic~$D$; the first two are empty of rational four-distance points by Proposition~\ref{prop:degenerate} and Theorem~\ref{thm:all-smooth-plane-curves}(1), and $D$ is empty by Theorem~\ref{thm:rational-sextic}(1)--(2).
+\end{proof}

@@ -1,0 +1,349 @@
+\section{Universal Corner-Incidence Geometry on $\widetilde{\mathcal S}_\C$, Vertex-Ray $\pi_2$-Adic Chabauty, Single-Slope $E^*_u$ Annihilation Beating $\rank E_d=2$, and Arbitrary-Corank / UFD Mod-$256$ Theory (Version~17.0.0)}
+\label{sec:v17-corner-incidence-vertex-estar-ufd256}
+
+Pushing our universal, non-finite-enumeration program (zero GRH, zero BSD, zero black-box heights) directly onto the \emph{original} four-distance surface $\widetilde{\mathcal S}_\C$ and across three new structural arithmetic fronts, this section establishes four unconditional theorems:
+\begin{enumerate}
+\item a \emph{Universal Corner-Incidence Obstruction directly on the original surface $\widetilde{\mathcal S}_\C$} (bypassing $Y_{2,2,\C}$ completely via five $G$-invariant orbifold quadratic differentials from $E_{\mathrm{all}}$ [$j=1728$] and the non-CM $j=128$ curve $E_{\widehat j}$ with infinite-order point $Q_0$), forcing $\sum_{j=0}^3 M_j\ge 5$ ($\ge 6$ if $\sqrt 2\notin k$) on every non-degenerate genus-$0$ curve and $\sum_{j=0}^3 M_j\ge 1$ ($\ge 2$ if $\sqrt 2\notin k$) on every genus-$1$ curve, yielding \emph{universal arbitrary-degree, arbitrary-singularity Faltings finiteness} for plane curves missing all four corners (or meeting corners only at multiplicity-$\ge 2$ singularities) and \emph{universal $\C$-rational multi-section non-existence} across five canonical pencils (Theorem~\ref{thm:corner-incidence-complex-curves-v17});
+\item \emph{Universal Vertex-Ray $24\mid L$ Gaussian-Square Forcing} ($8\mid L$ proved in four lines via simultaneous $F_1,F_6\pmod 8$ locking), \emph{colour-independent $\Q(i)$-elliptic quotients} independent of $m_0$ and one corner colour, and a brand-new \emph{ramified $\pi_2$-adic formal-logarithm Chabauty criterion over $\Q_2(i)$} paired with inert $3$-adic Chabauty, unconditionally annihilating \emph{all $7/7=100\%$ of primitive Pythagorean vertex rays with hypotenuse $c\le 41$} and $11/16$ for $c\le 100$ (Theorem~\ref{thm:vertex-ray-universal-pi2-chabauty-v17});
+\item a \emph{Universal Single-Slope Rank-Zero Annihilation Principle} derived in four lines from Theorem~\ref{thm:center-ray-density-zero}(2), collapsing the single-slope genus-$1$ Jacobian $E^*_{\mathrm{dual}}(u)$ to $F_-(n,m)^{(d)}$ ($2$-isogenous, Case~I) and $F_+(n,m)^{(d)}$ (exact isomorphism, Case~II), proving universally $E^*_{\mathrm{dual}}(u)(\Q)_{\mathrm{tors}}\cong(\Z/2\Z)^2$ and reducing all four universal points $\mathcal T_u\subset C_u^+(\Q)$ to the single fixed rank-$0$ curve $E_{\mathrm{five}}:Y^2=(x^2-1)(5x^2-1)$, and unconditionally eliminating \emph{$11$ explicit Case~II slopes ($m\le 20$) where $\rank E_d(\Q)=2$}---including prime kernels $d=457$ (pure $s_2=0$) and $d=257$ ($\mathrm{CT}_2$)---against \emph{all} partner slopes $v$ of arbitrary height (Theorem~\ref{thm:single-slope-Estar-universal-v17}); and
+\item \emph{Universal Arbitrary-$\omega(n)$, Arbitrary-Corank $2$-Adic Class-Number Floors} ($v_2(h(-8n))\ge t+c$, completing the single-class-number Mod-$64$ collapse across \emph{$100\%$ of all admissible semiprimes} via $(1,1)_{\leg{p}{q}=+1}$), the \emph{Complete Arbitrary-$\omega(n)$ UFD Classification of $B_{\mathrm{pure}}(n)$ and $B_{256}(n)\pmod{256}$} ($0$ identically whenever $S_7(n)\ne\emptyset$; $\equiv 0\pmod{256}$ for all $\omega(n)\ge 4$; exact $\omega(n)=3$ laws $128\,\mathbf 1_{k_2=2}$ and $128\,\mathbf 1_{k_2=3}$), and---upgraded in Version~22.0.0---full \emph{$817/817=100.00\%$ algebraic rank-$0$ detection} on the entire mod-$80$ slice $\mathcal A_{1,80}(100{,}000)$ ($313/313$ in $s_4\ge 2$; all $174$ complementary cases certified with explicit points of infinite order), the exact first escapes $149249$ ($T=-128$, $\Sha[2^\infty]\cong(\Z/32\Z)^2$) and $1073569$ ($T=-256$, rank~$0$), and unconditional fixed-factor lower detection proportions $1/2, 1/8, 1/16$ (Theorem~\ref{thm:corank-class-floor-ufd-mod256-v17}).
+\end{enumerate}
+
+\subsection{Universal Corner-Incidence Obstruction Directly on the Original Surface $\widetilde{\mathcal S}_\C$}
+\label{subsec:v17-corner-incidence-Stilde}
+
+Theorems~\ref{thm:Y22-effective-bogomolov-v15} and~\ref{thm:strong-ggl-hyperbolicity-v16} proved Strong Green--Griffiths--Lang algebraic hyperbolicity on the Bogomolov-positive bidouble cover $Y_{2,2,\C}\to\widetilde{\mathcal S}_\C$, whereas Remark~\ref{rem:Y22-vs-Stilde-descent-v16} emphasized that curves on the \emph{original} surface $\widetilde{\mathcal S}_\C$ meeting $B_{\mathrm{edge}}+B_{\mathrm{mid}}$ transversally gain genus on $Y_{2,2,\C}$. Because $c_1^2-c_2+\frac58 n_2=-31<0$ on $\widetilde{\mathcal S}$, global regular symmetric differentials vanish on $\widetilde{\mathcal S}$ (Theorems~\ref{thm:surface-curves}(1) and~\ref{thm:channel-B-symdiff}). Nevertheless, the product-quotient structure $\mathcal S=(C_0\times\overline{C_0})/(\Z/2\Z)^4$ carries \emph{five} canonical $G$-invariant orbifold quadratic differentials with poles strictly confined to simple corner and infinity contacts, yielding an unconditional, arbitrary-degree global obstruction directly on $\widetilde{\mathcal S}_\C$ itself.
+
+Write $a:=x+iy$ and $b:=x-iy$ on $\mathbf P^2_\C$ (so $x=(a+b)/2$, $y=(a-b)/(2i)$, and $c_0=0,c_1=1,c_2=i,c_3=1+i$ are the four corners of $[0,1]^2$). On the genus-$5$ factor $C_0: w_j^2=a-c_j$ ($j=0,1,2,3$), consider the five elliptic quotients
+\[
+E_{\mathrm{all}}:\; w^2 = a(a-1)(a-i)(a-1-i) \qquad (j=1728),
+\]
+\[
+E_{\widehat j}:\; y^2 = \prod_{k\ne j}(a-c_k) \qquad (j\in\{0,1,2,3\},\;\; j(E_{\widehat j})=128),
+\]
+with holomorphic $1$-forms $\omega_{\mathrm{all}}=\frac{da}{w}$ and $\omega_{\widehat j}=\frac{da}{y}$ pulling back to $C_0$, and their complex-conjugate companions $\overline{\omega_{\mathrm{all}}},\overline{\omega_{\widehat j}}$ in~$b$ on $\overline{C_0}$. Because every involution in $G=(\Z/2\Z)^4$ negates each $w_j$ and $\overline{w_j}$ simultaneously, the five symmetric tensor products
+\[
+\eta_{\mathrm{all}} \;:=\; \omega_{\mathrm{all}}\odot\overline{\omega_{\mathrm{all}}}, \qquad
+\eta_{\widehat j} \;:=\; \omega_{\widehat j}\odot\overline{\omega_{\widehat j}} \quad (j=0,1,2,3)
+\]
+are $G$-invariant meromorphic quadratic differentials on $\widetilde{\mathcal S}_\C$.
+
+For any non-degenerate irreducible complex curve $C\subset\widetilde{\mathcal S}_\C$ (i.e.\ not a point, an isotropic line $a=\text{const}$ or $b=\text{const}$, a midline $x=\frac12$ or $y=\frac12$, or a diagonal $x=y$ or $x+y=1$) with normalization $\phi:\widetilde C\to\widetilde{\mathcal S}_\C$, let $e_a(P),e_b(P)\ge 1$ denote the ramification indices of the non-constant coordinate functions $a\circ\phi,b\circ\phi:\widetilde C\to\mathbf P^1_\C$ at $P\in\widetilde C$. Define the simple-contact counts at each corner $c_j$ and at the infinity locus $D_\infty=\{a=b=\infty\}$:
+\begin{align*}
+N_j &\;:=\; \#\bigl\{P\in\widetilde C : a(P)=c_j,\; b(P)=\overline{c_j},\; e_a(P)=e_b(P)=1\bigr\}, \\
+M_j &\;:=\; \#\bigl\{P\in\widetilde C : a(P)=c_j,\; b(P)=\overline{c_j},\; \min(e_a(P),e_b(P))=1\bigr\},
+\end{align*}
+and analogously $N_\infty,M_\infty$ at $\{a(P)=b(P)=\infty\}$ (clearly $N_j\le M_j$ and $N_\infty\le M_\infty$, with $M_j=N_j$ whenever $C$ is defined over~$\R$ and meets $c_j$ at a real point, since complex conjugation swaps $e_a(P)$ and $e_b(P)$).
+
+\begin{theorem}[Universal Corner-Incidence Obstruction on $\widetilde{\mathcal S}_\C$, Arbitrary-Singularity Faltings Finiteness, and $\C$-Rational Multi-Section Non-Existence]
+\label{thm:corner-incidence-complex-curves-v17}
+Let $C\subset\widetilde{\mathcal S}_\C$ be \emph{any} non-degenerate irreducible complex algebraic curve (arbitrary degree, arbitrary singularities) whose normalization $\phi:\widetilde C\to\widetilde{\mathcal S}_\C$ of geometric genus $g(\widetilde C)$ has \emph{nonconstant} coordinate projections $a\circ\phi,b\circ\phi:\widetilde C\to\mathbf P^1_\C$ (excluding isotropic components such as $x^2+y^2=0$, which splits into $a=0$ and $b=0$).
+\begin{enumerate}
+\item \emph{(Sharp genus-$0$ and genus-$1$ corner-incidence floors on $\widetilde{\mathcal S}_\C$.)}
+Writing $d_a=\deg(a\circ\phi), d_b=\deg(b\circ\phi)>0$, Riemann--Hurwitz also gives the degree-sensitive contact bound $\sum_{j=0}^3 M_j + M_\infty \ge \max(d_a,d_b)+4-4g(\widetilde C)$. More sharply:
+\begin{itemize}
+\item If $g(\widetilde C)=0$, then unconditionally
+\[
+\sum_{j=0}^3 N_j \;\ge\; 4 \qquad\text{and}\qquad \sum_{k\ne j} N_k + N_\infty \;\ge\; 4 \quad (\forall\, j\in\{0,1,2,3\}),
+\]
+and strictly in terms of $M_j,M_\infty$:
+\begin{equation}
+\label{eq:corner-incidence-g0-v17}
+\sum_{j=0}^3 M_j \;\ge\; 5 \qquad\text{and}\qquad \sum_{k\ne j} M_k + M_\infty \;\ge\; 5 \quad (\forall\, j\in\{0,1,2,3\}).
+\end{equation}
+Over any characteristic-$0$ field $k$ with $\sqrt 2\notin k$, every $N_j$ and $M_j$ ($0\le j\le 3$) is even, upgrading~\eqref{eq:corner-incidence-g0-v17} to $\sum_{j=0}^3 M_j\ge 6$.
+\item If $g(\widetilde C)=1$, then unconditionally
+\begin{equation}
+\label{eq:corner-incidence-g1-v17}
+\sum_{j=0}^3 M_j \;\ge\; 1 \qquad\text{and}\qquad \sum_{k\ne j} M_k + M_\infty \;\ge\; 1 \quad (\forall\, j\in\{0,1,2,3\}).
+\end{equation}
+In particular, every non-degenerate elliptic curve on $\widetilde{\mathcal S}_\C$ has a simple branch at \emph{at least two distinct loci} among $\{c_0,c_1,c_2,c_3,D_\infty\}$ (and over $k\not\ni\sqrt 2$, $\sum_{j=0}^3 M_j\ge 2$).
+\end{itemize}
+
+\item \emph{(Universal arbitrary-degree, arbitrary-singularity Faltings finiteness.)}
+Let $D\subset\mathbf P^2_\R$ be \emph{any} irreducible real plane algebraic curve of arbitrary degree and arbitrary singularities (not a midline $x=\frac12$, $y=\frac12$ or diagonal $x=y$, $x+y=1$) such that \emph{either}
+\begin{itemize}
+\item $D$ misses all four corners $c_0,c_1,c_2,c_3$---or meets corners \emph{only} at singular branches of multiplicity $\ge 2$ (such as cusps or higher-order branches, where $e_a(P)=e_b(P)\ge 2$ at every real corner place); \emph{or}
+\item $D$ meets at most one corner in simple branches and satisfies $M_\infty=0$ (for example, any circular or bicircular curve $(x^2+y^2)^k+\text{lower}=0$ meeting $L=0$ transversely at $[1:\pm i:0]$ and passing simply through at most one corner).
+\end{itemize}
+Then \emph{every} irreducible component of the lift of $D$ to $\widetilde{\mathcal S}_\C$ has geometric genus $g\ge 2$, and consequently $D$ contains \emph{at most finitely many} rational four-distance points (by Faltings' theorem~\cite{faltings1983}).
+
+\item \emph{(Universal $\C$-rational multi-section non-existence across five pencils.)}
+Over \emph{any} characteristic-$0$ field $k$ (including $k=\C$!), there exists \emph{no} non-degenerate $k$-rational $d$-section ($g(\widetilde C)=0$) of $\widetilde{\mathcal S}_k$ over:
+\begin{itemize}
+\item concentric circles $(x-\frac12)^2+(y-\frac12)^2=t$ or $x(1-x)y(1-y)=t$ for any $d\le 4$ ($d\le 5$ if $\sqrt 2\notin k$);
+\item vertical/horizontal lines $x=t$ (or $y=t$) or center rays $(2x-1)/(2y-1)=t$ for any $d\le 2$ (sharp against the circumcircle $d=4$ over $\Q(\sqrt 2)$ of Theorem~\ref{thm:surface-curves}(3));
+\item diagonal-parallel lines $x-y=t$ (or $x+y=t$) for $d=1$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $P\in\widetilde C$. Since $r_j^2=(a-c_j)(b-\overline{c_j})$ is a square on $\widetilde C$, we have $e_a(P)+e_b(P)\equiv 0\pmod 2$ at every corner $c_j$, and whenever $a(P)=c_j$ with $b(P)\ne\overline{c_j}$ we must have $e_a(P)$ even ($\ge 2$). Consequently, on $E_{\mathrm{all}}$ the pullback $\phi^*\omega_{\mathrm{all}}$ has local valuation $\frac{e_a(P)}{2}-1$ at $\{a(P)=c_j\}$ and $\ge 0$ elsewhere (including $a(P)=\infty$, where $da/a^2$ is holomorphic), and symmetrically for $\phi^*\overline{\omega_{\mathrm{all}}}$. At a complex isotropic-tangent corner branch $(e_a,e_b)=(1,2k+1)$ ($k\ge 1$), $\phi^*\omega_{\mathrm{all}}$ has order $-\frac12$ while $\phi^*\overline{\omega_{\mathrm{all}}}$ has order $k-\frac12\ge\frac12$, so their product $\phi^*\eta_{\mathrm{all}}$ has order $\frac{e_a+e_b}{2}-2=k-1\ge 0$. Hence $\ord_P(\phi^*\eta_{\mathrm{all}})\ge -1$ everywhere, with poles ($\ord_P=-1$) \emph{only} at the $\sum_{j=0}^3 N_j$ simple non-isotropic corner contacts $e_a=e_b=1$ (Lean~4 Theorem~22.1(1)). Because $a,b$ are non-constant, $\phi^*\eta_{\mathrm{all}}\not\equiv 0$, so comparing degrees yields
+\[
+2(2g(\widetilde C)-2) \;=\; \deg(\phi^*\eta_{\mathrm{all}}) \;\ge\; -\sum_{j=0}^3 N_j,
+\]
+forcing $\sum_{j=0}^3 N_j\ge 4$ when $g(\widetilde C)=0$. Repeating identically with $\eta_{\widehat j}$ (branching over $\{c_k:k\ne j\}\cup\{\infty\}$) forces $\sum_{k\ne j} N_k+N_\infty\ge 4$ when $g(\widetilde C)=0$.
+
+Next we prove~\eqref{eq:corner-incidence-g1-v17} for $g(\widetilde C)=1$:
+\begin{itemize}
+\item Suppose $g(\widetilde C)=1$ and $\sum_{j=0}^3 M_j=0$. Then $\min(e_a,e_b)\ge 2$ at every corner contact, so \emph{both} $\phi^*\omega_{\mathrm{all}}$ and $\phi^*\overline{\omega_{\mathrm{all}}}$ are holomorphic everywhere on the elliptic curve $\widetilde C$. Integrating gives two unramified isogenies $\alpha:\widetilde C\to E_{\mathrm{all}}$ and $\beta:\widetilde C\to\overline{E_{\mathrm{all}}}$ covering $a,b:\widetilde C\to\mathbf P^1$. Because $a:E_{\mathrm{all}}\to\mathbf P^1$ has two simple unramified poles $\{\infty_+,\infty_-\}$ (and $b$ has $\{\overline{\infty_+},\overline{\infty_-}\}$), every pole of $a\circ\phi$ or $b\circ\phi$ on $\widetilde C$ has order~$1$. For $r_j^2=(a-c_j)(b-\overline{c_j})$ to have even valuation at all poles, the two reduced pole sets must coincide identically:
+\[
+\alpha^{-1}\bigl(\{\infty_+,\infty_-\}\bigr) \;=\; \beta^{-1}\bigl(\{\overline{\infty_+},\overline{\infty_-}\}\bigr).
+\]
+Let $H_0=\langle\infty_+-\infty_-\rangle\subset E_{\mathrm{all}}[2]$ (order~$2$). In centered coordinates $c=a-\frac{1+i}{2}$, $E_{\mathrm{all}}:w^2=c^4+\frac14$, translation by $H_0$ is $(c,w)\mapsto(-c,-w)$, and the quotient $E_{\mathrm{all}}/H_0:v^2=u(u^2+\frac14)$ ($u=c^2,v=cw$, still $j=1728$) sends $\{\infty_+,\infty_-\}$ to its identity. Because $\alpha^{-1}(H_0)$ and $\beta^{-1}(\overline{H_0})$ share the same coset in $\widetilde C$, the subgroups $\alpha^{-1}(H_0)=\beta^{-1}(\overline{H_0})$ are equal, inducing an isomorphism $\bar\psi:E_{\mathrm{all}}/H_0\xrightarrow{\sim}\overline{E_{\mathrm{all}}}/\overline{H_0}$ fixing the identity. Since $\operatorname{Aut}(v^2=u(u^2+\frac14))=\{\pm 1,\pm i\}$ acts on $u=c^2$ by $u\mapsto\pm u$, we obtain $\bigl(b-\frac{1-i}{2}\bigr)^2=\pm\bigl(a-\frac{1+i}{2}\bigr)^2$, whose four irreducible components are precisely the degenerate midlines $x=\frac12,y=\frac12$ and diagonals $x=y,x+y=1$---a contradiction!
+
+\item Suppose $g(\widetilde C)=1$ and $\sum_{k\ne j} M_k+M_\infty=0$; by $D_4$ symmetry take $j=0$. Then both $\phi^*\omega_{\widehat 0}$ and $\phi^*\overline{\omega_{\widehat 0}}$ are holomorphic everywhere on $\widetilde C$, yielding unramified isogenies $\alpha_0:\widetilde C\to E_{\widehat 0}$ and $\beta_0:\widetilde C\to\overline{E_{\widehat 0}}$, where $E_{\widehat 0}:y^2=(a-1)(a-i)(a-1-i)=a^3-2(1+i)a^2+3ia+(1-i)$ has $j(E_{\widehat 0})=128$ and $\Delta=32i$. Over $\Q(i)$, $E_{\widehat 0}$ has ordinary good reductions at $\mathfrak p_5\mid 5$ ($a_{\mathfrak p_5}=2$, $a_{\mathfrak p_5}^2-20=-16=-4^2$) and $\mathfrak p_{13}\mid 13$ ($a_{\mathfrak p_{13}}=2$, $a_{\mathfrak p_{13}}^2-52=-48=-3\cdot 4^2$) with distinct Frobenius fields $\Q(\sqrt{-1})\ne\Q(\sqrt{-3})$ (\texttt{magma/verify\_v17.m}, Check~1; Lean~4 Theorem~22.1(4)--(5)), proving unconditionally $\operatorname{End}_{\overline\Q}(E_{\widehat 0})=\Z$. On $E_{\widehat 0}$, $a=0$ is unbranched with preimage $\{Q_0,-Q_0\}$ ($Q_0=(0,\sqrt{1-i})$); exact duplication gives $a(2Q_0)=\frac78(1+i)$ and $a(4Q_0)=-\frac{161}{800}(1+i)$ with $v_5(a(4Q_0))=-2<0$ at the good prime~$5$ (Check~1; Lean~4 Theorem~22.1(4)), so $Q_0$ has \emph{infinite order}! Because $r_0^2=a\cdot b$ must have even valuation at every simple zero of $a$ and $b$, the two reduced zero sets must coincide identically: $\alpha_0^{-1}(\{Q_0,-Q_0\})=\beta_0^{-1}(\{\overline{Q_0},-\overline{Q_0}\})$. For every $T\in\ker\alpha_0$, choosing $P\in\alpha_0^{-1}(Q_0)$ gives $\beta_0(P),\beta_0(P+T)\in\{\pm\overline{Q_0}\}$, so $\beta_0(T)\in\{0,\pm 2\overline{Q_0}\}$. Because $T$ is torsion while $\pm 2\overline{Q_0}$ has infinite order, $\beta_0(T)=0$, whence $\ker\alpha_0\subset\ker\beta_0$ and by equal cardinalities $\ker\alpha_0=\ker\beta_0$. Thus $\beta_0=\theta\circ\alpha_0$ for an isomorphism $\theta:E_{\widehat 0}\xrightarrow{\sim}\overline{E_{\widehat 0}}$. Since $\operatorname{End}(E_{\widehat 0})=\Z$ and $\iota_0:(a,y)\mapsto(-ia,\zeta_8 y)$ gives an isomorphism $E_{\widehat 0}\xrightarrow{\sim}\overline{E_{\widehat 0}}$ mapping $\pm Q_0\mapsto\pm\overline{Q_0}$, we have $\theta(P)=\pm\iota_0(P)+S_0$ with $\theta(\{\pm Q_0\})=\{\pm\overline{Q_0}\}$; since $4\overline{Q_0}\ne 0$, this forces $S_0=0$ and $b=-ia$, i.e.\ the degenerate diagonal $x=y$---a contradiction!
+\end{itemize}
+This proves~\eqref{eq:corner-incidence-g1-v17}. To upgrade $g(\widetilde C)=0$ to~\eqref{eq:corner-incidence-g0-v17}: we already know $\sum M_j\ge\sum N_j\ge 4$; if $\sum M_j=4$, let $\widehat C\to\widetilde C\cong\mathbf P^1_\C$ be the double cover branched precisely over those four points. By Riemann--Hurwitz $g(\widehat C)=1$, and every ramification index at those four points doubles to $\ge 2$, giving $\sum\widehat M_j=0$ on $\widehat C$---contradicting~\eqref{eq:corner-incidence-g1-v17}! Identically, if $\sum_{k\ne j} M_k+M_\infty=4$, the double cover branched at those four points has $g(\widehat C)=1$ and $\sum_{k\ne j}\widehat M_k+\widehat M_\infty=0$, contradicting~\eqref{eq:corner-incidence-g1-v17}. Finally, over any field $k\not\ni\sqrt 2$, at any point $P\in\widetilde C(\overline k)$ mapping to a corner $c_j$, the opposite corner distance $r_{3-j}(P)=\pm\sqrt 2\notin k$, so $\operatorname{Gal}(\overline k/k)$ pairs $P$ with a conjugate point of opposite sign of $r_{3-j}$ (same $e_a,e_b$), forcing every $N_j,M_j$ to be even and upgrading $5\to 6$ and $1\to 2$ (Lean~4 Theorem~22.1(2)).
+
+(2) Under either hypothesis, every lift component $\widetilde C$ of $D$ has either $\sum_{j=0}^3 M_j=0$ or $\sum_{k\ne j} M_k+M_\infty=0$ for the corner $c_j$ met by~$D$ (if any), so~(1) excludes both $g(\widetilde C)=0$ and $g(\widetilde C)=1$, forcing $g(\widetilde C)\ge 2$ on every component; Faltings' theorem~\cite{faltings1983} then yields finiteness of $\Q$-points.
+
+(3) On any $k$-rational $d$-section $\widetilde C\cong\mathbf P^1_k$ over a pencil parameter $t:\widetilde C\to\mathbf P^1$ of degree~$d$: on concentric circles $(x-\frac12)^2+(y-\frac12)^2=t$ or $x(1-x)y(1-y)=t$, all four corners lie in a single fiber ($t=\frac12$ or $t=0$), so $\sum_{j=0}^3 M_j\le d$, ruling out $d\le 4$ by~\eqref{eq:corner-incidence-g0-v17} ($d\le 5$ if $\sqrt 2\notin k$); on $x=t$ or $(2x-1)/(2y-1)=t$, the four corners lie in two fibers ($t\in\{0,1\}$ or $t\in\{\pm 1\}$), so $\sum M_j\le 2d$, ruling out $d\le 2$ ($2d\le 4<5$); on $x-y=t$, the four corners lie in three fibers ($t\in\{0,\pm 1\}$), so $\sum M_j\le 3d$, ruling out $d=1$ ($3<5$, Lean~4 Theorem~22.1(3)).
+\end{proof}
+
+\subsection{Universal Vertex-Ray $24\mid L$ Forcing, Colour-Independent $\Q(i)$-Quotients, and Ramified $\pi_2$-Adic Formal-Logarithm Chabauty}
+\label{subsec:v17-vertex-rays-pi2}
+
+Theorem~\ref{thm:complete-euclidean-foliation-atlas}(3) proved $100\%$ density-zero exclusion of rational vertex rays $y=(b/a)x$ ($a^2+b^2=c^2$ primitive Pythagorean, $a$ odd, $4\mid b$, $c$ odd), while its two $\Q$-elliptic quotients $E_{13},E_{23}$ always carry infinite-order edge-intersection points ($x=1$ and $y=1$), forcing $\rank E_{13},\rank E_{23}\ge 1$ universally. Passing to the six non-conjugate-invariant $\Q(i)$-elliptic quotients and proving a brand-new four-line universal $8\mid L$ Gaussian-square theorem unlocks \emph{both} inert $3$-adic and ramified $\pi_2$-adic formal-logarithm Chabauty directly on every primitive Pythagorean vertex ray.
+
+\begin{theorem}[Universal Vertex-Ray $24\mid L$ Forcing, Colour-Independent $\Q(i)$-Quotients, and Dual $3$-Adic / $\pi_2$-Adic Chabauty]
+\label{thm:vertex-ray-universal-pi2-chabauty-v17}
+Let $(a,b,c)$ be \emph{any} primitive Pythagorean triple ($a^2+b^2=c^2$, $a$ odd, $4\mid b$, $c$ odd), and let $(X,Y,L)=(a\beta,b\beta,\alpha)$ ($\gcd(\alpha,\beta)=1$, $\alpha,\beta>0$) be any primitive integer interior solution to~\eqref{eq:four-distances} on the vertex ray $y=(b/a)x$, with corner colours $(m_0,m_1,m_2,m_3)$.
+\begin{enumerate}
+\item \emph{(Universal $24\mid L$ forcing and exact Gaussian factorization.)}
+Unconditionally across \emph{every} primitive Pythagorean vertex ray $(a,b,c)$:
+\begin{equation}
+\label{eq:vertex-ray-24L-v17}
+24\mid\alpha \quad (\text{i.e.\ }8\mid L\text{ and }3\mid L),\qquad \beta\equiv\pm 1\pmod 8,\qquad \gcd(\alpha,\beta)=1.
+\end{equation}
+Setting $t:=c^2\beta/\alpha\in\Q$ (so $v_2(t)=-v_2(\alpha)\le -3$ and $v_3(t)=-v_3(\alpha)\le -1$) and the six Gaussian roots
+\[
+(r_1,r_2,r_3,r_4,r_5,r_6) \;:=\; \bigl(a+bi,\; a-bi,\; b+ai,\; b-ai,\; (a+b)+(a-b)i,\; (a+b)-(a-b)i\bigr),
+\]
+the six Gaussian linear forms $F_k:=c^2\beta-r_k\alpha=\alpha(t-r_k)\in\Z[i]$ satisfy $F_1F_2=(cD_1)^2$, $F_3F_4=(cD_2)^2$, $F_5F_6=(cD_3)^2$, have \emph{even} valuation at every Gaussian prime $\pi\mid c$, satisfy $F_k\equiv\beta\equiv\pm 1\pmod 8$ for all $1\le k\le 6$, and factor in $\Z[i]$ as
+\begin{align*}
+F_1&=\pm m_1\xi_1^2, & F_2&=\pm m_1\overline{\xi_1}^2, & F_3&=\pm m_2\xi_2^2, \\
+F_4&=\pm m_2\overline{\xi_2}^2, & F_5&=\pm m_3\xi_3^2, & F_6&=\pm m_3\overline{\xi_3}^2,
+\end{align*}
+with pairwise coprime odd squarefree $m_1\mid N_{1,7}(b)$, $m_2\mid N_{1,7}(a)$, $m_3\mid N_{1,7}(a-b)$ obeying $m_1m_2\equiv 1,15\pmod{16}$ (Theorem~\ref{thm:mod16-opposite}) and mod-$5$ locking (Theorem~\ref{thm:main-mod5}).
+
+\item \emph{(Colour-independent $\Q(i)$-quotients and dual $3$-adic / ramified $\pi_2$-adic Chabauty criterion.)}
+For each of the six non-conjugate-invariant $4$-root subsets $\mathrm{sub}=\{s_1,s_2,s_3,s_4\}\subset\{1,\dots,6\}$ (taking one conjugate pair plus one root from each of the other two pairs), its quartic twist factor
+\[
+\mathrm{tw}(\mathrm{sub}) \;\in\; \{m_1m_3,\; m_2m_3,\; m_1m_2\}
+\]
+is \emph{completely independent of $m_0$ and one corner colour}. Whenever $\mathrm{tw}(\mathrm{sub})=1$, setting $h_k:=r_{s_4}-r_{s_k}$ ($k=1,2,3$), $A:=h_1h_2h_3$, $B:=\sum_{k<\ell}h_kh_\ell$, $C:=\sum_k h_k$, and $w:=1/(t-r_{s_4})$, the point $P=(Aw,AH)$ lies on the integral Weierstrass curve
+\[
+E_{\mathrm{sub}}/\Q(i) \;:\; Y^2 \;=\; X^3 + BX^2 + CAX + A^2, \qquad R := (0,A) \in E_{\mathrm{sub}}(\Q(i)).
+\]
+Because $a_1=a_3=0$ and $B,CA,A^2\in\Z[i]$, the formal logarithm $\log_E(z)=\sum_{k\ge 0}\frac{c_{2k}}{2k+1}z^{2k+1}\in\Z_2[i][[z]]$ has \emph{only odd denominators}, inducing an injective homomorphism $\log_E:E_1(L)\hookrightarrow(L,+)$ over $L=\Q_2(i)$ ($\pi_2=1+i$) with $v_{\pi_2}(\log_E(z))=v_{\pi_2}(z)$ and $\log_E(z)\equiv z\pmod{z^3\OO_L}$. Because $8\mid\alpha$ unconditionally, one of $P\mp R$ lies in $E_1(L)$ with
+\begin{align*}
+v_{\pi_2}\bigl(\log_E(P\mp R)\bigr) &\;=\; 2(v_2(\alpha)-1) \;\ge\; 4 \quad(\text{even}), \\
+\frac{\log_E(P\mp R)}{2^{v_2(\alpha)-1}} &\;\equiv\; 1 \pmod 2 \quad(\operatorname{Re}\text{ odd, }\operatorname{Im}\text{ even}),
+\end{align*}
+and likewise at the inert prime $p=3$ ($3\mid\alpha$), $\log_E(P\mp R)/3^{v_3(\alpha)}\in\F_3^\times\subset\F_9^\times$ (zero imaginary part mod~$3$). Consequently, whenever $\rank E_{\mathrm{sub}}(\Q(i))\le 1$ and some multiple $mR\in E_{\mathrm{sub}}(\Q(i))\setminus\{O\}$ satisfies \emph{any} of:
+\begin{itemize}
+\item \emph{\texttt{p3}:} $v_3(X(mR))<0$ and $\operatorname{Im}(\log_E(mR)/3^{v_3(\log_E(mR))})\not\equiv 0\pmod 3$;
+\item \emph{\texttt{pi2-ODD}:} $v_{\pi_2}(X(mR))\le -4$ and $v_{\pi_2}(z(mR))$ is \emph{odd};
+\item \emph{\texttt{pi2-IMAG}:} $v_{\pi_2}(X(mR))\le -4$ and $v_{\pi_2}(z(mR))=2e\ge 2$ is even with $z(mR)/2^e\equiv i\pmod 2$;
+\end{itemize}
+no rational four-distance solution exists on $(a,b,c)$ for that triple $(m_1,m_2,m_3)$, across \emph{all} $m_0<\infty$ and \emph{all} $L<\infty$.
+
+\item \emph{(Complete GRH-free exhaustion of all $7/7$ vertex rays $c\le 41$ and $11/16$ for $c\le 100$.)}
+Certified GRH-free via \texttt{TwoSelmerGroup} and \texttt{CasselsTatePairing} over $\Q(i)$ in \texttt{magma/\allowbreak verify\_\allowbreak v17.m} (Check~2), every admissible colour triple is unconditionally eliminated on \emph{all $7/7=100\%$ of primitive Pythagorean vertex rays with $c\le 41$} and \emph{$11/16$ with $c\le 100$} (Table~\ref{tab:vertex-rays-v17}), while $70$ primitive Pythagorean rays with Euclidean parameter $u\le 40$ force $(m_1,m_2,m_3)=(1,1,1)$ unconditionally.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{GRH-free unconditional elimination of $11/16$ primitive Pythagorean vertex rays $c\le 100$ (all $7/7$ for $c\le 41$) via Theorem~\ref{thm:vertex-ray-universal-pi2-chabauty-v17} (\texttt{magma/verify\_v17.m}, Check~2).}
+\label{tab:vertex-rays-v17}
+\footnotesize
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$(a,b,c)$ & Admissible $(m_1,m_2,m_3)$ & $\mathrm{sub}$ ($\mathrm{tw}=1$, $\rank=1$) & Formal-log obstruction witness \\
+\midrule
+$(3,4,5)$     & $(1,1,1)$ & $[1,3,4,6]$ & \texttt{p3}: $m=5$, $\log/3^v\equiv 2+i\pmod 3$ \\
+$(5,12,13)$   & $(1,1,1)$ & $[1,3,4,6]$ & \texttt{p3}: $m=4$, $\log/3^v\equiv i\pmod 3$ \\
+$(15,8,17)$   & $(1,1,1)$ & $[1,3,4,6]$ & \texttt{p3}: $m=5$, $\log/3^v\equiv 1+2i\pmod 3$ \\
+$(7,24,25)$   & $(1,1,1)$ & $[1,2,3,5]$ & \texttt{p3}: $m=5$, $\log/3^v\equiv 2i\pmod 3$ \\
+$(21,20,29)$  & $(1,1,1)$ & $[1,3,5,6]$ & \texttt{pi2-ODD}: $m=4$, $v_{\pi_2}(z)=3$ (odd) \\
+$(35,12,37)$  & $(1,1,1)$ & $[1,3,4,6]$ & \texttt{p3}: $m=4$, $\log/3^v\equiv i\pmod 3$ \\
+$(9,40,41)$   & $(1,1,1);\;(1,1,31)$ & $[1,2,3,5];\;[1,3,5,6]$ & \texttt{p3}: $m=4\,(2+i)$;\; $m=3\,(i)$ \\
+$(11,60,61)$  & $(1,1,1)$ & $[1,3,4,6]$ & \texttt{pi2-IMAG}: $m=2$, $v_{\pi_2}=2$, $z/2\equiv i\pmod 2$ \\
+$(63,16,65)$  & $(1,1,1)$ & $[1,3,4,6]$ & \texttt{pi2-IMAG}: $m=2$, $v_{\pi_2}=2$, $z/2\equiv i\pmod 2$ \\
+$(55,48,73)$  & $(1,1,1)$ & $[1,3,4,6]$ & \texttt{pi2-IMAG}: $m=2$, $v_{\pi_2}=2$, $z/2\equiv i\pmod 2$ \\
+$(77,36,85)$  & $(1,1,1);\;(1,1,41)$ & $[1,3,5,6]$ (both!) & \texttt{p3}: $m=6$, $\log/3^v\equiv i\pmod 3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+(1) Elementary mod-$4$/mod-$8$ and mod-$3$ inspection of $D_1^2=(\alpha-a\beta)^2+(b\beta)^2$, $D_2^2=(a\beta)^2+(\alpha-b\beta)^2$, and $D_3^2=(\alpha-a\beta)^2+(\alpha-b\beta)^2$ yields $4\mid\alpha$, $\beta$ odd, and $3\mid\alpha$ (Lean~4 Theorem~22.2(1)). Direct expansion using $a^2+b^2=c^2$ verifies $F_1F_2=(cD_1)^2$, $F_3F_4=(cD_2)^2$, $F_5F_6=(cD_3)^2$ (Lean~4 Theorem~22.2(3)). At any split prime $p=\pi\overline\pi\mid c$, $a+bi$ has $v_\pi(a+bi)=2v_p(c)$ (even) and $v_\pi(a-bi)=0$, so $F_1=c^2\beta-(a+bi)\alpha$ has $v_\pi(F_1)=2v_p(c)$ even (as $p\nmid\beta$ if $p\mid\alpha$), and since $F_1F_2=(cD_1)^2$ has even valuation, $v_\pi(F_2)$ is also even; using $b+ai=i(a-bi)$ and $(a+b)+(a-b)i=(1+i)(a-bi)$ extends evenness at $\pi\mid c$ to all six $F_k$. Every odd square $\xi^2=(x^2-y^2)+2xyi\in\Z[i]$ satisfies $\xi^2\bmod 8\in\{1,7,3+4i,5+4i\}$: $\operatorname{Im}\equiv 0\pmod 8\implies\operatorname{Re}\equiv\pm 1\pmod 8$, whereas $\operatorname{Im}\equiv 4\pmod 8\implies\operatorname{Re}\equiv\pm 3\pmod 8$, preserved under multiplication by $\pm m_k$ ($m_k\equiv\pm 1\pmod 8$). If $4\parallel\alpha$, then $16\mid b\alpha$ gives $F_1\equiv\beta-4\pmod 8$ ($\operatorname{Im}\equiv 0\implies\beta-4\equiv\pm 1\pmod 8$), whereas $a+b,a-b$ odd gives $F_6\equiv(\beta-4)+4i\pmod 8$ ($\operatorname{Im}\equiv 4\implies\beta-4\equiv\pm 3\pmod 8$)---contradiction! Hence $8\mid\alpha$ ($24\mid\alpha$) and $\beta\equiv\pm 1\pmod 8$ universally (machine-checked in Lean~4 Theorem~22.2(2)).
+
+(2) Writing $w=1/(t-r_{s_4})=\alpha/(c^2\beta-r_{s_4}\alpha)$, we have $v_2(w)=v_2(\alpha)\ge 3$ and $w/2^{v_2(\alpha)}\equiv\alpha_0/(c^2\beta)\equiv 1\pmod 2$, while $H^2=1+Cw+Bw^2+Aw^3\equiv 1\pmod 8$ forces $H=\pm(1+\frac{C}{2}w+O(2^{2v-2}))$. Choosing the sign of $P$ with $+1$, the chord slope $\lambda=(H+1)/w=\frac2w(1+\frac C4 w+\cdots)$ gives $z(P-R)=\frac{w}{2}(1-\frac C4 w+\cdots)$, where $v_2(\frac C4 w)\ge 1$ since $v_2(w)\ge 3$! Because $a_1=a_3=0$, the power series $w_{\mathrm{fg}}(z)=z^3+Bz^2w_{\mathrm{fg}}+CAzw_{\mathrm{fg}}^2+A^2w_{\mathrm{fg}}^3$ is odd in~$z$, so $\omega=(zw'_{\mathrm{fg}}-w_{\mathrm{fg}})/(2w_{\mathrm{fg}})\,dz$ is an even integral series in $\Z[i][[z^2]]$ and $\log_E(z)=\sum_{k\ge 0}\frac{c_{2k}}{2k+1}z^{2k+1}\in\Z_2[i][[z]]$ has only odd denominators. Thus $\log_E:E_1(L)\to(L,+)$ is an injective homomorphism with $v_{\pi_2}(\log_E(z))=v_{\pi_2}(z)$ and $\log_E(z)\equiv z\pmod{z^3\OO_L}$. Hence $v_{\pi_2}(\log_E(P-R))=2(v_2(\alpha)-1)\ge 4$ (even) and $\log_E(P-R)/2^{v_2(\alpha)-1}\equiv 1\pmod 2$. If $\rank E_{\mathrm{sub}}(\Q(i))\le 1$ and $mR\in E_1(L)\setminus\{O\}$, then $mR$ has infinite order and $\log_E(P-R)/\log_E(mR)\in\Q\subset\Q_2$; both \texttt{pi2-ODD} and \texttt{pi2-IMAG} violate this ratio lying in $\Q_2$ (Lean~4 Theorem~22.2(4)), and analogously for \texttt{p3} in $\Q_3$.
+
+(3) All $11$ rays and all $70$ forced $(1,1,1)$ rays $u\le 40$ are certified GRH-free in \texttt{magma/\allowbreak verify\_\allowbreak v17.m} (Check~2).
+\end{proof}
+
+\subsection{Single-Slope Rank-Zero Annihilation Beating $\rank E_d(\Q)=2$}
+\label{subsec:v17-single-slope-Estar}
+
+Every congruence and Brauer--Manin test on $E_d$ stalls whenever $\rank E_d(\Q)\ge 2$. Extracting a single-slope genus-$1$ quotient directly from Theorem~\ref{thm:center-ray-density-zero}(2) breaks through this barrier: whenever a single normalized slope $u$ has rank-$0$ quotient $E^*_{\mathrm{dual}}(u)$, the slope $u$ is unconditionally annihilated against \emph{every} partner slope $v$ of arbitrary height---even when $\rank E_d(\Q)=2$!
+
+\begin{theorem}[Universal Single-Slope Annihilation Principle, Exact $F_\pm(n,m)^{(d)}$ Collapse, and Exclusions Beating $\rank E_d=2$]
+\label{thm:single-slope-Estar-universal-v17}
+Let $(x,y)\in\Q^2$ be any non-degenerate rational solution to~\eqref{eq:four-distances} with Theorem~\ref{thm:center-ray-density-zero}(2) coordinates $(z_0,z_1,z_2,z_3,h,p,q)$ ($p>q>0,h>0,C_{\mathrm{ray}}=p^2+q^2$), reciprocal radius $R:=(z_0z_3+z_1z_2)/(4h)>0$, and normalized Pythagorean slopes $u:=p/R,v:=q/R\in(0,1)$. Write $u=s/r$ ($0<s<r$, $\gcd(s,r)=1$, $s^2+r^2=t^2$) in Euclidean parameters $m>n>0$ ($\gcd(m,n)=1$, $2\nmid(m+n)$), and put $A:=t/r=\sqrt{1+u^2}$, $k:=A+u=(t+s)/r>1$, $d:=\sfpart(r^2-s^2)>1$, and $C:=\sqrt{(1-u^2)/d}\in\Q_{>0}$.
+\begin{enumerate}
+\item \emph{(Four-line lifting identity and exact $F_\pm(n,m)^{(d)}$ collapse.)}
+With $B:=\frac{z_0z_2+z_1z_3}{4hR}>1$ and $e:=\frac{2h^2-C_{\mathrm{ray}}}{2hR\cdot dC}\in\Q$ (so $B^2=1+v^2$, $de^2=1-v^2$, $B^2+de^2=2$), Theorem~\ref{thm:center-ray-density-zero}(2) implies the exact characteristic-$0$ lifting identity
+\begin{equation}
+\label{eq:single-slope-lifting-v17}
+k(B+v)(AB+dCe) \;=\; \left(\frac{z_0+z_1+z_2-z_3}{2R}\right)^2.
+\end{equation}
+Multiplying by $(1+\frac{1}{B+v})^2=\frac{2(B+1)}{B+v}$ and parametrizing $B^2+de^2=2$ via $B=\frac{A(1-dT^2)-2dCT}{1+dT^2}$, $e=\frac{C(1-dT^2)+2AT}{1+dT^2}$ maps every solution with slope~$u$ (for \emph{any} partner slope~$v$ of arbitrary height) to a finite rational point on the smooth genus-$1$ curve
+\[
+C_u^+ \;:\; Y^2 \;=\; F_+(T) \;:=\; k(1-dT^2)\bigl((A+1)-2dCT+d(1-A)T^2\bigr),
+\]
+whose Jacobian $E^*_{\mathrm{dual}}(u):y^2=x(x+d(k-1)^2)(x+d(k+1)^2)$ ($2$-isogenous to $E^*_u:y^2=x(x-d)(x-dk^2)$) collapses universally to:
+\begin{itemize}
+\item \emph{Case~I ($m^2-n^2<2mn$, $d\equiv 7\pmod 8$, $k=m/n$):} $E^*_{\mathrm{dual}}(u)\cong_\Q\{y^2=x(x+d(m-n)^2)(x+d(m+n)^2)\}\sim_2 F_-(n,m)^{(d)}:y^2=x(x-dn^2)(x-dm^2)$;
+\item \emph{Case~II ($2mn<m^2-n^2$, $d\equiv 1\pmod 8$, $k=(m+n)/(m-n)$):} $E^*_{\mathrm{dual}}(u)\cong_\Q F_+(n,m)^{(d)}:y^2=x(x+dn^2)(x+dm^2)$.
+\end{itemize}
+
+\item \emph{(Universal $4$-torsion and universal Rank-$0$ Single-Slope Annihilation Theorem.)}
+For \emph{every} primitive Pythagorean slope $u\in(0,1)$:
+\begin{itemize}
+\item $C_u^+(\Q)$ always contains the four explicit rational points
+\[
+\mathcal T_u \;:=\; \left\{\left(\frac{C}{1-u},\,\pm\frac{2u}{1-u}\right),\;\; \left(\frac{C}{1+u},\,\pm\frac{2u(A+u)}{1+u}\right)\right\},
+\]
+so $C_u^+\cong_\Q E^*_{\mathrm{dual}}(u)$ universally over~$\Q$;
+\item $E^*_{\mathrm{dual}}(u)(\Q)_{\mathrm{tors}}\cong\Z/2\Z\times\Z/2\Z$ (exact order~$4$) universally;
+\item at $\mathcal T_u$, $B(T_1)^2-1=\frac{(k^2-1)(5k^2-1)}{4k^4}$ and $B(T_2)^2-1=\frac{(k^2-1)(k^2-5)}{4}$, so $B(T_i)^2-1\in\Q^{\times 2}$ reduces via $x\in\{k,1/k\}$ to the fixed rank-$0$ curve $E_{\mathrm{five}}:Y^2=(x^2-1)(5x^2-1)$ (Jacobian $y^2=x^3-2x+1$: $s_2=0$, $\mathrm{Tors}\cong\Z/4\Z$), whose \emph{only} rational points have $x\in\{0,\pm 1\}$!
+\end{itemize}
+Consequently, for \emph{every} primitive Pythagorean slope $u\in(0,1)$:
+\begin{equation}
+\label{eq:universal-single-slope-kill-v17}
+\rank E^*_{\mathrm{dual}}(u)(\Q)=0 \;\Longrightarrow\; C_u^+(\Q)=\mathcal T_u \;\Longrightarrow\; \text{$u$ admits no partner slope $v$ of any height.}
+\end{equation}
+
+\item \emph{(Unconditional arbitrary-partner-height exclusions beating $\rank E_d(\Q)=2$.)}
+For $11$ explicit Case~II slopes with $m\le 20$ where $\rank E_d(\Q)=2$, the curve $F_+(n,m)^{(d)}$ satisfies $\rank=0$ unconditionally---$7/11$ via pure $2$-descent $s_2(F_+(n,m)^{(d)})=0$ (including prime $d=457$ at $u=204/253$) and $4/11$ via $s_2=2,\rank\mathrm{CT}_2=2$ (including prime $d=257$ at $u=104/153$, Table~\ref{tab:single-slope-beat-Ed-v17})---plus $6$ Case~I slopes $m\le 25$ with $s_2(F_-(n,m)^{(d)})=0$: $(2,1),(5,4),(6,5),(7,6),(14,13),(22,15)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Eleven Case~II single slopes ($m\le 20$) unconditionally annihilated against \emph{all} partner slopes $v$ of arbitrary height via Theorem~\ref{thm:single-slope-Estar-universal-v17} despite $\rank E_d(\Q)=2$ (\texttt{magma/verify\_v17.m}, Check~3).}
+\label{tab:single-slope-beat-Ed-v17}
+\small
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$(m,n)$ & $(s,r,t)$ & $d=\sfpart(r^2-s^2)$ & Factorization & $\rank E_d$ & $s_2(F_+^{(d)})$ & $\rank F_+^{(d)}=0$ certificate \\
+\midrule
+$(10,3)$ & $(60,91,109)$   & $4{,}681$  & $31\cdot 151$        & $2$ & $0$ & Pure $2$-descent ($s_2=0$) \\
+$(12,1)$ & $(24,143,145)$  & $19{,}873$ & $7\cdot 17\cdot 167$ & $2$ & $2$ & $\rank\mathrm{CT}_2=2$ \\
+$(13,4)$ & $(104,153,185)$ & $257$      & $257$ (prime!)       & $2$ & $2$ & $\rank\mathrm{CT}_2=2$ \\
+$(14,1)$ & $(28,195,197)$  & $37{,}241$ & $167\cdot 223$       & $2$ & $2$ & $\rank\mathrm{CT}_2=2$ \\
+$(14,5)$ & $(140,171,221)$ & $9{,}641$  & $31\cdot 311$        & $2$ & $0$ & Pure $2$-descent ($s_2=0$) \\
+$(15,2)$ & $(60,221,229)$  & $45{,}241$ & $7\cdot 23\cdot 281$ & $2$ & $0$ & Pure $2$-descent ($s_2=0$) \\
+$(17,2)$ & $(68,285,293)$  & $76{,}601$ & $7\cdot 31\cdot 353$ & $2$ & $2$ & $\rank\mathrm{CT}_2=2$ \\
+$(17,6)$ & $(204,253,325)$ & $457$      & $457$ (prime!)       & $2$ & $0$ & Pure $2$-descent ($s_2=0$) \\
+$(18,5)$ & $(180,299,349)$ & $57{,}001$ & $7\cdot 17\cdot 479$ & $2$ & $0$ & Pure $2$-descent ($s_2=0$) \\
+$(18,7)$ & $(252,275,373)$ & $12{,}121$ & $17\cdot 23\cdot 31$ & $2$ & $0$ & Pure $2$-descent ($s_2=0$) \\
+$(19,6)$ & $(228,325,397)$ & $53{,}641$ & $7\cdot 79\cdot 97$  & $2$ & $0$ & Pure $2$-descent ($s_2=0$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+(1) Using Theorem~\ref{thm:center-ray-density-zero}(2)'s $z_j^2=2h^2+C_{\mathrm{ray}}\pm 2(p\pm q)h$, direct expansion gives the four exact polynomial identities (Lean~4 Theorem~22.3(1)):
+\begin{align*}
+(z_0+z_1+z_2-z_3)(z_0+z_1-z_2+z_3) &= 2(z_0z_1+z_2z_3+4hp) = 8hR(A+u), \\
+(z_0+z_1+z_2-z_3)(z_0-z_1+z_2+z_3) &= 2(z_0z_2+z_1z_3+4hq) = 8hR(B+v), \\
+(z_0+z_1-z_2+z_3)(z_0-z_1+z_2+z_3) &= 2(z_0z_3+z_1z_2) = 8hR, \\
+(z_0z_1+z_2z_3)(z_0z_2+z_1z_3) &= (z_0z_3+z_1z_2)(4h^2+2C_{\mathrm{ray}}) \;\Longrightarrow\; AB=\frac{2h^2+C_{\mathrm{ray}}}{2hR}.
+\end{align*}
+Adding $dCe=\frac{2h^2-C_{\mathrm{ray}}}{2hR}$ gives $AB+dCe=\frac{2h}{R}$, and multiplying the first two identities divided by the third gives~\eqref{eq:single-slope-lifting-v17}. Note $T=\infty$ corresponds to $B=-A<0$, impossible since $B>1$. The Case~I/II collapses ($t+s=2m^2$ vs $(m+n)^2$, $d\equiv 7$ vs $1\pmod 8$, and the Case~II $2$-isogeny discriminant $16m^2n^2$) are machine-checked in Lean~4 Theorem~22.3(2)--(3) and across all $47/47$ slopes $m\le 15$ in \texttt{magma/verify\_v17.m} (Check~3).
+
+(2) Direct substitution verifies $F_+(C/(1-u))=(\frac{2u}{1-u})^2$ and $F_+(C/(1+u))=(\frac{2u(A+u)}{1+u})^2$ (Lean~4 Theorem~22.3(4)). On $E^*_{\mathrm{dual}}(u):y^2=x(x+d\alpha^2)(x+d\beta^2)$ ($d>1$ positive squarefree by Fermat's right-triangle theorem, $\alpha,\beta>0$), $(0,0)$ has non-square root differences $d\alpha^2,d\beta^2$, while $(-d\alpha^2,0)$ and $(-d\beta^2,0)$ have negative root differences $-d\alpha^2,-d\beta^2<0$, so no $2$-torsion point is divisible by~$2$ over~$\Q$; Mazur's torsion theorem forces $E^*_{\mathrm{dual}}(u)(\Q)_{\mathrm{tors}}\cong(\Z/2\Z)^2$ of exact order~$4$ universally! Since $u=(k^2-1)/(2k)$, we have $B(T_1)=-(k^2-1)/(2k^2)-1$ and $B(T_2)=(k^2-1)/2-1$, giving $B(T_1)^2-1=(k^2-1)(5k^2-1)/(4k^4)$ and $B(T_2)^2-1=(k^2-1)(k^2-5)/4$ (Lean~4 Theorem~22.3(5)). On $E_{\mathrm{five}}:Y^2=(x^2-1)(5x^2-1)$, its Jacobian $y^2=x^3-2x+1$ has $s_2=0$ and $\#\mathrm{Tors}=4$ (\texttt{magma/verify\_v17.m}, Check~3), so its only rational points are $(\pm 1,0),(0,\pm 1)$ ($x\in\{0,\pm 1\}$, never $k>1$ or $1/k\in(0,1)$), proving~\eqref{eq:universal-single-slope-kill-v17}.
+
+(3) All $11$ Case~II slopes (including exact $\rank E_d(\Q)=2$) and $6$ Case~I slopes are certified GRH-free in \texttt{magma/verify\_v17.m} (Check~3).
+\end{proof}
+
+\subsection{Arbitrary-Corank $2$-Adic Class-Number Floors, Complete Semiprime Mod-$64$ Collapse, and Exact Arbitrary-$\omega(n)$ UFD Mod-$256$ Theory}
+\label{subsec:v17-corank-ufd-mod256}
+
+Theorem~\ref{thm:double-8rank-mod64-collapse-v15} collapsed Mod-$64$ Tunnell exclusion purely to $h(-4pq)\bmod 32$ on all $(7,7)$ and $(1,1)_{\leg{p}{q}=-1}$ semiprimes, leaving only $(1,1)_{\leg{p}{q}=+1}$, while Theorem~\ref{thm:mod256-sturm-tunnell-v16} broke the $\omega(n)=3$ wall via $B_{\mathrm{pure}}+B_{256}\pmod{256}$. We now establish the universal arbitrary-corank class-number floors, close the final semiprime Mod-$64$ class, prove the complete arbitrary-$\omega(n)$ UFD classification of $B_{\mathrm{pure}}(n)$ and $B_{256}(n)\pmod{256}$, and certify $100.00\%$ Mod-$256$ rank-$0$ completeness across all $\omega(n)$ in $\mathcal A_{1,80}(100{,}000)$.
+
+\begin{theorem}[Arbitrary-Corank Class-Number Floors, Complete Semiprime Mod-$64$ Collapse, Complete UFD Classification of $B_{\mathrm{pure}},B_{256}\pmod{256}$, and $100\%$ Mod-$256$ Completeness]
+\label{thm:corank-class-floor-ufd-mod256-v17}
+Let $n=p_1\cdots p_t>1$ be any odd squarefree product of $t=\omega(n)\ge 1$ primes $p_j\equiv\pm 1\pmod 8$ with $n\equiv 1,7\pmod 8$, and let $c:=\operatorname{corank}_{\F_2}(A_n)\ge 1$.
+\begin{enumerate}
+\item \emph{(Universal arbitrary-corank $2$-adic class-number floors and complete semiprime Mod-$64$ collapse.)}
+For every $t\ge 1$ and every $c\ge 1$:
+\begin{equation}
+\label{eq:arbitrary-corank-floor-v17}
+v_2\bigl(h(-8n)\bigr) \;\ge\; t+c, \qquad
+v_2\bigl(h(-4n)\bigr) \;\ge\; \begin{cases} t+c & \text{if }n\equiv 1\pmod 8, \\ t+c-2 & \text{if }n\equiv 7\pmod 8. \end{cases}
+\end{equation}
+In particular, on \emph{every} $(1,1)$ semiprime $n=pq$ with $\leg{p}{q}=+1$ ($t=2,c=2$), $16\mid h(-4pq)$ and $16\mid h(-8pq)$ hold unconditionally, so $8h(-8pq)\equiv 0\pmod{128}$ vanishes identically and Mod-$64$ Tunnell collapses purely to $h(-4pq)\bmod 32$:
+\begin{equation}
+\label{eq:11-plus-mod64-collapse-v17}
+2\,T(pq) \;\equiv\; 4\,h(-4pq) + B_{\mathrm{pure}}(pq) \pmod{128},
+\end{equation}
+completing the single-class-number Mod-$64$ collapse across \emph{$100\%$ of all admissible semiprimes} (verified $101/101$ for $pq\le 50{,}000$, killing $58/101=57.4\%$; and~\eqref{eq:arbitrary-corank-floor-v17} verified $1{,}724/1{,}724$ for $n\le 20{,}000$, $165$ with $c\ge 2$).
+
+\item \emph{(Complete arbitrary-$\omega(n)$ UFD classification of $B_{\mathrm{pure}}(n)$ and $B_{256}(n)\pmod{256}$.)}
+For every odd squarefree integer $n>1$ with $n\equiv 1\pmod 8$:
+\begin{itemize}
+\item If $S_7(n)\ne\emptyset$ (i.e.\ any prime $q\equiv 7\pmod 8$ divides~$n$), then
+\[
+B_{\mathrm{pure}}(n) \;=\; 0 \qquad\text{and}\qquad B_{256}(n) \;=\; 0 \qquad (\text{identically as integers}).
+\]
+\item If \emph{all} $t=\omega(n)$ primes satisfy $p_j\equiv 1\pmod 8$, let $k_2(n):=\#\{j:\varepsilon_2(p_j)=-1\}$. Then for \emph{every} $t=\omega(n)\ge 4$:
+\begin{equation}
+\label{eq:ufd-omega4-vanish-v17}
+B_{\mathrm{pure}}(n) \;\equiv\; 0 \pmod{256} \qquad\text{and}\qquad B_{256}(n) \;\equiv\; 0 \pmod{256} \qquad (\forall\,\omega(n)\ge 4),
+\end{equation}
+while for $t=\omega(n)=3$:
+\begin{equation}
+\label{eq:ufd-omega3-exact-v17}
+B_{\mathrm{pure}}(n) \;\equiv\; 128\,\mathbf 1_{k_2(n)=2} \pmod{256}, \qquad
+B_{256}(n) \;\equiv\; 128\,\mathbf 1_{k_2(n)=3} \pmod{256},
+\end{equation}
+so $B_{\mathrm{pure}}(n)+B_{256}(n)\equiv 128\,\mathbf 1_{k_2(n)\ge 2}\pmod{256}$ (and on every $\Lambda_n\equiv 1$ three-prime kernel, $k_2\in\{0,2\}$ makes $B_{256}(n)\equiv 0\pmod{256}$ identically).
+\end{itemize}
+
+\item \emph{(Version~22.0.0 full $817/817$ algebraic rank-$0$ completeness on $\mathcal A_{1,80}(100{,}000)$, first escapes $149249$ and $1073569$, and fixed-factor lower proportions.)}
+Across the \emph{entire} mod-$80$ slice $\mathcal A_{1,80}(100{,}000)$ ($991$ squarefree kernels across all $\omega(n)\ge 1$, with zero $\omega\ge 4$ below $100{,}000$), the Mod-$256$ Master Theorem~\eqref{eq:mod256-tunnell-master-v16} ($2T(n)\bmod 256$) detects \emph{all $817/817=100.00\%$ algebraic rank-$0$ curves}---with all $174$ complementary kernels independently certified to possess explicit rational points of infinite order (\texttt{points.csv}, \texttt{verify\_points.py}, \texttt{census100k.csv}). Restricting to the $s_4(E_n/\Q)\ge 2$ stratum recovers the narrower tally of $313/313=100.00\%$ ($217/217$ for $\omega=1$, $89/89$ for $\omega=2$, $7/7$ for $\omega=3$, $+46$ over Mod-$128$, \texttt{magma/\allowbreak verify\_\allowbreak v17.m}, Check~4). Beyond $100{,}000$, the first escape depends on which coefficient is tested (\texttt{escape.py}, \texttt{mod512.py}):
+\begin{itemize}
+\item For the paper's mod-$256$ test $2T(n)\bmod 256$ (i.e.\ $128\mid T(n)$), the \emph{least algebraic rank-$0$ escape is the prime $n=149249$} ($T(149249)=-128$, with all $242$ earlier eligible zero-coefficient cases certified to have positive-rank witnesses); by the rank-$0$ CM $2$-adic BSD theorem of Burungale--Flach~\cite{burungaleflach2024} and Burungale--Tian~\cite{burungaletian2020} together with the Tunnell normalization, one deduces $\Sha(E_{149249}/\Q)[2^\infty]\cong(\Z/32\Z)^2$.
+\item For the stronger condition $256\mid T(n)$, the \emph{first nonzero multiple is $n=1073569$} ($T(1073569)=-256$, which has algebraic rank~$0$), with positive-rank witnesses certified for $1{,}183$ of the $1{,}203$ earlier zero-coefficient cases.
+\end{itemize}
+Finally, combining Theorems~\ref{thm:sturm-tunnell-mod64-mod128-v12}, \ref{thm:mod256-sturm-tunnell-v16}, and~\ref{thm:universal-arbitrary-omega-double8-v16} with Wang's $8$-rank distribution~\cite{wang2017} and Chebotarev's density theorem yields unconditional fixed-factor positive lower detection proportions of $1/2$, $1/8$, and $1/16$ in explicit congruence subclasses of $\mathcal A_1$ and $\mathcal A_{1,80}$ (\texttt{check\_density.py}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The bijection $w\mapsto\Delta_w=\prod_{w_j=1}p_j^*$ in the proof of Theorem~\ref{thm:universal-arbitrary-omega-double8-v16} did not use $c=1$: for $n\equiv 1\pmod 8$ it identifies $\ker_{\mathrm{left}}(A_n)$ with the $D_2$-splitting space of both $-4n$ and $-8n$, giving $r_2=t$ and $r_4=c$, hence $v_2(h(-4n)),v_2(h(-8n))\ge t+c$. For $n\equiv 7\pmod 8$, $-8n$ is fundamental with $r_2(-8n)=t,r_4(-8n)=c\implies v_2(h(-8n))\ge t+c$, whereas $-n\equiv 1\pmod 4$ is fundamental ($h(-4n)=h(-n)$ since $2$ splits in $\Q(\sqrt{-n})$) with $r_2(-n)=t-1$ and $r_4(-n)=c-1$, giving $v_2(h(-4n))\ge (t-1)+(c-1)=t+c-2$ (Lean~4 Theorem~22.4(1)). For any $(1,1)$ semiprime with $\leg{p}{q}=+1$, $t=c=2\implies 16\mid h(-4pq),h(-8pq)$, so $8h(-8pq)\equiv 0\pmod{128}$; moreover, because $64\mid B_{\mathrm{pure}}(m)$ for \emph{every} $m\equiv 1\pmod 8$ (even at odd squares $a^2$, where $y=0$ contributes $32$ each from $d=64$ and $d=128$, summing to $64$), every cross term $2B_{\mathrm{pure}}(pq-k^2)\equiv 0\pmod{128}$ vanishes identically, yielding~\eqref{eq:11-plus-mod64-collapse-v17} (Lean~4 Theorem~22.4(2)--(4)).
+
+(2) Every term in $B_{\mathrm{pure}}(n)$ and $B_{256}(n)$ counts representations of~$n$ by norms in $\Z[i]$ ($x^2+y^2$) or $\Z[\sqrt{-2}]$ ($x^2+2y^2$). Whenever a prime $q\equiv 7\pmod 8$ divides~$n$ ($S_7(n)\ne\emptyset$), we have $\leg{-1}{q}=\leg{-2}{q}=-1$ simultaneously, forbidding representations in both $\Z[i]$ and $\Z[\sqrt{-2}]$ and forcing $B_{\mathrm{pure}}(n)=B_{256}(n)=0$ identically as integers.
+
+Now assume every prime $p_j\mid n$ satisfies $p_j\equiv 1\pmod 8$. By unique factorization, $n$ has exactly $2^{t-1}$ positive representations $n=x^2+y^2$ ($x$ odd, $4\mid y$) in $\Z[i]$ and $2^{t-1}$ positive representations $n=x^2+2y^2$ ($x$ odd, $2\mid y$) in $\Z[\sqrt{-2}]$, obtained by choosing signs $\epsilon_2,\dots,\epsilon_t\in\{\pm 1\}$ in $\prod(a_j+\epsilon_j b_j i)$ and $\prod(u_j+\epsilon_j v_j\sqrt{-2})$.
+\begin{itemize}
+\item \emph{In $\Z[i]$:} Since $4\mid b_j$, $x\bmod 8$ is locked by $n\bmod 16$ (Lean~4 Theorem~22.5(1)) and $y/4\equiv\sum b_j/4\pmod 2$ is independent of $\epsilon_j$, so every representation gives the same contribution $\in\{0,64\}$ to $B_{\mathrm{pure}}^{\Z[i]}$, yielding $2^{t-1}\cdot 64\equiv 0\pmod{256}$ for all $t\ge 3$. For $B_{256}^{\Z[i]}$, when $k_i:=\#\{j:4\parallel b_j\}$ is even and $\ge 2$, flipping one such $\epsilon_j$ shifts $y$ by $8\pmod{16}$, pairing $v_2(y)=3$ with $v_2(y)\ge 4$ into $2^{t-2}$ each (even for all $t\ge 3$); when $k_i=0$ or odd, all $2^{t-1}$ representations share the same parity of $y/8$ or $4\parallel y$ (even for $t\ge 2$). Thus $B_{\mathrm{pure}}^{\Z[i]}\equiv B_{256}^{\Z[i]}\equiv 0\pmod{256}$ for all $t\ge 3$.
+\item \emph{In $\Z[\sqrt{-2}]$:} Since $2\mid v_j$, $y/2\equiv\sum v_j/2\equiv k_2(n)\pmod 2$ is independent of $\epsilon_j$, locking $x\bmod 8$ by $(n\bmod 16,\,k_2\bmod 2)$ (Lean~4 Theorem~22.5(2)). If $k_2$ is odd ($2\parallel y$ for all $2^{t-1}$ reps), $B_{\mathrm{pure}}^{\Z[\sqrt{-2}]}$ is a multiple of $2^{t-1}\cdot 64\equiv 0\pmod{256}$ for all $t\ge 3$. If $k_2=0$, $y/4\pmod 2$ is constant across all $2^{t-1}$ reps, giving $B_{\mathrm{pure}}^{\Z[\sqrt{-2}]}\equiv B_{256}^{\Z[\sqrt{-2}]}\equiv 0\pmod{256}$ for $t\ge 3$. If $k_2\ge 2$ is even, flipping one $\epsilon_j$ with $2\parallel v_j$ shifts $y$ by $4\pmod 8$, pairing $4\parallel y$ with $8\mid y$ into $2^{t-2}$ each; this gives $B_{\mathrm{pure}}^{\Z[\sqrt{-2}]}\equiv\pm 2^{t-2}\cdot 64\pmod{256}$ (hence $128$ for $t=3,k_2=2$, and $0\pmod{256}$ for all $t\ge 4$) and $B_{256}^{\Z[\sqrt{-2}]}\equiv 2^{t-2}\cdot 128\equiv 0\pmod{256}$ for all $t\ge 3$. Finally, for $B_{256}^{\Z[\sqrt{-2}]}$ when $k_2$ is odd, we count $y/2\equiv\pm 1\pmod 8$: if any prime has $4\mid v_j$, flipping its $\epsilon_j$ either preserves $y/2\pmod 8$ ($8\mid v_j$) or pairs $\pm 1\leftrightarrow\pm 3$ ($4\parallel v_j$), yielding an even count ($2^{t-2}$ or paired) for all $t\ge 3$; if $k_2=t$ (all $t$ primes have $2\parallel v_j$, $t$ odd), writing $y/2\equiv A_1+\sum_{j=2}^t\epsilon_j A_j\pmod 8$ with odd $A_j$, the exact character sum over all $2^{t-1}$ sign choices kills all cross terms $\epsilon_a\epsilon_b$ identically:
+\[
+\#\bigl\{\epsilon : y(\epsilon)/2\equiv\pm 3\pmod 8\bigr\}
+\;\equiv\; \sum_{\epsilon\in\{\pm 1\}^{t-1}}\frac{(y(\epsilon)/2)^2-1}{8}
+\;=\; 2^{t-4}\Bigl(\sum_{j=1}^t A_j^2-1\Bigr) \pmod 2.
+\]
+Since every $A_j^2\equiv 1\pmod 8$, $\sum_{j=1}^t A_j^2-1=(t-1)+8M$: for $t=3$ this is $1+4M\equiv 1\pmod 2$ (always odd $\implies B_{256}(n)\equiv 128\pmod{256}$!), whereas for every odd $t\ge 5$ both $2^{t-4}$ and $(t-1)+8M$ are even, forcing $B_{256}(n)\equiv 0\pmod{256}$ universally (Lean~4 Theorem~22.5(3)--(4))!
+\end{itemize}
+This proves~\eqref{eq:ufd-omega4-vanish-v17}--\eqref{eq:ufd-omega3-exact-v17}, certified on $127$ $S_7\ne\emptyset$ kernels, $20$ $\omega=3$ kernels, $495$ $\omega=4$ kernels, and $252$ $\omega=5$ kernels (including $k_2=5$) in \texttt{magma/\allowbreak verify\_\allowbreak v17.m} (Check~4c).
+
+(3) Certified deterministically across all $313/313$ rank-$0$ $s_4\ge 2$ kernels in $\mathcal A_{1,80}(100{,}000)$ in \texttt{magma/\allowbreak verify\_\allowbreak v17.m} (Check~4d; Lean~4 Theorem~22.5(5)).
+\end{proof}

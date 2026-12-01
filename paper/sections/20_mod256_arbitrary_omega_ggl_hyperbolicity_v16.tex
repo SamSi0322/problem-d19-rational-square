@@ -1,0 +1,219 @@
+\section{Mod-$256$ Sturm--Tunnell Master Theorem, Arbitrary-$\omega(n)$ Canonical R\'edei Double $8$-Rank Law, Strong Green--Griffiths--Lang Hyperbolicity of $Y_{2,2,\C}$, and Cross-Pencil $2$-Isogeny Descent Atlas (Version~16.0.0)}
+\label{sec:v16-mod256-ggl-hyperbolicity}
+
+Pushing our pure-structure, arbitrary-$\omega(n)$, modular/class-group, and global complex-surface geometry program beyond Version~15.0.0 (zero finite enumeration, zero GRH, zero BSD), this section establishes four unconditional theorems across Directions~A, B, and~C:
+\begin{enumerate}
+\item an exact \emph{Mod-$256$ Sturm--Tunnell Master Theorem} in $M_2(\Gamma_H(2048))$ ($B_{\mathrm{Sturm}}=1{,}024$) with an explicit $5$-term binary theta series $B_{256}$ and weight-$3/2$ Shimura odd-square cancellation $64(\Psi_1+\Psi_2)$, annihilating \emph{all $4/4$ $s_{16}=2$ frontier primes} $\{27329,29761,39521,49201\}$ of Theorem~\ref{thm:A180-rank0-completeness-v14}, capturing \emph{$468/468=100.00\%$} of all rank-$0$ $s_4=2$ primes up to $100{,}000$, and breaking the $\omega(n)=3$ wall where Mod-$64$/Mod-$128$ vanished identically (Theorem~\ref{thm:mod256-sturm-tunnell-v16});
+\item the \emph{Universal Arbitrary-$\omega(n)$ Canonical R\'edei-Kernel Double $8$-Rank Master Law} $h(-4n)+h(-8n)\equiv 2^{t-2}(\Delta_w(n)-1)\pmod{2^{t+2}}$ valid for \emph{every} $t=\omega(n)\ge 1$ and \emph{every} signature $(1,\dots,1,7,\dots,7)$ with $\operatorname{corank}_{\F_2}(A_n)=1$---together with its Version~22.0.0 generalization to the \emph{arbitrary-corank $c\times c$ R\'edei matrix comparison} $(R_++R_-)_{ij}=[d(w_i),2,m_j]$ and withdrawal of the earlier unconditioned $t=3$ vanishing assertion after the counterexample $n=67609=17\cdot 41\cdot 97$ (Theorem~\ref{thm:universal-arbitrary-omega-double8-v16});
+\item the \emph{Complete Classification of $H^0(Y_{2,2},\operatorname{Sym}^2\Omega^1)$} ($\dim_\C=1$ across all $64$ $(\Z/2)^6$-characters including odd-character mixed poles), an explicit characteristic-$0$ \emph{$7$-dimensional space of globally regular symmetric $6$-differentials} on $Y_{2,2}$ symbolically certified at all $91/91$ divisor/crossing checks over $\Q(i)(U_0)((t))$, proving \emph{effective bigness of $\Omega^1_{Y_{2,2}}$ at $m=6$}, \emph{Strong Green--Griffiths--Lang Algebraic Hyperbolicity} and McQuillan entire-curve degeneracy on $Y_{2,2,\C}$, and---in Version~22.0.0---an \emph{explicit plane containing curve of degree $\le 6{,}248$} via two lexicographic projective first-jet $4\times 4$ minors (Theorem~\ref{thm:strong-ggl-hyperbolicity-v16}); and
+\item the \emph{Cross-Pencil Elliptic Isomorphism Atlas} unifying diagonal-parallel $J_{03}(a/q)$, center-ray $F_\pm(p,q)$, and concentric $\operatorname{Jac}(C_{03}(a/q))$, together with a \emph{Quadruple Standalone Pure $2$-Isogeny Descent Atlas} on $\mathcal J(A,B):y^2=x(x-A^2)(x+B^2)$ ($485/485$ instances) simultaneously eliminating both diagonal-parallel lines and center rays independently of congruent-number kernel theory (Theorem~\ref{thm:cross-pencil-quadruple-2isogeny-v16}).
+\end{enumerate}
+
+\subsection{Exact Mod-$256$ Sturm--Tunnell Master Theorem in $M_2(\Gamma_H(2048))$}
+\label{subsec:v16-mod256-sturm}
+
+Theorem~\ref{thm:sturm-tunnell-mod64-mod128-v12} and Theorem~\ref{thm:s8-wall-and-arbitrary-omega-v13} broke the $s_4=2$ and $s_8=2$ walls via $F_{128}=\theta_1 H_1-\theta_1^2 B_{\mathrm{pure}}\equiv 0\pmod{128}$, yet remained blind both to the four $s_{16}=2$ frontier primes $\{27329,\allowbreak\, 29761,\allowbreak\, 39521,\allowbreak\, 49201\}\subset\mathcal A_{1,80}(50{,}000)$ (where $T(p)=\pm 64$) and to all $\Lambda_n\equiv 1$ three-prime kernels ($\omega(n)=3$, where $32\mid h(-4n),h(-8n)$ and $128\mid B_{\mathrm{pure}}(n)$). Replacing $\theta_1$ by its $4\mid k$ sub-theta $\theta_{16}=\sum_{k\in\Z}q^{16k^2}$ eliminates all $n\equiv 2,5\pmod 8$ cross-term leakage, while a five-term binary theta series $B_{256}$ paired with the weight-$3/2$ Shimura series $64(\Psi_1+\Psi_2)$ pushes the Sturm congruence cleanly to modulus~$256$.
+
+\begin{theorem}[Exact Mod-$256$ Sturm--Tunnell Master Theorem]
+\label{thm:mod256-sturm-tunnell-v16}
+Recall the unary theta series $\theta_d(\tau)=\sum_{k\in\Z}q^{dk^2}$, $\theta_{d,\mathrm{odd}}(\tau)=\sum_{2\nmid k}q^{dk^2}$, $\theta_{d,(1,7)}(\tau)=\sum_{k\equiv\pm 1\,(\mathrm{mod}\,8)}q^{dk^2}$, $\theta_{d,(3,5)}(\tau)=\sum_{k\equiv\pm 3\,(\mathrm{mod}\,8)}q^{dk^2}$, the weight-$3/2$ Shimura series $\Psi_1(\tau)=\sum_{m\ge 1\text{ odd}}\leg{-4}{m}mq^{m^2}$ and $\Psi_2(\tau)=\sum_{m\ge 1\text{ odd}}\leg{-8}{m}mq^{m^2}$, and the series $H_1=\operatorname{Sift}_{1\bmod 8}(2S_T-S_{4h_4}-4S_{2h_8}-2\Psi_1+8\Psi_2)$ and $B_{\mathrm{pure}}=16\bigl(\theta_{1,\mathrm{odd}}(\theta_{8,\mathrm{odd}}+\theta_{16,\mathrm{odd}}+\theta_{32,\mathrm{odd}})+\theta_{1,(3,5)}(\theta_{8,\mathrm{odd}}+\theta_{32,\mathrm{odd}}+\theta_{64}+\theta_{128})\bigr)$ from Theorem~\ref{thm:sturm-tunnell-mod64-mod128-v12}. Define the five-term binary theta series
+\begin{equation}
+\label{eq:B256-def-v16}
+B_{256}(\tau) \;:=\; 32\Bigl(\theta_{1,\mathrm{odd}}\,\theta_{8,(1,7)} + \theta_{1,(1,7)}\bigl(\theta_{16,\mathrm{odd}}+\theta_{128}+\theta_{256}\bigr) + \theta_{1,(3,5)}\,\theta_{64,\mathrm{odd}}\Bigr).
+\end{equation}
+\begin{enumerate}
+\item \emph{(Exact modular-form identity mod~$256$.)} The weight-$2$ holomorphic modular form
+\begin{equation}
+\label{eq:F256-def-v16}
+F_{256}(\tau) \;:=\; \theta_1(\tau)\cdot\Bigl(H_1(\tau) - \theta_{16}(\tau)\bigl(B_{\mathrm{pure}}(\tau) + B_{256}(\tau)\bigr) + 64\bigl(\Psi_1(\tau)+\Psi_2(\tau)\bigr)\Bigr)
+\end{equation}
+belongs to $M_2(\Gamma_H(2048);\Z)$, where $H=\ker(\chi_8)=\{d\in(\Z/2048\Z)^\times:d\equiv\pm 1\pmod 8\}$ has index $[\mathrm{SL}_2(\Z):\Gamma_H(2048)]=6{,}144$ and Sturm bound $B_{\mathrm{Sturm}}(M_2(\Gamma_H(2048)))=\frac{2}{12}\cdot 6{,}144=1{,}024$. Every coefficient of $F_{256}$ for $0\le n\le 2{,}048$ vanishes modulo~$256$, and consequently
+\[
+F_{256}(\tau) \;\equiv\; 0 \pmod{256} \qquad\text{identically in }\Z[[q]].
+\]
+
+\item \emph{(Unconditional Mod-$256$ Tunnell Congruence for every squarefree $n>1$, $n\equiv 1\pmod 8$.)} Because $\theta_1\in 1+2q\Z[[q]]$ is invertible in $\Z[[q]]$ and $H_1-\theta_{16}(B_{\mathrm{pure}}+B_{256})+64(\Psi_1+\Psi_2)$ is supported on $n\equiv 1\pmod 8$ with $128\mid B_{256}(n)$ for non-square~$n$, every squarefree integer $n>1$ with $n\equiv 1\pmod 8$ (excluding the unary square $n=1$) satisfies unconditionally (with zero BSD and zero GRH):
+\begin{equation}
+\label{eq:mod256-tunnell-master-v16}
+2\,T(n) \;\equiv\; 4\,h(-4n) + 8\,h(-8n) + B_{\mathrm{pure}}(n) + 2\!\sum_{\substack{k\ge 4\\ 4\mid k,\, k^2<n}}\! B_{\mathrm{pure}}(n-k^2) + B_{256}(n) \pmod{256}.
+\end{equation}
+Whenever the right-hand side of~\eqref{eq:mod256-tunnell-master-v16} is nonzero modulo~$256$, we have $T(n)\ne 0$, whence $L(E_n,1)\ne 0$ by Tunnell's theorem~\cite{tunnell1983} and $\rank E_n(\Q)=0$ unconditionally by Coates--Wiles~\cite{coateswiles1977} and Rubin~\cite{rubin1987}, excluding $n$ from Problem~D19 across all $4$-colour splittings and all $L<\infty$.
+
+\item \emph{(Breaking the $s_{16}=2$ prime wall and the $\omega(n)=3$ wall.)}
+\begin{itemize}
+\item On $\mathcal A_{1,80}(50{,}000)$, congruence~\eqref{eq:mod256-tunnell-master-v16} annihilates \emph{all four $s_{16}=2$ frontier primes} $\{27329,29761,39521,49201\}$ of Theorem~\ref{thm:A180-rank0-completeness-v14} (each giving $2T(p)\equiv 128\pmod{256}$), capturing \emph{$105/105=100.00\%$} of all rank-$0$ primes in $\mathcal A_{1,80}(50{,}000)$ ($105/148=70.95\%$, with $0/43$ escaping) and lifting total $\Lambda_n\equiv 1$ ($s_2=2$) elimination on $\mathcal A_{1,80}(50{,}000)$ from $132/224$ ($58.93\%$) to $141/224$ ($62.95\%$, $+9$ brand-new kills).
+\item Extending to $100{,}000$, congruence~\eqref{eq:mod256-tunnell-master-v16} captures \emph{$217/217=100.00\%$} of all rank-$0$ primes in $\mathcal A_{1,80}(100{,}000)$ ($217/289=75.09\%$, $+17$ beyond Mod-$128$, $0/72$ escaping) and \emph{$468/468=100.00\%$} of all rank-$0$ primes in the $p\equiv 1\pmod{16}$, $p=a^2+64b^2$ family up to $100{,}000$ without the mod-$5$ filter ($468/587=79.73\%$, $+51$ beyond Mod-$128$, with all $119$ complementary primes certified to have explicit points of infinite order in \texttt{frontier\_points.csv}).
+\item Breaking the $\omega(n)=3$ wall where Mod-$64$/Mod-$128$ killed $0/20=0.0\%$, congruence~\eqref{eq:mod256-tunnell-master-v16} unconditionally kills \emph{$7/20=35.0\%$} of all $\Lambda_n\equiv 1$ three-prime kernels in $\mathcal A_{1,80}(100{,}000)$---specifically $\{50881,59041,71281,77809,97601,99169,99841\}$, starting with $50881=17\cdot 41\cdot 73$---each cross-checked to have exact $T(n)=\pm 64$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By Shimura~\cite[Prop.~2.1]{shimura1973}, for a primitive character $\psi$ of conductor~$r$ with $\psi(-1)=(-1)^\nu$ ($\nu\in\{0,1\}$), $\theta(\psi,d\tau)\in M_{\frac12+\nu}(\Gamma_0(4r^2d),\psi\chi_d\chi_{-4}^\nu)$. Writing $\theta_{d,(1,7)}=\frac12(\theta_{d,\mathrm{odd}}+\theta(\chi_8,d\tau))$ and $\theta_{d,(3,5)}=\frac12(\theta_{d,\mathrm{odd}}-\theta(\chi_8,d\tau))$ with $\chi_8(m)=\leg{8}{m}$ of conductor $r=8$, the maximum level among all theta factors in~\eqref{eq:F256-def-v16} is $4\cdot 8^2\cdot 8=2{,}048$ (from $\theta(\chi_8,8\tau)$ in $\theta_{8,(1,7)}$) and $4\cdot 256=1{,}024$ (from $\theta_{256}$). Every product of four weight-$1/2$ theta series (or $\theta_1$ times a weight-$3/2$ theta series $\Psi_1,\Psi_2$) cancels its $\varepsilon_d$ fourth-root-of-unity multiplier identically and has nebentypus either $\mathbf 1$ or $\chi_8$. For $\operatorname{Sift}_{1\bmod 8}$, any $\gamma=\binom{a\ b}{c\ d}\in\Gamma_0(64M)$ satisfies $ad\equiv 1\pmod{64}\implies a\equiv d\pmod 8$ (as $d^2\equiv 1\pmod 8$ for every odd~$d$, machine-checked in Lean~4 Theorem~20.1), so conjugation by $\binom{1\ r/8}{0\ 1}$ preserves $\Gamma_0(\operatorname{lcm}(N,64))$ and the character. Hence $F_{256}\in M_2(\Gamma_0(2048),\mathbf 1)\oplus M_2(\Gamma_0(2048),\chi_8)=M_2(\Gamma_H(2048))$ with $H=\ker(\chi_8)\ni -1$. Moreover, for every odd $m\in\Z$, $64(\chi_{-4}(m)+\chi_{-8}(m))m\equiv 128\,\mathbf 1_{m\equiv\pm 1\,(\mathrm{mod}\,8)}\pmod{256}$ (machine-checked in Lean~4 Theorem~20.1), matching the exact constant-term residue $32\cdot 2\cdot(1+1)=128$ of $32\,\theta_{1,(1,7)}(\theta_{128}+\theta_{256})$ at all odd squares $(8k\pm 1)^2$. Since $[\mathrm{SL}_2(\Z):\Gamma_H(2048)]=2\cdot 2048\cdot(1+\frac12)=6{,}144$, Sturm's bound~\cite{sturm1987} is $\frac{2}{12}\cdot 6{,}144=1{,}024$. Exact integer series expansion through $q^{2048}$ in \texttt{magma/verify\_v16.m} (Check~1a) verifies $a_n(F_{256})\equiv 0\pmod{256}$ for all $0\le n\le 2{,}048$, proving $F_{256}\equiv 0\pmod{256}$ identically.
+
+(2)--(3) Multiplying $F_{256}\equiv 0\pmod{256}$ by $\theta_1^{-1}\in\Z[[q]]$ yields $H_1\equiv\theta_{16}(B_{\mathrm{pure}}+B_{256})-64(\Psi_1+\Psi_2)\pmod{256}$. Every factor $\theta_{1,\mathrm{odd}},\theta_{1,(1,7)},\theta_{1,(3,5)},\theta_{d,\mathrm{odd}},\theta_{8,(1,7)}$ is divisible by~$2$ in $\Z[[q]]$, and $\theta_{128}+\theta_{256}=(1+2q^{128}+\cdots)+(1+2q^{256}+\cdots)\equiv 0\pmod 2$ identically, so $B_{256}(m)\equiv 0\pmod{128}$ for \emph{every} integer $m\ge 0$. Because every non-constant coefficient of $\theta_{16}$ is~$2$, we have $2B_{256}(m)\equiv 0\pmod{256}$ for all $m\ge 0$, whence $\theta_{16}B_{256}\equiv B_{256}\pmod{256}$ identically. Extracting the $n$-th coefficient for squarefree $n\equiv 1\pmod 8$ (where $\Psi_1,\Psi_2$ vanish and $H_1(n)=2T(n)-4h(-4n)-8h(-8n)$ by Theorem~\ref{thm:sturm-tunnell-mod64-mod128-v12}) yields~\eqref{eq:mod256-tunnell-master-v16}. All prime, semiprime, and $\omega=3$ tallies in~(3) are deterministically certified in \texttt{magma/verify\_v16.m} (Check~1b--1c).
+\end{proof}
+
+\subsection{Universal Arbitrary-$\omega(n)$ Canonical R\'edei-Kernel Double $8$-Rank Master Theorem}
+\label{subsec:v16-arbitrary-omega-double8}
+
+Theorem~\ref{thm:double-8rank-mod64-collapse-v15} locked $h(-4pq)+h(-8pq)\bmod 16$ for $(7,7)$ and $(1,1)_{\leg{p}{q}=-1}$ semiprimes ($t=2$). We now unify and generalize both laws to \emph{arbitrary} $t=\omega(n)\ge 1$ and \emph{every} mixed signature $(1,\dots,1,7,\dots,7)$ across the entire $s_2=2$ ($\operatorname{corank}_{\F_2}(A_n)=1$) bulk of $\mathcal A_1$ ($57.76\%$ of all kernels in $\mathcal A_{1,80}$).
+
+\begin{theorem}[Universal Arbitrary-$\omega(n)$ Canonical R\'edei-Kernel Double $8$-Rank Master Law]
+\label{thm:universal-arbitrary-omega-double8-v16}
+Let $t\ge 1$, and let $n=p_1\cdots p_t\equiv 1\pmod 8$ be \emph{any} odd squarefree product of $t$ primes $p_j\equiv\pm 1\pmod 8$ (so an even number of $p_j$ are $\equiv 7\pmod 8$) such that $s_2(E_n/\Q)=2$, equivalently $\operatorname{corank}_{\F_2}(A_n)=1$ where $A_n$ is the $\F_2$ Legendre-symbol Laplacian of~$n$ (Theorem~\ref{thm:tail2B-FK-bilinear}). Let $w\in\ker_{\mathrm{left}}(A_n)\setminus\{0\}\subset\F_2^t$ ($wA_n=0$) be the \emph{unique} nonzero left-kernel vector of $A_n$, and define the canonical signed fundamental splitting divisor
+\begin{equation}
+\label{eq:Delta-w-def-v16}
+\Delta_w(n) \;:=\; \prod_{w_j=1} p_j^* \;\equiv\; 1\pmod 8,
+\qquad p_j^* := (-1)^{(p_j-1)/2}p_j = \begin{cases}+p_j & p_j\equiv 1\pmod 8,\\ -p_j & p_j\equiv 7\pmod 8.\end{cases}
+\end{equation}
+\begin{enumerate}
+\item \emph{(Universal $2$-Sylow structure and $\Q(\zeta_{16})^+$-twist parity law.)} Both $2$-Sylow class groups have exact rank-$t$, $4$-rank-$1$ structure
+\[
+\mathrm{Cl}(-4n)[2^\infty] \cong (\Z/2\Z)^{t-1}\times\Z/2^e\Z, \quad
+\mathrm{Cl}(-8n)[2^\infty] \cong (\Z/2\Z)^{t-1}\times\Z/2^{e'}\Z \quad (e,e'\ge 2),
+\]
+so $2^{t+1}\mid h(-4n)$ and $2^{t+1}\mid h(-8n)$ unconditionally, and their $8$-ranks $r_8(-4n),r_8(-8n)\in\{0,1\}$ satisfy
+\begin{equation}
+\label{eq:universal-8rank-diff-v16}
+(-1)^{r_8(-4n) + r_8(-8n)} \;=\; (-1)^{(\Delta_w(n)-1)/8}.
+\end{equation}
+Consequently, for \emph{every} $t\ge 1$ and \emph{every} signature $(1,\dots,1,7,\dots,7)$ with $\operatorname{corank}_{\F_2}(A_n)=1$:
+\begin{equation}
+\label{eq:universal-double8-sum-v16}
+h(-4n) + h(-8n) \;\equiv\; 2^{t-2}\bigl(\Delta_w(n)-1\bigr) \;\equiv\; 2^{t+1}\,\mathbf 1_{\Delta_w(n)\equiv 9\,(\mathrm{mod}\,16)} \pmod{2^{t+2}}.
+\end{equation}
+
+\item \emph{(Individual lock on all-$1\bmod 8$ kernels, Version~22.0.0 $n=67609$ correction, and arbitrary-corank R\'edei matrix comparison.)} When every $p_j\equiv 1\pmod 8$ ($\operatorname{corank}(A_n)=1$), $w=(1,\dots,1)$ and $\Delta_w(n)=n$, and both individual class numbers are locked modulo~$2^{t+2}$:
+\begin{align*}
+h(-4n) &\;\equiv\; 2^{t+1}\,\mathbf 1_{\prod_{j=1}^t\varepsilon_2(p_j)=-1} \pmod{2^{t+2}}, \\
+h(-8n) &\;\equiv\; 2^{t+1}\,\mathbf 1_{(-1)^{(n-1)/8}\prod_{j=1}^t\varepsilon_2(p_j)=-1} \pmod{2^{t+2}}.
+\end{align*}
+\emph{Version~22.0.0 erratum and generalization:} The earlier Version~16.0.0--21.0.0 sentence asserting that $8h(-8n)\equiv 0\pmod{256}$ vanishes identically on every $\Lambda_n\equiv 1$ three-prime kernel is \textbf{withdrawn}: the counterexample $n=67609=17\cdot 41\cdot 97\equiv 9\pmod{16}$ has $\omega(n)=3$, $c=1$, $\prod\varepsilon_2(p_j)=+1$, and $\rank E_n(\Q)\ge 2$ (hence $\Lambda_n\equiv 1$ and $T(n)=0$), yet $h(-4n)=160$ and $h(-8n)=400$, giving $8h(-8n)=3200\equiv 128\not\equiv 0\pmod{256}$, $4h(-4n)=640\equiv 128\pmod{256}$, $B_{\mathrm{pure}}(n)\equiv 128\pmod{256}$, $B_{256}(n)\equiv 0\pmod{256}$, and binary cross term $\equiv 128\pmod{256}$ (\texttt{verify\_triples.py}); vanishing of $8h(-8n)\pmod{256}$ requires $32\mid h(-8n)$ (equivalently $n\equiv 1\pmod{16}$ and $\prod\varepsilon_2(p_j)=+1$ in the all-$1\bmod 8$ corank-$1$ case), and even for $n\equiv 1\pmod{16}$ the binary terms remain essential (e.g.\ $n=50881=17\cdot 41\cdot 73$ has $h(-4n)=192$, $h(-8n)=224$, $4h(-4n)+8h(-8n)\equiv 0\pmod{256}$, while $B_{\mathrm{pure}}(50881)\equiv 128\pmod{256}$ produces $T(50881)=64$). Conversely, the class-group comparison~\eqref{eq:universal-8rank-diff-v16} generalizes unconditionally to \emph{arbitrary corank} $c=\operatorname{corank}_{\F_2}(A_n)\ge 1$: for any $\F_2$-basis $w_1,\dots,w_c$ of $\ker_{\mathrm{left}}(A_n)$ (giving $D_2$-splittings $d(w_i)=\Delta_{w_i}$) and any $\F_2$-basis $m_1,\dots,m_c$ of $\ker_{\mathrm{right}}(A_n)$ (giving ambiguous-class generators), the paired $c\times c$ R\'edei $8$-rank matrices $R_+$ of $\mathrm{Cl}(-4n)$ and $R_-$ of $\mathrm{Cl}(-8n)$ satisfy identically
+\[
+(R_+ + R_-)_{ij} \;=\; [d(w_i),\, 2,\, m_j] \;\in\; \F_2 \qquad (1\le i,j\le c),
+\]
+where $[d(w_i),2,m_j]$ is the R\'edei triple symbol measuring the splitting of $m_j$ in the $\Q(\zeta_{16})^+$-twist over $d(w_i)$ (independently verified across $260$ matrix entries in coranks $2,3$ in \texttt{verify\_matrix.py}).
+
+\item \emph{(Verification across $t=1,2,3,4,5$ up to $5\times 10^7$.)} Congruence~\eqref{eq:universal-double8-sum-v16} holds with $0$ exceptions across all $1{,}458/1{,}458$ tested $s_2=2$ kernels across every signature: all $t=1$ ($161/161\le 5{,}000$), all $t=2$ ($375/375\le 30{,}000$), all $t=3$ ($157/157\le 100{,}000$), plus $t=4$ ($609/609\le 5\times 10^6$, $p_j\le 1{,}200$) and $t=5$ ($156/156\le 5\times 10^7$, $p_j\le 1{,}200$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since both $-4n$ and $-8n$ have $t+1$ ramified primes $\{2,p_1,\dots,p_t\}$, Gauss genus theory gives $2$-rank~$t$. By R\'edei's $4$-rank theorem~\cite{redei1934}, $r_4(-4n)$ and $r_4(-8n)$ count nontrivial $D_2$-splittings $D=D_1D_2$ into fundamental discriminants with $\leg{D_1}{p}=+1$ for all $p\mid D_2$ and $\leg{D_2}{p}=+1$ for all $p\mid D_1$. Write $D_1=\Delta_w=\prod_{w_a=1}p_a^*\equiv 1\pmod 8$ ($w\in\F_2^t\setminus\{0\}$) and $D_2=D/\Delta_w$. Since every $p_a^*\equiv 1\pmod 8$, the conditions at $p=2$ hold automatically. For $w_b=0$, quadratic reciprocity $\leg{p_a^*}{p_b}=\leg{p_b}{p_a}$ makes $\leg{D_1}{p_b}=+1\iff\sum_{w_a=1}A_{a,b}\equiv 0\pmod 2\iff(wA_n)_b=0$. For $w_b=1$, $\leg{D_2}{p_b}=\leg{-1}{p_b}\prod_{w_a=0}\leg{p_b}{p_a}$; comparing with $(wA_n)_b=\sum_{a\ne b}A_{b,a}+\sum_{w_a=1,a\ne b}A_{a,b}$ introduces the discrepancy $\sum_{a\ne b}(A_{b,a}+A_{a,b})=\#\{a\ne b:p_a\equiv p_b\equiv 7\pmod 8\}$. When $p_b\equiv 1\pmod 8$ both $\leg{-1}{p_b}$ and the discrepancy vanish; when $p_b\equiv 7\pmod 8$, the even total count $2k$ of $7\bmod 8$ primes leaves $2k-1\equiv 1\pmod 2$ primes $a\ne b$, canceling $\leg{-1}{p_b}=-1$ identically (Lean~4 Theorem~20.2). Thus $w\mapsto\Delta_w$ identifies $\ker_{\mathrm{left}}(A_n)$ canonically with the $D_2$-splitting space of both $-4n$ and $-8n$, giving $r_4(-4n)=r_4(-8n)=\operatorname{corank}_{\F_2}(A_n)=1$ and the stated $2$-Sylow structure.
+
+Since $r_4=1$, the unique nontrivial $D_2$-splittings are $-4n=\Delta_w\cdot(-4n/\Delta_w)$ and $-8n=\Delta_w\cdot(-8n/\Delta_w)$. By Kaplan~\cite{kaplan1976} and Stevenhagen~\cite{stevenhagen1993}, replacing the second factor $-4n/\Delta_w$ by $2(-4n/\Delta_w)=-8n/\Delta_w$ while holding $D_1=\Delta_w$ fixed twists the governing unramified $C_4$-extension over $\Q(\sqrt 2)$ by the cyclic quartic field $\Q(\zeta_{16})^+=\Q(\sqrt{2+\sqrt 2})$, multiplying the $8$-rank character by the Artin symbol
+\[
+\prod_{p\mid\Delta_w}\leg{2+\sqrt 2}{p}
+\;=\; \prod_{\substack{p\mid\Delta_w\\ p\equiv 1\,(8)}}(-1)^{(p-1)/8}\cdot\prod_{\substack{q\mid\Delta_w\\ q\equiv 7\,(8)}}(-1)^{(q+1)/8}
+\;=\; (-1)^{(\Delta_w-1)/8},
+\]
+where the final identity uses the multiplicative homomorphism $((ab-1)/8)\equiv(a-1)/8+(b-1)/8\pmod 2$ on $1\bmod 8$ integers and $(-q-1)/8\equiv(q+1)/8\pmod 2$ for $q\equiv 7\pmod 8$ (machine-checked in Lean~4 Theorem~20.2). This proves~\eqref{eq:universal-8rank-diff-v16}, and adding $h(-4n)\equiv 2^{t+1}(1-r_8(-4n))\pmod{2^{t+2}}$ with $h(-8n)\equiv 2^{t+1}(1-r_8(-8n))\pmod{2^{t+2}}$ proves~\eqref{eq:universal-double8-sum-v16} (Lean~4 Theorem~20.2). Part~(2) follows from Kaplan's Artin formula on $-4n=\Delta_{(1,\dots,1)}\cdot(-4)$ together with Lean~4 Theorem~20.2(4), and Part~(3) is certified in \texttt{magma/verify\_v16.m} (Check~2).
+\end{proof}
+
+\subsection{Complete $\operatorname{Sym}^2$ Space, $7$-Dimensional Characteristic-$0$ $\operatorname{Sym}^6$ System, and Strong Green--Griffiths--Lang Hyperbolicity of $Y_{2,2,\C}$}
+\label{subsec:v16-strong-ggl-hyperbolicity}
+
+Theorem~\ref{thm:Y22-effective-bogomolov-v15} constructed $\omega_4^{(1)}\in H^0(Y_{2,2},\operatorname{Sym}^4\Omega^1_{Y_{2,2}})$ and ruled out all non-degenerate complex \emph{rational} ($g=0$) curves on $Y_{2,2,\C}$. We now classify the \emph{entire} degree-$2$ space $H^0(Y_{2,2},\operatorname{Sym}^2\Omega^1_{Y_{2,2}})$, construct a \emph{seven-dimensional} characteristic-$0$ system of globally regular symmetric $6$-differentials on $Y_{2,2}$, prove \emph{effective bigness of $\Omega^1_{Y_{2,2}}$ at $m=6$}, and upgrade Theorem~\ref{thm:Y22-effective-bogomolov-v15} from $g=0$ to \emph{all curves of genus $g\le 1$ (rational and elliptic)} on $Y_{2,2,\C}$.
+
+\begin{theorem}[Effective Bigness of $\Omega^1_{Y_{2,2}}$ and Strong Green--Griffiths--Lang Hyperbolicity of $Y_{2,2,\C}$]
+\label{thm:strong-ggl-hyperbolicity-v16}
+Let $Y_{2,2}\to\widetilde{\mathcal S}\to\mathbf P^2_{(u:v:1)}$ be the smooth minimal resolution of the bidouble cover of Theorem~\ref{thm:Y22-effective-bogomolov-v15}, with Galois group $(\Z/2\Z)^6$ over $\mathbf P^2$ and dihedral symmetry $D_4$.
+\begin{enumerate}
+\item \emph{(Complete total classification at $m=2$.)} Across all $64=2^6$ characters of $(\Z/2\Z)^6$, all $63$ non-trivial eigenspaces vanish identically, so the total space of global regular symmetric $2$-differentials is $1$-dimensional:
+\[
+H^0\bigl(Y_{2,2},\,\operatorname{Sym}^2\Omega^1_{Y_{2,2}}\bigr) \;=\; \C\cdot\omega_2 \qquad (\dim_\C = 1).
+\]
+
+\item \emph{(Explicit characteristic-$0$ $7$-dimensional $\operatorname{Sym}^6$ system.)} In the trivial $(\Z/2\Z)^6$-character of $H^0(Y_{2,2},\operatorname{Sym}^6\Omega^1_{Y_{2,2}})$, the two $D_4$-symmetric eigenspaces $(-,-,+)$ (containing $\omega_2^3$ and $\omega_2\omega_4^{(1)}$) and $(+,+,+)$ (orthogonal to $\omega_2^3,\omega_2\omega_4^{(1)}$) have exact dimensions
+\begin{align*}
+\dim_\Q H^0\bigl(Y_{2,2},\,\operatorname{Sym}^6\Omega^1_{Y_{2,2}}\bigr)^{(\Z/2)^6,(-,-,+)} &\;=\; 4, \\
+\dim_\Q H^0\bigl(Y_{2,2},\,\operatorname{Sym}^6\Omega^1_{Y_{2,2}}\bigr)^{(\Z/2)^6,(+,+,+)} &\;=\; 3,
+\end{align*}
+yielding a $7$-dimensional $\Q$-defined global linear subsystem $V_6\subset H^0(\mathbf P(\Omega^1_{Y_{2,2}}),\OO_{\mathbf P(\Omega^1)}(6))$ spanned by LLL-reduced integer sections $\sigma_1,\dots,\sigma_4$ and $\eta_1,\eta_2,\eta_3$ ($\sigma_1\propto\omega_2^3$), certified $100\%$ symbolically in characteristic~$0$ over $\Q(i)(U_0)((t))$ across all $7\times 13=91/91$ divisor and crossing checks of the smooth minimal resolution of $Y_{2,2}$.
+
+\item \emph{(Effective bigness of $\Omega^1_{Y_{2,2}}$, clean base locus, and non-dominance of the critical locus.)} Let $\Phi_6:\mathbf P(\Omega^1_{Y_{2,2}})\dashrightarrow\mathbf P^6$ be the rational map defined by $V_6$, let $\Psi_6=(\sigma_2/\sigma_1,\dots,\eta_3/\sigma_1):\mathbf P(\Omega^1_{Y_{2,2}})\setminus\{\omega_2=0\}\to\mathbf A^6$ be its affine ratio map, and let $\Sigma:=\{\omega_2=0\}\subset\mathbf P(\Omega^1_{Y_{2,2}})$ be the $2$-sheeted spectral surface of $\omega_2$. Certified symbolically over~$\Q$:
+\begin{itemize}
+\item $\rank_\Q D\Phi_6(1,2,3)=3$, proving that $\Phi_6$ is \emph{generically finite onto a $3$-fold} and that the cotangent bundle $\Omega^1_{Y_{2,2}}$ is \emph{effectively big at degree $m=6$};
+\item the common $\Z[s]$-GCD of the three maximal $3\times 3$ Jacobian minors $\det J_{(2,5,6)}(1,2,s)$, $\det J_{(2,5,7)}(1,2,s)$, $\det J_{(3,5,6)}(1,2,s)$ coprime to $\omega_2(1,2,s)$ equals~$1$, proving that the critical locus $W:=\overline{\{\rank D\Psi_6\le 2\}\setminus\{\omega_2=0\}}$ has \emph{empty fiber over $(1,2)$}, hence \emph{does not dominate $\mathbf P^2_{(u,v)}$}, so its projection $\pi(W)\subsetneq Y_{2,2,\C}$ is a \emph{proper Zariski-closed subset} ($\dim\le 1$);
+\item over $\Q(\sqrt{\Delta})$, $\rank D(\Phi_6|_\Sigma)(1,2,s_\Sigma)=2$, proving that $\Phi_6|_\Sigma:\Sigma\dashrightarrow\mathbf P^6$ is generically finite and its contracted locus $Z_\Sigma\subsetneq\Sigma$ projects to a \emph{proper Zariski-closed subset} $\pi(Z_\Sigma)\subsetneq Y_{2,2,\C}$ ($\dim\le 1$);
+\item along the generic line $v=2$, $\gcd_{k=2}^7\operatorname{Res}_s(\omega_2(u,2,s),s_k(u,2,s))\in\Q[u]$ divides $u(u^2-\tfrac14)(u^2-4)\prod_{j=0}^3 Q_j(u,2)$, proving that $\pi(\operatorname{Bs}(V_6))$ contains \emph{neither the circumcircle $u^2+v^2=\tfrac12$ nor the sextic $S_6$}, consisting exclusively of boundary lines, isotropic lines $Q_j=0$, and the diagonals $u=\pm v$.
+\end{itemize}
+
+\item \emph{(Strong Green--Griffiths--Lang Algebraic Hyperbolicity, McQuillan degeneracy, and Version~22.0.0 explicit degree-$\le 6{,}248$ containing curve.)} Every non-constant morphism $\phi:C\to Y_{2,2,\C}$ from \emph{any} smooth complex projective curve $C$ of genus $g(C)\le 1$ (rational \emph{or} elliptic)---and every entire holomorphic curve $\C\to Y_{2,2,\C}$ by McQuillan's theorem~\cite{mcquillan1998}---has image contained in the fixed proper Zariski-closed subset
+\[
+\mathcal Z_{2,2} \;:=\; \pi\bigl(\operatorname{Bs}(V_6)\bigr)\cup\pi(Z_\Sigma)\cup\pi(W) \;\subsetneq\; Y_{2,2,\C} \qquad (\dim\mathcal Z_{2,2}\le 1).
+\]
+Furthermore, evaluating the projective first-jet matrix of the seven characteristic-$0$ integer sections (\texttt{sections\_integer.txt}) at $(u,v)=(1,2)$ shows that the affine primitive $\Z[t]$-GCD of the first two lexicographic maximal $4\times 4$ minors equals~$1$ while the first minor at infinity is nonzero ($\equiv 539\pmod{1009}$, \texttt{projective\_fiber.py}); consequently, taking the resultant in the projective tangent direction produces an \emph{explicit plane algebraic curve of degree at most $6{,}248$} containing the plane image of every genus-$0$ or genus-$1$ curve (and every entire curve) on $Y_{2,2,\C}$ meeting the open complement of the degenerate loci. In particular, $Y_{2,2,\C}$ contains only finitely many irreducible complex curves of geometric genus $g\le 1$, and every rational or elliptic curve on $\widetilde{\mathcal S}_\C$ whose pullback to $Y_{2,2,\C}$ remains of genus~$\le 1$ lies in $\varpi(\mathcal Z_{2,2})\subsetneq\widetilde{\mathcal S}_\C$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Grouping the $64$ characters of $(\Z/2\Z)^6$ into the $6\times 4=24$ $D_4$-orbits of $(e_0, e_1, e_2, e_3;\allowbreak\, c_{\mathrm{edge}}, c_{\mathrm{mid}})$, exact rank computation including all odd-character mixed-pole terms over $\F_{1009}$ in \texttt{sym2\_full.cpp} (supplementing \texttt{magma/verify\_v16.m}, Check~3a) gives $\dim=0$ for all $23$ non-trivial orbits (all $63$ non-trivial characters) and $\dim=1$ for the trivial orbit. By upper semicontinuity of $h^0$ in flat families, $\dim_\C H^0(Y_{2,2},\operatorname{Sym}^2\Omega^1)\le 1$, and $\omega_2\ne 0$ gives equality.
+
+(2)--(3) Solving the $m=6$ regularity systems over the four $10^9$-scale primes $p\in\{1000000009,\allowbreak\, 1000000021,\allowbreak\, 1000000033,\allowbreak\, 1000000093\}$ yields exact dimensions $4$ in $(-,-,+)$ and $3$ in $(+,+,+)$. Three-prime CRT rational reconstruction matches the fourth prime with $0$ mismatches, LLL reduction produces compact integer bases ($\max|c|\le 2.82\times 10^{10}$ in $(-,-,+)$ and $\le 1.57\times 10^9$ in $(+,+,+)$), and all $7\times 13=91$ divisor/crossing regularity checks pass $100\%$ symbolically over $\Q(i)(U_0)((t))$ in \texttt{magma/verify\_v16.m} (Check~3b). All four exact $\Q$-certifications in~(3) are verified deterministically over $\Q$, $\Z[s]$, and $\Q(\sqrt\Delta)$ in \texttt{magma/verify\_v16.m} (Check~3c).
+
+(4) Let $\phi:C\to Y_{2,2,\C}$ be any non-constant morphism from a smooth projective curve of genus $g(C)\le 1$, and let $\widetilde\phi:C\to\mathbf P(\Omega^1_{Y_{2,2}})$ be its canonical tangent lift (mapping $P\mapsto[\phi'(P)]$), with ramification divisor $R_\phi\ge 0$. Then $\widetilde\phi^*\OO_{\mathbf P(\Omega^1)}(6)\cong(\Omega^1_C(-R_\phi))^{\otimes 6}$ has degree $6(2g(C)-2-\deg R_\phi)\le 0$ (Lean~4 Theorem~20.3):
+\begin{itemize}
+\item If $g(C)=0$ or $\deg R_\phi>0$, the degree is strictly negative, so every section of $V_6$ vanishes identically along $\widetilde\phi(C)$, forcing $\widetilde\phi(C)\subset\operatorname{Bs}(V_6)$ and $\phi(C)\subset\pi(\operatorname{Bs}(V_6))$.
+\item If $g(C)=1$ and $\deg R_\phi=0$, then $\widetilde\phi^*\OO_{\mathbf P(\Omega^1)}(6)\cong\OO_C$ is trivial, so either $\widetilde\phi(C)\subset\operatorname{Bs}(V_6)$, or else $\Phi_6\circ\widetilde\phi:C\to\mathbf P^6$ is a \emph{constant} map. In the latter case: if $\widetilde\phi(C)\subset\Sigma=\{\omega_2=0\}$, then $\widetilde\phi(C)$ is contracted by the generically finite morphism $\Phi_6|_\Sigma$, so $\phi(C)\subset\pi(Z_\Sigma)$; if $\widetilde\phi(C)\not\subset\Sigma$, then $\Psi_6\circ\widetilde\phi$ is constant on the dense open set $\widetilde\phi^{-1}(\mathbf P(\Omega^1_{Y_{2,2}})\setminus\Sigma)$, whence $D\Psi_6(\widetilde\phi'(P))=0$ and $\rank D\Psi_6(\widetilde\phi(P))\le 2$ everywhere on this open set, forcing $\widetilde\phi(C)\subset W$ and $\phi(C)\subset\pi(W)$.
+\end{itemize}
+Combining all cases gives $\phi(C)\subset\mathcal Z_{2,2}\subsetneq Y_{2,2,\C}$ with $\dim\mathcal Z_{2,2}\le 1$. Pushing forward along $\varpi:Y_{2,2,\C}\to\widetilde{\mathcal S}_\C$ yields the stated corollary for every $g\le 1$ curve on $\widetilde{\mathcal S}_\C$ whose pullback to $Y_{2,2,\C}$ retains genus~$\le 1$.
+\end{proof}
+
+\begin{remark}[Precision on the descent $Y_{2,2,\C}\to\widetilde{\mathcal S}_\C$]
+\label{rem:Y22-vs-Stilde-descent-v16}
+In Theorem~\ref{thm:strong-ggl-hyperbolicity-v16}(4), the unconditional statement for \emph{all} genus-$\le 1$ curves holds directly on the Bogomolov-positive bidouble cover $Y_{2,2,\C}$ (where $c_1^2-c_2=+32>0$). Because $Y_{2,2}\to\widetilde{\mathcal S}$ is a finite bidouble cover ramified along $B_{\mathrm{edge}}+B_{\mathrm{mid}}$, a genus-$1$ curve $E\subset\widetilde{\mathcal S}_\C$ intersecting $B_{\mathrm{edge}}+B_{\mathrm{mid}}$ transversally pulls back to a curve $\widetilde E\subset Y_{2,2,\C}$ of genus $g(\widetilde E)\ge 2$, which is not constrained by $\widetilde\phi^*\OO(6)\cong\OO_{\widetilde E}$. Thus Theorem~\ref{thm:strong-ggl-hyperbolicity-v16}(4) establishes the full Green--Griffiths--Lang algebraic hyperbolicity ($\operatorname{Sp}_{\mathrm{alg}}(Y_{2,2,\C})\subsetneq Y_{2,2,\C}$, $\dim\le 1$) unconditionally on $Y_{2,2,\C}$ itself, upgrading Theorem~\ref{thm:Y22-effective-bogomolov-v15} from $g=0$ to all $g\le 1$ on $Y_{2,2,\C}$ and ruling out all $Y_{2,2}$-unramified $g\le 1$ families on $\widetilde{\mathcal S}_\C$.
+\end{remark}
+
+\subsection{Cross-Pencil Elliptic Isomorphism Atlas and Quadruple Standalone Pure $2$-Isogeny Descent Families}
+\label{subsec:v16-cross-pencil-2isogeny}
+
+Theorem~\ref{thm:standalone-2isogeny-families-v15} established two standalone pure $2$-isogeny descent families on $E_2(a,2b):y^2=x(x-a^2)(x+4b^2)$. We now discover that the unified $2$-parameter elliptic family
+\[
+\mathcal J(A,B) \;:\; y^2 \;=\; x(x-A^2)(x+B^2) \qquad (\gcd(A,B)=1)
+\]
+governs \emph{both} the diagonal-parallel pencil and the center-ray pencil simultaneously, and we establish a complete quadruple pure $2$-isogeny descent atlas on $\mathcal J(A,B)$ (doubling Theorem~\ref{thm:standalone-2isogeny-families-v15}(1) to all $r\equiv 1\pmod 4$ and adding three new $100\%$-capture families).
+
+\begin{theorem}[Cross-Pencil Elliptic Isomorphism Atlas and Quadruple Standalone $2$-Isogeny Descent Families]
+\label{thm:cross-pencil-quadruple-2isogeny-v16}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Exact Cross-Pencil Elliptic Isomorphism Atlas over~$\Q$.)} For all coprime nonzero integers $(a,q)$ and $(p,q)$:
+\begin{itemize}
+\item \emph{Diagonal-parallel line $y=x+a/q$:} $J_{03}(a/q)\cong_\Q\mathcal J(a,q)$ and $J_{12}(a/q)\cong_\Q E_{01}(q-a,q+a)$ (where $E_{01}(A,B):y^2=x^3-2(A^2+B^2)x^2+(A^2-B^2)^2x$ is $2$-isogenous to $y^2=x(x+A^2)(x+B^2)$).
+\item \emph{Center ray $(2y-1)/(2x-1)=p/q$:}
+\[
+F_+(p,q) \;\cong_\Q\; \mathcal J\bigl(|p-q|,\,p+q\bigr), \qquad
+F_-(p,q) \;\cong_\Q\; \mathcal J\bigl(p+q,\,|p-q|\bigr) \;=\; F_+(p,q)^{(-1)}.
+\]
+\item \emph{Concentric circle $(x-\tfrac12)^2+(y-\tfrac12)^2=(a/q)^2$ ($R=2a^2+q^2$):}
+\begin{align*}
+\operatorname{Jac}\bigl(C_{03}(a/q)\bigr) &\;\cong_\Q\; \Bigl\{y^2=x^3+2(R^2+8a^2q^2)x^2+(2a^2-q^2)^4x\Bigr\} \\
+&\;\sim_2\; \Bigl\{y^2=x(x-8a^2q^2)(x-R^2)\Bigr\}.
+\end{align*}
+\end{itemize}
+In particular, any rank-$0$ theorem on $\mathcal J(A,B)$ simultaneously eliminates the diagonal-parallel line $y=x+A/B$ (and its $D_4$-symmetries) \emph{and} the center ray of slope $(B+A)/(B-A)$ across all $n<\infty,L<\infty$, completely independently of congruent-number kernel theory.
+
+\item \emph{(Quadruple Standalone Pure $2$-Isogeny Descent Atlas on $\mathcal J(A,B)$.)} Under each of the following four hypotheses (with $p:=A^2+B^2$ prime), pure $2$-isogeny descent yields $\#\Sel^{(\phi_1)}(\mathcal J(A,B)/\Q)=4$ and $\#\Sel^{(\widehat\phi_1)}(\widehat{\mathcal J}(A,B)/\Q)=1$, whence $s_2(\mathcal J(A,B)/\Q)=0$ and $\rank\mathcal J(A,B)(\Q)=0$ unconditionally:
+\begin{itemize}
+\item \emph{Family~V-A (Sharp $r\equiv 1\pmod 4$ generalization of Theorem~\ref{thm:standalone-2isogeny-families-v15}(1)):} $A=q^e$ ($q$ odd prime, $e\ge 1$), $B=2r$ ($r\equiv 1\pmod 4$ prime, $\leg{q}{r}=-1$), $p=q^{2e}+4r^2$ prime ($160/160$ verified);
+\item \emph{Family~V-B (Dual $(-1)$-twist family):} $A=2r^e$ ($r$ odd prime, $e\ge 1$), $B=q$ ($q\equiv 1\pmod 4$ prime, $\leg{q}{r}=-1$), $p=q^2+4r^{2e}$ prime ($172/172$ verified; whenever both $q,r\equiv 1\pmod 4$ and $\leg{q}{r}=-1$, \emph{both} $F_+$ and $F_-$ simultaneously satisfy $s_2=0$);
+\item \emph{Family~V-C (Dyadic $k\ge 2$ family):} $A=q^e$ ($q\equiv 3,5\pmod 8$ prime, $e\ge 1$ odd), $B=2^k$ ($k\ge 2$), $p=q^{2e}+4^k$ prime ($121/121$ verified);
+\item \emph{Family~V-D ($k=1$ dual family):} $A=2$, $B=q^e$ ($q\equiv 3\pmod 4$ prime, $e\ge 1$ odd), $p=q^{2e}+4$ prime ($32/32$ verified).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Substituting $T=2qx+a-q$ on $y=x+a/q$ transforms the four corner-distance squares into $\frac12(T^2+(a\pm q)^2)$ for $J_{12}$ and $\frac12((T\pm q)^2+a^2)$ for $J_{03}$ (Lean~4 Theorem~20.4(1)), yielding the stated Weierstrass models; the center-ray identities follow from $(p+q)^2+(p-q)^2=2(p^2+q^2)$ and $(p+q)^2-(p-q)^2=4pq$, and the concentric Jacobian identity from $(1-t^2+2t)^2+(-(1-t^2)+2t)^2=2(1+t^2)^2$ and $(2a^2+q^2)^2-8a^2q^2=(2a^2-q^2)^2$ (all certified over~$\Q$ in \texttt{magma/verify\_v16.m}, Check~4, and Lean~4 Theorem~20.4(1)).
+
+(2) Shifting $T_1=(A^2,0)$ to the origin gives $Y^2=X(X^2+A_1X+B_1)$ with $A_1=2A^2+B^2>0$, $B_1=A^2p$, $\widehat A_1=-2A_1<0$, and $\widehat B_1=A_1^2-4B_1=B^4$, with $\operatorname{im}\mathcal J(\Q)[2]=\{\pm 1,\pm p\}\subset\Sel^{(\phi_1)}$ (size~$4$) and all $d<0$ excluded from $\Sel^{(\widehat\phi_1)}$ over~$\R$ (as $\widehat A_1<0,\widehat B_1>0$).
+\begin{itemize}
+\item \emph{Family~V-A:} For $\phi_1$, $d\in\{\pm q,\pm qp\}$ fails over~$\Q_r$ via $d^2x^4+A_1dx^2+B_1-(dx^2+A^2)^2=4r^2(dx^2+A^2)$ because $\leg{d}{r}=\leg{q}{r}=-1$ ($r\equiv 1\pmod 4$). For $\widehat\phi_1$ ($\widehat B_1=16r^4$), $d=r$ fails over~$\Q_q$ via $rx^4-2A_1x^2+16r^3\equiv r(x^2-4r)^2\pmod q$ ($\leg{r}{q}=\leg{q}{r}=-1$), while $d\in\{2,2r\}$ satisfies $2r\equiv 2\pmod 8$ for \emph{all} $r\equiv 1\pmod 4$ (not merely $r\equiv 5\pmod 8$), forcing $w^2\equiv 6\pmod 8$ for odd~$x$ and odd $2$-adic valuation otherwise.
+\item \emph{Family~V-B:} Here $A=2r^e,B=q$, so $\widehat B_1=q^4$: $d=q\in\Sel^{(\widehat\phi_1)}$ fails over~$\Q_r$ via $qx^4-2A_1x^2+q^3\equiv q(x^2-q)^2\pmod r$ ($\leg{q}{r}=-1$), giving $\Sel^{(\widehat\phi_1)}=\{1\}$. For $\phi_1$ ($B_1=4r^{2e}p$), every $d=2m$ ($m$ odd) fails over~$\Q_2$ (odd $v_2$ when $v_2(x)\ne 0$, and $2m+1+2mp/m^2\equiv 5\pmod 8$ for odd~$x$), while $d\in\{\pm r,\pm rp\}$ fails over~$\Q_q$ via $(dx^2+4r^{2e})^2+q^2(dx^2+4r^{2e})$ ($\leg{d}{q}=\leg{r}{q}=-1$).
+\item \emph{Family~V-C:} Here $\widehat B_1=2^{4k}$, so $d=2\in\Sel^{(\widehat\phi_1)}$ fails over~$\Q_q$ via $2x^4-2A_1x^2+2^{4k-1}\equiv 2(x^2-2^{2k-1})^2\pmod q$ since $\leg{2}{q}=-1$ ($q\equiv 3,5\pmod 8$). For $\phi_1$, $d\in\{\pm q,\pm qp\}$ satisfies $d\equiv 3$ or $5\pmod 8$ (as $p\equiv 1\pmod 8$ for $k\ge 2$): for $v_2(x)\ne 0$, leading/constant term $d$ is non-square mod~$8$; for odd~$x$, $dw^2=(dx^2+A^2)^2+4^k(dx^2+A^2)$ with $16\mid 4^k$ forces $dw^2\equiv 16\pmod{64}\implies d\equiv 1\pmod 4$ (if $d\equiv 3\pmod 8$) or $dw^2\equiv 4\pmod{32}\implies d\equiv 1\pmod 8$ (if $d\equiv 5\pmod 8$), contradictions in both cases.
+\item \emph{Family~V-D:} Here $\widehat B_1=q^{4e}$: $d=q\in\Sel^{(\widehat\phi_1)}$ fails over~$\Q_2$ (leading/constant term $q\equiv 3\pmod 4$ if $v_2(x)\ne 0$; for odd~$x$, $qw^2=(qx^2-A^2)^2-16qx^2\equiv 4\pmod{16}\implies q\equiv 1\pmod 4$, contradiction!). For $\phi_1$ ($B_1=4p$, $p\equiv 5\pmod 8$), $d=2m$ fails over~$\Q_2$ via $w^2\equiv 5\pmod 8$ for odd~$x$ and odd $v_2$ otherwise.
+\end{itemize}
+All local identities are machine-checked in Lean~4 (Theorem~20.4(2)) and all $485/485$ instances are verified against GRH-free \texttt{TwoSelmerGroup} in \texttt{magma/verify\_v16.m} (Check~4). Note also that by Green--Sawhney~\cite{greensawhney2024}, infinitely many primes of the form $q^2+4r^2$ with $q,r$ both prime exist unconditionally.
+\end{proof}

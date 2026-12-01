@@ -1,0 +1,129 @@
+\section{Whole-Plane Denominator Counting, Intrinsic Distance Models, Signed Parameters, and Uniform Label Incidence}\label{sec:whole-plane-counting}
+
+Let $N_{\mathrm{den}}(Q)$ count all points $(x,y)=(a/q,b/q)\in\Q^2$ in the \emph{entire unbounded affine plane} (with no height bound on $|a|,|b|$, no restriction on~$g$, and no restriction on prime support) whose reduced common denominator satisfies $1\le q\le Q$ ($\gcd(a,b,q)=1$) and whose four distances to the corners of $[0,1]^2$ are positive and rational.
+
+\subsection{Weighted initial ideal and the \texorpdfstring{$Q^{3/4}(\log(2Q))^C$}{Q\^{}\{3/4\}(log 2Q)\^{}C} whole-plane bound}\label{subsec:whole-plane-3-4}
+
+\begin{theorem}[Unconditional whole-plane denominator bound]\label{thm:whole-plane-3-4}
+There exists an absolute constant $C>0$ such that for all $Q\ge 1$,
+\begin{equation}\label{eq:whole-plane-Nden-3-4}
+N_{\mathrm{den}}(Q) \;\ll\; Q^{3/4}\bigl(\log(2Q)\bigr)^C.
+\end{equation}
+In particular, the set of reduced denominators $q\ge 1$ supporting a four-distance point anywhere in the unbounded affine plane has natural density zero.
+\end{theorem}
+
+\begin{proof}
+Set $R_v=qr_v\in\Z_{>0}$ ($v\in\{0,1\}^2$), $r=R_{00}$, $k=R_{10}-r$, $l=R_{01}-r$, and $n=R_{11}-R_{10}-R_{01}+r$. By unimodular integral row operations on the four distance quadrics, the signed projective surface $X\subset\mathbf P^6_{[A:B:r:q:k:l:n]}$ is the geometrically integral degree-$16$ complete intersection of
+\begin{equation}\label{eq:X-diff-eqs}
+\begin{aligned}
+f_0 &= r^2-A^2-B^2, & f_1 &= 2rk+k^2+2qA-q^2,\\
+f_2 &= 2rl+l^2+2qB-q^2, & f_3 &= 2rn+2kl+2n(k+l)+n^2,
+\end{aligned}
+\end{equation}
+preserving primitivity. By the triangle inequality, $|k|,|l|\le q\le Q$ and $|n|\le 2q\le 2Q$; $n=0$ forces $kl=0$, hence a midline (excluded by Proposition~\ref{prop:degenerate}). Partition $1\le |n|\le 2Q$ into $O(\log(2Q))$ dyadic boxes $|n|\asymp Q^\theta$ ($0\le\theta\le 1$). Equation $f_3=0$ gives $r\ll Q^2/|n|\asymp Q^{2-\theta}$, and $f_0=0$ gives $|A|,|B|\le r\ll Q^{2-\theta}$. Thus the coordinate size exponents are
+\[
+(2-\theta,\,2-\theta,\,2-\theta,\,1,\,1,\,1,\,\theta)
+\;=\; (1,1,1,1,1,1,1) + (1-\theta)\,\delta, \qquad \delta:=(1,1,1,0,0,0,-1).
+\]
+Taking highest $\delta$-weight parts of~\eqref{eq:X-diff-eqs} yields (up to nonzero constants) $g_0=r^2-A^2-B^2$, $g_1=rk+qA$, $g_2=rl+qB$, $g_3=rn+kl$, of $\delta$-weights $2,1,1,0$. In $\mathbf A^7$, on $r\ne 0$ the variables $k,l,n$ are uniquely determined subject to $g_0=0$ (dimension~$3$), while on $r=0$ we have $A^2+B^2=qA=qB=kl=0$, again of dimension~$3$. Hence $(g_0,g_1,g_2,g_3)$ is a regular sequence of codimension~$4$ generating the weighted initial ideal $\operatorname{in}_\delta(I_X)$ (both quotients share the same Hilbert series). Its bigraded Hilbert series ($t$ for ordinary degree, $z$ for $\delta$-weight) is
+\[
+\mathcal H(t,z) \;=\; \frac{(1-t^2z^2)(1-t^2z)^2(1-t^2)}{(1-tz)^3(1-t)^3(1-tz^{-1})},
+\qquad
+\mathcal H(t,1)=\frac{(1+t)^4}{(1-t)^3},\qquad
+(z\partial_z\mathcal H)(t,1)=\mathcal H(t,1)\frac{2t}{1+t}.
+\]
+For $m\ge 4$, lifting a monomial basis of $(R/\operatorname{in}_\delta(I_X))_m$ gives a monomial basis of $(R/I_X)_m$ of cardinality $s(m)=[t^m]\mathcal H(t,1)=8m^2-8m+8$ and total $\delta$-weight $D_m=[t^m](z\partial_z\mathcal H)(t,1)=8m^2-16m+12=O(m^2)$. Crucially, $D_m=O(m^2)$ is an order of magnitude smaller than $ms=8m^3+O(m^2)$, cancelling the unbounded $(1-\theta)$ divergence. Evaluating the $s\times s$ determinant $\Delta$ at $s$ primitive points in a dyadic box yields, uniformly in~$\theta$ whenever $\Delta\ne 0$,
+\begin{equation}\label{eq:det-upper}
+\log|\Delta| \;\le\; \bigl(ms + O(m^2)\bigr)\log Q + O(ms + s\log s).
+\end{equation}
+
+For the $p$-adic lower bound on a nonzero determinant $\Delta$, outside a fixed finite set of bad primes the reduction $X_p$ is geometrically integral of degree~$16$, so Lang--Weil~\cite{langweil1954} and bounded-degree singular-locus control give $N_p:=\sum_{P\in X_p(\F_p)}\mu_P=p^2+O(p^{3/2})$. Applying Salberger's arbitrary-ambient Main Lemma~2.5~\cite{salberger2007} to each reduction class~$P$ ($v_p\ge\frac{2\sqrt 2}{3}\mu_P^{-1/2}s_P^{3/2}-O(s_P)$ with $O(s_P)$ independent of~$p$), combining row blocks by H\"older's inequality ($v_p(\Delta)\ge\frac{2\sqrt 2}{3}s^{3/2}N_p^{-1/2}-O(s)$), and summing over good primes $p\le\sqrt s$ via Mertens' and Chebyshev's bounds (as in~\cite[\S1]{salberger2023}) yields
+\begin{equation}\label{eq:det-lower}
+\log|\Delta| \;\ge\; \frac{2\sqrt 2}{3}\,s^{3/2}\bigl(\log\sqrt s - O(1)\bigr).
+\end{equation}
+Setting $m=\lceil K Q^{3/8}\rceil$ with $K\ge 1$ sufficiently large, dividing~\eqref{eq:det-upper} and~\eqref{eq:det-lower} by $s^{3/2}$ gives $(1/\sqrt 8+O(1/m))\log Q+O(1)$ versus $\frac{2\sqrt 2}{3}(\frac38\log Q+\log K-O(1))$ (where $\frac{2\sqrt 2}{3}\cdot\frac38=\frac{1}{\sqrt 8}$), forcing every determinant to vanish. Thus a nonzero form of degree $m=O(Q^{3/8})$ vanishes on the box without containing~$X$, cutting the points by B\'ezout into irreducible curves $C_i\subset X$ of total degree $\sum d_i = O(Q^{3/8})$.
+
+For any geometrically integral $\Q$-curve $C\subset\mathbf P^s$ of fixed degree~$d$ meeting $n\ne 0$ with $|n|\ll Q^b$ and all other coordinates $\ll Q^a$ ($0\le b\le a\le 2$, $a+b=2$): the finite set $C\cap\{n=0\}$ has cardinality $\le d$, so among integral linear forms $L_1$ with coefficients bounded by $O_d(1)$, one misses $C\cap\{n=0\}$ (making $L_1/n$ finite of degree~$d$ on~$C$); among bounded-coefficient integral linear forms $L_2$, one separates the $d$ embeddings of $C$ over $\overline\Q(L_1/n)$. Then $[n:L_1:L_2]$ projects $C$ birationally onto a degree-$d$ plane curve whose equation has a monomial free of~$n$ (and at most $O_d(1)$ singular points / exceptional projection fibres). Applying Salberger's rectangular hypersurface estimate~\cite[Theorem~1.2]{salberger2023} with $r=1$, $V\ll Q^{2a+b}$, and $T\gg Q^{ad}$ yields an auxiliary plane curve of degree $O_{s,d}((V/T^{1/d})^{1/d}\log(2Q)+1)=O_{s,d}(Q^{(a+b)/d}\log(2Q)+1)$, hence $O_{s,d}(Q^{2/d}\log(2Q)+1)$ points on~$C$ (including the $O_d(1)$ exceptional fibres).
+
+As in Theorem~\ref{thm:projective-height-parity}(1), curves of degree $\le 5$ on the general-type surface~$X$~\cite{corvajaturchetzannier2025} form a fixed finite list: degree-$1$ and degree-$2$ curves contribute $O(1)$ affine points, while degrees $3\le d\le 5$ contribute $O(Q^{2/3}\log(2Q))$. Components not individually defined over~$\Q$ have all rational points inside pairwise intersections with their Galois conjugates, contributing $O(d^2)$ each, and hence $O((\sum d_i)^2)=O(Q^{3/4})$ across all degrees by B\'ezout. Geometrically integral $\Q$-components of degree $6\le d\le 10$ contribute at most $O(Q^{3/8}\cdot Q^{1/3}\log(2Q))=O(Q^{17/24}\log(2Q))$. Finally, for $d\ge 11$, applying the uniform curve bound $O(d^2 H^{2/d}(\log(2H))^\kappa)$ of Binyamini--Cluckers--Novikov~\cite[Theorem~2]{binyaminicluckersnovikov2024} with $H\ll Q^2$ gives:
+\begin{itemize}
+\item for $11\le d<\log(2Q)$: $H^{2/d}\ll Q^{4/11}$ and $\sum d^2\le\log(2Q)\sum d\ll Q^{3/8}\log(2Q)$, contributing $O(Q^{65/88}(\log(2Q))^{\kappa+1})$ with $65/88<3/4$;
+\item for $d\ge\max(11,\log(2Q))$: $H^{2/d}=O(1)$ and $\sum d^2\le(\sum d)^2\ll Q^{3/4}$, contributing $O(Q^{3/4}(\log(2Q))^\kappa)$.
+\end{itemize}
+Summing over the $O(\log(2Q))$ dyadic boxes yields $N_{\mathrm{den}}(Q)\ll Q^{3/4}(\log(2Q))^C$ with $C=\kappa+1$.
+\end{proof}
+
+\subsection{Intrinsic distance and difference models and signed half-sum parameters}\label{subsec:intrinsic-models}
+
+Let $N_r(B)$ count physical four-distance points anywhere in $\Q^2$ with least common distance denominator $b:=q/g\le B$, and let $N_\Delta(B)$ count those with least common difference denominator $b_\Delta\le B$ for $u=r_1-r_0$, $v=r_2-r_0$, $h=r_3-r_1-r_2+r_0$.
+
+\begin{theorem}[Intrinsic distance/difference counts and signed half-sum parameter density zero]\label{thm:intrinsic-counts-halfsums}
+Every assertion below holds unconditionally across the entire affine plane $\Q^2$, with no restriction on~$g$, prime support, or real coordinates.
+\begin{enumerate}
+\item \emph{(Intrinsic distance and difference denominator counts.)} There exists an absolute constant~$C>0$ such that
+\begin{equation}\label{eq:dist-diff}
+N_r(B) \;\ll\; B^{3/\sqrt 8}\bigl(\log(2B)\bigr)^C, \qquad
+N_\Delta(B) \;\ll\; B^{3/\sqrt 6}\bigl(\log(2B)\bigr)^C,
+\end{equation}
+with $g\mid b_\Delta\mid b$. The boundary $T=0$ of the geometrically integral difference sextic $(hT^2+X)^2+(hT^2+Y)^2=T^2P^2$ ($P=2uv+2h(u+v)+h^2$, $X=u(P-hu)$, $Y=v(P-hv)$) is the reduced union of two smooth conjugate elliptic cubics $X\pm iY=0$ meeting at $5$ transverse points and $2$ tacnodes.
+
+\item \emph{(Signed half-sum parameter denominators and density zero.)} Let $t_s$ ($s$ running over the $8$ sign patterns modulo reversal) be the signed half-sum parameters of a physical point $(x,y)$. Then
+\begin{equation}\label{eq:halfsum-den}
+\prod_s \operatorname{den}(t_s) \;\ge\; q^4, \qquad
+\operatorname{den}(t_s) \;\ge\; \frac{g^3}{q}\;\;\text{for every }s.
+\end{equation}
+In particular, every solution admits at least one sign choice with $\operatorname{den}(t_s)\ge\sqrt q$ (and at least three signs with $\operatorname{den}(t_s)\ge q^{1/3}$). Consequently, the set $\mathcal T_{\mathrm{large}}$ of all rational half-sum parameters admitting a physical witness with $\operatorname{den}(t)\ge\sqrt q$ has natural density~$0$ in~$\Q$, satisfying
+\begin{equation}\label{eq:Tlarge-density0}
+\#\bigl\{t\in\mathcal T_{\mathrm{large}} : H(t)\le B\bigr\} \;\ll\; B^{3/2}\bigl(\log(2B)\bigr)^C.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Eliminating $A,B$ from~\eqref{eq:X-diff-eqs} produces the projective complete intersection $Y\subset\mathbf P^4_{[b:r:k:l:n]}$ of degree~$8$ cut out by $F_2=2rn+2kl+2n(k+l)+n^2=0$ and $F_4=(b^2-2rk-k^2)^2+(b^2-2rl-l^2)^2-4b^2r^2=0$, birational to~$X$ on $bn\ne 0$ (hence geometrically integral and of general type). For $\delta=(0,1,0,0,-1)$, the weighted initial terms $2(rn+kl)$ and $4r^2(k^2+l^2-b^2)$ share no common factor and form a regular sequence, with bigraded Hilbert series
+\[
+H(u,z)=\frac{(1-u^2)(1-u^4z^2)}{(1-u)^3(1-uz)(1-u/z)},
+\qquad
+(z\partial_z H)(u,1)=-\frac{2u^4}{1-u^4}H(u,1)\le 0.
+\]
+Since the first $\delta$-moment is nonpositive, discarding it only weakens the upper bound; thus $s_m=4m^2+O(m)$ and the same dyadic weighted determinant method as in Theorem~\ref{thm:whole-plane-3-4} yields an auxiliary hypersurface of degree $O(B^{3/(2\sqrt 8)})$ cutting out curves of total degree $O(B^{3/(2\sqrt 8)})$, giving $N_r(B)\ll B^{3/\sqrt 8}(\log(2B))^C$ (curves of degree $\le 3$ on the general-type surface~$Y$ have geometric genus $\le 1$ and form a fixed finite list contributing $O(B^{2/3}\log(2B))$, curves of degree $4\le d\le 7$ contribute $O(B^{3/(2\sqrt 8)+1/2}\log(2B))$, and curves of degree $\ge 8$ or conjugate intersections contribute $O(B^{3/\sqrt 8}(\log(2B))^C)$).
+
+From $2x=1-u(r_1+r_0)$ and $2y=1-v(r_2+r_0)$ we get $q\mid 2b_\Delta b$; since $g$ is odd, $g\mid b_\Delta\mid b$. Eliminating $r$ from $F_2=0$ maps $Y$ birationally (on the physical open $hT\ne 0$) to the geometrically integral degree-$6$ hypersurface $Z\subset\mathbf P^3_{[T:u:v:h]}$ defined by $(hT^2+X)^2+(hT^2+Y)^2=T^2P^2$, with explicit degree-$3$ inverse $Z\dashrightarrow X$ on $hT\ne 0$ given by $q=2hT^2$, $A=hT^2+X$, $B=hT^2+Y$, $R_0=-TP$, $R_1=-TP+2Thu$, $R_2=-TP+2Thv$, $R_3=-TP+2Th(u+v+h)$. Note that $Z$ contains degenerate lines inside $hT=0$ (such as $h=u=0$), which are excluded from the physical open. On $Z$, every integral curve of degree $d\le 3$ in $\mathbf P^3$ has geometric genus $\le 1$ by Castelnuovo and therefore belongs to a fixed finite list on the general-type birational model~$Z$: curves of degree $\le 2$ meeting $hT\ne 0$ have $O(1)$ affine points or map to curves of degree $\le 6$ on $X$ (fixed finite list), and the fixed finite list of cubics contributes $O(B^{2/3}\log(2B))$. Quartics contribute $O(B^{1/2}\log(2B))$ per curve (total $O(B^{3/(2\sqrt 6)+1/2}\log(2B))$ with $3/(2\sqrt 6)+1/2<3/\sqrt 6$), and Salberger~\cite{salberger2023} plus Binyamini--Cluckers--Novikov~\cite{binyaminicluckersnovikov2024} yield $N_\Delta(B)\ll B^{3/\sqrt 6}(\log(2B))^C$. At $T=0$, the boundary splits into two smooth elliptic quartics projected from $P_0=[1:1:1:1]$ to the cubics $X\pm iY=0$, meeting transversely at $(0,0),(-1,0),(0,-1),(-1,-1),(-1/2,-1/2)$ with Jacobians $1,1,1,1,-1/4$ and at two tacnodes $[1:0:0],[0:1:0]$.
+
+(2) The British-flag quartet identity
+\[
+\prod_{\sigma,\tau=\pm 1}(r_0+r_3+\sigma r_1+\tau r_2) \;=\; 4\bigl((r_0r_3)^2-(r_1r_2)^2\bigr) \;=\; -4(2x-1)(2y-1)
+\]
+gives $2t_s = (r_0\pm r_3)\pm(r_1\pm r_2)$ as the eight factors (partitioned into two quartets, one with $r_0+r_3$ and one with $r_0-r_3$). At any split prime $p\mid g$, write $f=v_p(g)>0$ and $e=v_p(q)\ge 2f$. Since $p\nmid (2a-q)(2b-q)$, the product of each quartet has $p$-adic norm $p^{2e}$, while each factor $2t_s$ has $|2t_s|_p\le p^{e-f}$. Hence the product of any three factors in a quartet is $\le p^{3(e-f)}$, forcing every single factor to satisfy $|2t_s|_p \ge p^{2e - 3(e-f)} = p^{3f-e}$, while the product of all $8$ factors has $p$-adic norm $p^{4e}$. At any odd prime $p\mid q$ with $p\nmid g$, at least one $R_j$ is a $p$-adic unit; pairing the $8$ sign patterns by flipping that unit distance shows at least one member of each pair has $p$-adic norm $p^e$, contributing at least $p^{4e}$ to $\prod_s \operatorname{den}(t_s)$. At $p=2$, all four $R_j$ are odd (Lemma~\ref{lem:dyadic-mod3-normalization}(1)), so every $2t_s = (\sum s_j R_j)/q$ has numerator divisible by~$2$, making $\operatorname{den}(t_s)\mid q$; moreover, flipping one odd distance $R_j$ changes $\sum s_j R_j$ by $2R_j\equiv 2\pmod 4$, so in each of the four pairs at least one member has $2$-adic denominator $\ge 2^{v_2(q)}$, contributing at least $2^{4v_2(q)}$. Multiplying across all primes yields~\eqref{eq:halfsum-den}.
+
+By exact pigeonhole on $\prod_{s=1}^8 d_s\ge q^4$ with $d_s=\operatorname{den}(t_s)\mid q$, at least one sign has $d_s\ge q^{1/2}$ (and at least three have $d_s\ge q^{1/3}$). Every $t\in\mathcal T_{\mathrm{large}}$ with $H(t)\le B$ admits a physical witness $(x,y)$ with $q\le \operatorname{den}(t)^2 \le B^2$; since each physical point produces at most $8$ parameters $t_s$, Theorem~\ref{thm:whole-plane-3-4} gives $\#\{t\in\mathcal T_{\mathrm{large}}:H(t)\le B\}\le 8N_{\mathrm{den}}(B^2)\ll B^{3/2}(\log(2B))^C$.
+\end{proof}
+
+\begin{remark}[Low-degree curves and conditional angular determinant framework]\label{rem:low-degree-framework}
+By evaluating the eight sign forms $\ell_s=\sum s_jR_j$ along branches over $q=0$, any geometrically integral curve $C\subset X$ of degree~$d$ with $q\not\equiv 0$ admits a signed half-sum $t_s$ that is constant or of degree $\le\lfloor 5d/8\rfloor$, and any curve of degree~$8$ spanning $\mathbf P^4$ lies in one of $18$ candidate maximal-linear-space pencils of the four rank-$3$ and seven rank-$4$ quadrics in the defining web of~$X$ (cf.~\cite{si2026monograph}). Sharpening the unconditional whole-plane exponent $3/4$ of Theorem~\ref{thm:whole-plane-3-4} toward $7/12$ via angular polarizations $H+\sum a_iF_i$ and a degree-$32$ relative-squareclass cover requires additional uniform archimedean norm and nodal determinant estimates on the same integral monomial lattice and is left to future work.
+\end{remark}
+
+\subsection{Uniform Mordell--Lang incidence bounds for Gaussian corner labels}\label{subsec:uniform-mordell-lang}
+
+Let $K=\Q(i)$, $z=x+iy$, $S_0=\{0,1,i,1+i\}$, $F_\infty(z)=\prod_{c\in S_0}(z-c)$, and $F_j(z)=\prod_{c\in S_0\setminus\{j\}}(z-c)$ for $j\in S_0$. At any four-distance point, each $F_j(z)$ ($j\in S_0\cup\{\infty\}$) has square rational norm and hence defines a unique positive squarefree integer label $d_j$ with $F_j(z)\in d_j K^{\times 2}$.
+
+\begin{theorem}[Uniform Mordell--Lang incidence for one or two Gaussian labels]\label{thm:uniform-mordell-lang-labels}
+The following uniform incidence bounds hold for the Gaussian labels $d_j$ ($j\in S_0\cup\{\infty\}$):
+\begin{enumerate}
+\item \emph{(Single triangle label on arbitrary bounded-degree complex curves.)} For every $k\ge 1$ there exists a constant $C_k\ge 2$ such that for \emph{every} complex algebraic plane curve $C\subset\mathbf A^2_\C$ of degree $\le k$ (arbitrary coefficients) and \emph{every} positive squarefree integer~$d$,
+\[
+\#\bigl\{(x,y)\in C\cap\Q^2 : F_j(x+iy)\in d K^{\times 2}\bigr\} \;\le\; C_k^{1+\omega(d)}
+\qquad (j\in S_0).
+\]
+
+\item \emph{(Two prescribed Gaussian labels across the entire plane.)} Fix distinct indices $j,k\in S_0\cup\{\infty\}$ and positive squarefree integers $d,e$, and let $r_{j,d}:=\rank\mathcal E_{j,d}(K)$ for the elliptic curve $\mathcal E_{j,d}:v^2=dF_j(z)$ (equipped with origin at a rational branch point when $j=\infty$, or at $\infty$ when $j\in S_0$). There exists an absolute constant $c=c(2,2)\ge 2$ such that the number of rational four-distance points in the \emph{entire affine plane} with $(d_j,d_k)=(d,e)$ is at most $\frac14 c^{1+r_{j,d}+r_{k,e}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Up to $D_4$-symmetry and a factor of~$2$ in~$d$, $F_j(z)=z(z-1)(z-i)$ satisfies $(1-i)^3 F_j(z)=t(t^2-2t+2)$ for $t=(1-i)z$, so $E_d:v^2=dF_j(z)$ is the quadratic twist of $E_0:y^2=x(x^2-2x+2)$ by $\delta=d/(1-i)^3$, while $\overline{E_d}$ twists $E_0$ by $\overline\delta=i\delta$ with $i\notin K^{\times 2}$. The curve $E_0$ is non-CM: direct point counts over $\F_3$ and $\F_5$ give $\#E_0(\F_3)=6$ and $\#E_0(\F_5)=8$, both ordinary with trace $a_p=-2$, yielding distinct quadratic Frobenius fields $\Q(\sqrt{-2})\ne\Q(i)$. Since $E_d$ and $\overline{E_d}$ are quadratic twists of the non-CM curve $E_0$ by a non-square ratio~$i$, $\operatorname{Hom}_K(E_d,\overline{E_d})=0$, so $A_d:=\operatorname{Res}_{K/\Q}(E_d)$ is $\Q$-simple.
+
+Equip $A_{d,\C}=E_d\times\overline{E_d}$ with the fixed $(3,3)$ product polarization $L=3(\{O\}\times\overline{E_d})+3(E_d\times\{O'\})$. The projective closure $\overline C\subset\mathbf P^1_z\times\mathbf P^1_{\bar z}$ has bidegree $(e_1,e_2)\le (k,k)$, so its pullback under the $(2,2)$ abscissa map $A_{d,\C}\to\mathbf P^1_z\times\mathbf P^1_{\bar z}$ has $L$-degree $6(e_1+e_2)\le 12k$ (and at most $12k$ irreducible components). Applying Gao--Ge--K\"uhne's uniform Mordell--Lang theorem~\cite[Theorem~1.1]{gaogekuhne2026} to each component with $\Gamma=A_d(\Q)=E_d(K)$ covers the intersection by at most $c'(k)^{1+\rank\Gamma}$ cosets $P+B$. If $P+B$ meets $\Gamma$ at some point $Q\in(P+B)\cap\Gamma$, replacing $P$ by $Q$ puts $(Q+B)\cap\Gamma = Q + (B\cap\Gamma)$, whose Zariski closure $Q+\overline{B\cap\Gamma}\subset Q+B$ has $\overline{B\cap\Gamma}$ a $\Q$-defined algebraic subgroup of $A_d$ properly contained in $A_d$, hence $0$-dimensional by $\Q$-simplicity of $A_d$. Thus $|(P+B)\cap\Gamma|\le|\Gamma_{\mathrm{tors}}|\le 16$ (in fact $\#E_d(K)_{\mathrm{tors}}=4$ by Mazur/Kamienny or local reduction). Since $\Z[i]$ is a PID with $E_d[2]\subset E_d(K)$ and unit group of size~$4$, full $2$-descent over~$K$ bounds $\rank E_d(K)\le 2+4\omega(d)$, yielding $C_k^{1+\omega(d)}$.
+
+(2) Any two distinct branch sets among $S_0\cup\{\infty\}$ share $3$ places and have $2$ private places, so the normalized fibre product $C\to\mathbf P^1_z$ of $\mathcal E_{j,d}$ and $\mathcal E_{k,e}$ is a smooth geometrically connected curve of genus~$2$ over~$K$, whose Jacobian is $K$-isogenous to $\mathcal E_{j,d}\times\mathcal E_{k,e}$ by the character decomposition of its Klein-$4$ automorphism group. By Dimitrov--Gao--Habegger~\cite[Theorem~1.1]{dimitrovgaohabegger2021}, $\#C(K)\le c(2,2)^{1+r_{j,d}+r_{k,e}}$, and each non-branch rational point $(x,y)$ lifts to $4$ points in $C(K)$.
+\end{proof}

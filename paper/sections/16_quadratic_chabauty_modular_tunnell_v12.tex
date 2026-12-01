@@ -1,0 +1,243 @@
+\section{Bi-Elliptic Quadratic Chabauty, Weight-$3/2$ Sturm-Bound Tunnell Congruences, and Enriques--Gaussian Coupling}
+\label{sec:v12-qc-modular-enriques}
+
+Versions~1--11 pushed abelian $2$- and $4$-descent, Brauer--Manin pairings on $2$-coverings, classical Rank-$0$/Rank-$1$ Chabauty, and Euclidean-foliation local/Rank-$0$ filters to their natural limits. Three structural barriers remained untouched:
+\begin{enumerate}
+\item On geometric slices whose canonical genus-$2$ cover~$C$ has Mordell--Weil rank $r=2=g$ on $\operatorname{Jac}(C)(\Q)$ \emph{and} contains degenerate rational points (blocking both classical Chabauty and pure Mordell--Weil emptiness), no unconditional determination of $C(\Q)$ existed;
+\item On the canonical kernel side, every kernel $n\in\mathcal A_{1,80}$ surviving $\Lambda_n\equiv 1$ has $4$-Selmer rank $s_4(E_n/\Q)\ge 2$, blocking all $2$- and $4$-descent algebraic obstructions (including $100\%$ of primes $p=a^2+64b^2\equiv 1\pmod{16}$ and all $\Lambda_{pq}\equiv 1$ $(7,7)$ and $(1,1)$ semiprimes);
+\item On the ambient surface $\widetilde{\mathcal S}$, the explicit birational equations of the smooth Enriques quotient $\mathcal E_{\mathrm{D19}}$ from Theorem~\ref{thm:quotient-atlas-enriques-Kdiag} (with the earlier unramified Azumaya claim withdrawn in Version~22.0.0 in favor of its explicit nodal ramification), as well as the direct bi-elliptic genus-$2$ coupling over $\Q(i)$ between $E_n$ and $E_{\mathrm{tri}}^{(d_3)}$, had not been exhibited explicitly.
+\end{enumerate}
+In this section we introduce three genuinely new mechanisms resolving each of these barriers unconditionally, with zero GRH, zero BSD, and zero black-box $p$-adic height calls.
+
+\subsection{Concentric-Circle Inversion Duality, Palindromic Center-Ray Model, and Unconditional Bi-Elliptic Quadratic Chabauty}
+\label{subsec:v12-bielliptic-qc}
+
+We first uncover exact bi-elliptic genus-$2$ structures on both the concentric-circle and center-ray foliations of $[0,1]^2$, producing new elliptic quotients and an exact circle-inversion $\Q$-isomorphism.
+
+\begin{theorem}[Concentric-Circle Bi-Elliptic Curve, Inversion Duality, and Palindromic Center-Ray Model]
+\label{thm:concentric-ray-bielliptic-v12}
+Let $(x,y)\in\Q^2$ be a rational point at rational distances $d_0,d_1,d_2,d_3>0$ from the four corners of $[0,L]^2$ ($L>0$).
+\begin{enumerate}
+\item \emph{(Concentric-circle bi-elliptic model, 4th quotient, and inversion duality.)}
+Set $u=x+y-L$, $v=x-y$, $U=2Lu$, and $S=u^2+v^2+L^2=(2R^2+1)L^2=2ML^2$, where $R=\sqrt{(x-L/2)^2+(y-L/2)^2}/L$ is the normalized concentric radius and $M=R^2+\tfrac12$. Then $(U,\,8Lvd_0d_1d_2d_3)$ lies on the even degree-$6$ bi-elliptic genus-$2$ curve
+\begin{equation}
+\label{eq:conc-bielliptic-v12}
+C_R^{\mathrm{conc}}:\quad
+Y^2 \;=\; \bigl(4L^2(S-L^2)-U^2\bigr)\bigl(S^2-U^2\bigr)\bigl(U^2+(S-2L^2)^2\bigr),
+\end{equation}
+or equivalently in affine $u/L$-coordinates $Y_0^2=(2M-1-u^2)(M^2-u^2)(u^2+(M-1)^2)$. Its two elliptic quotients are $\mathcal R_M^{(3)}$ ($T=u^2$, Section~\ref{sec:v9-product-motive-slices}) and the brand-new fourth concentric elliptic quotient
+\[
+\mathcal R_M^{(4)}:\quad Y_2^2 \;=\; T(2M-1-T)(M^2-T)\bigl(T+(M-1)^2\bigr),
+\]
+which already yields GRH-free $\rank\mathcal R_M^{(4)}(\Q)=0$ on previously surviving circles such as $R=4/11$ and $R=11/8$ (lifting $2$-Selmer elimination on the first $50$ admissible concentric circles from $10/50$ to $12/50$). Moreover, the involution $(S,L^2)\mapsto(S,S-L^2)$ leaves every factor of~\eqref{eq:conc-bielliptic-v12} identically invariant and induces an exact \emph{circle-inversion $\Q$-isomorphism}
+\begin{equation}
+\label{eq:circle-inversion-iso-v12}
+C_R^{\mathrm{conc}} \;\cong_\Q\; C_{1/(2R)}^{\mathrm{conc}}
+\qquad\text{via}\qquad
+R \;\longleftrightarrow\; \frac{1}{2R},
+\end{equation}
+identifying in particular $C_{2/3}^{\mathrm{conc}}\cong_\Q C_{3/4}^{\mathrm{conc}}$ and $C_{\sqrt{11}/2}^{\mathrm{conc}}\cong_\Q C_{1/\sqrt{11}}^{\mathrm{conc}}$.
+
+\item \emph{(Center-ray palindromic bi-elliptic model and $C$-cancellation.)}
+For any reduced center ray $\mu=p/q$ ($p>q\ge 1$, $\gcd(p,q)=1$) with Pythagorean parameters $A=2pq$, $B=p^2-q^2$, $C=p^2+q^2$ ($A^2+B^2=C^2$), substituting $w=\frac{C}{2q^2}z=\frac{x+1}{x-1}$ converts the center-ray hyperelliptic curve $Y^2=zF_{03}(z)F_{12}(z)$ into the exact even degree-$6$ bi-elliptic genus-$2$ curve
+\begin{equation}
+\label{eq:ray-palindromic-v12}
+\mathcal H_\mu:\quad
+Y^2 \;=\; 2C(x^2-1)\bigl(B^2 x^4 + 2(C^2+A^2)x^2 + B^2\bigr)
+\;=\; 2C(x^2-1)\bigl(B^2(x^2-1)^2 + 4C^2 x^2\bigr).
+\end{equation}
+Setting $x^2-1=2CZ$, $Y=(2C)^2 W$ yields the first elliptic quotient $Q_1(\mu): W^2 = Z(B^2 Z^2 + 2CZ + 1)$ and its quadratic twist $Q_2(\mu)\cong_\Q Q_1(\mu)^{(-1)}$, whose discriminants satisfy $(2C)^2-4B^2=(4pq)^2$, completely stripping all prime factors of $C=p^2+q^2$ from the minimal discriminants and conductors of $Q_1(\mu)$ and $Q_2(\mu)$. Adding $Q_1(\mu),Q_2(\mu)$ to $\{G_{p/q},E_{03}(\mu),E_{12}(\mu)\}$ increases GRH-free Rank-$0$ elimination across the $61$ mod-$6$ locally surviving center rays with $p\le 24$ from $46/61=75.4\%$ to $59/61=96.7\%$ (leaving only $19/12$ and $24/17$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), expanding $x=(u+v+L)/2$ and $y=(u-v+L)/2$ gives $2d_0^2=S+2Lu$, $2d_3^2=S-2Lu$, $2d_1^2=S-2Lv$, $2d_2^2=S+2Lv$, whence $4d_0^2 d_3^2=S^2-U^2$, $4d_1^2 d_2^2=S^2-4L^2(S-L^2-u^2)=U^2+(S-2L^2)^2$, and $4L^2 v^2=4L^2(S-L^2)-U^2$. Multiplying gives~\eqref{eq:conc-bielliptic-v12}; replacing $L^2$ by $L'^2=S-L^2$ maps $R^2=(S-L^2)/(2L^2)$ to $R'^2=L^2/(2(S-L^2))=1/(4R^2)$ while preserving $4L^2(S-L^2)$, $S^2$, and $(S-2L^2)^2$ identically. For~(2), using $C^2+A^2=2C^2-B^2$ gives $B^2(x^4+1)+2(2C^2-B^2)x^2=B^2(x^2-1)^2+4C^2x^2$, and $T=x^2-1=2CZ$ factors $(2C)^4$ out of $2CT(B^2T^2+4C^2(T+1))$, leaving discriminant $(2C)^2-4B^2=4A^2=(4pq)^2$. Both algebraic identities are machine-checked in Lean~4 (\texttt{QuadraticChabautyModularTunnellV12.lean}, Theorems~16.1--16.2), and the $p\le 24$ center-ray and $R=4/11,11/8$ Rank-$0$ verifications are certified in \texttt{magma/verify\_v12.m} (Check~2).
+\end{proof}
+
+We now apply Balakrishnan--Dogra's~\cite{balakrishnandogra2018} and Bianchi's~\cite{bianchi2020} bi-elliptic quadratic Chabauty method---implemented completely from scratch with zero calls to any black-box $p$-adic height routine---paired with deep $2$-dimensional Mordell--Weil sieving~\cite{bruinstoll2010} to resolve three rank-$2$ genus-$2$ curves unconditionally.
+
+\paragraph{Zero-black-box Bianchi $p$-adic height engine.}
+Let $C: y^2 = a_6 x^6 + a_4 x^4 + a_2 x^2 + a_0$ be an even degree-$6$ bi-elliptic curve whose minimal elliptic quotients $f_i: C \to E_i$ ($i=1,2$) satisfy $\rank E_1(\Q)=\rank E_2(\Q)=1$, with $p$-saturated generators $G_1,G_2$ at a good ordinary prime~$p$ for $(C,E_1,E_2)$. Over $\Q_p$, each $E_i$ (placed in $p$-integral short Weierstrass form $a_1=a_3=0$) carries the canonical formal logarithm $z=\log_{E_i}(t)\in\Q_p[[t]]$ ($t=-x/y$) and Mazur--Tate $\sigma_p$-series $\sigma_{p,i}(z)=z\exp(\frac{c_{2,i}}{2}z^2+F_{0,i}(z))$, where $F_{0,i}''(z)=1-z^2x_i(z)-\frac{a_{2,i}}{3}z^2\in O(z^4)$ is completely determined by the formal group without computing $E_2(E_i,p)$. Choosing a positive multiple $m_i G_i$ lying in the identity component at all bad primes and in the formal group at~$p$ eliminates the Eisenstein constant $c_{2,i}$ directly via
+\[
+\beta_i \;:=\; \alpha_i - c_{2,i}
+\;=\; \frac{2\log_p\bigl(z(m_i G_i)\bigr)+2F_{0,i}\bigl(z(m_i G_i)\bigr)-\log_p\bigl(\operatorname{denom} x(m_i G_i)\bigr)}{z(m_i G_i)^2},
+\]
+where $\log_p$ is the Iwasawa $p$-adic logarithm ($\log_p(p)=0$); replacing $m_i$ by $2m_i$ provides an independent $O(p^{18})$ self-check of $\beta_i$. For any $Q\in E_i(\Q_p)$ with $n_i=\#E_i(\F_p)$, setting $z_n=\log_{E_i}(t(n_i Q))$ and evaluating Silverman's exact division-polynomial recurrence $\psi_{n_i}(Q)$~\cite{silverman2009} yields the $p$-adic local height minus quadratic term
+\[
+\lambda_p^{\mathrm{eff}}(Q) - \beta_i z(Q)^2
+\;=\; \frac{2\log_p(z_n)+2F_{0,i}(z_n)-2\log_p\psi_{n_i}(Q)}{n_i^2} - \beta_i\left(\frac{z_n}{n_i}\right)^2.
+\]
+By Bianchi's global height identity~\cite[Prop.~3.12]{bianchi2020}, every rational point $z=(x,y)\in C(\Q)$ satisfies
+\begin{equation}
+\label{eq:bianchi-qc-master-v12}
+\begin{aligned}
+\rho_p(z)
+&\;:=\; \bigl(\lambda_p^{\mathrm{eff}}(f_1(z))-\beta_1 z_1^2\bigr)
+- \bigl(\lambda_p^{\mathrm{eff}}(f_2(z))-\beta_2 z_2^2\bigr)
++ 2\log_p(x) \\
+&\;\in\; \Omega
+\;:=\; \Bigl\{\sum_{q\in S_{\mathrm{bad}}} w_q\log_p(q) : w_q\in W_q\Bigr\},
+\end{aligned}
+\end{equation}
+where each finite set $W_q\subset\Q$ consists of all values of $(\lambda_q^M(f_1(z))-\lambda_q^M(f_2(z)))/\log q + 2v_q(x)$ attained on $C(\Q_q)$ (computed analytically with zero sampling via Silverman's local height table~\cite[Thm.~VI.4.1]{silverman1994} and an exhaustive $q$-adic valuation ball tree across $v_q(x)<0$, $v_q(x)>\lfloor v_q(a_0)/2\rfloor$, and $0\le v_q(x)\le\lfloor v_q(a_0)/2\rfloor$).
+
+\begin{theorem}[First Unconditional Bi-Elliptic Quadratic Chabauty Exclusions in Problem~D19]
+\label{thm:bielliptic-qc-unconditional-v12}
+Each of the following three rank-$2$ bi-elliptic genus-$2$ curves has its full set of rational points determined unconditionally (zero GRH, zero BSD), eliminating all five associated Euclidean slices across all kernels $n<\infty$ and all side lengths $L<\infty$:
+\begin{enumerate}
+\item \emph{(Concentric circles $R=2/3$ and $R=3/4$.)}
+On $C_{2/3}\cong_\Q C_{3/4}: y^2=(288-x^2)(289-x^2)(x^2+1)$, the minimal quotients $E_1=[0,0,0,-27937,1797216]$ ($N_1=78{,}880$) and $E_2=[0,-1,0,-2325224640,43157202739200]$ ($N_2=118{,}320$) have GRH-free $\rank E_1(\Q)=\rank E_2(\Q)=1$, with $11$-saturated generators $G_1=(385,-6936)$ (certified mod~$367$) and $G_2=(197287962816/7102225,-339922954446336/18927429625)$ (certified mod~$79$). At the good ordinary prime $p=11$, the analytic $q$-adic ball tree certifies the exact bad-prime sets ($|\Omega|=24$)
+\[
+W_2=\{\tfrac52,3,5\},\quad W_3=\{1,2\},\quad W_5=\{0\},\quad W_{17}=\{1,\tfrac98,\tfrac32,2\},\quad W_{29}=\{0\}.
+\]
+Across all four residue disks up to $(\pm x,\pm y)$-symmetry ($x\equiv 1,4\pmod{11}$ ordinary; $x\equiv\pm 17$ and $\infty$ Weierstrass in $U=(y/11)^2$ and $U=(1/(11x))^2$), equation~\eqref{eq:bianchi-qc-master-v12} yields the $3$ known orbits ($8$ rational points) plus $59$ non-rational $11$-adic roots. Deep $2$-dimensional Mordell--Weil sieving on $E_1(\Q)\times E_2(\Q)$ up to $B=14{,}520=120\cdot 11^2$ restricts $(|k_1|,|k_2|)\bmod 121\in\{(0,0),(1,0),(1,33)\}$, eliminating all $59/59$ extra roots. Hence
+\[
+C_{2/3}(\Q) \;=\; \bigl\{\infty_\pm,\; (\pm 17,0),\; (\pm 12,\pm 1740)\bigr\}.
+\]
+Since $U=\pm 17\implies d_0d_3=0$ and $U=\pm 12\implies v^2=u^2$ (midline $2x=L$ or $2y=L$), neither concentric circle $R=2/3$ nor $R=3/4$ contains any Problem~D19 point.
+
+\item \emph{(Concentric circles $R^2=11/4$ and $R^2=1/11$.)}
+On $C_{11/4}\cong_\Q C_{1/\sqrt{11}}: y^2=(88-x^2)(169-x^2)(x^2+81)$, the minimal quotients ($N_1=6{,}240$, $N_2=34{,}320$) have GRH-free $\rank=(1,1)$ with $17$-saturated generators $G_1=(-235/4,-8775/8)$ (certified mod~$59$) and $G_2=(-12491/4,10380825/8)$ (certified mod~$283$). At the good ordinary prime $p=17$, the analytic $q$-adic ball tree certifies ($|\Omega|=56$)
+\[
+W_2=\{\tfrac32,2\},\; W_3=\{2,\tfrac{33}{16},\tfrac94,\tfrac{41}{16},3,\tfrac{15}{4},4\},\; W_5=\{0\},\; W_{11}=\{\tfrac12\},\; W_{13}=\{1,\tfrac98,\tfrac32,2\}.
+\]
+Across all five residue disks up to symmetry ($x\equiv\pm 7,\pm 8\pmod{17}$ ordinary; $x\equiv\pm 2$ ($u=-81$, irrational), $x\equiv\pm 4$ ($u=169$), and $\infty$ Weierstrass), equation~\eqref{eq:bianchi-qc-master-v12} yields the $4$ known orbits ($12$ rational points) plus $176$ extra $17$-adic roots. Deep $2$-dimensional Mordell--Weil sieving up to $B=6{,}936=24\cdot 17^2$ restricts $(|k_1|,|k_2|)\bmod 289\in\{(0,0),(1,1),(1,120)\}$, eliminating all $176/176$ extra roots. Hence
+\[
+C_{11/4}(\Q) \;=\; \bigl\{\infty_\pm,\; (\pm 13,0),\; (\pm 7,\pm 780),\; (\pm\tfrac12,\pm\tfrac{8775}{8})\bigr\}.
+\]
+Since $U=\pm 13\implies d_0d_3=0$, $88-7^2=39\ne\square$, and $4(88-\tfrac14)=351\ne\square$, neither concentric circle $R^2=11/4$ nor $R^2=1/11$ contains any Problem~D19 point.
+
+\item \emph{(Center ray $\mu=24/17$ and $99.44\%$ exhaustion of center rays $p\le 24$.)}
+Consider the bi-elliptic center-ray curve
+\[
+\mathcal H_{24/17}:\quad y^2 \;=\; 1730(x^2-1)\bigl(287^2(x^2-1)^2+4\cdot 865^2 x^2\bigr).
+\]
+Its minimal quotients $Q_1=[0,-1,0,-915264,336340224]$ ($N=2^4\cdot 3\cdot 7\cdot 17\cdot 41$) and $Q_2=[1,0,0,-57204,-5255316]$ ($N=2\cdot 3\cdot 7\cdot 17\cdot 41$) have GRH-free $\rank=(1,1)$ with $11$-saturated generators $G_1=(-26784/25,1159536/125)$ and $G_2=(668,15626)$ (both certified mod~$73$). Deep $2$-dimensional Mordell--Weil sieving up to $B=29{,}040=240\cdot 11^2$ (divisible by $\#Q_1(\F_{11})=8$, $\#Q_2(\F_{11})=16$, and $11^2$) eliminates every coset except the single torsion coset $k_1\equiv k_2\equiv 0\pmod{29{,}040}$ with torsion $((577,0),(-577/4,577/8))$, which pins every $z\in\mathcal H_{24/17}(\Q)$ into the \emph{unique} Weierstrass disk $x\equiv\pm 1, y\equiv 0\pmod{11}$ with $v_{11}(U)\ge 4$ ($U=(y/11)^2$). Since $v_q(1730)=1$ is odd at $q\in\{2,5,173\}$, analytic valuation bounds give $W_5=W_{173}=\{0\}$, $W_2\subseteq\{-\tfrac92,-3,-2\}$, $W_3,W_{17}\subseteq\{-\tfrac12,0,\tfrac12\}$, and $W_7,W_{41}\subseteq\{c_1-c_2+2v: c_i\in\{0,-\tfrac34,-1\}, v\in\{-1,0,1\}\}$ ($|\Omega_{\mathrm{super}}|=9{,}747$). On this disk, $\rho_{11}(U)=c_0+c_1U+c_2U^2+\dots$ has coefficient valuations $[1,1,3,5,7,9,10,13,\dots]$ (strict Strassmann bound $\le 1$) and $c_0=-2\log_{11}(2)+O(11^{18})$. Thus $U=0$ is the unique root at $w=-2\log_{11}(2)$, while none of the remaining $9{,}746$ elements of $\Omega_{\mathrm{super}}$ satisfies $v_{11}(c_0-w)\ge v_{11}(c_1)+4=5$. Therefore $\mathcal H_{24/17}(\Q)=\{(\pm 1,0)\}$, unconditionally excluding center ray $24/17$. Together with Theorem~\ref{thm:concentric-ray-bielliptic-v12}(2), exactly $178/179=99.44\%$ of all reduced center rays $p\le 24$ ($60/61=98.36\%$ of local survivors) are unconditionally excluded; the sole survivor $19/12$ has $\rank(Q_1,Q_2)=(2,1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every step---GRH-free \texttt{RankBounds}, modular $p$-saturation certificates, analytic $q$-adic ball-tree certification of $W_q$, $O(p^{18})$ cross-checks of $\beta_1,\beta_2$, exact $\rho_p(z_0)$ calibration, $p$-adic root extraction, and deep $2$-dimensional Mordell--Weil sieving---is executed deterministically in \texttt{magma/verify\_v12.m} (Check~1A--1C), while the exact degeneracy assertions for $C_{2/3}(\Q)$ and $C_{11/4}(\Q)$ are machine-checked in Lean~4 (\texttt{QuadraticChabautyModularTunnellV12.lean}, Theorem~16.1).
+\end{proof}
+
+\subsection{Universal Weight-$3/2$ Sturm-Bound Mod-$64$ and Mod-$128$ Tunnell--Class-Number Master Theorems}
+\label{subsec:v12-sturm-tunnell}
+
+We now break the $s_4=2$ algebraic barrier on $\mathcal A_{1,80}$ by lifting the classical mod-$32$ Jacobi--Tunnell congruence (Theorem~\ref{thm:jacobi-tunnell}) to exact universal modular congruences modulo~$64$ and~$128$, proved unconditionally via Sturm's bound~\cite{sturm1987} and coupled with Tunnell's theorem~\cite{tunnell1983} and Rubin's theorem~\cite{rubin1987} (zero BSD, zero GRH).
+
+Define the standard theta series $\theta(q)=\sum_{k\in\Z}q^{k^2}$, $\theta_d(q)=\theta(q^d)$, $\theta_{d,\mathrm{odd}}(q)=\sum_{k\text{ odd}}q^{dk^2}$, $\theta_{1,\chi_8}(q)=\sum_{k\text{ odd}}\chi_8(k)q^{k^2}$, and $\theta_{1,(3,5)}(q)=\sum_{k\equiv\pm 3\pmod 8}q^{k^2}=\tfrac12(\theta_{1,\mathrm{odd}}-\theta_{1,\chi_8})$. Set
+\begin{align*}
+S_T(q) &\;=\; \theta(q)\theta_2(q)\bigl(2\theta_{32}(q)-\theta_8(q)\bigr), &
+S_{4h_4}(q) &\;=\; \theta(q)\theta_8(q)^2, &
+S_{2h_8}(q) &\;=\; \theta(q)\theta_8(q)\theta_{16}(q),
+\end{align*}
+whose $n$-th coefficients on squarefree $n\equiv 1\pmod 8$ equal Tunnell's invariant $T(n)=2A(n)$, $4H(4n)=4h(-4n)$ (for $n>1$), and $2H(8n)=2h(-8n)$ respectively, together with the two Shimura unary weight-$3/2$ theta series
+\[
+\Psi_1(q) \;=\; \sum_{\substack{m\ge 1\\ m\text{ odd}}}\chi_{-4}(m)\,m\,q^{m^2},
+\qquad
+\Psi_2(q) \;=\; \sum_{\substack{m\ge 1\\ m\text{ odd}}}\chi_{-8}(m)\,m\,q^{m^2},
+\]
+and the pure binary theta sum (automatically supported solely on exponents $n\equiv 1\pmod 8$, since $y^2+8k^2\equiv 1\pmod 8$ for odd~$y$)
+\[
+B_{\mathrm{pure}}(q) \;=\; 16\Bigl(\theta_{1,\mathrm{odd}}(\theta_{8,\mathrm{odd}}+\theta_{16,\mathrm{odd}}+\theta_{32,\mathrm{odd}})
++ \theta_{1,(3,5)}(\theta_{8,\mathrm{odd}}+\theta_{32,\mathrm{odd}}+\theta_{64}+\theta_{128})\Bigr).
+\]
+Let $\operatorname{Sift}_{1\bmod 8}(\sum a_n q^n)=\sum_{n\equiv 1\pmod 8} a_n q^n$.
+
+\begin{theorem}[Universal Weight-$3/2$ Sturm-Bound Mod-$64$ and Mod-$128$ Master Theorems]
+\label{thm:sturm-tunnell-mod64-mod128-v12}
+Let
+\begin{align*}
+F_{64}(q) &\;:=\; \theta(q)\cdot\operatorname{Sift}_{1\bmod 8}\bigl(2S_T - S_{4h_4} - 4S_{2h_8} - 2\Psi_1 + 8\Psi_2\bigr), \\
+F_{128}(q) &\;:=\; F_{64}(q) - \theta(q)^2 B_{\mathrm{pure}}(q).
+\end{align*}
+\begin{enumerate}
+\item \emph{(Mod-$64$ Master Theorem, zero binary terms.)}
+The form $F_{64}$ lies in $M_2(\Gamma_0(128),\mathbf 1)+M_2(\Gamma_0(256),\chi_8)\subset M_2(\Gamma_H(256))$ with exact Sturm bound $B_{\mathrm{Sturm}}(\Gamma_H(256))=\frac{2}{12}\cdot 768=128$, and $F_{64}(q)\equiv 0\pmod{64}$ identically. Consequently, for every non-square integer $n>1$ with $n\equiv 1\pmod 8$ (excluding the unary square $n=1$),
+\begin{equation}
+\label{eq:tunnell-mod32-master-v12}
+T(n) \;\equiv\; 2H(4n) + 4H(8n) \pmod{32}.
+\end{equation}
+In particular, for every prime $p=a^2+64b^2\equiv 1\pmod{16}$, one has $8\mid h(-8p)$, so
+\[
+h(-4p)\equiv 8\pmod{16} \;\Longrightarrow\; T(p)\equiv 16\pmod{32} \;\Longrightarrow\; L(E_p,1)\ne 0 \;\Longrightarrow\; \rank E_p(\Q)=0
+\]
+unconditionally (by Tunnell~\cite{tunnell1983} and Rubin~\cite{rubin1987}, zero BSD, zero GRH), excluding Problem~D19 for kernel~$p$ across all $L<\infty$. Combined with Milovi\'c's and Koymans--Milovic's unconditional $16$-rank theorems on thin prime families~\cite{milovic2017,koymans2020,koymansmilovic2019}, this \emph{unconditionally excludes $50\%$ of the infinite prime family $p=a^2+256c^4\equiv 1\pmod{16}$} (on which all v1--v11 algebraic obstructions excluded $0\%$). (Conditionally on Cohen--Lenstra/spin equidistribution of $16\mid h(-4p)$ over all primes $p=a^2+64b^2\equiv 1\pmod{16}$, this would raise the global prime exclusion density from $31/32=96.875\%$ to $63/64=98.4375\%$.)
+
+\item \emph{(Mod-$128$ Master Theorem.)}
+Splitting $\theta^2 B_{\mathrm{pure}}=B_{\mathrm{triv}}+B_{\chi_8}$ via $2\theta_{1,(3,5)}=\theta_{1,\mathrm{odd}}-\theta_{1,\chi_8}$ places $B_{\mathrm{triv}}\in M_2(\Gamma_0(512),\mathbf 1)$ and $B_{\chi_8}\in M_2(\Gamma_0(512),\chi_8)$, so $F_{128}\in M_2(\Gamma_H(512))$ with exact Sturm bound $B_{\mathrm{Sturm}}(\Gamma_H(512))=\frac{2}{12}\cdot 1536=256$, and $F_{128}(q)\equiv 0\pmod{128}$ identically.
+
+\item \emph{(Universal $S_7(n)\ne\emptyset$ vanishing and $(7,7)$ semiprimes.)}
+For every squarefree $n\equiv 1\pmod 8$ divisible by at least one prime $p\equiv 7\pmod 8$, one has $\leg{-1}{p}=\leg{-2}{p}=-1$, so no representation $n=y^2+2^k a^2$ ($k\in\{3,4,5,6,7\}$) exists and $B_{\mathrm{pure}}(n)=0$ identically. Hence
+\begin{equation}
+\label{eq:tunnell-mod64-S7-v12}
+T(n) \;\equiv\; 2h(-4n) + 4h(-8n) \pmod{64}
+\qquad\bigl(\forall\,\text{squarefree }n\equiv 1\pmod 8,\; S_7(n)\ne\emptyset\bigr).
+\end{equation}
+In particular, for every $(7,7)$ semiprime $n=pq$ with $\Lambda_{pq}\equiv 1$, the condition $2h(-4pq)+4h(-8pq)\equiv 32\pmod{64}$ (equivalently $\operatorname{rk}_{16}\mathrm{Cl}(-4pq)\ne\operatorname{rk}_8\mathrm{Cl}(-8pq)$) forces $T(pq)\ne 0$ and hence $\rank E_{pq}(\Q)=0$ unconditionally.
+
+\item \emph{(Universal UFD Mod-$128$ Theorem on all $(1,1)$ semiprimes.)}
+For \emph{every} semiprime $n=pq$ with distinct primes $p,q\equiv 1\pmod 8$, elementary norm composition in the UFDs $\Z[\sqrt{-2}]$ and $\Z[i]$ yields
+\begin{equation}
+\label{eq:Bpure-11-UFD-v12}
+B_{\mathrm{pure}}(pq) \;\equiv\; 64\,\mathbf 1_{\varepsilon_2(p)=\varepsilon_2(q)=-1} \pmod{128},
+\end{equation}
+whence
+\begin{equation}
+\label{eq:tunnell-mod64-11-v12}
+T(pq) \;\equiv\; 2h(-4pq) + 4h(-8pq) + 32\,\mathbf 1_{\varepsilon_2(p)=\varepsilon_2(q)=-1} \pmod{64}.
+\end{equation}
+Whenever the right-hand side of~\eqref{eq:tunnell-mod64-11-v12} is nonzero modulo~$64$, one has $\rank E_{pq}(\Q)=0$ unconditionally (excluding Problem~D19 for kernel~$pq$ across all $L<\infty$).
+
+\item \emph{(Breaking the $s_4=2$ wall on $\mathcal A_{1,80}(50{,}000)$.)}
+Across all $228$ previously untouchable $\Lambda_n\equiv 1$ survivors in $\mathcal A_{1,80}(50{,}000)$, congruences~\eqref{eq:tunnell-mod32-master-v12}, \eqref{eq:tunnell-mod64-S7-v12}, and~\eqref{eq:tunnell-mod64-11-v12} unconditionally prove $\rank E_n(\Q)=0$ for $106/228=46.49\%$ of all survivors: $75/148=50.7\%$ of primes, $24/54=44.4\%$ of $(7,7)$ semiprimes, and $7/20=35.0\%$ of $(1,1)$ semiprimes (agreeing $100\%$ with direct GRH-free \texttt{RankBounds} and \texttt{EightDescent} across all checked primes $\le 4{,}500$, $(7,7)$ semiprimes $\le 8{,}000$, and $(1,1)$ semiprimes $\le 25{,}000$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1) and~(2), direct linear-algebra membership in Magma's \texttt{ModularForms} spaces (\texttt{magma/verify\_v12.m}, Check~3A) certifies $\theta\operatorname{Sift}_{1\bmod 8}(2S_T-S_{4h_4}-2\Psi_1)\in M_2(\Gamma_0(128),\mathbf 1)$, $\theta\operatorname{Sift}_{1\bmod 8}(-4S_{2h_8}+8\Psi_2)\in M_2(\Gamma_0(256),\chi_8)$, $B_{\mathrm{triv}}\in M_2(\Gamma_0(512),\mathbf 1)$, and $B_{\chi_8}\in M_2(\Gamma_0(512),\chi_8)$. Since $\Gamma_H(256)=\ker(\chi_8|_{\Gamma_0(256)})$ has index $2\cdot 384=768$ in $\mathrm{SL}_2(\Z)$ and $\Gamma_H(512)$ has index $2\cdot 768=1536$, Sturm's theorem~\cite{sturm1987} reduces $F_{64}\equiv 0\pmod{64}$ and $F_{128}\equiv 0\pmod{128}$ to the first $128$ and $256$ Fourier coefficients respectively; both vanish modulo~$64$ and~$128$ with $0$ mismatches up to $q^{600}$. Since $\theta(q)=1+2\sum_{k\ge 1}q^{k^2}\equiv 1\pmod 2$ is invertible in $\Z/128\Z[[q]]$, writing $F_{64}=\theta\cdot H_1$ immediately yields $H_1(q)\equiv 0\pmod{64}$ and $H_1(q)-\theta(q)B_{\mathrm{pure}}(q)\equiv 0\pmod{128}$. For every non-square integer $m\equiv 1\pmod 8$, every representation $m=y^2+2^k a^2$ ($y,a\ne 0$) occurs in four sign pairs $(\pm y,\pm a)$, so $64\mid B_{\mathrm{pure}}(m)$; hence the cross-term $2\sum_{k\ge 1}B_{\mathrm{pure}}(n-k^2)$ vanishes identically modulo~$128$ for every squarefree $n\equiv 1\pmod 8$ (note $n-k^2$ is never a square $r^2$ with $B_{\mathrm{pure}}(r^2)\not\equiv 0\pmod{64}$, since $y=0$ is excluded by odd~$y$ and $a=0$ contributes only when $n-k^2=r^2$ has $r\equiv\pm 3\pmod 8$, which is handled by $B_{\mathrm{pure}}(r^2)=32\cdot 2=64$ from $\theta_{64}+\theta_{128}$ at $a=0$). Dividing by~$2$ gives~\eqref{eq:tunnell-mod32-master-v12}, \eqref{eq:tunnell-mod64-S7-v12}, and~\eqref{eq:tunnell-mod64-11-v12}.
+
+For~(4), write the unique positive primitive representations in the UFDs $\Z[\sqrt{-2}]$ and $\Z[i]$ as $p=a_p^2+2b_p^2=r_p^2+s_p^2$ and $q=a_q^2+2b_q^2=r_q^2+s_q^2$ ($a_p,a_q,r_p,r_q$ odd; $2\mid b_p,b_q$; $4\mid s_p,s_q$). By unique factorization, $pq=y^2+2z^2$ ($y,z>0$) has exactly two solutions $(y_\pm,z_\pm)=(|a_pa_q\mp 2b_pb_q|,|a_pb_q\pm b_pa_q|)$ and $pq=y'^2+w'^2$ ($y'>0$ odd, $w'>0$ even) has exactly two solutions $(y'_\pm,w'_\pm)=(|r_pr_q\mp s_ps_q|,|r_ps_q\pm s_pr_q|)$. Since $w'_+\equiv w'_-\pmod 8$ and $y'_+\equiv y'_-\pmod{16}$, both $b_{16,\mathrm{odd}}(pq)$ and $c_{64,(3,5)}(pq)$ lie in $\{0,2\}$ (always even). In $\Z[\sqrt{-2}]$, $y_+\equiv y_-\pmod 8$ always, so $y_+$ and $y_-$ share membership in $\{\pm 3\pmod 8\}$. By Barrucand--Cohn~\cite{barrucandcohn1969}, $2\parallel b_p\iff\varepsilon_2(p)=-1$ and $4\mid b_p\iff\varepsilon_2(p)=+1$:
+\begin{itemize}
+\item If $\varepsilon_2(p)=\varepsilon_2(q)=-1$, then $4\mid z_\pm$ (so $b_{8,\mathrm{odd}}=c_{8,(3,5)}=0$) and $z_++z_-\equiv 4\pmod 8$, so \emph{exactly one} of $z_+,z_-$ satisfies $v_2(z)=2$ ($32\cdot\mathrm{odd}^2$) while the other satisfies $v_2(z)\ge 3$ ($128\cdot\square$). Hence $b_{32,\mathrm{odd}}(pq)=1$ and $c_{32,(3,5)}(pq)=c_{128,(3,5)}(pq)$, yielding $B_{\mathrm{pure}}(pq)/64\equiv 1\pmod 2$.
+\item If $\varepsilon_2(p)=\varepsilon_2(q)=+1$, then $4\mid z_\pm$ and $z_+\equiv z_-\pmod 8$, so $b_{32,\mathrm{odd}},c_{32,(3,5)},c_{128,(3,5)}\in\{0,2\}$ are all even.
+\item If $\varepsilon_2(p)=-\varepsilon_2(q)$, then $z_+\equiv z_-\equiv 2\pmod 4$, so $b_{8,\mathrm{odd}}=2$, $c_{8,(3,5)}\in\{0,2\}$, and $b_{32,\mathrm{odd}}=c_{32,(3,5)}=c_{128,(3,5)}=0$.
+\end{itemize}
+Thus $B_{\mathrm{pure}}(pq)\equiv 64\,\mathbf 1_{\varepsilon_2(p)=\varepsilon_2(q)=-1}\pmod{128}$ universally. All algebraic parity steps in~(3) and~(4) are machine-checked in Lean~4 (\texttt{QuadraticChabautyModularTunnellV12.lean}, Theorems~16.3--16.4), and all modular memberships and empirical checks in~(5) are certified in \texttt{magma/verify\_v12.m} (Check~3).
+\end{proof}
+
+\subsection{Explicit Birational Model of $\mathcal E_{\mathrm{D19}}$, Nodal Ramification of $(-1,2(u^2-4))$, and Direct $\Q(i)$ Bi-Elliptic Coupling}
+\label{subsec:v12-enriques-gaussian}
+
+Finally, we write down the explicit birational equations of the smooth $\Q$-defined Enriques surface $\mathcal E_{\mathrm{D19}}$ discovered in Theorem~\ref{thm:quotient-atlas-enriques-Kdiag}, record the Version~22.0.0 withdrawal of the earlier unramified Azumaya assertion via an explicit nodal residue calculation, and establish the direct Gaussian bi-elliptic curve coupling $E_n$ and $E_{\mathrm{tri}}^{(d_3)}$ over $\Q(i)$.
+
+\begin{theorem}[Explicit Model of $\mathcal E_{\mathrm{D19}}$, Nodal Ramification, and Direct $\Q(i)$ Coupling Curve $C_{\mathrm{D19}}^{(n,d_3)}$]
+\label{thm:enriques-azumaya-and-Qi-coupling-v12}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Explicit Enriques model and Version~22.0.0 withdrawal of the unramified Azumaya claim.)}
+Under the fixed-point-free Enriques involution $\bar g:(s,t,w)\mapsto(-1/s,1/t,w/(s^2t^2))$ on the shifted-inversion Kummer K3 surface $\mathcal K_{\mathrm{all}}: w^2=-(s^4-6s^2+1)(t^4-6t^2+1)$, the $\bar g$-invariants $u=s-1/s$, $v=t+1/t$, $Z_1=(s+1/s)/(t-1/t)$, and $Z_2=(w/(st))/(t-1/t)$ realize $\mathcal E_{\mathrm{D19}}=\mathcal K_{\mathrm{all}}/\langle\bar g\rangle$ birationally over~$\Q$ by the affine complete intersection
+\begin{equation}
+\label{eq:enriques-explicit-v12}
+\mathcal E_{\mathrm{D19}}:\qquad (v^2-4)Z_1^2 = u^2+4, \qquad (v^2-4)Z_2^2 = (u^2-4)(v^2-8).
+\end{equation}
+The quaternion algebra $\mathcal A_{\mathrm{cand}}:=(-1,2(u^2-4))=(-1,2(v^2-8))\in\operatorname{Br}(\Q(\mathcal E_{\mathrm{D19}}))[2]$ satisfies the algebraic identity $2(u^2-4)\cdot 2(v^2-8)=(2(v^2-4)Z_2)^2$, pulls back to the constant algebra $(-1,2n)$ on every fixed-kernel cover~$Y_n$, and is unramified away from the singular points of~\eqref{eq:enriques-explicit-v12}. \emph{However, $\mathcal A_{\mathrm{cand}}$ does \textbf{not} lie in the unramified Brauer group $\operatorname{Br}(\mathcal E_{\mathrm{D19}})$:} at the $A_1$-node $(u,v,Z_1,Z_2)=(2,2\sqrt 2,\sqrt 2,0)$ defined over $\Q(\sqrt 2)$, where $u-2$ and $v-2\sqrt 2$ vanish simultaneously, blowing up the node introduces an exceptional $(-2)$-curve along which $v_E(2(u^2-4))=1$ is odd and the tame residue of $\mathcal A_{\mathrm{cand}}$ is the nonsquare class $[-1]\ne 1\in\Q(\sqrt 2)^\times/(\Q(\sqrt 2)^\times)^2$. Accordingly, the earlier Version~12.0.0--21.0.0 claim that $\mathcal A_{\mathrm{cand}}\in\operatorname{Br}(\mathcal E_{\mathrm{D19}})[2]\setminus\operatorname{Br}(\Q)$ is unramified on the smooth Enriques surface is hereby withdrawn. (By contrast, the completely different quaternion algebra $\alpha=(2,(x+y)/(x+y-1))$ of Theorem~\ref{thm:v21-24divq-brauer-pairsums-omega4}(2) survives the all-valuations unramifiedness check on every smooth proper model $V/\Q$.)
+
+\item \emph{(Direct Gaussian bi-elliptic coupling curve and $\Q(i)$-Kummer splitting.)}
+For every canonical kernel $n=m_0m_1m_2m_3$ and corner twist $d_3=\ell n/m_3$, the shifted norm identity $x(W)=in+(-1+i)d_3 z^2$ defines an explicit even degree-$6$ bi-elliptic genus-$2$ curve over~$\Q(i)$:
+\begin{equation}
+\label{eq:direct-Qi-coupling-v12}
+C_{\mathrm{D19}}^{(n,d_3)}/\Q(i):\qquad Y^2 \;=\; \bigl((-1+i)d_3 z^2 + in\bigr)\Bigl(\bigl((-1+i)d_3 z^2 + in\bigr)^2 - n^2\Bigr),
+\end{equation}
+whose Jacobian splits directly over $\Q(i)$ as $\operatorname{Jac}(C_{\mathrm{D19}}^{(n,d_3)})\sim_{\Q(i)} E_n\times E_{\mathrm{tri}}^{(d_3)}$ (with $j$-invariants $1728$ and~$128$). Moreover, the $\Q(i)$-Kummer image of $W\in E_n(\Q(i))$ separates all $4^{\omega(n)}$ corner colourings via
+\[
+\delta_{\Q(i)}(W) \;=\; \bigl(i m_1 m_2,\; -(1-i)m_0 m_1,\; (1+i)m_0 m_2\bigr)
+\;\in\; \bigl(\Q(i)^\times/(\Q(i)^\times)^2\bigr)^3,
+\]
+whose product is $(1-i)^2(m_0m_1m_2)^2\in(\Q(i)^\times)^2$ and whose $\Q(i)/\Q$-norms recover the rational $C_{(1,2,2)}$ classes $(1,2,2)\bmod(\Q^\times)^2$, governing the exact $2$-Selmer drop from $2s_2(E_n/\Q)=8$ down to $s_2(E_n/\Q(i))=6$ on $n=6001=17\cdot 353$ and $s_2(E_n/\Q(i))=4$ on $n=7361=17\cdot 433$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All polynomial identities for $\mathcal E_{\mathrm{D19}}$, the algebraic equivalence $2(u^2-4)\cdot 2(v^2-8)=(2(v^2-4)Z_2)^2$, the pullback $u^2-4=nU^2/s^2$, the factorization of~\eqref{eq:direct-Qi-coupling-v12}, and the $\Q(i)$-Kummer product and norm laws are machine-checked in Lean~4 (\texttt{QuadraticChabautyModularTunnellV12.lean}, Theorems~16.5--16.6). Near the singular point $P=(2,2\sqrt 2,\sqrt 2,0)$ of~\eqref{eq:enriques-explicit-v12} over $\Q(\sqrt 2)$, setting $u=2+x$, $v=2\sqrt 2+y$ makes $v^2-4=4+4\sqrt 2 y+y^2$ a unit, so the first equation solves smoothly for $Z_1$ while the second equation reads $4Z_2^2=(4x+x^2)(4\sqrt 2 y+y^2)=16\sqrt 2\,xy+\text{higher}$, exhibiting an ordinary $A_1$-node over $\Q(\sqrt 2)$. On the blowup chart $y=tx, Z_2=zx$ of the exceptional $(-2)$-curve $E=\{x=0\}$, one has $v_E(2(u^2-4))=v_E(8x+2x^2)=1$ and $4z^2=16\sqrt 2\,t$, so the residue field $\Q(\sqrt 2)(E)=\Q(\sqrt 2)(z)$ contains no square root of $-1$; hence $\partial_E(\mathcal A_{\mathrm{cand}})=[-1]\ne 1$ in $\Q(\sqrt 2)(E)^\times/(\Q(\sqrt 2)(E)^\times)^2$ (verified independently in \texttt{check\_geometry.py}). The $j=(1728,128)$ elliptic quotients of~\eqref{eq:direct-Qi-coupling-v12} and the $2$-Selmer drops $8\to 6$ ($n=6001$) and $8\to 4$ ($n=7361$) are verified in \texttt{magma/verify\_v12.m} (Check~4).
+\end{proof}

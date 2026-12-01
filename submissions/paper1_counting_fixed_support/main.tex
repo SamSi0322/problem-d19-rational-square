@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbf{Q}}
+\newcommand{\Z}{\mathbf{Z}}
+\newcommand{\R}{\mathbf{R}}
+\newcommand{\C}{\mathbf{C}}
+\newcommand{\F}{\mathbf{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\DeclareFontFamily{U}{wncy}{}
+\DeclareFontShape{U}{wncy}{m}{n}{<->wncyr10}{}
+\DeclareSymbolFont{mcy}{U}{wncy}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathord}{mcy}{"58}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sfpart}{\operatorname{sf}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+
+\hypersetup{
+  pdftitle={Rational Distances to the Unit Square: Curvewise S-Integral Finiteness, Gaussian Subspace Bounds, Whole-Plane Counting, and Denominator Obstructions},
+  pdfauthor={Yuan Si}
+}
+
+\title{Rational Distances to the Unit Square: Curvewise $S$-Integral Finiteness, Gaussian Subspace Bounds, Whole-Plane Counting, and Denominator Obstructions}
+\author{Yuan Si\\\small University of Waterloo\\\small\texttt{y3si@uwaterloo.ca}}
+\date{}
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study rational points $(x,y)=(a/q,b/q)\in\Q^2$ ($q>0$, $\gcd(a,b,q)=1$) whose four Euclidean distances $r_0,r_1,r_2,r_3$ to the vertices of the unit square $[0,1]^2$ are positive and rational (Guy's Problem~D19), together with the associated degree-$16$ projective signed four-distance surface $X\subset\mathbf P^6$. All results are unconditional.
+
+First, we establish curvewise finiteness across both smooth and singular plane curves. We prove unconditional finiteness of rational four-distance points on every smooth plane curve over~$\Q$ of arbitrary degree (classifying rational lines, circles, and smooth conics and showing that every smooth complex plane cubic lifts to components of geometric genus $\ge 3$). On $X_\C$, we exhibit sixteen non-degenerate rational degree-$6$ curves (defined over $\Q(\sqrt 2)$, empty over~$\Q$) lying over the singular plane sextic $D:(T-1)^2(T-3)+U^2V^2=0$, locate $D$ uniquely in the complex fibre genus table of the signed half-sum pencil, and use the Hecke $(2,4,\infty)$ triangle-orbifold action on $\mathbf P^1(\Z/p^e\Z)$ to classify all complex genus-$0$ curves on $X^{\mathrm{aff}}_\C$ with at most two geometric points at infinity. By Siegel's theorem, this yields unconditional \emph{curvewise $S$-integral finiteness on every plane algebraic curve over~$\Q$}---smooth or singular, of arbitrary degree, with no restriction on the common distance content $g=\gcd(q,qr_0,qr_1,qr_2,qr_3)$---reducing unrestricted fixed-$S$ finiteness on the entire plane strictly to fixed-$S$ Zariski non-density on~$X$.
+
+Second, using Gaussian bidegree-$(N,N)$ function spaces, simultaneous dual-flag filtrations, an $8N$ row-dimension cap on weighted jets, and Corvaja--Zannier's Subspace Theorem, we prove whole-plane finiteness for any fixed finite prime support~$S$ whenever $g\le H^\delta$ ($\delta<2/7$) or $v_p(g)\le\kappa\,v_p(q)$ for every $p\mid q$ ($\kappa<(7+\sqrt{33})/32\approx 0.39827$; in particular $g^3\mid q$ suffices), contrasted with a $p=37$ local feasibility witness at $v_{37}(g)/v_{37}(q)=1/2$.
+
+Third, using a weighted initial-ideal determinant method on~$X$ and on its intrinsic distance and difference models, we establish whole-plane counting bounds across the entire unbounded affine plane: $N_{\mathrm{den}}(Q)\ll Q^{3/4}(\log(2Q))^C$ for reduced denominators $q\le Q$, $N(B)\ll_\varepsilon B^{3/4+\varepsilon}$ in projective height, $N_r(B)\ll B^{3/\sqrt 8}(\log(2B))^C$ and $N_\Delta(B)\ll B^{3/\sqrt 6}(\log(2B))^C$ in distance and difference denominators, natural density zero ($O(B^{3/2}(\log(2B))^C)$) for witnessing signed half-sum parameters with $\operatorname{den}(t)\ge\sqrt q$, and uniform Mordell--Lang incidence bounds for Gaussian corner labels.
+
+Fourth, we establish universal denominator, Brauer, integer pair-sum, and singular-image obstructions: every solution satisfies $24\mid q$, $\omega(q)\ge 3$, $a\pm b\in\{1,7\}\pmod 8$, and $\Q(\sqrt 2)$-splitting of corner sums and differences; the quaternion algebra $\alpha=(2,(x+y)/(x+y-1))$ is proved unramified along every prime divisor of every smooth proper model $V/\Q$ (including all nodal exceptional divisors), defining a nonconstant class in $\operatorname{Br}(V)[2]\setminus\operatorname{Br}(\Q)$; unrestricted integer opposite and adjacent pair sums satisfy $N_{\mathrm{opp}}\ge 97$ and $N_{\mathrm{adj}}\ge 12$, forcing $\omega(q)\ge 4$ whenever $g=1$ and $\sum r_j<12$ (covering the closed disk of radius $\sqrt{17/2}$ around $(1/2,1/2)$ and the box $[-1,2]^2$); and unrestricted rational-point finiteness holds on singular genus-$1$ plane curves of odd Gaussian degree, Gaussian degree~$2$, or unibranch corner geometry, as well as on unibranch rational signed plane curves over~$\Q$.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 11D25, 11G35, 11J87; Secondary 11D72, 14G05, 14G25, 14J29.
+
+\noindent\textbf{Keywords.} Rational-distance unit square problem, determinant method, whole-plane denominator counting, Subspace Theorem, curvewise $S$-integral points, Hecke triangle orbifold, unramified Brauer group.
+
+\tableofcontents
+
+\input{sections/01_introduction}
+\input{sections/02_preliminaries_smooth_curves}
+\input{sections/03_sextic_orbifold_curvewise_S_integral}
+\input{sections/04_fixed_support_subspace}
+\input{sections/05_whole_plane_counting_7_12}
+\input{sections/06_universal_24divq_brauer_pairsums_singular_images}
+\input{sections/references}
+
+\end{document}

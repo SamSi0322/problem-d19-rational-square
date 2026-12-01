@@ -1,0 +1,252 @@
+\section{Signed Half-Sum Cyclic-Quartic Fibrations, Two-Step Richelot Annihilation of Positive-Rank Circle Fibres, Global All-Kernel Counting via a Sextic Surface, Uniform Mordell--Lang Bounds, and Orthogonal-Block Selmer Preservation (Version~18.0.0)}
+\label{sec:v18-signed-halfsum-richelot-counting-uniform-ml}
+
+Extending our unconditional, GRH-free, BSD-free programme across five orthogonal arithmetic-geometric frontiers---moving beyond fixed kernels and Euclidean pencils to the signed half-sum fibration, global projective-height and unbounded-plane denominator counting across \emph{all} kernels simultaneously, uniform Mordell--Lang incidence bounds, and simultaneous arbitrary-support $2$-Selmer preservation---this section establishes five theorems:
+\begin{enumerate}
+\item the \emph{Signed Half-Sum Pencil $C_t$ and Sextic-Slice Unification}: collapsing the four signed distances to a genus-$6$ curve $C_t$ that coincides birationally with the hyperplane section $S\cap\{n=2tq\}$ of the $\mathbf P^3_{q,k,l,n}$ sextic surface~$S$, proving a \emph{compulsory rank jump} on its cyclic-$C_4$ elliptic quotient $E_t$ ($E_t(\Q(t))\cong\Z/2\Z$, yet every non-degenerate affine rational solution forces $v_2(t)=0$ and an infinite-order point on $E_t(\Q)$), establishing the exact Gaussian fourth-power lifting criterion ($H>0$ and $G\in\Q(i)^{\times 4}$), determining the exact adelic solubility density $11{,}041/27{,}648$ with an explicit smooth genus-$6$ Hasse failure at $t=3$, and proving that on every fibre of the infinite Pythagorean circle family $r^2+t^2=1$ ($v_2(t)=0$), rational boundary points generate infinitely many $nR\in E_t(\Q)$ evading \emph{every} prescribed finite set $S$ of local tests with linearly disjoint cyclic-quartic global obstructions (Theorem~\ref{thm:signed-halfsum-cyclic-quartic-v18});
+\item the \emph{Companion Genus-$2$ Quotient $C_t^{(+)}$, Universal $J[4]$-Exclusion Lemma, and Direct Rank-$0$ Fibres} (Theorem~\ref{thm:richelot-way2-circle-annihilation-v18}, Lemma~\ref{lem:universal-J4-exclusion-v18}, \textbf{corrected in Version~19.0.0}): passing to $C_t^{(+)}:Y^2=N(z)D(z)$, where all four boundary points $z=\pm r$ collapse to $2$-torsion Weierstrass points, proving the three-line Universal $J[4]$-Exclusion Lemma, proving direct GRH-free rank zero on $J(C_t^{(+)})$ at $t\in\{1/2,2,2/3,3/2,4/3\}$ and exact Chabauty--Coleman exclusion at $t=3$, and exhibiting the two-step Richelot model (where Version~18.0.0 had a leading-sign error $-4t$ instead of $+4t$ producing the $(-1)$-quadratic twist; see Remark~\ref{rem:v19-richelot-erratum} and Section~\ref{sec:v19-denominator-richelot-cubics} for the corrected positive-sign rational Richelot dual $H_t^\star$, the direct original-curve generic rank-$0$ proof over $\Q(t,\sqrt{1-t^2})$, and the corrected unconditional Paired Elliptic Sieve exclusions of positive-rank Pythagorean circle fibres);
+\item \emph{Global All-Kernel Counting Bounds}: proving $N(B)\ll_\varepsilon B^{3/4+\varepsilon}$ in primitive projective height across \emph{all} kernels and directions simultaneously via Salberger~\cite{salberger2023} and Corvaja--Turchet--Zannier~\cite{corvajaturchetzannier2025}, establishing the \emph{Curve-Degree Parity Proposition} (every geometrically integral $\Q$-curve on the degree-$16$ signed surface $X\subset\mathbf P^6$ has even projective degree), and deducing via the $\mathbf P^3$ sextic model~$S$ an unconditional denominator bound \emph{$O_\varepsilon(Q^{\sqrt{3/2}+\varepsilon})$ across the entire unbounded affine plane} off the two midlines (Theorem~\ref{thm:global-counting-sextic-parity-v18});
+\item \emph{Uniform Mordell--Lang Incidence for One or Two Gaussian Corner Labels}: proving via $\Q$-simplicity of $A_d=\operatorname{Res}_{\Q(i)/\Q}(E_{\mathrm{tri}}^{(d)})$ and Gao--Ge--K\"uhne~\cite{gaogekuhne2026} that every complex plane curve $C$ of degree $\le k$ meets a single three-corner squareclass~$d$ in at most $C_k^{1+\omega(d)}$ rational points (collapsing to an \emph{absolute constant $H_k$ independent of $\omega(d)$} on the natural-density-$1$ set $G$ of Theorem~\ref{thm:100-percent-density}(1) and all-$3\bmod 8$ labels of Theorem~\ref{thm:all-3mod8}), proving via Dimitrov--Gao--Habegger~\cite{dimitrovgaohabegger2021} a whole-plane two-label bound $\frac14 c(2,2)^{1+r_{j,d}+r_{k,e}}$ (collapsing to the absolute constant $\frac14 c(2,2)^3$ on $G\times G$), and recording the single-label $\exp(C\log B/\log\log B)$ height count~\cite{dujella2025} and analytically dense rational-product relaxation~\cite{corvajademeio2022} (Theorem~\ref{thm:uniform-mordell-lang-labels-v18}); and
+\item \emph{Simultaneous Arbitrary-Support Orthogonal-Block $2$-Selmer Preservation}: generalizing Theorem~\ref{thm:arbitrary-r} via pairwise orthogonal $(p\equiv 3\bmod 8,\, q=N(\pi)\equiv 5\bmod 8,\, \pi\equiv 3+2i\bmod 8,\, \leg{p}{q}=-1)$ blocks whose dyadic classes generate the isotropic subgroup $V=\langle 3+2i,3-2i\rangle\subset\OO_{\Q_2(i)}^\times/\square$, simultaneously preserving $\Sel_2(E_{\kappa D}/K)$ and all odd-rational Kummer targets across any finite list of initial twists~$D$ and any congruence modulus~$N$ (Theorem~\ref{thm:orthogonal-block-simultaneous-selmer-v18}).
+\end{enumerate}
+
+\begin{remark}[Verification and references]
+\label{rem:v18-attribution}
+The signed half-sum cyclic-quartic framework, global Salberger/sextic counting bounds, uniform Mordell--Lang incidence theorems, and orthogonal-block simultaneous Selmer preservation (Theorems~\ref{thm:signed-halfsum-cyclic-quartic-v18}(2)--(5) and~\ref{thm:global-counting-sextic-parity-v18}--\ref{thm:orthogonal-block-simultaneous-selmer-v18}) build on the cited literature~\cite{salberger2023,gaogekuhne2026,dimitrovgaohabegger2021,corvajademeio2022,dujella2025,stoll2007} and are certified GRH-free in \texttt{magma/verify\_v18.m} and Lean~4 Module~23. For the Version~19.0.0 correction of the Step-$1$ Richelot leading sign in Theorem~\ref{thm:richelot-way2-circle-annihilation-v18}, see Remark~\ref{rem:v19-richelot-erratum} and Section~\ref{sec:v19-denominator-richelot-cubics}.
+\end{remark}
+
+\subsection{The Signed Half-Sum Pencil, Sextic-Slice Unification, and Cyclic-Quartic Lifting Obstruction}
+\label{subsec:v18-signed-halfsum}
+
+Give the four Euclidean distances from $(x,y)\in\Q^2$ to the vertices $(0,0),(1,0),(0,1),(1,1)$ independent signs, writing them as $a,b,c,d$ in corner order $00,10,01,11$. Set
+\[
+S:=a+d,\quad T:=b+c,\quad P:=a-d,\quad Q:=b-c,\quad t:=\frac{S-T}{2},\quad z:=\frac{S+T}{2},
+\]
+and define
+\begin{align*}
+D(z)&\;:=\;z^2+t^2-1,\qquad N(z)\;:=\;\bigl(2-(z-t)^2\bigr)(2tz-1),\\
+F(U)&\;:=\;(1-4t^2U)\bigl(U^2-(4+2t^2)U+(2-t^2)^2\bigr).
+\end{align*}
+Put $q_t:=(t^2-2)^2$, $A_t:=8t^2 q_t-4-2t^2$, $B_t:=q_t(2t^2-1)^2(2t^2-4t+1)(2t^2+4t+1)$, and let
+\begin{equation}
+\label{eq:v18-Et-model}
+E_t:\quad Y^2 \;=\; X(X^2+A_t X+B_t), \qquad A_t^2-4B_t \;=\; 32t^2.
+\end{equation}
+Let $C_t$ denote the smooth projective normalization of the affine system
+\begin{equation}
+\label{eq:v18-Ct-model}
+P^2 \;=\; \frac{N(z)}{D(z)},\qquad Q^2 \;=\; \frac{N(-z)}{D(z)},
+\end{equation}
+with non-degenerate affine open $U_t\subset C_t$ corresponding to $D(z)\ne 0$ and $(x,y)$ outside the midlines, edges, and diagonals.
+
+\begin{theorem}[Signed Half-Sum Pencil, Sextic-Slice Unification, Compulsory Rank Jump, Cyclic-Quartic Criterion, Genus-$6$ Hasse Failure, and Circle-Family Local Evasion]
+\label{thm:signed-halfsum-cyclic-quartic-v18}
+Fix a nonzero rational parameter $t\in\Q^\times$ (when $t=0$, $a^2+d^2=b^2+c^2$ and $a+d=b+c$ force $(x,y)$ onto a midline $x=\frac12$ or $y=\frac12$).
+\begin{enumerate}
+\item \emph{(Signed equivalence, genus, sextic-slice unification, and $D_4$ Jacobian splitting.)}
+On $D(z)\ne 0$,~\eqref{eq:v18-Ct-model} is birationally equivalent to the signed four-distance system at half-sum~$t$ via $x+y-1=SP/2$ and $y-x=TQ/2$. The curve $C_t$ is geometrically connected of genus~$6$ for $t\ne\pm 1$ and genus~$4$ for $t=\pm 1$. Under the birational coordinates $k=q(-2t+Q-P)/2$, $l=q(-2t-Q-P)/2$, $n=2tq$ of the $\mathbf P^3_{q,k,l,n}$ sextic surface $S$ of Theorem~\ref{thm:global-counting-sextic-parity-v18}(3), $C_t$ coincides with the hyperplane section $S\cap\{n=2tq\}$, cutting out the single $D_4$-symmetric plane sextic
+\begin{equation}
+\label{eq:v18-D4-sextic-slice}
+(P^2-Q^2)^2(P^2+Q^2-8t^2-2) \;+\; 16t^2(t^2-1)(P^2+Q^2) \;+\; 32t^2(2-t^2) \;=\; 0.
+\end{equation}
+Its $D_4$ quotients yield the $\Q$-isogeny decomposition
+\begin{equation}
+\label{eq:v18-Jac-Ct-splitting}
+\operatorname{Jac}(C_t) \;\sim_\Q\; E_t \;\times\; E_t^{\mathrm{comp}} \;\times\; \operatorname{Jac}(C_t^{(+)})^2,
+\end{equation}
+where $E_t:W^2=UF(U)$ ($U=z^2,W=zDPQ$), $E_t^{\mathrm{comp}}:V^2=F(U)$ ($V=DPQ$, carrying the generic nontorsion point $(0,2-t^2)$), and $C_t^{(+)}:Y^2=N(z)D(z)$ (genus~$2$ for $t\ne\pm 1$).
+
+\item \emph{(Compulsory rank jump on $E_t$.)}
+Over the function field $\Q(t)$, $E_t(\Q(t))=\{O,(0,0)\}\cong\Z/2\Z$ (generic rank~$0$). Yet every non-degenerate affine rational four-distance point $(x,y)\in\Q^2$ yields, after possibly exchanging $x\leftrightarrow y$ and choosing distance signs, a $2$-adic unit $t$ ($v_2(t)=0$), a rational point on~\eqref{eq:v18-Ct-model} with $v_2(z)\ge 1$ and $z\ne 0$, and an \emph{infinite-order} rational point on $E_t(\Q)$ lying in the $2$-adic formal group ($v_2(X)=-2v_2(z)<0$).
+
+\item \emph{(Exact cyclic-quartic lifting criterion.)}
+The quotient $\pi:C_t\to E_t$ ($U=z^2$, $W=zDPQ$) is a $\Q$-defined cyclic $C_4$-cover generated by $g(z,P,Q)=(-z,Q,-P)$, with genus-$2$ intermediate curve $C_t^{(2)}:V^2=F(z^2)$. Over any $(U,W)\in E_t(\Q)$ with $U D(U) F(U)\ne 0$, set
+\[
+H \;:=\; \frac{2\bigl((1+4t^2)U+t^2-2\bigr)}{D(U)}, \qquad
+G \;:=\; 16t^2 U - \frac{4F(U)}{D(U)^2} - \frac{16itW}{D(U)} \;\in\; \Q(i)^\times,
+\]
+satisfying $G\overline G=H^4$. Then $\pi^{-1}(U,W)$ contains a rational point if and only if
+\begin{equation}
+\label{eq:v18-cyclic-lift-criterion}
+H \;>\; 0 \qquad\text{and}\qquad G \;\in\; \Q(i)^{\times 4}.
+\end{equation}
+Whenever $U$ is non-square in $\Q^\times$, the fibre splitting field $L_{(U,W)}/\Q$ is cyclic quartic with unique quadratic subfield $\Q(\sqrt U)$ and admits a $\Q_p$-lift at primes of natural density exactly $1/4$ (failing at density $3/4$). For each fixed $t\ne 0$, all but finitely many points of $E_t(\Q)$ exhibit this cyclic-quartic behaviour.
+
+\item \emph{(Complete adelic solubility criterion and smooth genus-$6$ Hasse failure at $t=3$.)}
+For $t\in\Q^\times$, $U_t(\Q_v)\ne\emptyset$ for every completion $\Q_v$ if and only if: (i)~either $v_2(t)\ne 0$, or $v_2(t)=0$ with $t\ne\pm 1$ and $t^2-1=2^e u$ ($u$ odd) having either $(e=3,\, u\equiv 1\bmod 4)$ or $(e\ge 4,\, u\equiv 3\bmod 4)$; and (ii)~for each $p\in\{3,11,19\}$, $t\ne\pm 1$ and $v_p(t^2-1)$ is not a positive odd integer. Ordered by primitive projective height on $\mathbf P^1(\Q)$, the everywhere-locally-soluble parameters have exact natural density $\frac56\cdot\frac58\cdot\frac{61}{72}\cdot\frac{181}{200}=\frac{11{,}041}{27{,}648}$. At $t=3$, $U_3(\Q_v)\ne\emptyset$ for every place~$v$, whereas $E_3(\Q)=\{O,(0,0)\}$ ($N(E_3)=354{,}144$, GRH-free $\rank E_3(\Q)=0$, and independently $L(E_3,1)>1$), forcing $C_3(\Q)=\emptyset$ and $C_3(\mathbf A_\Q)^{\mathrm{Br}}=\emptyset$.
+
+\item \emph{(Evasion of every prescribed finite set of local tests on the circle family.)}
+Let $t,r\in\Q$ satisfy $r^2+t^2=1$, $r\ne 0$, and $v_2(t)=0$ (an infinite family via $t=(1-4k^2)/(1+4k^2)$, $r=4k/(1+4k^2)$). Then $C_t$ has four smooth rational boundary points above $z=\pm r$ ($D=0$), each mapping to an infinite-order point $R\in E_t(\Q)$ with $X(R)=q_t(1-2t^2)^2/r^2$ ($v_2(X(R))=-2v_2(r)\le -4$). For \emph{every} finite set $S$ of places of $\Q$ (possibly including $\infty$) and every integer $M\ge 1$, a positive-lower-density set of positive integers $n\equiv 1\pmod M$ satisfies simultaneously $nR\in\pi(U_t(\Q_v))$ for all $v\in S$ and $nR\notin\pi(C_t(\Q))$, with cyclic-quartic splitting fields $L_{nR}/\Q$ admitting an infinite linearly disjoint subsequence (so the primes lifting all first $m$ fibres simultaneously have exact density $4^{-m}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Direct expansion from $a^2+d^2=b^2+c^2$ gives $Q^2-P^2=S^2-T^2=4tz$ and $2(S^2+P^2)=S^2P^2+T^2Q^2+4$, yielding~\eqref{eq:v18-Ct-model} (Lean~4 Theorem~23.1). On $D=0$, compatibility requires $S^2+T^2=2$ and $ST=0$, forcing $t^2=\frac12$, impossible over~$\Q$. For $t\in\Q^\times$, the six roots $\pm t\pm\sqrt 2,\pm 1/(2t)$ of $N(z)N(-z)$ are simple, distinct, and disjoint from the roots of $D(z)$ ($D(\pm 1/(2t))=(2t^2-1)^2/(4t^2)\ne 0$, and common root with $2-(z\mp t)^2$ forces $t^2=\frac12$); infinity is a simple pole of both $N(\pm z)/D$, so Riemann--Hurwitz on the $(\Z/2)^2$ cover gives $g=6$ ($9$ branch places) for $t\ne\pm 1$ and $g=4$ ($7$ branch places) for $t=\pm 1$. Substituting $k=q(-2t+Q-P)/2$, $l=q(-2t-Q-P)/2$, $n=2tq$ into the sextic equation $S(q,k,l,n)=0$ of Theorem~\ref{thm:global-counting-sextic-parity-v18}(3) yields $q^6/8$ times the left-hand side of~\eqref{eq:v18-D4-sextic-slice}, which vanishes identically on~\eqref{eq:v18-Ct-model} by $H=P^2+Q^2=2((1+4t^2)z^2+t^2-2)/D$ (Lean~4 Theorem~23.3). The three quadratic quotients of $C_t\to\mathbf P^1_z$ are two isomorphic genus-$2$ curves $C_t^{(\pm)}:Y^2=N(\pm z)D(z)$ and the bi-elliptic genus-$2$ curve $C_t^{(2)}:V^2=F(z^2)$ whose two elliptic quotients are $E_t:W^2=UF(U)$ and $E_t^{\mathrm{comp}}:V^2=F(U)$, giving~\eqref{eq:v18-Jac-Ct-splitting}.
+
+(2) Substituting $X=q_t(U^{-1}-4t^2)$, $Y=q_t W/U^2$ transforms $W^2=UF(U)$ into~\eqref{eq:v18-Et-model} with $A_t^2-4B_t=32t^2$ (Lean~4 Theorem~23.1). On the $2$-isogeny descent over $\Q(t)$ for $E_t$ and its dual $E'_t:y^2=x(x^2-2A_t x+32t^2)$, $\operatorname{im}\alpha$ is supported on $\{-1,f_1,f_2,f_3,f_4\}$ ($f_1=t^2-2,f_2=2t^2-1,f_3=2t^2-4t+1,f_4=2t^2+4t+1$, all Gauss-primitive) and $\operatorname{im}\alpha'$ on $\{-1,2,t\}$. At $t=3$, GRH-free Magma $2$-descent (\texttt{magma/verify\_v18.m}, Check~1) proves $E_3(\Q)=\{O,(0,0)\}$ ($N=354{,}144$, $\#\Sel_2(E_3)=2$, torsion $\Z/2$ via reductions $6,14$ at $5,11$), cutting $\operatorname{im}\alpha\subset\{1,B_t,f_1f_3,B_t f_1f_3\}$ and $\operatorname{im}\alpha'=\{1,2\}$. At $t=1/2$, Check~1 proves $E_{1/2}(\Q)=\{O,(0,0)\}$ ($N=112$, $16A_{1/2}=26$, $256B_{1/2}=-343$, where $-1$ fails locally mod~$64$ and $f_1f_3\mapsto 14$ mod squares), eliminating $f_1f_3$ and $B_tf_1f_3$. Thus $2^{\rank E_t(\Q(t))}=|\operatorname{im}\alpha||\operatorname{im}\alpha'|/4=1$, and good-fibre torsion specialization at $t=3$ yields $E_t(\Q(t))=\{O,(0,0)\}$.
+
+For any non-degenerate affine solution $(x,y)\in\Q^2$, at least one coordinate fails to be $2$-integral (else some corner has both differences odd, norm $\equiv 2\bmod 4$). Swapping $x\leftrightarrow y$ so $v_2(x)\le v_2(y)$ forces $v_2(y-j)\ge v_2(x)+2$ ($j\in\{0,1\}$; equal valuations give norm valuation odd, gap~$1$ gives $5\bmod 8$) and $v_2(x)\le -2$. Choosing signs so $r_{ij}/(x-i)\in 1+8\Z_2$ yields $r_{0j}-r_{1j}=(2x-1)/(r_{0j}+r_{1j})\equiv 1\pmod 4$, so $t=((r_{00}-r_{10})+(r_{01}-r_{11}))/2$ is a $2$-adic unit realized by $(a,b,c,d)=(r_{00},r_{10},-r_{01},-r_{11})$. For $v_2(t)=0$, odd $z$ gives $v_2(N(z)/D)=1$, while $v_2(z)<0$ makes $2-(\pm z-t)^2$ have class $-1$ and $D$ a square, forcing $1\pm 2tz$ both squares---impossible for $v_2(z)=-1$ (valuation~$1$) or $v_2(z)\le -2$ (opposite units mod~$4$). Hence $z\in 2\Z_2$; $z=0$ forces $P=\pm Q$, a midline. Thus $v_2(z)\ge 1$ and $v_2(X)=-2v_2(z)<0$ puts $(X,Y)$ in the pro-$2$ formal group at infinity of the $2$-integral model~\eqref{eq:v18-Et-model}, which cannot contain the only nontrivial rational $2$-torsion point $(0,0)$. Hence $(X,Y)$ has infinite order.
+
+(3) The deck map $g(z,P,Q)=(-z,Q,-P)$ preserves $U,W$, has order~$4$, and acts on $h:=P+iQ$ by $h\mapsto -ih$. Algebraic expansion gives $h^4=G$, $P^2+Q^2=H$, $G\overline G=H^4$, $(H^2+\Re G)/2=16t^2 U$, and $\Im G=-16tW/D$ (Lean~4 Theorem~23.2). Conversely, given $H>0$ and $h=p+iq\in\Q(i)$ with $h^4=G$, $G\overline G=H^4$ and $H>0$ force $p^2+q^2=H$, setting $z=(q^2-p^2)/(4t)$ recovers $z^2=U$, $zpq=W/D$, and $p^2=(H-4tz)/2=N(z)/D$, $q^2=(H+4tz)/2=N(-z)/D$. On the unramified open $UDF(U)\ne 0$, the fibre over $(U,W)\in E_t(\Q)$ is a $C_4$-torsor; if $U\notin\Q^{\times 2}$, Galois acts nontrivially on $z=\sqrt U$, forcing $\operatorname{im}\chi=C_4$, so Chebotarev gives local lifts at density~$1/4$. Points with $U\in\Q^{\times 2}$ lift to the smooth genus-$2$ curve $V^2=F(z^2)$, which is finite by Faltings~\cite{faltings1983}.
+
+(4) At $\R$ and every prime with $\sqrt 2\in\Q_p$, $z=1/(2t)$ gives $P^2=0,Q^2=2\in\Q_p^{\times 2}$, yielding open non-degenerate $\Q_p$-points. At odd $p\equiv 1\pmod 4$ ($\sqrt{-1}\in\Q_p$), large $z$ in the squareclass of $-2t$ makes $N(\pm z)/D\sim \mp 2tz$ both squares. For $p\equiv 3\pmod 8$ with $p\ge 179$, the reduced double-square cover remains geometrically integral (degeneracy occurs only at $p\in\{3,7\}$) with genus $b-3$ ($b\le 9$), and Hasse--Weil leaves at least $p+1-2(b-3)\sqrt p-(36-2b)\ge p-17-12\sqrt p>0$ ordinary affine $\F_p$-points (Lean~4 Theorem~23.7). Checking $p<179$, $p\equiv 3\pmod 8$ isolates $t\equiv\pm 1\pmod p$ solely at $p\in\{3,11,19\}$, where $v_p(t^2-1)$ positive odd is the exact obstruction; combining with the $2$-adic case analysis yields surviving density $\frac56\cdot\frac58\cdot\frac{61}{72}\cdot\frac{181}{200}=\frac{11{,}041}{27{,}648}$ (Lean~4 Theorem~23.7). At $t=3$, $t^2-1=8$ passes all local tests (verified explicitly for all $p\le 43$ in Check~1), while $E_3(\Q)=\{O,(0,0)\}$ restricts rational preimages to $z=0$ ($7/8\notin\Q^{\times 2}$), $z=\pm 1/6$ ($2\notin\Q^{\times 2}$), or $\infty$ ($-1\notin\Q^{\times 2}$), proving $C_3(\Q)=\emptyset$. Since $L(E_3,1)>0$ implies finiteness of $\Sha(E_3/\Q)$ by Gross--Zagier--Kolyvagin~\cite{grosszagier1986,kolyvagin1990}, Stoll's theorem~\cite{stoll2007} yields $C_3(\mathbf A_\Q)^{\mathrm{Br}}=C_3(\Q)=\emptyset$.
+
+(5) At $z=\pm r$ ($r^2+t^2=1$), $D=0$, $D'(\pm r)=\pm 2r\ne 0$, and $N(\pm r)=-(1-2t^2)^2\ne 0$ (Lean~4 Theorem~23.2), so in $s=1/P,h=Q/P$ the point $(z,s,h)=(r,0,1)$ is smooth with rational image $R\in E_t(\Q)$ having $X(R)=q_t(1-2t^2)^2/r^2$ and $v_2(X(R))=-2v_2(r)\le -4$, proving infinite order as in~(2). By the local inverse function theorem near the smooth boundary point, every neighbourhood of $R$ in $E_t(\Q_v)$ contains a nonempty open subset of $\pi(U_t(\Q_v))$. Choosing $L$ even and divisible by~$M$ so that $LR$ lies in a logarithmic formal subgroup at every finite $p\in S$ gives a congruence class $m\equiv m_0\pmod H$ lifting at all finite $p\in S$; at $\R$, translation by $LHR\in E_t(\R)^0$ is an irrational rotation equidistributed on $R+E_t(\R)^0$, giving positive lower density of $n=1+L(m_0+Hh)$ lifting at all $v\in S$. For each squareclass $e\in\Q^\times/\Q^{\times 2}$, points with $U(nR)\in e\Q^{\times 2}$ lift to the genus-$2$ twist $v^2=eF(ez^2)$, finite by Faltings~\cite{faltings1983}; choosing $[U(R_j)]$ inductively outside the $\F_2$-span of previous classes produces infinitely many linearly disjoint cyclic-quartic splitting fields $L_j/\Q$ completely split at all $v\in S$.
+\end{proof}
+
+\subsection{Two-Step Rational $(2,2)$-Richelot Chain on $C_t^{(+)}$ and Annihilation of Positive-Rank Circle Fibres}
+\label{subsec:v18-richelot-way2}
+
+Theorem~\ref{thm:signed-halfsum-cyclic-quartic-v18}(5) reveals why the elliptic quotient $E_t$ alone stalls on the entire Pythagorean circle family $r^2+t^2=1$: the four boundary points $z=\pm r$ map to an infinite-order point $R\in E_t(\Q)$, forcing $\rank E_t(\Q)\ge 1$ and infinitely many local-test-evading multiples $nR$. Turning instead to the companion genus-$2$ quotient
+\begin{equation}
+\label{eq:v18-Ct-plus}
+C_t^{(+)}:\quad Y^2 \;=\; N(z)D(z) \;=\; (2tz-1)\bigl(z^2+t^2-1\bigr)\bigl(2-(z-t)^2\bigr)
+\end{equation}
+completely reverses the picture: on $r^2+t^2=1$, those same four boundary points collapse to the Weierstrass points $(\pm r,0)\in C_t^{(+)}(\Q)$, contributing only $2$-torsion!
+
+\begin{lemma}[Universal {$J[4]$}-Exclusion on Genus-$2$ Curves]
+\label{lem:universal-J4-exclusion-v18}
+Let $C/k$ be any smooth projective genus-$2$ hyperelliptic curve ($\operatorname{char} k\ne 2$) with a Weierstrass point $\infty\in C(k)$ and hyperelliptic involution~$\iota$. No non-Weierstrass point $P\in C(\overline k)$ satisfies $4[P-\infty]=0$ in $\operatorname{Jac}(C)(\overline k)$.
+\end{lemma}
+
+\begin{proof}
+Suppose $P\in C(\overline k)$ satisfies $P\ne\iota(P)$ and $4[P-\infty]=0$. Put $T:=2[P-\infty]\in\operatorname{Jac}(C)[2](\overline k)$. Because every element of $\operatorname{Jac}(C)[2](\overline k)$ (all $1+5+\binom52=16$ classes) has the form $[W_1+W_2-2\infty]$ for Weierstrass points $W_1,W_2\in C(\overline k)$ (with $W_1=W_2=\infty$ when $T=0$, and $W_1\ne W_2$ when $T\ne 0$), we obtain a linear equivalence $2P\sim W_1+W_2$ of effective degree-$2$ divisors. Since $P$ is non-Weierstrass while $W_1,W_2$ are Weierstrass, $2P\ne W_1+W_2$ as divisors, whence $h^0(C_{\overline k},\OO(2P))\ge 2$. By Riemann--Roch, $h^0(2P)-h^0(K_C-2P)=2+1-2=1$, so $h^0(K_C-2P)\ge 1$ and $2P\sim K_C$. Because every effective divisor in $|K_C|=g^1_2$ has the form $Q+\iota(Q)$, this forces $P=\iota(P)$, a contradiction.
+\end{proof}
+
+\begin{remark}[Version~19.0.0 Erratum to Theorem~\ref{thm:richelot-way2-circle-annihilation-v18}]
+\label{rem:v19-richelot-erratum}
+An independent finite-field check at $t=3/5$, $p=19$ uncovered a sign error in the Step-$1$ Richelot determinant printed in Version~18.0.0: for $(G_1,G_2,G_3)=(2tz-1,\,z^2+t^2-1,\,2-(z-t)^2)$ in ascending powers $(1,z,z^2)$, the determinant is $+4t$ rather than $-4t$. Consequently, the intermediate and final models printed in Version~18.0.0 (including the minus sign in~\eqref{eq:v18-Way2-canonical}) are the $(-1)$-quadratic twists of the true rational Richelot duals over~$\Q$. The Version~18.0.0 rank-$0$ exclusions computed directly on the original curve $C_t^{(+)}$ ($t\in\{1/2,2,2/3,3/2,4/3\}$) and the Chabauty exclusion at $t=3$ remain unconditionally valid, as do Lemma~\ref{lem:universal-J4-exclusion-v18}, identity~\eqref{eq:v18-4tors-C0}, and all other theorems of Section~\ref{sec:v18-signed-halfsum-richelot-counting-uniform-ml}. The generic rank-$0$ transfer via the $(-1)$-twist and the numerical circle/odd-odd exclusions computed on the $(-1)$-twist ($11/40$ circle fibres, $6/18$ odd/odd fibres, $t=5/4$, and the rank-$1$ Chabauty precondition at $t=5/3$) are hereby retracted from Theorem~\ref{thm:richelot-way2-circle-annihilation-v18} and replaced in Section~\ref{sec:v19-denominator-richelot-cubics} by: (i)~the corrected positive-sign rational Richelot dual $H_t^\star$ (Theorem~\ref{thm:v19-corrected-richelot-circle-mw}); (ii)~an independent direct $2$-descent on the original curve $C_t^{(+)}$ proving $\operatorname{Jac}(C_t^{(+)})(\Q(t,\sqrt{1-t^2}))\cong\Z/2\times\Z/2\times\Z/4$ and $\operatorname{Jac}(C_t^{(+)})(\Q(t))\cong\Z/2\times\Z/4$ (Theorem~\ref{thm:v19-corrected-richelot-circle-mw}); and (iii)~unconditional exclusions of positive-rank Pythagorean circle fibres via the Paired Elliptic Sieve (Theorem~\ref{thm:v19-paired-elliptic-sieve}).
+\end{remark}
+
+\begin{theorem}[Companion Genus-$2$ Model, $(-1)$-Twisted Richelot Model, Boundary-Collapse Criterion, and Direct $C_t^{(+)}$ Exclusions (Revised in Version~19.0.0)]
+\label{thm:richelot-way2-circle-annihilation-v18}
+Let $C_t^{(+)}$ be the genus-$2$ quotient~\eqref{eq:v18-Ct-plus} ($t\in\Q^\times\setminus\{\pm 1\}$).
+\begin{enumerate}
+\item \emph{(Two-step algebraic $(2,2)$-Richelot chain and its $(-1)$-twist $C_t^{\mathrm{Way2}}$.)}
+Pairing $G_1=2tz-1$, $G_2=z^2+t^2-1$, $G_3=2-(z-t)^2$ gives $H_1=[G_2,G_3]=2(z+t)(tz-t^2+1)$ and $H_3=[G_1,G_2]=-2(z-t)(tz+t^2-1)$, with rational Richelot correspondence determinant $\Delta_1=+4t$ (see Theorem~\ref{thm:v19-corrected-richelot-circle-mw}(1) for the true rational duals $\widehat C_t^{\star}$ and $H_t^\star$ with leading sign $+u$). Twisting by $-1$ produces the curve
+\begin{equation}
+\label{eq:v18-Way2-canonical}
+C_t^{\mathrm{Way2}}:\quad W^2 \;=\; -u\,(u^2-6u+1)\,\bigl(u-(1+1/t)^2\bigr)\,\bigl(u-(1-1/t)^2\bigr),
+\end{equation}
+which is isogenous to $\operatorname{Jac}(C_t^{(+)})$ over $\Q(i)$ (and over $\Q$ only after reversing the leading sign to $+u$ as in $H_t^\star$). On $t=(m^2-n^2)/(m^2+n^2)$, scaling $u=4x/(m^2-n^2)^2$ produces the fourth-power model
+\begin{equation}
+\label{eq:v18-Way2-circle}
+W^2 \;=\; -x(x-m^4)(x-n^4)\bigl(16x^2-24(m^2-n^2)^2 x+(m^2-n^2)^4\bigr)
+\end{equation}
+for the $(-1)$-twist (and with leading sign $+x$ for the true rational dual $H_t^\star$).
+
+\item \emph{(Closed-form universal $4$-torsion and generic Mordell--Weil groups.)}
+The polynomial Mumford divisor identities
+\begin{align}
+(z^2+t^2-1)\bigl(tz-(t-1)^2\bigr)^2 - (t-1)^2(2tz-1)\bigl(2-(z-t)^2\bigr) &\notag\\
+  &\hspace{-11em}=\; \bigl(tz^2-(t-1)(t^2-t-1)\bigr)^2, \label{eq:v18-4tors-C0}\\
+\bigl(t^2u^2-(4t^2+1)u-(t^2-1)\bigr)^2 - 4(2t^2-1)^2 u &\notag\\
+  &\hspace{-11em}=\; (u^2-6u+1)\bigl(t^2u-(t+1)^2\bigr)\bigl(t^2u-(t-1)^2\bigr) \label{eq:v18-4tors-Way2}
+\end{align}
+define universal $\Q(t)$-rational $4$-torsion points $P_4^{(+)}\in\operatorname{Jac}(C_t^{(+)})(\Q(t))$ and $P_4^{\mathrm{Way2}}\in\operatorname{Jac}(C_t^{\mathrm{Way2}})(\Q(t))$. By exact generic $(e_i-U)$ $2$-descent specialized at $t_0\in\{1/2,2,1/3\}$, the $(-1)$-twist satisfies $\operatorname{Jac}(C_t^{\mathrm{Way2}})(\Q(t))\cong\Z/2\Z\times\Z/2\Z\times\Z/4\Z$ (generic rank~$0$). The corresponding generic Mordell--Weil groups of the \emph{original} curve $C_t^{(+)}$ ($\Z/2\Z\times\Z/4\Z$ over $\Q(t)$ and $\Z/2\Z\times\Z/2\Z\times\Z/4\Z$ over $\Q(t,\sqrt{1-t^2})$) and of its true rational second dual $H_t^\star$ ($(\Z/2\Z)^3$) are proved unconditionally without any twist transfer in Theorem~\ref{thm:v19-corrected-richelot-circle-mw}(2).
+
+\item \emph{(Boundary-collapse annihilation criterion.)}
+Whenever $\rank\operatorname{Jac}(C_t^{(+)})(\Q)=0$ (or equivalently $\rank\operatorname{Jac}(H_t^\star)(\Q)=0$ on the true positive-sign dual) and $\operatorname{Jac}(C_t^{(+)})(\Q)_{\mathrm{tors}}\subseteq J[4]$, every rational point of $C_t^{(+)}(\Q)$ is a Weierstrass point (by Lemma~\ref{lem:universal-J4-exclusion-v18}), whence $C_t$ contains \emph{zero affine rational four-distance points} (and on $r^2+t^2=1$, $C_t(\Q)$ consists solely of its four smooth boundary points at $z=\pm r$).
+
+\item \emph{(Direct unconditional GRH-free exclusions on $C_t^{(+)}$.)}
+Directly on the original curve $C_t^{(+)}$ (\texttt{magma/verify\_v19.m}, Check~2): the positive-rank $E_t$ fibres $t\in\{2,\,2/3,\,3/2\}$ ($\rank E_t(\Q)=1$), together with $t\in\{1/2,\,4/3\}$, satisfy $\rank\operatorname{Jac}(C_t^{(+)})(\Q)=0$ and $\operatorname{Tors}=\Z/2\times\Z/4$, hence $U_t(\Q)=\emptyset$; and at $t=3$, $\rank\operatorname{Jac}(C_3^{(+)})(\Q)=1$ with exact GRH-free Chabauty--Coleman giving $\#C_3^{(+)}(\Q)=2$ (confirming $C_3(\Q)=\emptyset$ independently of $E_3$). For the corrected unconditional exclusions of positive-rank Pythagorean circle fibres (including $t=3/5$ and a new family of fibres up to $c\le 317$), see Theorem~\ref{thm:v19-paired-elliptic-sieve}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) The algebraic identities~\eqref{eq:v18-4tors-C0}--\eqref{eq:v18-4tors-Way2} and the $(-1)$-twist polynomial factorizations are verified in Lean~4 Theorems~23.4--23.6, while the corrected Richelot correspondence sign $\Delta_1=+4t$ and the positive-sign dual $H_t^\star$ are verified in Lean~4 Theorem~24.2. Non-isotriviality of $C_t^{(+)}$ follows from distinct Igusa--Clebsch invariants $I_4/I_2^2$ at $t=2$ vs.~$t=3$, and geometric simplicity ($\operatorname{End}_{\overline\Q}=\Z$) follows from the irreducible Frobenius $L$-polynomials of $C_2^{(+)}$ at $p=19$ ($361T^4+6T^2+1$, real field $\Q(\sqrt 2)$) and $p=29$ ($841T^4-174T^3+26T^2-6T+1$, real field $\Q(\sqrt{41})$). For the $(-1)$-twist $C_t^{\mathrm{Way2}}$, exact generic $(e_i-U)$ $2$-descent over $\Q(t)$ and $\Q(\sqrt 2)(t)$ specialized at the three GRH-free rank-$0$ fibres $t_0\in\{1/2,2,1/3\}$ of $C_{t_0}^{\mathrm{Way2}}$ collapses $\dim_{\F_2}$ as $17\to 11\to 6\to 3=\dim\langle W_1,W_2,P_4^{\mathrm{Way2}}\rangle$ (\texttt{magma/verify\_v18.m}, Check~6); for the original curve $C_t^{(+)}$ and its true rational dual $H_t^\star$, the independent proof over $\Q(t,\sqrt{1-t^2})$ is given in Theorem~\ref{thm:v19-corrected-richelot-circle-mw}(2).
+
+(3)--(4) Every affine point $(z,P,Q)\in U_t(\Q)$ has $D(z)N(z)\ne 0$, hence maps to a non-Weierstrass point $(z,DP)\in C_t^{(+)}(\Q)$, impossible by Lemma~\ref{lem:universal-J4-exclusion-v18} whenever $\operatorname{Jac}(C_t^{(+)})(\Q)\subseteq J[4]$. Direct GRH-free Magma certification of $\rank\operatorname{Jac}(C_t^{(+)})(\Q)=0$ at $t\in\{1/2,2,2/3,3/2,4/3\}$ and exact Chabauty--Coleman at $t=3$ is verified on $C_t^{(+)}$ in \texttt{magma/verify\_v19.m} (Check~2).
+\end{proof}
+
+\subsection{Global All-Kernel Counting Bounds, Curve-Degree Parity, and the $\mathbf P^3$ Sextic Surface}
+\label{subsec:v18-global-counting}
+
+For $(x,y)=(a/q,b/q)\in\Q^2$ with $q>0$, $\gcd(a,b,q)=1$, set $H:=\max(|a|,|b|,q)$ and let $N(B)$ count all rational four-distance points with $H\le B$ across \emph{all} kernels $n<\infty$ and \emph{all} directions simultaneously. Let $X\subset\mathbf P^6_{A,B_0,T,R_{00},R_{10},R_{01},R_{11}}$ be the degree-$16$ signed surface $R_v^2=(A-v_x T)^2+(B_0-v_y T)^2$ ($v\in\{0,1\}^2$).
+
+\begin{theorem}[Global Projective-Height Bound $O_\varepsilon(B^{3/4+\varepsilon})$, Curve-Degree Parity, and Unbounded-Plane Denominator Bound $O_\varepsilon(Q^{\sqrt{3/2}+\varepsilon})$]
+\label{thm:global-counting-sextic-parity-v18}
+The following unconditional global counting and geometric bounds hold across all kernels and directions:
+\begin{enumerate}
+\item \emph{(All-kernel projective-height bound.)} For every $\varepsilon>0$ and $B\ge 2$,
+\[
+N(B) \;\ll_\varepsilon\; B^{3/4+\varepsilon}.
+\]
+In particular, in any fixed bounded region of $\R^2$, at most $O_{\varepsilon,\mathrm{region}}(Q^{3/4+\varepsilon})$ reduced denominators $q\le Q$ support a four-distance point.
+
+\item \emph{(Parity of rational curve degrees on $X$.)} Every geometrically integral curve $C\subset X$ defined over $\Q$ has \emph{even} projective degree $\deg C$.
+
+\item \emph{(Unbounded-plane denominator bound via the $\mathbf P^3$ sextic surface.)} Let $a_v=q r_v\in\Z_{\ge 0}$ ($v\in\{0,1\}^2$), set $k=a_{10}-a_{00}$, $l=a_{01}-a_{00}$, $n=a_{11}-a_{10}-a_{01}+a_{00}$, and $N_{\mathrm{sex}}:=-2kl-2n(k+l)-n^2$. On $qn\ne 0$, the map $(T,R_{10}-R_{00},R_{01}-R_{00},R_{11}-R_{10}-R_{01}+R_{00})$ is a birational isomorphism from $X$ onto the geometrically integral general-type homogeneous sextic surface $S\subset\mathbf P^3_{q,k,l,n}$ defined by
+\begin{equation}
+\label{eq:v18-sextic-S}
+\bigl(n(q^2-k^2)-kN_{\mathrm{sex}}\bigr)^2 \;+\; \bigl(n(q^2-l^2)-lN_{\mathrm{sex}}\bigr)^2 \;-\; q^2 N_{\mathrm{sex}}^2 \;=\; 0,
+\end{equation}
+with explicit inverse given by the seven cubics
+\begin{align*}
+\bigl(&n(q^2-k^2)-kN_{\mathrm{sex}},\; n(q^2-l^2)-lN_{\mathrm{sex}},\; 2nq^2,\\
+      &qN_{\mathrm{sex}},\; qN_{\mathrm{sex}}+2nqk,\; qN_{\mathrm{sex}}+2nql,\; qN_{\mathrm{sex}}+2nq(k+l+n)\bigr).
+\end{align*}
+Consequently, outside the two midlines $x=\frac12,y=\frac12$ (where $n=0$), the number of four-distance points of reduced denominator $q\le Q$ in the \emph{entire unbounded affine plane} is
+\[
+O_\varepsilon\bigl(Q^{\sqrt{3/2}+\varepsilon}\bigr) \qquad (\sqrt{3/2}\approx 1.2247).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By monic division and valuation independence along the eight distinct isotropic lines, $X\subset\mathbf P^6$ is geometrically integral of degree~$16$, with finite projection $\pi:X\to\mathbf P^2$ satisfying $\pi^*\OO(1)=\OO_X(1)$, and of general type~\cite{corvajaturchetzannier2025}. Every counted point lifts to height $\le H_0:=2\sqrt 2 B$ on $X(\Q)$. No plane lies on $X$, so plane curves on $X$ have degree $\le 2$. A nonplanar integral curve of degree~$5$ on $X$ cannot span $\mathbf P^3$: any nonzero restricted quadric is irreducible (since the curve is nonplanar), so two independent restrictions violate B\'ezout ($2\cdot 2<5$), while $\le 1$ forces a surface of degree $\le 2$ inside $X$. By Castelnuovo's bound, every integral curve on $X$ of degree $\le 5$ has arithmetic (hence geometric) genus $\le 1$, so their Hilbert polynomials are finite in number; a positive-dimensional family would resolve to a smooth fibred surface $Y$ dominating $X$ generically finitely (hence $K_Y$ big) with general fibre $F$ satisfying $K_Y\cdot F=2g(F)-2\le 0$, impossible. Hence degree-$\le 5$ curves on $X$ form a fixed finite list.
+
+For a $\Q$-curve $C\subset X$ of degree $\le 2$ meeting $T\ne 0$: if $D=\pi(C)$ is a line, each off-line reflection class of vertices contributes an independent complex-conjugate root pair, so $\deg(C\to D)\le 2$ forces $D$ to contain two vertices with the other two reflected across it---leaving only the diagonals, which have no affine rational four-distance points (distances $\sqrt 2|x|,\sqrt 2|x-1|$). If $D$ is a smooth conic ($\deg(C\to D)=1$), then for each vertex~$v$ the divisor $(L_v^+ + L_v^-)|_D$ is even; $v\in D$ would leave a residual simple intersection on a nontangent isotropic line, so $v\notin D$ and all four parallel isotropic lines $L_v^+$ would be tangent to~$D$, contradicting dual B\'ezout ($\deg 2<4$). Applying Salberger~\cite[Theorem~0.9(b), Corollary~3.23, Theorem~1.17]{salberger2023} with $d=16$ yields $O(H_0^{3/8}\log H_0+1)$ bounded-degree curves outside $O_\varepsilon(H_0^{3/4+\varepsilon})$ points; curves of degree $\ge 6$ contribute $O(H_0^{3/8+1/3}(\log H_0)^2)=O(H_0^{17/24}(\log H_0)^2)$, the fixed finite list of degree $3$--$5$ curves contributes $O(H_0^{2/3}\log H_0)$, and degree-$\le 2$ curves contribute $O(1)$ affine points (Lean~4 Theorem~23.7).
+
+(2) Pass to the smooth normalization $\widetilde C$ over $K=\Q(i)$ and fix corner $v=(0,0)$ with isotropic lines $L_\pm: A\pm iB_0=0$. Since $C$ is $\Q$-defined and $\pi$ is finite, $\pi(C)\not\subset L_\pm$, so $D_+ + D_- = 2\operatorname{div}(R_{00})$ is even on $\widetilde C_K$. Every point $P\in\operatorname{supp}(D_+)$ of odd multiplicity must lie in $L_+\cap L_-=\{v\}$ ($T\ne 0$), where the opposite corner equation $R_{11}^2=2T^2$ forces $\sqrt 2\in K(P)$, whence $[K(P):K]$ is even. Thus $\deg C=\deg_K D_+=\sum_P\ord_P(D_+)[K(P):K]$ is even.
+
+(3) Scheme-theoretic verification of~\eqref{eq:v18-sextic-S} and its seven inverse cubics is certified in Lean~4 Theorem~23.3 and \texttt{magma/verify\_v18.m} (Check~4). Since neither $q$ nor $n$ divides~\eqref{eq:v18-sextic-S} and $S\setminus\{qn=0\}\cong X\setminus\{T(R_{11}-R_{10}-R_{01}+R_{00})=0\}$ is geometrically integral, $S$ is geometrically integral of degree~$6$ and general type. For positive distances, $a_0^2+a_3^2=a_1^2+a_2^2$ gives $n=0\iff\{a_0,a_3\}=\{a_1,a_2\}\iff x=\frac12$ or $y=\frac12$, so off the midlines every point maps injectively into $S(\Q)$ with height $\max(q,|k|,|l|,|n|)\le 2q\le 2Q$ by the triangle inequality. Every integral curve of degree $\le 3$ in $\mathbf P^3$ has geometric genus $\le 1$, hence forms a fixed finite list on $S$ by the same Hilbert-scheme argument. Any $\Q$-line on $S$ meeting $qn\ne 0$ maps birationally via the seven inverse cubics to a geometrically integral $\Q$-curve $C\subset X$ meeting $T=2nq^2\ne 0$ of degree $\le 3$; by~(2) its degree must be~$2$, so~(1)'s exclusion of degree-$2$ curves on $X$ (both lines and conics) rules out affine rational four-distance points. Conics and cubics on $S$ contribute $O(Q)$. Applying Salberger~\cite[Theorem~0.9(b), Theorem~1.17]{salberger2023} with $d=6$ gives $O_\varepsilon(Q^{3/\sqrt 6+\varepsilon})=O_\varepsilon(Q^{\sqrt{3/2}+\varepsilon})$ outside curves, while degree-$\ge 4$ curves contribute $O(Q^{3/(2\sqrt 6)+1/2}(\log Q)^2)\ll Q^{\sqrt{3/2}}$ since $\frac12<\frac{3}{2\sqrt 6}\iff 6<9$ (Lean~4 Theorem~23.7).
+\end{proof}
+
+\subsection{Uniform Mordell--Lang Bounds for Gaussian Labels and Simultaneous Orthogonal-Block $2$-Selmer Preservation}
+\label{subsec:v18-uniform-ml-selmer}
+
+Let $K=\Q(i)$, $z=x+iy$, $S_0=\{0,1,i,1+i\}$, $F_\infty(z)=\prod_{c\in S_0}(z-c)$, and $F_j(z)=\prod_{c\in S_0\setminus\{j\}}(z-c)$ for $j\in S_0$. At any four-distance point, each $F_j(z)$ has square rational norm and hence defines a unique positive squarefree label $d_j$ with $F_j(z)\in d_j K^{\times 2}$.
+
+\begin{theorem}[Uniform Mordell--Lang Incidence for One or Two Gaussian Labels and Support-Independent Bounds on the Density-$1$ Family]
+\label{thm:uniform-mordell-lang-labels-v18}
+The following uniform incidence and density bounds hold for the Gaussian labels $d_j$:
+\begin{enumerate}
+\item \emph{(Single triangle label on arbitrary bounded-degree complex curves.)} For every $k\ge 1$ there exists a constant $C_k\ge 2$ such that for \emph{every} complex algebraic plane curve $C$ of degree $\le k$ (arbitrary coefficients) and \emph{every} positive squarefree integer~$d$,
+\[
+\#\bigl\{(x,y)\in C\cap\Q^2 : F_j(x+iy)\in d K^{\times 2}\bigr\} \;\le\; C_k^{1+\omega(d)}.
+\]
+Combining with Theorems~\ref{thm:100-percent-density}(1) and~\ref{thm:all-3mod8}, there exists an absolute constant $H_k$ \emph{independent even of $\omega(d)$} such that this count is $\le H_k$ simultaneously for every $d$ in the natural-density-$1$ set $G$ (where $\rank E_{\mathrm{tri}}^{(d)}(K)\le 1$) and for every squarefree $d$ supported on primes $\equiv 3\pmod 8$.
+
+\item \emph{(Two prescribed Gaussian labels across the entire plane.)} Fix distinct indices $j,k\in S_0\cup\{\infty\}$ and positive squarefree labels $d,e$, and let $r_{j,d}:=\rank\mathcal E_{j,d}(K)$ for $\mathcal E_{j,d}:v^2=dF_j(z)$. There is an absolute constant $c=c(2,2)\ge 2$ such that the number of physical points in the \emph{entire affine plane} with $(d_j,d_k)=(d,e)$ is at most $\frac14 c^{1+r_{j,d}+r_{k,e}}$. For two triangle labels $(j,k\in S_0)$ with $(d,e)\in G\times G$ (density~$1$ in $[1,X]^2$) or supported on primes $\equiv 3\pmod 8$, this collapses to the support-independent absolute constant $\frac14 c^3$.
+
+\item \emph{(Uniform single-label height count and rational-product density.)} For every $j\in S_0\cup\{\infty\}$, every positive squarefree $d$, and $B\ge e^e$, $\#\{(x,y)\in\Q^2: H\le B,\, F_j(x+iy)\in d K^{\times 2}\}\le\exp(C\log B/\log\log B)$ uniformly in~$d$ (via~\cite{dujella2025} or direct N\'eron--Tate lattice packing). Conversely, for infinitely many squarefree $d$ (including $d=41$, via $u^2+1=2v^2$, $u=dh^2$, and $E'_d:Y^2=X^3+4d^2 X$), rational points where all six distance products $r_a r_b\in\Q$ and $[w^4-1]=[d]$ are real-analytically dense in $\R^2$ while avoiding any prescribed finite set of common squared-distance classes $\gamma$ on a finite-index coset~\cite[Theorem~1.3]{corvajademeio2022}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Up to $D_4$ symmetry and a factor of~$2$ in~$d$, $F_j(z)=z(z-1)(z-i)$ satisfies $(1-i)^3 F_j(z)=t(t^2-2t+2)$ for $t=(1-i)z$ (Lean~4 Theorem~23.8), so $E_d:v^2=dF_j(z)$ is the quadratic twist of $E_0:y^2=x(x^2-2x+2)$ by $\delta=d/(1-i)^3$, while $\overline{E_d}$ twists $E_0$ by $\overline\delta=i\delta$ with $i\notin K^{\times 2}$. Since $E_0$ is non-CM (ordinary reductions at $3$ and $5$ of counts $6$ and $8$ give trace $-2$ and distinct Frobenius fields $\Q(\sqrt{-2})\ne\Q(i)$, Check~5), $\operatorname{Hom}_K(E_d,\overline{E_d})=0$, so $A_d:=\operatorname{Res}_{K/\Q}(E_d)$ is $\Q$-simple. On $A_{d,\C}=E_d\times\overline{E_d}$ equipped with the fixed $(3,3)$ product polarization $L=3(\{O\}\times\overline{E_d})+3(E_d\times\{O'\})$, the curve $C$ has bidegree $(e_1,e_2)\le (k,k)$ in $(z,\bar z)$, so its pullback under the $(2,2)$ abscissa map has $L$-degree $6(e_1+e_2)\le 12k$ (Lean~4 Theorem~23.8). Applying Gao--Ge--K\"uhne's uniform Mordell--Lang theorem~\cite[Theorem~1.1]{gaogekuhne2026} to each component and $\Gamma=A_d(\Q)=E_d(K)$ covers the intersection by $c'(k)^{1+\rank\Gamma}$ cosets. Any positive-dimensional coset $P+B$ meeting $\Gamma$ has $\overline{B\cap\Gamma}\subset B\subsetneq A_d$ a $\Q$-defined algebraic subgroup, hence $0$-dimensional by $\Q$-simplicity of $A_d$, so $|(P+B)\cap\Gamma|\le|\Gamma_{\mathrm{tors}}|=4$ (Theorem~\ref{thm:five-curve}). Full $2$-descent over the PID $\Z[i]$ gives $\rank\Gamma\le 2+4\omega(d)$, yielding $C_k^{1+\omega(d)}$; on $G$ and all-$3\bmod 8$ labels, $\rank\Gamma\le 1$ gives~$H_k$.
+
+(2) Two distinct branch sets among $S_0\cup\{\infty\}$ share $3$ places and have $2$ private places, so the normalized fibre product $C\to\mathbf P^1_z$ is geometrically connected of genus~$2$ with $\operatorname{Jac}(C)\sim_K\mathcal E_{j,d}\times\mathcal E_{k,e}$; Dimitrov--Gao--Habegger~\cite[Theorem~1.1]{dimitrovgaohabegger2021} gives $\#C(K)\le c(2,2)^{1+r_{j,d}+r_{k,e}}$, and each non-branch $z$ lifts to $4$ points in $C(K)$.
+
+(3) On $E_d$, odd primes $p\mid d$ force $2\log d_{\mathrm{odd}}\le 12h(u)+O(1)$, so $\log d=O(1+\log B)$ and both~\cite[Corollary~1.3]{dujella2025} and Euclidean ball packing in the Mordell--Weil lattice (using $\hat q\ge c(1+\log d)$ and $r\ll 1+(\log d)/\log(2+\log d)$) yield $\exp(C\log B/\log\log B)$. For the rational-product relaxation, $P_0=(2du,4d^2hv)\in E'_d(\Q)$ is nontorsion (Check~5; Lean~4 Theorem~23.8), so $\Z P_0+\Z[i]P_0$ is analytically dense in $E'_d(\C)$, full $2$-descent fixes all pairwise distance-ratio squareclasses on $\mathcal C=P_0+2E'_d(K)$, and applying~\cite[Theorem~1.3]{corvajademeio2022} to the ramified double covers $\sqrt{G/e}$ ($G=8d^2/\Nm(X-2d)$) avoids any finite list of~$e$ on a finite-index subcoset.
+\end{proof}
+
+Finally, let $\kappa:=1+i$ and $E_e:Y^2=(X+e)(X^2+e^2)$ over $K=\Q(i)$ (translated via $X'=X+\kappa D$ to $E_{\mathrm{tri}}^{(2D)}$ of Section~\ref{sec:infinite-families}). Call a triple $(\pi,\bar\pi,p)$ a \emph{block} (with $k_B=pq$) if $q=\pi\bar\pi$ is a rational prime with $\pi\equiv 3+2i\pmod{8\Z[i]}$, $p\equiv 3\pmod 8$ is a rational prime, and $\leg{p}{q}=-1$. Two disjoint blocks are \emph{orthogonal} if every generator of either is a local square at all three odd completions of the other.
+
+\begin{theorem}[Arbitrary-Support Orthogonal-Block Simultaneous Full $2$-Selmer Preservation]
+\label{thm:orthogonal-block-simultaneous-selmer-v18}
+The orthogonal-block construction satisfies:
+\begin{enumerate}
+\item For any $t\ge 0$ disjoint pairwise orthogonal blocks with product $k=\prod_{j=1}^t p_j q_j$, $E_{\kappa k}(K)=E_{\kappa k}[2](K)$ has rank~$0$ (extending to infinitely many blocks for every~$t$), forcing any rational four-distance point with $\sfpart_{\mathrm{odd}}(L)=k$ to have at least two non-square corner contents.
+\item Fix \emph{any} finite list of positive odd squarefree integers~$D$ and \emph{any} modulus $N\ge 1$. For every even $t\ge 2$ there exist infinitely many $t$-block products $k\equiv 1\pmod N$ disjoint from all~$D$ such that simultaneously for every~$D$ in the list, the split Kummer models admit an explicit isomorphism
+\[
+\Sel_2(E_{\kappa D}/K) \;\xrightarrow{\;\sim\;}\; \Sel_2(E_{\kappa Dk}/K)
+\]
+fixing every pair of positive odd rational squareclasses supported on the old primes (this target equivalence holds for odd $t$ as well).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In $\Q_2(i)^\times/\square$, the unit group has order~$8$ generated by $i,\pi_0=3+2i,\bar\pi_0=3-2i$; the subgroup $V:=\langle\pi_0,\bar\pi_0\rangle$ is conjugation-stable, contains all odd rational unit classes ($\pi_0\bar\pi_0=13\equiv 5\equiv 11\bmod\square$), and is totally isotropic for the dyadic Hilbert symbol ($(\pi_0,\bar\pi_0)_2=+1$ by Hilbert reciprocity from $11,13$). Choosing every old prime generator in~$V$ and selecting new blocks inductively by Chebotarev/Dirichlet with $\pi'\equiv 3+2i\pmod 8$, $\pi'\equiv 1\pmod{M N_{\mathrm{odd}}}$, $p'\equiv 1\pmod{M N_{\mathrm{odd}}}$, $\leg{p'}{q'}=-1$, and $p'q'\equiv -1\pmod{2^{\max(3,v_2(N))}}$ guarantees mutual orthogonality by Hilbert reciprocity and $k\equiv 1\pmod N$ for even~$t$. At each new block $(p,\pi,\bar\pi)$, the six odd-place Kummer unit-character equations in $\F_2$ have the unique solution $(r,s,u)=(d,b+d,d)$, $(R,S,U)=(a,a,c+a)$ (certified exhaustively across all $2^{10}=1{,}024$ Boolean assignments in Lean~4 Theorem~23.9), uniquely extending every old Selmer candidate by $((\prod\bar\pi_j)^b k^d,(\prod p_j)^c k^a)$. Since $p_jq_j\equiv 7\equiv 1\pmod{\Q_2(i)^{\times 2}}$, the dyadic models are locally isomorphic; for even~$t$ the dyadic correction vanishes identically, while for odd-rational old pairs $a=b=c=d=0$ makes the correction trivial for all~$t$. Base certificates $k=1,143$ ($\#\Sel_2=4$, rank~$0$) and $k=123$ ($\#\Sel_2=8$, rank $\le 1$) are verified GRH-free in \texttt{magma/verify\_v18.m} (Check~5).
+\end{proof}

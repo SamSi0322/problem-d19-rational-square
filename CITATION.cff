@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "Rational Distances to the Unit Square (Guy's Problem D19): Papers, Certificates, and Lean 4 Formalization"
+message: "If you use these papers, verification certificates, or formalizations, please cite the Zenodo concept DOI or the relevant standalone paper."
+type: dataset
+authors:
+  - family-names: Si
+    given-names: Yuan
+    email: y3si@uwaterloo.ca
+    affiliation: University of Waterloo
+version: "22.0.1"
+date-released: "2026-12-01"
+doi: 10.5281/zenodo.24727966
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24410303
+    description: Zenodo Concept DOI (always resolves to the latest version)
+  - type: doi
+    value: 10.5281/zenodo.24727966
+    description: Zenodo Version 22.0.1 DOI
+repository-code: "https://github.com/SamSi0322/problem-d19-rational-square"
+license: Apache-2.0
+keywords:
+  - "Problem D19"
+  - "rational-distance unit square"
+  - "Diophantine geometry"
+  - "hyperbolicity"
+  - "symmetric differentials"
+  - "Tunnell theorem"
+  - "Redei matrices"
+  - "Lean 4"

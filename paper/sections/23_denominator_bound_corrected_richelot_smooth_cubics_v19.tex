@@ -1,0 +1,241 @@
+\section{Whole-Plane Denominator Density Zero, Corrected Richelot Descent and Paired Elliptic Sieve, Least Degree Four, Three-Prime / $S$-Adic Subspace Bounds, and Finiteness on Every Smooth Plane Curve (Version~19.0.0)}
+\label{sec:v19-denominator-richelot-cubics}
+
+Resolving the Richelot twist sign erratum identified in Remark~\ref{rem:v19-richelot-erratum} and advancing six global arithmetic-geometric frontiers unconditionally (zero GRH, zero BSD, zero height cutoffs), this section establishes six theorems:
+\begin{enumerate}
+\item \emph{Whole-Plane Unbounded Denominator Density Zero}: shattering the unbounded-plane exponent $\sqrt{3/2}>1$ of Theorem~\ref{thm:global-counting-sextic-parity-v18}(3) via a $\delta$-weighted initial-ideal determinant construction on the complete intersection $X\subset\mathbf P^6$ paired with Salberger~\cite{salberger2007,salberger2023} and Binyamini--Cluckers--Novikov~\cite{binyaminicluckersnovikov2024}, proving
+\[
+N_{\mathrm{den}}(Q) \;\ll\; Q^{3/4}\bigl(\log(2Q)\bigr)^C
+\]
+across the \emph{entire unbounded affine plane}, so the set of denominators supporting a four-distance point has natural density zero globally (Theorem~\ref{thm:v19-whole-plane-denominator});
+\item \emph{Corrected Positive-Sign Richelot Dual $H_t^\star$ and Exact Mordell--Weil Structure on the Pythagorean Circle Base}: correcting the Step-$1$ Richelot sign to $\Delta_1=+4t$ (yielding the positive-sign dual $H_t^\star$ matching Frobenius traces at $p=19,23$), proving directly on the original curve $C_t^{(+)}$ over $K=\Q(t,\sqrt{1-t^2})$ that $\operatorname{Jac}(C_t^{(+)})(K)\cong\Z/2\times\Z/2\times\Z/4$ (generic rank~$0$ even after base change to the Pythagorean circle!) and $\operatorname{Jac}(H_t^\star)(K)\cong(\Z/2)^3$, determining the exact elliptic Mordell--Weil group $E(K)=\Z S\oplus\langle(0,0)\rangle$ ($\hat h(S)=4/5$, boundary points $\pm 2S$), proving $C_t(K)=\{4\text{ boundary points}\}$ and density-$1$ torsion specialization, and establishing a uniform $13/16$ dyadic-unit obstruction on $[m]S+\epsilon T$ together with the full dyadic $z$-depth criterion (Theorem~\ref{thm:v19-corrected-richelot-circle-mw});
+\item \emph{Paired Elliptic Sieve and Unconditional Annihilation of Eight Positive-Rank Pythagorean Circle Fibres}: bypassing $\rank\operatorname{Jac}(C_t^{(+)})(\Q)\ge 1$ via symmetric $(X\leftrightarrow -X)$ Kummer pairing onto two rank-$0$ elliptic quotients $E_1,E_2$, unconditionally excluding \emph{$8$ positive-rank Pythagorean circle fibres}
+\[
+t \;\in\; \left\{\frac{3}{5},\;\frac{5}{13},\;\frac{45}{53},\;\frac{33}{65},\;\frac{55}{73},\;\frac{17}{145},\;\frac{153}{185},\;\frac{75}{317}\right\}
+\]
+(recovering $t=3/5$ at exact genus-$2$ rank~$1$, beating nontrivial $\Sha(E_1)[2]$ at $t=5/13$, and beating $\#\Sel_2=64$ at $t=45/53,75/317$), certifying that $35/40=87.5\%$ of all primitive Pythagorean circle fibres $c\le 260$ satisfy the untwisted pairing law, and adding the direct rank-$0$ odd/odd exclusion $t=1/5$ (Theorem~\ref{thm:v19-paired-elliptic-sieve});
+\item \emph{Exact Least Extension Degree Four and Geometric Gonality Four on the Generic Signed Fibre}: proving that the non-degenerate open $U_t/\Q(t)$ has no closed point of degree $1$, $2$, or $3$ (every quadratic and cubic trace support forces $(x,y)$ onto extended edges), exhibits an explicit biquadratic point at $z=2$, and has geometric gonality exactly~$4$ over $\overline{\Q(t)}$ (Theorem~\ref{thm:v19-least-degree-four-gonality});
+\item \emph{Three-Prime Common-Denominator Theorem and Fixed-Prime-Support $S$-Adic Subspace Bound}: proving via a $4$-row sign-matrix rank theorem that every four-distance point requires \emph{at least three distinct prime divisors} in its reduced denominator~$q$ (ruling out $\Z[1/6]$ points and forcing $\ge 3-k$ split primes $p\equiv 1\pmod 4$ or $125\mid q$), and proving via a degree-$7$ filtration ($h=344$, $W=2535$, surplus $127$) and the projective $S$-adic Subspace Theorem~\cite{corvaja2004} that for any fixed finite prime set $S$ and $\delta<1/56$, only finitely many whole-plane solutions satisfy $\gcd(q,A_{00},A_{10},A_{01},A_{11})\le H^\delta$---giving unconditional finiteness whenever every odd prime in $S$ satisfies $p\equiv 3\pmod 4$ (Theorem~\ref{thm:v19-three-prime-and-subspace}); and
+\item \emph{Complete Unconditional Finiteness on Every Smooth Plane Curve over $\Q$}: removing all remaining corner-incidence and tangency restrictions of Theorem~\ref{thm:corner-incidence-complex-curves-v17}(2) by classifying all lines, circles, and noncircular conics (uniquely isolating the locally empty diagonal confocal ellipses $u^2+2v^2=2$) and proving that \emph{every smooth plane cubic} has four-distance lift components of geometric genus $\ge 3$, establishing Faltings finiteness on every fixed smooth plane curve over $\Q$ of arbitrary degree (Theorem~\ref{thm:v19-all-smooth-plane-curves}).
+\end{enumerate}
+
+\begin{remark}[Erratum summary and verification]
+\label{rem:v19-attribution}
+This section corrects the Step-$1$ Richelot determinant sign error of Version~18.0.0 ($\Delta_1=+4t$ rather than $-4t$, Remark~\ref{rem:v19-richelot-erratum}) and establishes Theorems~\ref{thm:v19-whole-plane-denominator}--\ref{thm:v19-all-smooth-plane-curves} using~\cite{salberger2007,salberger2023,binyaminicluckersnovikov2024,corvaja2004,yan2023,schuttshioda2010,serre1992,vojta2011,langweil1954,milne2008}. All computations and algebraic identities are certified GRH-free in \texttt{magma/verify\_v19.m} and Lean~4 Module~24, including the $8$ unconditional GRH-free Pythagorean circle exclusions ($t\in\{3/5,\, 5/13,\, 45/53,\, 33/65,\allowbreak 55/73,\, 17/145,\, 153/185,\, 75/317\}$), the $35/40=87.5\%$ untwisted pairing-law census for $c\le 260$, and the direct rank-$0$ odd/odd exclusion $t=1/5$ (Theorem~\ref{thm:v19-paired-elliptic-sieve}).
+\end{remark}
+
+\subsection{Whole-Plane Unbounded Denominator Density Zero}
+\label{subsec:v19-whole-plane-denominator}
+
+Let $N_{\mathrm{den}}(Q)$ count all points $(x,y)=(A/q,B/q)\in\Q^2$ in the \emph{entire affine plane} (with no height bound on $|A|,|B|$) whose reduced common denominator satisfies $1\le q\le Q$ ($\gcd(A,B,q)=1$) and whose four distances to the corners of $[0,1]^2$ are positive and rational.
+
+\begin{theorem}[Whole-Plane Denominator Bound $O(Q^{3/4}(\log(2Q))^C)$]
+\label{thm:v19-whole-plane-denominator}
+There exists an absolute constant $C>0$ such that for all $Q\ge 1$,
+\begin{equation}
+\label{eq:v19-whole-plane-Nden}
+N_{\mathrm{den}}(Q) \;\ll\; Q^{3/4}\bigl(\log(2Q)\bigr)^C.
+\end{equation}
+In particular, the set of reduced denominators $q\ge 1$ supporting a four-distance point anywhere in the affine plane has natural density zero.
+\end{theorem}
+
+\begin{proof}
+Set $a_{ij}=q r_{ij}\in\Z_{>0}$, $r=a_{00}$, $k=a_{10}-r$, $l=a_{01}-r$, and $n=a_{11}-a_{10}-a_{01}+r$. By unimodular integral row operations on the four distance quadrics (Lean~4 Theorem~24.1), the signed projective surface $X\subset\mathbf P^6_{[A:B:r:q:k:l:n]}$ is the geometrically integral degree-$16$ complete intersection of
+\begin{equation}
+\label{eq:v19-X-diff-eqs}
+\begin{aligned}
+f_0 &= r^2-A^2-B^2, & f_1 &= 2rk+k^2+2qA-q^2,\\
+f_2 &= 2rl+l^2+2qB-q^2, & f_3 &= 2rn+2kl+2n(k+l)+n^2,
+\end{aligned}
+\end{equation}
+preserving primitivity. By the triangle inequality, $|k|,|l|\le q\le Q$ and $|n|\le 2q\le 2Q$; $n=0$ forces $kl=0$, hence a midline (excluded in Section~\ref{sec:reduction}). Partition $1\le |n|\le 2Q$ into $O(\log(2Q))$ dyadic boxes $|n|\asymp Q^\theta$ ($0\le\theta\le 1$). Equation $f_3=0$ gives $r\ll Q^2/|n|\asymp Q^{2-\theta}$, and $f_0=0$ gives $|A|,|B|\le r\ll Q^{2-\theta}$. Thus the coordinate size exponents are
+\[
+(2-\theta,\,2-\theta,\,2-\theta,\,1,\,1,\,1,\,\theta)
+\;=\; (1,1,1,1,1,1,1) + (1-\theta)\,\delta, \qquad \delta:=(1,1,1,0,0,0,-1).
+\]
+Taking highest $\delta$-weight parts of~\eqref{eq:v19-X-diff-eqs} yields (up to constants) $g_0=r^2-A^2-B^2$, $g_1=rk+qA$, $g_2=rl+qB$, $g_3=rn+kl$, of $\delta$-weights $2,1,1,0$. In $\mathbf A^7$, on $r\ne 0$ the variables $k,l,n$ are uniquely determined subject to $g_0=0$ (dimension~$3$), while on $r=0$ we have $A^2+B^2=qA=qB=kl=0$, again of dimension~$3$ (independently confirmed in \texttt{magma/verify\_v19.m}, Check~1). Hence $(g_0,g_1,g_2,g_3)$ is a regular sequence of codimension~$4$ generating the weighted initial ideal $\operatorname{in}_\delta(I_X)$ (both quotients share the same Hilbert series). Its bigraded Hilbert series ($t$ for ordinary degree, $z$ for $\delta$-weight) is
+\[
+\mathcal H(t,z) \;=\; \frac{(1-t^2z^2)(1-t^2z)^2(1-t^2)}{(1-tz)^3(1-t)^3(1-tz^{-1})},
+\qquad
+\mathcal H(t,1)=\frac{(1+t)^4}{(1-t)^3},\qquad
+(z\partial_z\mathcal H)(t,1)=\mathcal H(t,1)\frac{2t}{1+t}.
+\]
+For $m\ge 4$, lifting a monomial basis of $(R/\operatorname{in}_\delta(I_X))_m$ gives a monomial basis of $(R/I_X)_m$ of cardinality $s(m)=[t^m]\mathcal H(t,1)=8m^2-8m+8$ and total $\delta$-weight $D_m=[t^m](z\partial_z\mathcal H)(t,1)=8m^2-16m+12=O(m^2)$ (Lean~4 Theorem~24.1). Crucially, $D_m=O(m^2)$ is an order of magnitude smaller than $ms=8m^3+O(m^2)$, cancelling the unbounded $(1-\theta)$ divergence! Evaluating the $s\times s$ determinant $\Delta$ at $s$ primitive points in a dyadic box yields, uniformly in~$\theta$,
+\begin{equation}
+\label{eq:v19-det-upper}
+\log|\Delta| \;\le\; \bigl(ms + O(m^2)\bigr)\log Q + O(ms + s\log s).
+\end{equation}
+
+For the $p$-adic lower bound, at all but finitely many primes $p$ the reduction $X_p$ is geometrically integral of degree~$16$, so Lang--Weil~\cite{langweil1954} and bounded-degree singular-locus control give $N_p:=\sum_{P\in X_p(\F_p)}\mu_P=p^2+O(p^{3/2})$. Applying Salberger's arbitrary-ambient Main Lemma~2.5~\cite{salberger2007} to each reduction class $P$ ($v_p\ge\frac{2\sqrt 2}{3}\mu_P^{-1/2}s_P^{3/2}-O(s_P)$ with $O(s_P)$ independent of~$p$), combining row blocks by H\"older's inequality ($v_p(\Delta)\ge\frac{2\sqrt 2}{3}s^{3/2}N_p^{-1/2}-O(s)$), and summing over good primes $p\le\sqrt s$ via Mertens' and Chebyshev's bounds (as in~\cite[\S1]{salberger2023}) yields
+\begin{equation}
+\label{eq:v19-det-lower}
+\log|\Delta| \;\ge\; \frac{2\sqrt 2}{3}\,s^{3/2}\bigl(\log\sqrt s - O(1)\bigr).
+\end{equation}
+Setting $m=\lceil K Q^{3/8}\rceil$ with $K\ge 1$ sufficiently large, dividing~\eqref{eq:v19-det-upper} and~\eqref{eq:v19-det-lower} by $s^{3/2}$ gives $(1/\sqrt 8+O(1/m))\log Q+O(1)$ vs.~$\frac{2\sqrt 2}{3}(\frac38\log Q+\log K-O(1))$ (where $\frac{2\sqrt 2}{3}\cdot\frac38=\frac{1}{\sqrt 8}$, Lean~4 Theorem~24.1), forcing every determinant to vanish. Thus a nonzero form of degree $m=O(Q^{3/8})$ vanishes on the box without containing~$X$, cutting the points by B\'ezout into irreducible curves on~$X$ of total degree $O(Q^{3/8})$.
+
+For any geometrically integral $\Q$-curve $C\subset\mathbf P^s$ of fixed degree~$d$ with $|n|\ll Q^b$ and all other coordinates $\ll Q^a$ ($0\le b\le a\le 2$), choosing bounded integral linear forms $L_1$ avoiding $C\cap\{n=0\}$ and $L_2$ separating the $d$ embeddings over $\overline\Q(L_1/n)$ projects $C$ birationally via $[n:L_1:L_2]$ onto a degree-$d$ plane curve whose equation has a monomial free of~$n$. Applying Salberger's rectangular hypersurface estimate~\cite[Theorem~1.2]{salberger2023} with $r=1$, $V\ll Q^{2a+b}$, and $T\gg Q^{ad}$ yields an auxiliary plane curve of degree $O_{s,d}((V/T^{1/d})^{1/d}\log(2Q)+1)=O_{s,d}(Q^{(a+b)/d}\log(2Q)+1)$, hence $O_{s,d}(Q^{2/d}\log(2Q)+1)$ points on $X$ (where $a+b=2$). As in Theorem~\ref{thm:global-counting-sextic-parity-v18}(1), curves of degree $\le 5$ on the general-type surface~$X$~\cite{corvajaturchetzannier2025} have geometric genus $\le 1$ by Castelnuovo and hence form a fixed finite list: degree-$1$ and degree-$2$ curves project to lines and conics in $\mathbf P^2$, contributing $O(1)$ points by Theorem~\ref{thm:v19-all-smooth-plane-curves}, while degrees $3\le d\le 5$ contribute $O(Q^{2/3}\log(2Q))$. Components not defined over $\Q$ contribute $O_d(1)$ via conjugate intersections, and components of degree $6\le d\le 10$ contribute at most $O(Q^{3/8}\cdot Q^{1/3}\log(2Q))=O(Q^{17/24}\log(2Q))$. Finally, for $d\ge 11$, applying the uniform curve bound $O(d^2 H^{2/d}(\log(2H))^\kappa)$ of Binyamini--Cluckers--Novikov~\cite[Theorem~2]{binyaminicluckersnovikov2024} with $H\ll Q^2$ gives:
+\begin{itemize}
+\item for $11\le d<\log(2Q)$: $H^{2/d}\ll Q^{4/11}$ and $\sum d^2\le\log(2Q)\sum d\ll Q^{3/8}\log(2Q)$, contributing $O(Q^{65/88}(\log(2Q))^{\kappa+1})$ with $65/88<3/4$ (Lean~4 Theorem~24.1);
+\item for $d\ge\max(11,\log(2Q))$: $H^{2/d}=O(1)$ and $\sum d^2\le(\sum d)^2\ll Q^{3/4}$, contributing $O(Q^{3/4}(\log(2Q))^\kappa)$.
+\end{itemize}
+Summing over the $O(\log(2Q))$ dyadic boxes yields $N_{\mathrm{den}}(Q)\ll Q^{3/4}(\log(2Q))^C$ with $C=\kappa+1$.
+\end{proof}
+
+\subsection{Corrected Positive-Sign Richelot Dual and Exact Mordell--Weil Groups on the Pythagorean Base}
+\label{subsec:v19-corrected-richelot-circle}
+
+Let $D(z)=z^2+t^2-1$, $N(z)=(2tz-1)(2-(z-t)^2)$, $C_t^{(+)}:Y^2=N(z)D(z)$, and set $K:=\Q(s)$ with $t=(s^2-1)/(s^2+1)$, $r=2s/(s^2+1)$ (or equivalently $t=(1-s^2)/(1+s^2)$ for the elliptic quotient $E_t$), parametrizing the Pythagorean circle $t^2+r^2=1$.
+
+\begin{theorem}[Corrected Rational Richelot Dual $H_t^\star$, Exact Genus-$2$ and Elliptic Groups over $\Q(t,\sqrt{1-t^2})$, and Uniform Dyadic Orbit Obstruction]
+\label{thm:v19-corrected-richelot-circle-mw}
+The following unconditional structural theorems hold on the signed half-sum fibration:
+\begin{enumerate}
+\item \emph{(Corrected two-step rational $(2,2)$-Richelot chain.)}
+For $G_1=2tz-1$, $G_2=D(z)$, $G_3=2-(z-t)^2$ with $[A,B]=A'B-AB'$ and $H_i=[G_{i+1},G_{i+2}]$, the Richelot correspondence identity $\sum_{i=1}^3 G_i(z)H_i(v)=-\Delta_1(z-v)^2$ holds with $\Delta_1=+4t$ (Lean~4 Theorem~24.2; cf.~\cite[Proposition~2.1]{yan2023}). The first rational dual is $y^2=-16t A_1A_2A_3$ ($A_1=z^2-t^2$, $A_2=t^2z^2-(t^2-1)^2$, $A_3=-2tz^2+2z+2t^3-6t$), and with $\Delta_2=2(2t^2-1)$ and $z=tu$, the second rational Richelot dual has \emph{positive} leading sign:
+\begin{equation}
+\label{eq:v19-Hstar-true}
+H_t^\star:\quad W^2 \;=\; +u\,(u^2-6u+1)\,\bigl(u-(1+1/t)^2\bigr)\,\bigl(u-(1-1/t)^2\bigr).
+\end{equation}
+At $t=3/5$, $C_{3/5}^{(+)}$ and $H_{3/5}^\star$ share identical Frobenius $L$-polynomials at $p\in\{11,13,19,23\}$ ($\#C_{3/5}^{(+)}(\F_{19})=\#H_{3/5}^\star(\F_{19})=12$, vs.~$28$ for the $(-1)$-twist $C_{3/5}^{\mathrm{Way2}}$), and $\rank\operatorname{Jac}(C_{3/5}^{(+)})(\Q)=\rank\operatorname{Jac}(H_{3/5}^\star)(\Q)=1$, witnessed explicitly on the monic quintic $Y^2=(X+25)(X-24)(X+24)((X+18)^2-1800)$ ($X=-30z$) by the infinite-order Mumford divisor $u=X^2-\frac{16}{9}X-\frac{4000}{9}$, $v=-\frac{10}{27}(17X-2896)$ (and $(u,w)=(8,272/9)$ on $H_{3/5}^\star$).
+
+\item \emph{(Exact generic Mordell--Weil groups over $K=\Q(t,\sqrt{1-t^2})$ and $\Q(t)$.)}
+Direct odd-degree Schaefer $2$-descent on the original curve $C_t^{(+)}$ over $K=\Q(s)$ gives
+\begin{equation}
+\label{eq:v19-J-circle-MW}
+\begin{gathered}
+\operatorname{Jac}(C_t^{(+)})(K)\cong\Z/2\Z\times\Z/2\Z\times\Z/4\Z,\qquad
+\operatorname{Jac}(C_t^{(+)})(\Q(t))\cong\Z/2\Z\times\Z/4\Z,\\
+\operatorname{Jac}(H_t^\star)(K)=\operatorname{Jac}(H_t^\star)(\Q(t))\cong(\Z/2\Z)^3
+\end{gathered}
+\end{equation}
+(all of rank zero). Consequently, $C_t(K)$ consists solely of its four smooth boundary points above $z=\pm r$, and for height-density~$1$ of rational parameters $s\in\mathbf P^1(\Q)$ the specialized torsion equals $\Z/2\times\Z/2\times\Z/4$, forcing any non-degenerate affine signed lift to induce a positive-rank jump on $\operatorname{Jac}(C_t^{(+)})(\Q)$.
+
+\item \emph{(Exact elliptic Mordell--Weil group $E(K)$ and uniform $13/16$ dyadic-unit obstruction.)}
+With $t=(1-s^2)/(1+s^2)$ and $r=2s/(1+s^2)$, the elliptic quotient~\eqref{eq:v18-Et-model} satisfies
+\begin{equation}
+\label{eq:v19-E-circle-MW}
+E(K) \;=\; \Z S \;\oplus\; \langle(0,0)\rangle, \qquad
+x_S = -\frac{(t+1)(t^2-2)(2t^2-1)(2t^2-4t+1)}{t-1},\quad y_S = \frac{2t}{r}x_S,
+\end{equation}
+with canonical Shioda height $\langle S,S\rangle=4/5$ and $[2]S$ equal to the boundary image $R$ of Theorem~\ref{thm:signed-halfsum-cyclic-quartic-v18}(5). On \emph{every} specialized dyadic-unit circle fibre ($v_2(t)=0$, $r\ne 0$), any point in $\langle S,T\rangle$ admitting a non-degenerate affine lift to $C_t$ must satisfy $[m]S$ with $m\ne 0$ and $m\equiv 0,2,6\pmod 8$ (ruling out $13$ of the $16$ classes $[m]S+\epsilon T$ uniformly on every fibre, regardless of specialized rank), and every odd prime $p\mid A_0B_0$ ($s=A_0/B_0$ reduced) with $p\nmid m(4-m^2)$ satisfies $\leg{4-m^2}{p}=+1$. Moreover, with $b_0=v_2(r)\ge 2$ and $D_z=z^2-r^2$, a nonzero $z\in\Q_2^\times$ ($D_z\ne 0$) lifts to $C_t(\Q_2)$ if and only if either $v_2(z)\ge b_0+2$, or $v_2(z)=b_0$ with $v_2(D_z)$ even and $2^{-v_2(D_z)}D_z\equiv 7\pmod 8$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The correspondence sign $\Delta_1=+4t$ and both corrected Richelot dual polynomial identities are verified in Lean~4 Theorem~24.2; the $p\in\{11,13,19,23\}$ $L$-polynomial matches, $\operatorname{Tors}(H_{3/5}^\star)\cong(\Z/2)^3$, $\operatorname{RankBound}(J(C_{3/5}^{(+)}))=1$, and infinite order of the Mumford divisor $D_{\mathrm{inf}}=(u,v)$ (whose congruence $u\mid(H_{3/5}-v^2)$ is verified in Lean~4 Theorem~24.3) are certified GRH-free in \texttt{magma/verify\_v19.m} (Check~2).
+
+(2) Putting $A=s^2-1$, $B=2s$, $H=s^2+1$, $X=-2tH^2z$, $Y=4t^2H^5y$ gives the monic quintic $Y^2=\prod_{i=0}^4(X-e_i)$ with $(e_0,e_1,e_2)=(-H^2,2AB,-2AB)$ and $e_{3,4}=-2A^2\pm 2\sqrt 2\,AH$. Factoring $F'(e_i)$ in the UFDs $\Z[s]$ and $\Z[\sqrt 2][s]$ (Lean~4 Theorem~24.3) bounds the Schaefer~\cite{schaefer1995} $(X-T)$ Kummer image to $30$ binary generators; imposing the certified full local images at $(s_0,v)\in\{(2,\infty),(2,2),(2,3),(2,5),(2,7),(-2,\infty),(-2,2),(-2,3),(-2,5),(3,2)\}$ collapses the dimension $30\to 27\to 20\to 17\to 16\to 13\to 10\to 7\to 5\to 4\to 3=\dim_{\F_2}J(K)[2]$, proving $\rank J(K)=0$ by Mordell--Weil~\cite[Theorem~16.7]{milne2008}. Good-reduction counts at $s=2$ ($p=11,13$: $\#J(\F_p)=112,128$) bound torsion order by~$16$, attained by $\langle W_0,W_1,W_2,T\rangle\cong\Z/2\times\Z/2\times\Z/4$; taking $(s\mapsto -s)$-invariants recovers $\operatorname{Jac}(C_t^{(+)})(\Q(t))\cong\Z/2\times\Z/4$, and on $H_t^\star$ at $t=3/5$ the three branch classes $(1,-1,-1),(1,10815,15),(1,-15,1785)$ are independent modulo doubles (divisible by $103,17$ and sign), forcing $\operatorname{Jac}(H_t^\star)(K)=(\Z/2)^3$. Lemma~\ref{lem:universal-J4-exclusion-v18} restricts $C_t^{(+)}(K)$ to Weierstrass points, leaving solely the four boundary points of $C_t(K)$ above $z=\pm r$. For height-density-$1$ torsion specialization, for arbitrarily large good primes $p,q$, prime-to-$p$ and prime-to-$q$ reduction uniformly bound torsion order by $M(p,q)$ off $O(1/p+1/q)$ residue classes, and extra $n$-torsion ($n\le M(p,q)$) lies in a thin subset of $\mathbf P^1(\Q)$ of density~$0$~\cite[Proposition~3.4.2]{serre1992}; letting $p,q\to\infty$ proves the assertion.
+
+(3) Setting $D=1+s^2$, $X=D^6x$, $Y=D^9y$, the polynomial identities $B=-f^2g^2hj^2k$, $A^2-4B=32(s-1)^2(s+1)^2D^{10}$, $S\in E(K)$, and $[2]S=R$ are verified in Lean~4 Theorem~24.5. Rational $2$-isogeny descent over $K$ specializes at $s=\pm 2$ to $8$ candidate $\alpha$-masks and $2$ $\alpha'$-masks, whose images at $s=3$ ($t=-4/5$) are pairwise distinct; GRH-free Magma (\texttt{magma/verify\_v19.m}, Check~4) certifies $\rank E(s=3)=1$ and $\#E(s=0)_{\mathrm{tors}}=2$, proving $\rank E(K)=1$ and $E(K)_{\mathrm{tors}}=\langle(0,0)\rangle$. The minimal elliptic surface over $\overline\Q$ has discriminant degree~$72$ ($\chi=6$) and purely multiplicative fibres $I_4^8,I_2^{10},I_{10}^2$ with $S\cdot O=1$; Sch\"utt--Shioda~\cite[\S11.8, Table~4]{schuttshioda2010} gives $\langle S,S\rangle=14-(8\cdot\frac34+4\cdot\frac12+2\cdot\frac12+2\cdot\frac{21}{10})=\frac45$ (Lean~4 Theorem~24.5), and since $\operatorname{lcm}(2,4,10)=20$ and $X_S(3)\equiv -32606\notin\{1,B(3)\}$ modulo squares, $S$ is primitive. On every dyadic-unit fibre, $s\leftrightarrow 1/s$ sends $S\mapsto S+T$ (preserving even multiples), the odd formal group parameter $w=-x/y=-s/(1-s^2)$ forces $v_2(x([m]S))=-2(a_0+v_2(m))$ ($a_0=v_2(s)\ge 1$), and direct mod-$8$ evaluation of $N(\pm z)/(z^2-r^2)$ rules out all translates $[m]S+T$, all odd~$m$, and all $m\equiv 4\pmod 8$ as well as establishing the exact odd-prime Legendre law $\leg{4-m^2}{p}=+1$ and full dyadic $z$-depth criterion.
+\end{proof}
+
+\subsection{The Paired Elliptic Sieve and Unconditional Annihilation of Eight Positive-Rank Circle Fibres}
+\label{subsec:v19-paired-sieve}
+
+Even when $\rank\operatorname{Jac}(C_t^{(+)})(\Q)\ge 1$, an affine point on $C_t(\Q)$ requires \emph{both} $F(X)$ and $F(-X)$ to be nonzero rational squares simultaneously on the monic quintic $F(X)=(X+C)(X-L)(X+L)G(X)$ ($A=m^2-n^2$, $B=2mn$, $h=m^2+n^2$, $C=h^2$, $L=2AB$, $G(X)=(X+2A^2)^2-8A^2h^2$, $Q=2A^2-C$). Letting $\Gamma\subset(\Q^\times/\square)^3$ denote the projection of $\Sel_2(\operatorname{Jac}(C_t^{(+)}))$ to $([X+C],[X-L],[X+L])$, every non-branch affine solution yields a compatible pair $((a,b,c),(a',-c,-b))\in\Gamma\times\Gamma$, forcing $X$ to lie simultaneously on the twisted elliptic quotients $E_1^{(bc)}:(bc)W^2=(X+C)G(X)$ and $E_2^{(-aa'bc)}:(-aa'bc)W^2=(X^2-C^2)(X^2-L^2)$. Whenever every compatible pair satisfies $b=c$ or $(c=-b\text{ and }a'=a)$, the abscissa is trapped on one of the two untwisted elliptic models
+\begin{equation}
+\label{eq:v19-paired-E1-E2}
+E_1:\; w^2=v\bigl(v^2+2Qv+(Q^2-8A^2h^2)\bigr), \qquad
+E_2:\; w^2=v\bigl(v+(C-L)^2\bigr)\bigl(v+(C+L)^2\bigr),
+\end{equation}
+via $v=X+C$ and $v=2C(C^2-L^2)/(X-C)+(C^2-L^2)$ (Lean~4 Theorem~24.4).
+
+\begin{theorem}[Paired Elliptic Sieve and Unconditional GRH-Free Exclusion of Eight Positive-Rank Pythagorean Circle Fibres]
+\label{thm:v19-paired-elliptic-sieve}
+With zero GRH, zero BSD, and zero twist transfer (\texttt{magma/verify\_v19.m}, Checks~2--3):
+\begin{enumerate}
+\item For each of the \emph{eight} positive-rank Pythagorean circle parameters
+\begin{equation}
+\label{eq:v19-8-circle-kills}
+t \;\in\; \left\{\frac{3}{5},\;\frac{5}{13},\;\frac{45}{53},\;\frac{33}{65},\;\frac{55}{73},\;\frac{17}{145},\;\frac{153}{185},\;\frac{75}{317}\right\},
+\end{equation}
+every compatible pair in the projected $2$-Selmer group $\Gamma$ of the original genus-$2$ curve $C_t^{(+)}$ satisfies the untwisted pairing criterion ($b=c$ or $c=-b,a'=a$), both elliptic quotients~\eqref{eq:v19-paired-E1-E2} have unconditional GRH-free rank zero with $\#E_1(\Q)_{\mathrm{tors}}=2$ and $\#E_2(\Q)_{\mathrm{tors}}=8$, and $F(0),F(C)\notin\Q^{\times 2}$. Consequently, $C_t$ contains \emph{zero affine rational four-distance points}, and $C_t(\Q)$ consists solely of its four smooth boundary points above $z=\pm r$.
+\item Across the complete census of all $40$ primitive Pythagorean circle fibres $c=m^2+n^2\le 260$, \emph{$35/40=87.5\%$} satisfy the exact untwisted pairing criterion on $\Sel_2(\operatorname{Jac}(C_t^{(+)}))$, with $7/40$ unconditionally annihilated in~\eqref{eq:v19-8-circle-kills} (alongside $t=75/317$ beyond the $c\le 260$ cutoff).
+\item Directly on the original curve $C_t^{(+)}$, the odd/odd fibre $t=1/5$ (with $v_2(t)=0$) joins $t\in\{1/2,2,2/3,3/2,4/3\}$ in having unconditional GRH-free $\rank\operatorname{Jac}(C_t^{(+)})(\Q)=0$ and $\operatorname{Tors}=\Z/2\times\Z/4$, hence $U_{1/5}(\Q)=\emptyset$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The birational maps to $E_1$ and $E_2$ are certified symbolically in Lean~4 Theorem~24.4. Since $C_t^{(+)}$ splits over $\Q$ and the PID $\Q(\sqrt 2)$, Magma's `TwoSelmerGroup` computes $\Sel_2(\operatorname{Jac}(C_t^{(+)}))$ unconditionally with zero GRH. For each of the $8$ fibres in~\eqref{eq:v19-8-circle-kills} ($\#\Sel_2\in\{16,32,64\}$), Check~3 of \texttt{magma/verify\_v19.m} verifies the pairing law across all compatible pairs, certifies $\rank E_1(\Q)=\rank E_2(\Q)=0$ and exact torsion orders $2$ and $8$ GRH-free (resolving nontrivial $\Sha(E_1)[2]$ at $t=5/13$ unconditionally), restricting $X$ to $\{0,\pm L,\pm C,\infty\}$, and verifies $F(0),F(C)\notin\Q^{\times 2}$ while opposite leading signs of $F(\pm X)$ exclude $\infty$. The $40$-fibre pairing census ($35/40$) and direct rank-$0$ certification of $t=1/5$ are verified in Checks~2--3.
+\end{proof}
+
+\subsection{Least Extension Degree Four and Geometric Gonality Four on the Generic Signed Fibre}
+\label{subsec:v19-least-degree-four}
+
+Let $K_0:=\Q(t)$ with $t$ transcendental, and let $U\subset C_t$ denote the affine non-degenerate open locus away from $D=0$, the four extended edges, the two diagonals, and the two midlines.
+
+\begin{theorem}[Least Extension Degree Four and Geometric Gonality Four]
+\label{thm:v19-least-degree-four-gonality}
+Over $K_0=\Q(t)$:
+\begin{enumerate}
+\item For every field extension $L/K_0$ of degree $[L:K_0]\le 3$, $U(L)=\emptyset$. Thus the signed four-distance surface admits no non-degenerate rationally defined section, bisection, or trisection of the half-sum pencil of any geometric genus.
+\item Over the biquadratic degree-$4$ extension $K_0(\sqrt{N(2)/D(2)},\sqrt{N(-2)/D(2)})$, the fibre $z=2$ yields an explicit non-degenerate point in $U(L)$. Hence the least degree of a closed point on $U$ is exactly~$4$.
+\item Over $\overline{K_0}$, the smooth genus-$6$ curve $C_t$ is neither hyperelliptic nor trigonal; its geometric gonality is exactly~$4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) By Theorems~\ref{thm:signed-halfsum-cyclic-quartic-v18}(2) and~\ref{thm:v19-corrected-richelot-circle-mw}(2), $J_H(K_0)\cong\Z/2\times\Z/4$ and $E_t(K_0)=\{O,(0,0)\}$ (independent of any Richelot twist). If $[L:K_0]\le 2$ with $z\in K_0$, then either $(z,DP)$ or $(-z,DQ)$ lies in $C_t^{(+)}(K_0)$ (forced to be Weierstrass by Lemma~\ref{lem:universal-J4-exclusion-v18}, impossible on~$U$), or $PQ\in K_0$ yields a finite point in $E_t(K_0)=\{O,(0,0)\}$, forcing $z=0$ (midline) or $z=\pm 1/(2t)$ (diagonal). If $[K_0(z):K_0]=2$, the trace divisor $B+B^\sigma-2\infty\in J_H(K_0)$ is non-canonical and non-$2$-torsion, hence equals one of the four order-$4$ classes supported on $z^2=h(\pm t)$ ($h(t)=t^2-2t+1/t$) with $P=\pm p(z,t)$, $p(z,t)=tz/(t-1)-(t-1)$; for every sign choice, the inverse formula lands on an extended edge $x\in\{0,1\}$ or $y\in\{0,1\}$ (Lean~4 Theorem~24.6).
+
+If $[L:K_0]=3$, $z\in K_0$ forces $P,Q\in K_0$ (impossible), so $[K_0(z):K_0]=3$ and the prime trace divisors of $(z,DP)$ and $(-z,DQ)$ lie in two of the six non-basepoint pencils $|3\infty+T|$ ($T\in J_H(K_0)\setminus\{0,[W-\infty]\}$), with four support families $g_i(z;c)=(F(z)-(cu_i-v_i)^2)/(-2tu_i)$ ($u_i\in\{D,\,(z-t)^2-2,\,z^2-h(t),\,z^2-h(-t)\}$). Solving $g_i(z;c)+g_j(-z;d)=0$ in $K_0[c,d]$ by exact Gr\"obner elimination across all $16$ ordered pairs (\texttt{magma/verify\_v19.m}, Check~5) leaves only $(3,4)$ and $(4,3)$, yielding the unique irreducible cubic $g=z^3-2z^2-t^2z+1$ with $P=(-tz+t+z^2-z-1)/t$, $Q=-(tz-t+z^2-z-1)/t$, which forces $y=0$ (and extended edges for all sign choices, Lean~4 Theorem~24.6). At $z=2$, valuation vectors at $4t\pm 1$ are $(1,0)$ and $(0,1)$, so $N(\pm 2)/D(2)$ are independent squareclasses giving a non-degenerate degree-$4$ point.
+
+(3) Over $\overline{K_0}$, $z:C_t\to\mathbf P^1$ has degree~$4$ with Klein-$4$ deck group~$G$ and nine branch points partitioned into three disjoint triples (roots of $N(z)$, $N(-z)$, and $D(z)\cup\{\infty\}$), so each involution fixes $6$ points (quotient genus~$2$). A $g^1_2$ would be unique, hence $G$-invariant with faithful $\operatorname{PGL}_2$ action, allowing at most $4$ fixed points per involution ($4<6$). A $g^1_3$ would likewise be unique (two distinct $g^1_3$'s map birationally to a bidegree-$(3,3)$ curve of arithmetic genus $4<6$), hence $G$-invariant, forcing the three branch triples to span a single binary cubic pencil; yet $N(z)+N(-z)=2((1+4t^2)z^2+t^2-2)$ is not proportional to $D(z)$ since $(1+4t^2)(t^2-1)-(t^2-2)=(2t^2-1)^2\ne 0$ (Lean~4 Theorem~24.6). Thus the geometric gonality is~$4$.
+\end{proof}
+
+\subsection{Three-Prime Common-Denominator Theorem and Fixed-Prime-Support $S$-Adic Subspace Bound}
+\label{subsec:v19-three-prime-subspace}
+
+Write $(x,y)=(X/q,Y/q)$ with $q>0$, $\gcd(X,Y,q)=1$, $A_v=qr_v\in\Z_{>0}$, $H=\max(|X|,|Y|,q)$, and $g=\gcd(q,A_{00},A_{10},A_{01},A_{11})$.
+
+\begin{theorem}[Three-Prime Denominator Lower Bound and $S$-Adic Subspace Theorem Power Bound]
+\label{thm:v19-three-prime-and-subspace}
+For rational four-distance points $(x,y)\in\Q^2$ in the entire affine plane:
+\begin{enumerate}
+\item \emph{(Sign-matrix rank four and $\omega(q)\ge 3$.)}
+No four-distance point satisfies $|r_i-r_j|\in\Z_{>0}$. Whenever $\gcd(A_{00},q)=1$, the sign matrix $M$ with first row $(1,1,1,1)$ and rows $s_p\in\{\pm 1\}^4$ defined by $s_{p,i}A_i\equiv A_{00}\pmod{p^{v_p(q)}}$ (odd $p\mid q$) and $s_{2,i}A_i\equiv A_{00}\pmod 4$ has $\rank_\Q(M)=4$. Consequently, \emph{every four-distance point requires at least three distinct prime divisors in~$q$} (in particular, no point lies in $\Z[1/6]^2$). Moreover, if $k$ of the four Gaussian labels $m_j$ exceed~$1$ and $\gcd(A_{00},q)=1$, at least $3-k$ distinct split primes $p\equiv 1\pmod 4$ divide~$q$; if $p\mid\gcd(A_{00},q)$, then $p\equiv 1\pmod 4$ and $p^2\mid q$ (with $125\mid q$ when $p=5$), strengthening $5\mid q$ on prime kernels to either a split prime $p\ne 5$ dividing~$q$ or $125\mid q$ with $5\mid A_{00}$.
+
+\item \emph{(Fixed-prime-support $S$-adic Subspace Theorem bound.)}
+Fix any finite set $S$ of rational primes and any $\delta<1/56$. Only \emph{finitely many} four-distance points in the entire affine plane have $q$ supported on~$S$ and $g\le H^\delta$. In particular, there are only finitely many points with $q$ supported on~$S$ and bounded~$g$, and unconditionally only finitely many points (with no gcd hypothesis) whenever every odd prime in~$S$ satisfies $p\equiv 3\pmod 4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Adjacent differences satisfy $0<|r_i-r_j|<1$ off midlines, and opposite differences satisfy $0<|r_{00}-r_{11}|<\sqrt 2$ off diagonals; if $|r_{00}-r_{11}|=1$, putting $g_0=x+y-1$, $h_0=y-x$, $u=2h_0$ yields $g_0^2=h_0^2+\frac12$ and $(4r_{10}r_{01})^2=u^4+2u^2+9$ (Lean~4 Theorem~24.7), mapping $(u^2,4u r_{10}r_{01})$ to $F:y^2=x(x^2+2x+9)$, which has unconditional GRH-free rank~$0$ and $F(\Q)=\{O,(0,0)\}$ (mod-$16$ obstruction on $3a^4+2a^2b^2+3b^4$ in Lean~4 Theorem~24.7; Magma Check~6), forcing $u=0$ (diagonal). Under dyadic normalization ($X$ odd, $4\mid Y$, $8\mid q$), $(s_{2,i}A_i-A_{00})(s_{2,i}A_i+A_{00})=q[-2(aX+bY)+(a+b)q]$ with $v_2(s_{2,i}A_i+A_{00})=1$ gives $s_{2,i}r_i-r_{00}\in\Z_2$ with residue $a\pmod 2$, while $s_{p,i}r_i-r_{00}\in\Z_p$ at odd $p\mid q$. If $\rank(M)\le 3$, an exhaustive check of sign-row subsets (Lean~4 Theorem~24.7) produces a normal $c\perp M$ of shape $e_i-e_j$ or balanced $(\pm 1,\pm 1,\pm 1,\pm 1)$, making $L=\sum c_ir_i\in\Z$: $e_i-e_j$ contradicts $|r_i-r_j|\notin\Z_{>0}$, while balanced~$c$ has $L\equiv\sum a_i=0\pmod 2$ and $|L|<2$ (every balanced partition admits a unit-edge matching), forcing $L=0$ and hence a midline. Thus $\rank(M)=4$. Since $2,3\mid q$ (Lean~4 Theorem~24.7) and $2,3\nmid A_{00}$, $\gcd(A_{00},q)=1$ requires a third prime dividing~$q$, while any $p\mid\gcd(A_{00},q)$ already satisfies $p\equiv 1\pmod 4$ ($p\ge 5$). For inert $p\equiv 3\pmod 4$, $(w_j/w_0)^2=m_0/m_j$ over $\F_{p^2}$ gives $A_j/A_0\equiv\leg{m_jm_0}{p}\pmod p$, so $\infty,2$ and all inert primes merge all $m_j=1$ columns into rank $\le 1+k$, requiring $\ge 3-k$ split primes. If $p\mid\gcd(A_{00},q)$, primitivity makes an adjacent difference have $p$-valuation $v_p(q)$, forcing $p^2\mid q$; at $p=5$, $v_5(q)=2$ yields four distinct residues $\{0,d,e,d+e\}$ ($e/d=\pm 2$) in $\F_5$, which cannot all be squares.
+
+(2) The space of degree-$\le n$ functions on the affine signed surface has basis $x^iy^j\prod_{l\in I}r_l$ ($i+j+|I|\le n$); at $n=7$, $h=\sum_{d=0}^4\binom4d\binom{9-d}{2}=344$ (Lean~4 Theorem~24.8). Translating to the corner maximizing $R_w=|r_0|_w$ ($R_p=H_p/D_p$ with $D_p=p^{v_p(g)}$, $H_p=p^{v_p(q)}$, $D_p^2\le H_p$, and $H_\infty=\max(1,|x|,|y|),D_\infty=1$), expanding $T^nf$ in $T=1/r_0$ on $u^2+v^2=1$ ($u=x/r_0,v=y/r_0$) gives $T^j$-coefficients of degree $\le n+j-1$ ($j\ge 1$), imposing at most $2nk+k^2-2(k-1)$ linear conditions to vanish to order~$k$. A filtration-adapted rational basis up to $k=14$ has total weight $W=\sum_{k=1}^{14}\max(0,344-(14k+k^2-2(k-1)))=2535$, surplus $W-7h=127$, and $\frac{1}{56}<\frac{127}{5070}$ (Lean~4 Theorem~24.8). Scaling $u=\lambda u',v=\lambda v',T=T'/\lambda$ with $|\lambda|_p=D_p$ gives $|u'|_p,|v'|_p\le 1$, $|T'|_p=D_p^2/H_p$, and nonpositive powers of $\lambda$ in $\lambda^{-n}T^nf$, yielding $|f|_w\ll_S H_w^7(D_w^2/H_w)^k$ uniformly at every $w\in S':=S\cup\{\infty\}$. Multiplying over $j=1,\dots,h$ and $w\in S'$ yields $\prod_{w,j}|L_{w,j}(\mathbf F)|_w\ll_S H^{-127}g^{5070}\le H^{-\eta}$ for $g\le H^\delta$ ($\delta<1/56$), while $H_{\mathrm{proj}}(\mathbf F)=\prod_{w\in S'}\|\mathbf F\|_w\ll H^7$. Applying the projective $S$-adic Subspace Theorem~\cite[Theorem~2.2]{corvaja2004} confines all points outside a finite set to finitely many curves $C\subset X$ of degree $\le 7\cdot 16=112$. By Siegel's theorem~\cite[Theorem~19.1]{vojta2011}, an infinite geometrically irreducible component has at most two geometric points at infinity on its normalization~$\widetilde C$. If neither maps to a circular point $[0:1:\pm i:0:0:0:0]$, then at most two sign rows occur among unbounded local limits, so two distinct corner pairs $\{i,j\}$ have bounded integral combinations $r_i\pm r_j$, cutting out two distinct confocal conics with finite intersection. If one branch maps to a circular point, its conjugate maps to the other with equal multiplicity $b=\deg(C)/2\le 56$, forcing $R_p/H_p\ll H_p^{-1/b}$ and hence $g=\prod D_w\gg H^{1/b}\ge H^{1/56}$, contradicting $g\le H^\delta$. If all odd primes in~$S$ satisfy $p\equiv 3\pmod 4$, then $g=1$ automatically, proving unconditional finiteness.
+\end{proof}
+
+\subsection{Complete Unconditional Finiteness on Every Smooth Plane Curve over $\Q$}
+\label{subsec:v19-smooth-plane-curves}
+
+Finally, combining a complete classification of lines, circles, and noncircular conics with a sharp genus-$\ge 3$ bound for arbitrary smooth plane cubics eliminates every remaining corner-incidence hypothesis from Theorem~\ref{thm:corner-incidence-complex-curves-v17}(2).
+
+\begin{theorem}[Unconditional Finiteness on Every Smooth Plane Curve over $\Q$]
+\label{thm:v19-all-smooth-plane-curves}
+Let $D\subset\mathbf P^2$ be any geometrically integral plane algebraic curve defined over $\Q$ whose projective closure is smooth.
+\begin{enumerate}
+\item \emph{(Rational lines, circles, and smooth noncircular conics.)}
+Every \emph{rational} line, Euclidean circle, or smooth noncircular conic defined over~$\Q$ has lift components of geometric genus $\ge 2$---hence finitely many rational four-distance points---except for: the extended edges, midlines, and diagonals; the four vertex unit circles and the circumcircle; and the two square-symmetric diagonal confocal ellipses $u^2+2v^2=2$ ($u=x+y-1$, $v=y-x$). Every exceptional rational curve is arithmetically empty of positive rational four-distance points (the diagonal ellipses fail $4\mid q$ in $\Q_2$). \emph{(Version~22.0.0 scope refinement:)} Over~$\R$ (as opposed to~$\Q$), the adjacent-foci ellipse $u^2/\alpha+v^2/(\alpha-1)=1$ at the irrational parameter $\alpha=3+2\sqrt 2$ (a root of $\alpha^2-6\alpha+1=0$) admits genus-$\le 1$ lift components over~$\C$, so~(1) is stated strictly for curves defined over~$\Q$.
+
+\item \emph{(Every smooth plane cubic has lift genus $\ge 3$.)}
+For \emph{every} smooth complex plane cubic $D\subset\mathbf P^2_\C$---irrespective of its intersections or isotropic tangencies with the corners and line at infinity---every irreducible component of its normalized signed four-distance lift $p:C\to D$ has geometric genus $g(C)\ge 3$.
+
+\item \emph{(All smooth plane curves.)}
+Every fixed smooth plane curve $D\subset\mathbf P^2_\Q$ of arbitrary degree $d\ge 1$ contains at most finitely many rational four-distance points.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For a real line or circle with inversion/reflection~$J$, the inertia labels in $\F_2^4$ on $S=\{0,1,i,1+i,\infty\}$ and $J(S)$ cancel only at fixed labels ($s$ of them), leaving $m=10-2s-u$ ramified places ($u$ even swapped pairs) and lift genus $1+d(m-4)/4\ge 2$ whenever $m\ge 6$. Enumerating $m\le 4$ isolates precisely edges, midlines, diagonals, the four vertex unit circles ($r_{01}^2=2(v-u)^2$, Lean~4 Theorem~24.9), and the circumcircle ($r_{11}^2/r_{10}^2=2/(t-1)^2$, Lean~4 Theorem~24.9), with edges and midlines empty via the rank-$0$ curves $y^2=x(x^2+6x+25)$ and $y^2=x(x^2+4)$ (Magma Check~6). For a smooth noncircular conic $Aa^2+Bab+Cb^2+Da+Eb+G=0$ ($AC\ne 0$) with $f\le 2$ corner foci and $h$ corners on~$D$, the branch locus $U_a\cup U_b$ has $|U_a|=|U_b|=8-2f-h$, so $s=|U_a\cup U_b|\le 4$ forces $2f+h\ge 4$:
+\begin{itemize}
+\item $f=0,h=4$: testing all $9$ derangements of the residual points over $\Q(i)$ gives eight rank-$6$ incidence matrices and one reducible conic $(a-ib)(a+ib-1-i)=0$;
+\item $f=1$: $ab=kL^2$ rules out $h=3$ ($1=kL(1,0)^2,2=kL(1,1)^2$), while $h=2$ leaves one rank-$5$ candidate failing focus tangency ($\operatorname{disc}_b F(0,b)=-4i/9\ne 0$);
+\item $f=2$: $h=0$ is impossible ($4>2$ off-diagonal pairs); normalizing foci to $a=\pm 1$ yields $u^2/\alpha+v^2/(\alpha-1)=1$, where adjacent foci require $\alpha^2-6\alpha+1=0$ (irrational) and opposite foci force $\alpha=2$, i.e.~$u^2+2v^2=2$ ($4$ branch places). On $u^2+2v^2=2$, odd vs.~even $2$-adic valuation forces $u,v\in\Z_2$, giving $v_2(q)\le 1$, contradicting the universal $4\mid q$ law (Lean~4 Theorem~24.9).
+\end{itemize}
+
+(2) Let $p:C\to D$ be a normalized component of degree~$d$ with $m$ ramified places; Riemann--Hurwitz gives $2g(C)-2=dm/2$ ($m=0$ or $m\ge 2$). If $g(C)=1$, then $m=0$, so all four divisors $(Q_v/Z^2)$ are even on~$D$: every corner $v$ lies on~$D$ and each of the $8$ isotropic lines through the corners is tangent to~$D$ at its residual point. Centering the corners at $(\pm 1,\pm 1)$, every cubic through them has the form $(X^2-Z^2)(aX+bY+cZ)+(Y^2-Z^2)(dX+eY+fZ)$, and the $8$ discriminant vanishing equations generate an ideal $I\subset\Q[a,b,c,d,e,f]$ containing $a^5,b^5,(c-f)^3,d^5,e^5$ (certified by Gr\"obner elimination in \texttt{magma/verify\_v19.m}, Check~6, and independently by exact $\Q$-Macaulay matrices of rank~$44$ at degree~$3$ for $(c-f)^3$ and rank~$244$ at degree~$5$ for $a^5,b^5,d^5,e^5$ in \texttt{check\_smooth\_cubic.py}), forcing $[a:b:c:d:e:f]=[0:0:1:0:0:1]$, i.e.~the reducible cubic $Z(X^2+Y^2-2Z^2)$, a contradiction.
+
+If $g(C)=2$, then $dm=4$ with $m\ge 2$ and $d\ge 2$ (no $Q_v/Z^2$ is a square in $\C(D)$ since no nonzero quadric vanishes on a plane cubic and $Q_v$ splits into two distinct lines), forcing $d=m=2$ (Lean~4 Theorem~24.10). Thus the deck involution $\tau$ negates all four sections $R_v\in H^0(C,p^*\OO_D(1))$. Since $\deg(p^*\OO_D(1))=6>2g(C)-2$, Riemann--Roch gives $h^0(C,p^*\OO_D(1))=5$, with $\dim H^0(C,p^*\OO_D(1))^+=h^0(D,\OO_D(1))=3$, leaving $\dim H^0(C,p^*\OO_D(1))^-=2$ (Lean~4 Theorem~24.10). Hence $[R_0:R_1:R_2:R_3]$ maps $C$ onto a line $\ell$ lying on the smooth quadric $R_0^2+R_3^2=R_1^2+R_2^2$. Examining $D\cap\{Z=0\}$ (either a non-circular point at infinity, or contact multiplicity $\ge 2$ at a circular point $[1:\pm i:0]$ where smoothness makes $X\pm iY$ vanish to order~$1$ while $Z$ vanishes to order $\ge 2$) shows that $[R_0:R_1:R_2:R_3]$ attains a limit $[\pm 1:\pm 1:\pm 1:\pm 1]$; adjusting signs, $\ell$ lies in the tangent plane $R_0+R_3=R_1+R_2$, whose intersection with the quadric factors as $2(R_0-R_1)(R_0-R_2)=0$ (Lean~4 Theorem~24.10), forcing $Q_0=Q_1$ or $Q_0=Q_2$ on~$D$ (a midline), contradiction. Hence $g(C)\ge 3$.
+
+(3) Degrees $d=1,2$ follow from~(1), degree $d=3$ from~(2) and Faltings~\cite{faltings1983}, and degrees $d\ge 4$ directly from Faltings since $g(D)=(d-1)(d-2)/2\ge 3$.
+\end{proof}

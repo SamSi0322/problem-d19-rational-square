@@ -1,0 +1,158 @@
+\section{Exact $2$-Adic and $3$-Adic Formal-Logarithm Laws}\label{sec:padic}
+
+\subsection{Exact formal-group identities on $E_n$}
+
+On $E_n:Y^2=X^3-n^2X$, introduce the standard formal-group coordinates $t=-X/Y$ and $w=-1/Y$ near $O$, so that $X=t/w$ and $Y=-1/w$. The Weierstrass equation becomes the fixed-point recursion
+\begin{equation}\label{eq:w-recursion}
+w = t^3 - n^2 t w^2.
+\end{equation}
+
+\begin{lemma}[Formal differential and $4$-torsion translation identity]\label{lem:exact-identities}
+Let $S_i=(ni,y_0)\in E_n[4]$ satisfy $y_0^2=-2in^3$.
+\begin{enumerate}
+\item The unique power-series solution to~\eqref{eq:w-recursion} satisfies $w(t)\in t^3+n^2 t^7\Z[n^2][[t^4]]$, and the invariant differential $\omega=dX/(2Y)$ satisfies
+\begin{equation}\label{eq:omega-exact}
+\omega = \frac{dt}{1+2n^2 t w(t)} = \sum_{m=0}^\infty \bigl(-2n^2 t w(t)\bigr)^m\,dt \in \bigl(1+2n^2 t^4\Z[n^2][[t^4]]\bigr)\,dt.
+\end{equation}
+Consequently, the formal logarithm $\log(t)=\int\omega$ has the expansion
+\begin{equation}\label{eq:log-exact}
+\log(t) = t + \sum_{k=1}^\infty \frac{a_k}{4k+1}\,t^{4k+1},\qquad a_k\in 2n^2\Z[n^2].
+\end{equation}
+\item For any point $D=(X,Y)\in E_n$ with $X\ne ni$,
+\begin{equation}\label{eq:add-exact}
+x(D+S_i)-ni = \frac{-2(2n^2X+y_0Y)}{(X-ni)^2}
+= 2y_0\,t\left(1-\frac{2n^2}{y_0}\,t\right)\frac{-t^3Y}{\bigl(t^2(X-ni)\bigr)^2},
+\end{equation}
+where $-t^3Y=t^3/w(t)\in 1+n^2 t^4\Z[n^2][[t^4]]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Iterating $w=t^3-n^2tw^2$ inductively gives $w(t)\in t^3\Z[n^2][[t^4]]$. Differentiating~\eqref{eq:w-recursion} yields $(1+2n^2tw)\,dw=(3t^2-n^2w^2)\,dt$. Since $X=t/w$ and $Y=-1/w$,
+\[
+\frac{dX}{2Y}=-\frac{w}{2}\,d\!\left(\frac{t}{w}\right)=\frac{t\,dw-w\,dt}{2w}
+=\frac{t(3t^2-n^2w^2)-w(1+2n^2tw)}{2w(1+2n^2tw)}\,dt.
+\]
+Using $w=t^3-n^2tw^2$, the numerator simplifies to $2t^3-2n^2tw^2=2w$, proving~\eqref{eq:omega-exact}. Integrating term by term yields~\eqref{eq:log-exact}.
+
+(2) By the chord-and-tangent addition law, with $\lambda=(Y-y_0)/(X-ni)$,
+\[
+x(D+S_i)-ni = \lambda^2-X-2ni
+= \frac{(Y^2-2y_0Y+y_0^2)-(X+2ni)(X-ni)^2}{(X-ni)^2}.
+\]
+Substituting $Y^2=X^3-n^2X$, $y_0^2=-2in^3$, and $(X+2ni)(X-ni)^2=X^3+3n^2X-2in^3$, both $X^3$ and $-2in^3$ cancel, leaving the numerator $-4n^2X-2y_0Y=-2(2n^2X+y_0Y)$. Using $X=-tY$, we factor $2n^2X+y_0Y=y_0\bigl(1-\frac{2n^2}{y_0}t\bigr)Y$, which gives~\eqref{eq:add-exact}. Finally, $-t^3Y=t^3/w=(1-n^2tw^2/t^3)^{-1}\in 1+n^2t^4\Z[n^2][[t^4]]$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main-padic}}
+
+For $p\in\{2,3\}$ and any admissible $n$, write $K_p=\Q_p(i)$. We first verify that $S_i=(ni,y_0)\in E_n(K_p)[4]$ exists and satisfies $\Nm_{K_p/\Q_p}(2y_0)/2\in\Q_p^{\times 2}$:
+\begin{itemize}
+\item At $p=2$: since $n\equiv\pm 1\pmod 8$, either $n\in\Q_2^{\times 2}$ or $-n\in\Q_2^{\times 2}$, so in both cases $n\in K_2^{\times 2}$. Writing $y_0=(1-i)n\sqrt n\in K_2$ gives $y_0^2=-2in^3$. If $n\equiv 1\pmod 8$ then $\overline{\sqrt n}=\sqrt n$ and $\Nm(y_0)=2n^3$; if $n\equiv 7\pmod 8$ then $\sqrt n=i\sqrt{-n}$ has $\overline{\sqrt n}=-\sqrt n$ and $\Nm(y_0)=-2n^3$. In both cases,
+\[
+\frac{\Nm_{K_2/\Q_2}(2y_0)}{2}=2\Nm(y_0)=4n^2(\pm n)\in\Q_2^{\times 2}.
+\]
+\item At $p=3$: $K_3/\Q_3$ is unramified quadratic with residue field $\F_9$. Because $-2in^3=(1-i)^2n^3$ and every element of $\F_3^\times$ is a square in $\F_9^\times$, we have $-2in^3\in\F_9^{\times 2}$, so Hensel's lemma provides $y_0\in\OO_{K_3}^\times$ with $y_0^2=-2in^3$. Its norm satisfies $\Nm(y_0)^2=\Nm(y_0^2)=4n^6$, so $\Nm(y_0)=\pm 2n^3$; reducing modulo~$3$ gives $\Nm(y_0)\equiv y_0^4=(-2in^3)^2=-4n^6\equiv -1\pmod 3$, which fixes the sign to $\Nm(y_0)=2n^3$ if $n\equiv 1\pmod 3$ and $\Nm(y_0)=-2n^3$ if $n\equiv 2\pmod 3$. In both cases,
+\[
+\frac{\Nm_{K_3/\Q_3}(2y_0)}{2}=2\Nm(y_0)\equiv 4\equiv 1\pmod 3\implies \frac{\Nm_{K_3/\Q_3}(2y_0)}{2}\in\Q_3^{\times 2}.
+\]
+\end{itemize}
+
+Now let $Q\in E_n(K)$ arise from a solution $(x,y)=(X/L,Y/L)$ to~\eqref{eq:four-distances}.
+
+\emph{Case $p=2$.} Let $\pi_2=1-i$ be a uniformizer of $K_2$ (so $v_{\pi_2}(2)=2$ and $v_{\pi_2}(y_0)=1$). By Lemma~\ref{lem:gaussian-roots}, $8\mid L$ while $U_3$ is a $\pi_2$-adic unit, so
+\[
+v_{\pi_2}(x(Q)-ni)=v_{\pi_2}\!\left(ni\,\frac{(1+i)L}{U_3}\right)=1+2v_2(L)\ge 7.
+\]
+Hence $y(Q)^2-y_0^2=(x(Q)-ni)(x(Q)^2+nix(Q)-2n^2)$ satisfies $v_{\pi_2}(y(Q)^2-y_0^2)\ge 7+4=11$. Replacing $Q$ by $-Q$ if necessary (which leaves $x(Q)$ and $\log_2(R_\pm)^2$ unchanged), we have $v_{\pi_2}(y(Q)+y_0)=v_{\pi_2}(2y_0)=3$ and $v_{\pi_2}(y(Q)-y_0)\ge 8$. Putting $D:=Q-S_i\in E_n(K_2)$, the chord-and-tangent addition law gives
+\[
+x(D)=\left(\frac{y(Q)+y_0}{x(Q)-ni}\right)^2-x(Q)-ni,
+\]
+whence $v_{\pi_2}(x(D))=2\bigl(3-(1+2v_2(L))\bigr)=4-4v_2(L)\le -8$. Thus $D$ lies in the formal group $E_n^1(K_2)$ with formal parameter $t=t(D)$ of valuation
+\[
+v_{\pi_2}(t) = -\tfrac{1}{2}v_{\pi_2}(x(D)) = 2v_2(L)-2 \ge 4.
+\]
+Now evaluate $\Nm_{K_2/\Q_2}(\cdot)/2$ on~\eqref{eq:add-exact}:
+\begin{itemize}
+\item $\Nm(2y_0)/2\in\Q_2^{\times 2}$ as shown above;
+\item $\Nm\bigl((t^2(X-ni))^2\bigr)\in\Q_2^{\times 2}$ identically;
+\item Writing $\alpha:=-\frac{2n^2}{y_0}t$, we have $v_{\pi_2}(\alpha)=2-1+v_{\pi_2}(t)\ge 5$, so $\alpha\in 4\pi_2\Z_2[i]$. Hence $\Tr(\alpha)\in 8\Z_2$ and $\Nm(\alpha)\in 32\Z_2$, giving $\Nm(1+\alpha)=1+\Tr(\alpha)+\Nm(\alpha)\equiv 1\pmod 8$, so $\Nm(1+\alpha)\in\Q_2^{\times 2}$;
+\item Since $v_{\pi_2}(t^4)\ge 16$, we have $-t^3Y\equiv 1\pmod{2^8}$ and therefore $\Nm(-t^3Y)\in\Q_2^{\times 2}$;
+\item In~\eqref{eq:log-exact}, every denominator $4k+1$ is odd and $a_k\in 2\Z_2$, while $v_{\pi_2}(t^{4k})\ge 16k$. Thus $\log_2(D)/t\equiv 1\pmod{2^8}$, so $\Nm(t)\equiv\Nm(\log_2 D)\pmod{\Q_2^{\times 2}}$.
+\end{itemize}
+Since $S_i$ is $4$-torsion, $\log_2(S_i)=0$. By~\eqref{eq:2Q-decomp} and $\Q_2(i)$-linearity of $\log_2$ ($\log_2([i]P)=i\log_2(P)$),
+\[
+\log_2(D)=\log_2(Q)=\frac{1}{2}\bigl(\log_2(R_+)-i\log_2(R_-)\bigr),
+\]
+whence $\Nm_{K_2/\Q_2}(\log_2 D)=\frac{1}{4}\bigl(\log_2(R_+)^2+\log_2(R_-)^2\bigr)$. Collecting all square factors in~\eqref{eq:add-exact} proves
+\[
+\frac{\Nm_{K/\Q}(x(Q)-ni)}{2}\equiv \log_2(R_+)^2+\log_2(R_-)^2\pmod{\Q_2^{\times 2}}.
+\]
+For $A,B\in\Q_2^\times$, write $A=2^{v_A}u_A$ and $B=2^{v_B}u_B$ with $u_A,u_B\in\Z_2^\times$: if $v_A=v_B$, then $v_2(A^2+B^2)=2v_A+1$ is odd; if $|v_A-v_B|=1$, then the odd part of $A^2+B^2$ is $u^2+4v^2\equiv 5\pmod 8\notin\Q_2^{\times 2}$; if $|v_A-v_B|\ge 2$, then the odd part is $u^2+16w^2\equiv 1\pmod 8\in\Q_2^{\times 2}$. Thus~\eqref{eq:single-norm-eq} holds in $\Q_2$ if and only if $|v_2(\log_2 R_+)-v_2(\log_2 R_-)|\ge 2$.
+
+\emph{Case $p=3$.} Direct inspection of the $9$ points of $\F_3^2$ shows no affine point has all four squared distances squares modulo~$3$, so $3\mid L$. Because $3$ is inert in $\Z[i]$ and $\gcd(X,Y,L)=1$, $U_3$ is a $3$-adic unit and $x(Q)=ni\,U_0/U_3\equiv ni\pmod 3$. Replacing $Q$ by $-Q$ if necessary so that $Q\equiv +S_i\pmod 3$, we have $D:=Q-S_i\in E_n^1(K_3)$ with $v_3(t(D))\ge 1$. Evaluating $\Nm_{K_3/\Q_3}(\cdot)/2$ on~\eqref{eq:add-exact}:
+\begin{itemize}
+\item $\Nm(2y_0)/2\in\Q_3^{\times 2}$ and $\Nm((t^2(X-ni))^2)\in\Q_3^{\times 2}$;
+\item Since $v_3(2n^2/y_0)=0$ and $v_3(t)\ge 1$, both $1-\frac{2n^2}{y_0}t\equiv 1\pmod 3$ and $-t^3Y\equiv 1\pmod{3^4}$, so their norms are $\equiv 1\pmod 3$ and hence squares in $\Q_3^\times$;
+\item For every $k\ge 1$, $3^{4k-2}>4k+1$, whence $v_3(4k+1)\le 4k-2$ and $v_3\bigl(\frac{a_k}{4k+1}t^{4k}\bigr)\ge 4k-(4k-2)=2$. Thus $\log_3(D)/t\equiv 1\pmod 9$, so $\Nm(t)\equiv\Nm(\log_3 D)\pmod{\Q_3^{\times 2}}$.
+\end{itemize}
+Therefore $\Nm_{K/\Q}(x(Q)-ni)/2\equiv\log_3(R_+)^2+\log_3(R_-)^2\pmod{\Q_3^{\times 2}}$. For $A,B\in\Q_3^\times$, $A^2+B^2$ is a square in $\Q_3^\times$ if and only if $v_3(A)\ne v_3(B)$ (when $v_3(A)=v_3(B)$, the unit part is $u_A^2+u_B^2\equiv 2\pmod 3\notin\Q_3^{\times 2}$; when $v_3(A)\ne v_3(B)$, it is $\equiv 1\pmod 3\in\Q_3^{\times 2}$). This completes the proof of Theorem~\ref{thm:main-padic}. \qed
+
+\subsection{Proof of Theorem~\ref{thm:main-barrier} (Pythagorean locking and valuation barrier)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-barrier}]
+(1) Let $R=(x,y)\in C_{(1,2,2)}\subset E_n(\Q)$, so $x>n$ and $x\in\Q^{\times 2}$, $x\pm n\in 2\Q^{\times 2}$. Write $x=a^2/c^2$ with $a,c\in\Z_{>0}$ and $\gcd(a,c)=1$. If $2\mid c$ or $2\mid a$, then $a^2\pm nc^2$ would be odd, contradicting $x\pm n\in 2\Q^{\times 2}$; hence $a,c$ are both odd, and there exist $b_1,b_2\in\Z_{>0}$ with
+\[
+a^2-nc^2=2b_1^2,\qquad a^2+nc^2=2b_2^2.
+\]
+Adding and subtracting yields
+\begin{equation}\label{eq:pyth-C122}
+b_1^2+b_2^2=a^2,\qquad b_2^2-b_1^2=nc^2.
+\end{equation}
+Since $\gcd(a,c)=1$ and $a$ is odd, $\gcd(b_1,b_2)=1$, so $(b_1,b_2,a)$ is a primitive Pythagorean triple with one odd leg $b_{\mathrm{odd}}$ and one even leg $b_{\mathrm{even}}$. For every prime $p\mid c$,~\eqref{eq:pyth-C122} gives $b_2^2\equiv b_1^2\pmod p$ (with $p\nmid b_1$ since $\gcd(a,c)=1$) and therefore $a^2=b_1^2+b_2^2\equiv 2b_1^2\pmod p$; hence $\leg{2}{p}=1$ and $p\equiv\pm 1\pmod 8$. Multiplying over all prime factors of $c$ gives $c\equiv\pm 1\pmod 8$, whence
+\[
+c^2\equiv 1\pmod{16}.
+\]
+Now compute $v_2(\log_2 R)$ via the duplication formula on $E_n$: since $y=2ab_1b_2/c^3$,
+\[
+x(2R)=\frac{(x^2+n^2)^2}{4y^2}=\frac{(a^4+n^2c^4)^2}{16c^2a^2b_1^2b_2^2}.
+\]
+Because $a,c,n$ are odd, $a^4+n^2c^4\equiv 2\pmod{16}$, so $v_2\bigl((a^4+n^2c^4)^2\bigr)=2$, whereas the denominator has $2$-adic valuation $4+2v_2(b_{\mathrm{even}})$. Thus $v_2(x(2R))=-2(v_2(b_{\mathrm{even}})+1)\le -6$, placing $2R$ inside $E_n^1(\Q_2)$ with $v_2(\log_2(2R))=v_2(t(2R))=v_2(b_{\mathrm{even}})+1$. Dividing by~$2$ gives the exact identity
+\begin{equation}\label{eq:v2-exact-pyth}
+v_2(\log_2 R)=v_2(b_{\mathrm{even}}).
+\end{equation}
+Parametrizing the primitive Pythagorean triple as $\{b_1,b_2\}=\{u^2-v^2,\,2uv\}$ with $u,v\in\Z_{>0}$ coprime of opposite parity, we have $v_2(\log_2 R)=v_2(2uv)=1+v_2(uv)$ and
+\[
+nc^2=b_2^2-b_1^2=\pm\bigl((u^2-v^2)^2-4u^2v^2\bigr)=\pm(u^4-6u^2v^2+v^4).
+\]
+As $c^2\equiv 1\pmod{16}$ and the odd parameter among $u,v$ has fourth power $\equiv 1\pmod{16}$:
+\begin{itemize}
+\item if $v_2(uv)=1$ (i.e.\ $v_2(\log_2 R)=2$), then $u^4-6u^2v^2+v^4\equiv 1-24\equiv 9\pmod{16}$, so $n\equiv\pm 9\equiv 7\text{ or }9\pmod{16}$;
+\item if $v_2(uv)\ge 2$ (i.e.\ $v_2(\log_2 R)\ge 3$), then $u^4-6u^2v^2+v^4\equiv 1\pmod{16}$, so $n\equiv\pm 1\equiv 1\text{ or }15\pmod{16}$.
+\end{itemize}
+Hence for any $n\equiv 7,9\pmod{16}$ of any rank, both $R_+,R_-\in C_{(1,2,2)}$ satisfy $v_2(\log_2 R_+)=v_2(\log_2 R_-)=2$, violating~\eqref{eq:2adic-gap}.
+
+(2) By Theorem~\ref{thm:main-reduction}(3), $C_{(1,2,2)}$ must be non-empty. Fix $R_0\in C_{(1,2,2)}$ with $v_2(\log_2 R_0)=v_{\mathrm{half}}(n)$. Because $\ker(\delta_2)=2E_n(\Q)$, every $R\in C_{(1,2,2)}$ has the form $R=R_0+2P$ for some $P\in E_n(\Q)$, so $\log_2(R)=\log_2(R_0)+2\log_2(P)$. If $v_{\mathrm{half}}(n)=v_{\mathrm{all}}(n)$, then for every $P\in E_n(\Q)$,
+\[
+v_2\bigl(2\log_2(P)\bigr)=1+v_2(\log_2 P)\ge 1+v_{\mathrm{all}}(n)>v_{\mathrm{half}}(n)=v_2(\log_2 R_0).
+\]
+By the ultrametric inequality, $v_2(\log_2 R)=v_{\mathrm{half}}(n)$ is constant across all of $C_{(1,2,2)}$, again violating~\eqref{eq:2adic-gap}.
+\end{proof}
+
+\begin{corollary}[Unconditional global rank bound]\label{cor:rank-ge-2}
+Every solution to~\eqref{eq:four-distances} has canonical kernel $n$ satisfying
+\[
+\rank E_n(\Q)\ge 2 \qquad\text{and}\qquad \rank E_n(\Q(i))\ge 4.
+\]
+\end{corollary}
+
+\begin{proof}
+If $\rank E_n(\Q)=0$, then $C_{(1,2,2)}=\emptyset$ since $(1,2,2)\notin\delta_2(E_n(\Q)[2])$. If $\rank E_n(\Q)=1$ with free generator $P$, then every non-torsion point has the form $kP+T$ with $v_2(\log_2(kP+T))=v_2(k)+v_2(\log_2 P)\ge v_2(\log_2 P)$, while any $R_0\in C_{(1,2,2)}$ must have odd coefficient $k$ (otherwise $\delta_2(R_0)=\delta_2(T)\ne(1,2,2)$), so $v_{\mathrm{half}}(n)=v_2(\log_2 P)=v_{\mathrm{all}}(n)$, excluded by Theorem~\ref{thm:main-barrier}(2). Since $E_n$ has CM by $\Z[i]$, $\rank E_n(\Q(i))=2\rank E_n(\Q)\ge 4$.
+\end{proof}
+
+\begin{remark}[Absence of $v_2=1$ on admissible curves]\label{rem:v2-ge-2}
+For any admissible $n$, every prime divisor of $n$ satisfies $p\equiv\pm 1\pmod 8$, so the subgroup of $\Q_2^\times/\Q_2^{\times 2}$ generated by $\{-1,2,\{p\mid n\}\}$ is $\langle -1,2\rangle$ and never contains $5\pmod 8$. On the other hand, a point $P\in E_n(\Q_2)$ with $v_2(\log_2 P)=1$ has $v_2(x(P))=-2$, whence $x(P)=u^2/4$ and $\delta_2(P)\equiv (1,1-4n,1+4n)\equiv (1,5,5)\pmod{\Q_2^{\times 2}}$, which does not lie in $\langle -1,2\rangle^3$ modulo $\delta_2(E_n[2])$. Therefore every global point $P\in E_n(\Q)$ satisfies
+\begin{equation}\label{eq:v2-universal-lower}
+v_2(\log_2 P)\ge 2.
+\end{equation}
+Consequently, for any modulus $B$ with $v_2(B)=k$, the values $\log_2(R_\pm(Q))\bmod 2^{k+2}$ depend only on $Q\bmod B E_n(K)$.
+\end{remark}

@@ -1,0 +1,215 @@
+\section{Corank Floors, UFD Mod-\texorpdfstring{$256$}{256} Theory, Finite Census, and Fixed-Factor Proportions}\label{sec:corank-ufd256}
+
+We now establish arbitrary-corank $2$-adic class-number valuation floors, complete the arbitrary-$\omega(n)$ UFD classification of $B_{\mathrm{pure}}(n)$ and $B_{256}(n)$ modulo~$256$, present the complete algebraic-rank census on $\mathcal A_{1,80}(100{,}000)$ together with the first escapes of $2T(n)\bmod 256$ and $T(n)\bmod 256$, prove unconditional positive lower detection proportions in fixed-factor slices $t = 1,2,3$, and record the Diophantine application to Guy's Problem~D19.
+
+\subsection{Universal arbitrary-corank \texorpdfstring{$2$}{2}-adic class-number floors}\label{subsec:arbitrary-corank-floors}
+
+\begin{theorem}[Arbitrary-corank $2$-adic class-number floors and semiprime Mod-$64$ reduction]\label{thm:arbitrary-corank-floors}
+Let $n = p_1\cdots p_t \in \mathcal A$ be an admissible odd squarefree product of $t = \omega(n) \ge 1$ primes, and let $c := \operatorname{corank}_{\F_2}(A_n) \ge 1$.
+\begin{enumerate}
+\item \emph{(Universal arbitrary-corank $2$-adic floors.)} For every $t \ge 1$ and every $c \ge 1$,
+\begin{equation}\label{eq:arbitrary-corank-floor}
+v_2\bigl(h(-8n)\bigr) \;\ge\; t + c, \qquad
+v_2\bigl(h(-4n)\bigr) \;\ge\; \begin{cases}
+t + c & \text{if } n \equiv 1 \pmod 8,\\
+t + c - 2 & \text{if } n \equiv 7 \pmod 8.
+\end{cases}
+\end{equation}
+Inequalities~\eqref{eq:arbitrary-corank-floor} hold with $0$ exceptions across all $1{,}724$ integers in $\mathcal A(20{,}000)$ ($165$ with $c \ge 2$).
+
+\item \emph{(Complete semiprime single-class-number Mod-$64$ reduction.)} On every $(1,1)$ semiprime $n = pq$ with $\leg{p}{q} = +1$ ($t = c = 2$), one has $16 \mid h(-4pq)$ and $16 \mid h(-8pq)$ unconditionally, so $8h(-8pq) \equiv 0 \pmod{128}$ vanishes identically and~\eqref{eq:tunnell-mod128-general} eliminates $h(-8pq)$:
+\begin{equation}\label{eq:11-plus-mod64-collapse}
+2\,T(pq) \;\equiv\; 4\,h(-4pq) + B_{\mathrm{pure}}(pq) \pmod{128},
+\end{equation}
+where $B_{\mathrm{pure}}(pq) \equiv 64\,\mathbf 1_{\varepsilon_2(p)=\varepsilon_2(q)=-1} \pmod{128}$. Combined with Theorem~\ref{thm:double-8rank-semiprimes}, evaluating $2T(pq)\bmod 128$ requires only the single class number $h(-4pq)\bmod 32$ (together with fixed prime invariants) across all admissible semiprimes $n = pq \in \mathcal A_1$ (Table~\ref{tab:semiprime-mod64-complete}; verified on all $101/101$ $(1,1)_{\leg{p}{q}=+1}$ semiprimes $\le 50{,}000$, certifying $\rank E_{pq}(\Q) = 0$ on $58/101$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For $n \in \mathcal A_1$, Lemma~\ref{lem:D2-splitting-bijection} gives $r_2(-4n) = r_2(-8n) = t$ and $r_4(-4n) = r_4(-8n) = c$. Since any finite abelian $2$-group of $2$-rank $r_2$ and $4$-rank $r_4$ has order at least $2^{r_2+r_4}$, we obtain $v_2(h(-4n)), v_2(h(-8n)) \ge t + c$. For $n \in \mathcal A_7$ ($|S_7(n)|$ odd), $-8n = (+8)\prod_{j=1}^t p_j^*$ has $t + 1$ ramified primes ($r_2(-8n) = t$), and for $w \in \F_2^t\setminus\{0\}$ the complementary factor $D_2 = (+8)\prod_{w_a=0} p_a^*$ satisfies $\leg{D_2}{p_b} = \prod_{w_a=0}\leg{p_b}{p_a}$ for $w_b = 1$; since $|S_7(n)| - 1$ is even, the quadratic-reciprocity discrepancy between $(A_n)_{a,b}$ and $(A_n)_{b,a}$ vanishes identically, so $w \mapsto d(w)$ identifies $\ker(A_n^T)$ with the $D_2$-splitting space of $-8n$, giving $r_4(-8n) = c$ and $v_2(h(-8n)) \ge t + c$. Meanwhile $D = -n \equiv 1 \pmod 8$ is fundamental with $t$ ramified primes ($r_2(-n) = t - 1$) and $r_4(-n) = c - 1$ by Theorem~\ref{thm:selmer-redei}(1) and R\'edei~\cite{redei1934}. Because $n \ge 7$ and $\leg{-n}{2} = +1$, the conductor-$2$ order class-number formula gives
+\[
+\frac{h(-4n)}{h(-n)} \;=\; \frac{2\bigl(1 - \leg{-n}{2}/2\bigr)}{[\OO_{-n}^\times : \OO_{-4n}^\times]} \;=\; \frac{2(1 - 1/2)}{1} \;=\; 1,
+\]
+whence $v_2(h(-4n)) = v_2(h(-n)) \ge (t-1) + (c-1) = t + c - 2$.
+
+(2) For $n = pq$ with $p,q \equiv 1 \pmod 8$ and $\leg{p}{q} = +1$, $A_{pq} = 0$, so $t = c = 2$ and~(1) gives $16 \mid h(-4pq), h(-8pq)$, killing $8h(-8pq) \bmod 128$ in~\eqref{eq:tunnell-mod128-general} (where the cross terms $2B_{\mathrm{pure}}(pq - k^2)$ already vanish modulo~$128$ because $64 \mid B_{\mathrm{pure}}(m)$ for every $m \ge 1$, including odd squares where $U = 0$ or $Z = 0$ gives $32 + 32 = 64$).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Elimination of $h(-8pq)$ from the Mod-$64$ Tunnell test across all admissible semiprimes $n = pq \in \mathcal A_1$ (rank-$0$ criterion on $\Lambda_{pq}\equiv 1$, $pq\equiv 1\pmod{16}$; universal identity verified across the full stated family).}\label{tab:semiprime-mod64-complete}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Semiprime Family & $c$ & Source & Rank-$0$ Condition on $h(-4pq)\bmod 32$ & Identity Checks \\
+\midrule
+$(7,7)$ & $1$ & Thm.~\ref{thm:double-8rank-semiprimes}(1) & $h(-4pq) \equiv 16\,\mathbf 1_{p\equiv 15\,(16)} \pmod{32}$ & $303/303$ ($\le 30\text{k}$) \\
+$(1,1)$, $\leg{p}{q}=-1$ & $1$ & Thm.~\ref{thm:double-8rank-semiprimes}(2) & $h(-4pq) \equiv 16\,\mathbf 1_{\varepsilon_2(p)=+1} \pmod{32}$ & $245/245$ ($\le 100\text{k}$) \\
+$(1,1)$, $\leg{p}{q}=+1$ & $2$ & Thm.~\ref{thm:arbitrary-corank-floors}(2) & $h(-4pq) \equiv 16 \pmod{32}$ ($\varepsilon_2(p)=\varepsilon_2(q)=+1$) & $101/101$ ($\le 50\text{k}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Complete arbitrary-\texorpdfstring{$\omega(n)$}{omega(n)} UFD classification of \texorpdfstring{$B_{\mathrm{pure}}(n)$}{B\_pure(n)} and \texorpdfstring{$B_{256}(n)\bmod 256$}{B\_256(n) mod 256}}\label{subsec:ufd-mod256}
+
+\begin{theorem}[Complete UFD classification of $B_{\mathrm{pure}}(n)$ and $B_{256}(n) \pmod{256}$ on $\mathcal A_1$]\label{thm:ufd-mod256-classification}
+Let $n \in \mathcal A_1$ ($n > 1$ odd squarefree, $n \equiv 1 \pmod 8$, all prime factors $p_j \equiv \pm 1 \pmod 8$).
+\begin{enumerate}
+\item If $S_7(n) \ne \emptyset$, then $B_{\mathrm{pure}}(n) = B_{256}(n) = 0$ identically as integers.
+\item Suppose all $t = \omega(n)$ prime factors of~$n$ satisfy $p_j \equiv 1 \pmod 8$. For odd $x > 0$, put $e(x) := \mathbf 1_{x\equiv\pm 1\,(8)}$; for each positive representation $n = x^2 + y^2$ in $\Z[i]$ or $n = x^2 + 2y^2$ in $\Z[\sqrt{-2}]$, set $j := v_2(y)$. Its exact integer contributions to $(B_{\mathrm{pure}}/64,\, B_{256}/128)$ are given by
+\begin{equation}\label{eq:ufd-lookup}
+\begin{array}{c|cc}
+\text{Ring form} & B_{\mathrm{pure}}/64 & B_{256}/128\\ \hline
+x^2 + y^2 & \mathbf 1_{j=2} + (1-e(x))\mathbf 1_{j\ge 3} & e(x)(\mathbf 1_{j=2} + \mathbf 1_{j\ge 4}) + (1-e(x))\mathbf 1_{j=3}\\
+x^2 + 2y^2 & \mathbf 1_{j\in\{1,2\}} + 1 - e(x) & \mathbf 1_{j=1}\mathbf 1_{y/2\equiv\pm 1\,(8)} + e(x)\mathbf 1_{j\ge 3}
+\end{array}
+\end{equation}
+(where the first summand in the bottom-right entry is~$0$ if $j \ne 1$). In particular,~\eqref{eq:ufd-lookup} evaluates both $B_{\mathrm{pure}}(n)$ and $B_{256}(n)$ exactly for $t = 1, 2$ from $1$ or $2$ positive representations per ring.
+\item Under the hypothesis of~(2), let $k_2(n) := \#\{r : \varepsilon_2(p_r) = -1\}$. For every $t = \omega(n) \ge 4$,
+\begin{equation}\label{eq:ufd-omega4-vanish}
+B_{\mathrm{pure}}(n) \;\equiv\; 0 \pmod{256} \qquad\text{and}\qquad B_{256}(n) \;\equiv\; 0 \pmod{256},
+\end{equation}
+while for $t = \omega(n) = 3$,
+\begin{equation}\label{eq:ufd-omega3-exact}
+B_{\mathrm{pure}}(n) \;\equiv\; 128\,\mathbf 1_{k_2(n)=2} \pmod{256}, \qquad
+B_{256}(n) \;\equiv\; 128\,\mathbf 1_{k_2(n)=3} \pmod{256},
+\end{equation}
+so $B_{\mathrm{pure}}(n) + B_{256}(n) \equiv 128\,\mathbf 1_{k_2(n)\ge 2} \pmod{256}$. In particular, on every three-prime product with $\prod_{r=1}^3 \varepsilon_2(p_r) = +1$ ($k_2 \in \{0,2\}$), one has $B_{256}(n) \equiv 0 \pmod{256}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) A prime $q \equiv 7 \pmod 8$ dividing~$n$ satisfies $\leg{-1}{q} = \leg{-2}{q} = -1$, forbidding all representations in $\Z[i]$ and $\Z[\sqrt{-2}]$.
+
+(2) Since $n > 1$ is squarefree, every representation has $x,y \ne 0$ and occurs in four sign choices $(\pm x, \pm y)$; inspecting the coefficients $16\cdot 4 = 64$ in~\eqref{eq:Bpure-def} and $32\cdot 4 = 128$ in~\eqref{eq:B256-def} directly produces table~\eqref{eq:ufd-lookup}.
+
+(3) By unique factorization, $n$ has $2^{t-1}$ positive representations $n = x^2 + y^2$ ($x$ odd, $4 \mid y$) in $\Z[i]$ and $2^{t-1}$ positive representations $n = x^2 + 2y^2$ ($x$ odd, $2 \mid y$) in $\Z[\sqrt{-2}]$, obtained from signed products $\prod_{r=1}^t (a_r + \epsilon_r b_r i)$ and $\prod_{r=1}^t (u_r + \epsilon_r v_r\sqrt{-2})$ ($\epsilon_1 = +1$, $a_r, u_r$ odd, $4 \mid b_r$, $2 \mid v_r$; up to simultaneous conjugation and unit action, permuting factors frees any requested sign).
+\begin{itemize}
+\item \emph{In $\Z[i]$:} Since $4 \mid b_r$, $x^2 \equiv n \pmod{16}$ locks $e(x)$ across all $2^{t-1}$ representations, and the signed ordinate satisfies $\tilde y/4 \equiv \sum_{r=1}^t (b_r/4) \pmod 2$ independently of~$\epsilon$. Thus all $2^{t-1}$ representations contribute identically to $B_{\mathrm{pure}}^{\Z[i]}(n)$, yielding a multiple of $2^{t-1}\cdot 64 \equiv 0 \pmod{256}$ for $t \ge 3$. For $B_{256}^{\Z[i]}(n)$, let $k_i := \#\{r : 4 \parallel b_r\}$. If $k_i \ge 2$ is even, flipping $\epsilon_r$ for a prime with $4 \parallel b_r$ shifts $\tilde y$ by $8 \pmod{16}$, pairing $v_2(y) = 3$ with $v_2(y) \ge 4$ into $2^{t-2}$ pairs (even for $t \ge 3$); if $k_i = 0$ or $k_i$ is odd, all $2^{t-1}$ representations give the same entry in~\eqref{eq:ufd-lookup} (even for $t \ge 2$). Hence $B_{\mathrm{pure}}^{\Z[i]}(n) \equiv B_{256}^{\Z[i]}(n) \equiv 0 \pmod{256}$ for all $t \ge 3$.
+\item \emph{In $\Z[\sqrt{-2}]$:} Since $2 \mid v_r$, $\tilde y/2 \equiv \sum_{r=1}^t (v_r/2) \equiv k_2(n) \pmod 2$ is independent of~$\epsilon$, locking $e(x)$ via $n = x^2 + 8(y/2)^2$.
+\begin{itemize}
+\item If $k_2$ is odd ($2 \parallel y$ always), all $2^{t-1}$ representations give the same contribution to $B_{\mathrm{pure}}^{\Z[\sqrt{-2}]}(n)$, a multiple of $2^{t-1}\cdot 64 \equiv 0 \pmod{256}$ for $t \ge 3$.
+\item If $k_2 = 0$ ($4 \mid v_r$ for all~$r$), then $\tilde y/4 \equiv \sum (v_r/4) \pmod 2$ is constant across all $2^{t-1}$ representations, giving $B_{\mathrm{pure}}^{\Z[\sqrt{-2}]}(n) \equiv B_{256}^{\Z[\sqrt{-2}]}(n) \equiv 0 \pmod{256}$ for $t \ge 3$.
+\item If $k_2 \ge 2$ is even, flipping $\epsilon_r$ for a prime with $2 \parallel v_r$ shifts $\tilde y$ by $4 \pmod 8$, pairing $4 \parallel y$ with $8 \mid y$ into $2^{t-2}$ pairs. With $e(x)$ fixed, each pair contributes $64$ or $192 \pmod{256}$ (both $\equiv 64 \pmod{128}$) to $B_{\mathrm{pure}}^{\Z[\sqrt{-2}]}$; multiplying by $2^{t-2}$ gives $128 \pmod{256}$ for $t = 3$ ($k_2 = 2$) and $0 \pmod{256}$ for $t \ge 4$. In $B_{256}^{\Z[\sqrt{-2}]}$, only $8 \mid y$ contributes $128$, giving $2^{t-2}\cdot 128 \equiv 0 \pmod{256}$ for $t \ge 3$.
+\item Finally, for $B_{256}^{\Z[\sqrt{-2}]}(n)$ when $k_2$ is odd, put $v_r = 2w_r$ ($w_r \in \Z$ of either parity). Every odd-degree term of degree $\ge 3$ in $\prod_{r=1}^t (u_r + 2\epsilon_r w_r\sqrt{-2})$ has imaginary coefficient divisible by $(2\sqrt{-2})^3 \in 16\Z\sqrt{-2}$, so the signed ordinate satisfies $\tilde y(\epsilon)/2 \equiv L(\epsilon) := \sum_{r=1}^t \epsilon_r A_r \pmod 8$, where $A_r := w_r \prod_{s\ne r} u_s$ and $\epsilon_1 = 1$. Since $2^{t-1}$ is even ($t \ge 3$) and $L(\epsilon)$ is odd, counting $|L(\epsilon)| \equiv \pm 1 \pmod 8$ has the same parity as counting $L(\epsilon) \equiv \pm 3 \pmod 8$:
+\[
+\sum_{\epsilon\in\{\pm 1\}^{t-1}} \frac{L(\epsilon)^2 - 1}{8}
+\;\equiv\; 2^{t-4}\Bigl(\sum_{r=1}^t A_r^2 - 1\Bigr) \pmod 2.
+\]
+Exactly $k_2$ of the $A_r$ are odd, so $\sum A_r^2 \equiv k_2 \pmod 4$. At $t = 3$, this equals $2^{-1}(k_2 - 1) \equiv 1 \pmod 2$ precisely when $k_2 = 3$ (and $0$ when $k_2 = 1$). At $t = 4$, the parenthesis $\sum A_r^2 - 1$ is even ($k_2$ odd), and for $t \ge 5$, $2^{t-4}$ is already even.
+\end{itemize}
+\end{itemize}
+This completes the proof of~\eqref{eq:ufd-omega4-vanish} and~\eqref{eq:ufd-omega3-exact}.
+\end{proof}
+
+\subsection{Complete algebraic-rank census on \texorpdfstring{$\mathcal A_{1,80}(100{,}000)$}{A\_\{1,80\}(100,000)} and first escapes}\label{subsec:completeness-100k}
+
+We now present the full unconditional census of $\mathcal A_{1,80}(100{,}000)$ (without any Selmer prefilter, alongside the $s_4 \ge 2$ sub-census) and pinpoint the exact first escapes of both $2T(n) \bmod 256$ and $T(n) \bmod 256$.
+
+\begin{theorem}[Complete algebraic-rank census on $\mathcal A_{1,80}(100{,}000)$]\label{thm:mod256-completeness-100k}
+There are exactly $991$ squarefree integers $n \in \mathcal A_{1,80}(100{,}000)$ (all having $\omega(n) \le 3$; the least four-prime element of $\mathcal A_{1,80}$ is $151249 = 7\cdot 17\cdot 31\cdot 41$). Of these:
+\begin{enumerate}
+\item Exactly $817$ have $\rank E_n(\Q) = 0$, and \emph{every one} of the $817$ is detected by the Mod-$256$ test $2T(n) \not\equiv 0 \pmod{256}$ of Theorem~\ref{thm:mod256-sturm-tunnell} (compared with $770$ detected by $2T(n) \not\equiv 0 \pmod{128}$; see Table~\ref{tab:completeness-100k}).
+\item All $174$ complementary integers have $T(n) = 0$ and $\rank E_n(\Q) \ge 1$, certified by explicit rational points of infinite order.
+\item Restricted to the $s_4(E_n/\Q) \ge 2$ stratum, the counts by $\omega(n) \in \{1,2,3\}$ are $(200, 67, 0)$ (total $267$) for $2T(n) \not\equiv 0 \pmod{128}$ and $(217, 89, 7)$ (total $313/313$) for $2T(n) \not\equiv 0 \pmod{256}$, where the seven $\omega(n) = 3$ detections are $\{50881, 59041, 71281, 77809, 97601, 99169, 99841\}$ (each with $T(n) = \pm 64$).
+\item On the broader prime family $p = a^2 + 64b^2 \equiv 1 \pmod{16}$ up to $100{,}000$ without the mod-$5$ filter ($587$ primes total), $2T(p) \not\equiv 0 \pmod{256}$ detects all $468$ rank-zero primes ($+51$ beyond Mod-$128$), and all $119$ primes with $T(p) = 0$ carry explicit nontorsion rational points.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $m \ge 0$, set $r(m) := \#\{(a,b) \in \Z^2 : a \text{ odd},\ a^2 + 2b^2 = m\}$ (and $r(m) = 0$ for $m < 0$). Expanding $2\theta_{32} - \theta_8$ at an odd exponent yields
+\[
+T(n) \;=\; r(n) + 2\sum_{1 \le z \le \sqrt{n/8}} (-1)^z\, r(n - 8z^2).
+\]
+Enumerating all squarefree $n \equiv 1,49 \pmod{80}$ up to $100{,}000$ whose prime divisors are all $\equiv \pm 1 \pmod 8$ gives the exact counts in Table~\ref{tab:completeness-100k}, with zero nonzero values of $T(n)$ divisible by~$128$. Every $T(n) \ne 0$ implies $\rank E_n(\Q) = 0$ by Tunnell~\cite{tunnell1983} and Coates--Wiles/Rubin~\cite{coateswiles1977,rubin1987}. For every $n$ with $T(n) = 0$ (all $174$ in $\mathcal A_{1,80}(100{,}000)$ and all $119$ in the unfiltered prime family), the companion certificate supplies an explicit rational point $(x,y) \in E_n(\Q)$ with $y \ne 0$. To verify it is nontorsion, note that for every good prime $p \equiv 3 \pmod 4$ the terms at $x$ and $-x$ cancel in the trace sum, so $\#E_n(\F_p) = p + 1$; choosing $p \equiv 3 \pmod 8$ bounds the $2$-primary torsion by~$4$, and for any odd prime~$\ell$, choosing a good prime $p \equiv 3 \pmod 4$, $p \equiv 1 \pmod\ell$ (by Dirichlet) rules out $\ell$-torsion by injectivity of prime-to-$p$ reduction. Hence $E_n(\Q)_{\mathrm{tors}} = E_n[2]$, so every point with $y \ne 0$ has infinite order. For the $s_4 \ge 2$ sub-stratum, $s_4 = \dim\Sel_2(E_n/\Q) - 2 - \rank\langle\cdot,\cdot\rangle_{\mathrm{CT}}$ is computed unconditionally by $2$-descent and the Cassels--Tate pairing.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Complete algebraic-rank census on $\mathcal A_{1,80}(100{,}000)$ (Theorem~\ref{thm:mod256-completeness-100k}): unfiltered counts across all $991$ eligible integers, followed by the $s_4(E_n/\Q) \ge 2$ sub-stratum.}\label{tab:completeness-100k}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\omega(n)$ & $\#\{T(n)=0\}$ ($\rank\ge 1$) & $\#\{2T\not\equiv 0\,(128)\}$ & $\#\{2T\not\equiv 0\,(256)\}$ & $s_4\ge 2$: Mod-$128$ & $s_4\ge 2$: Mod-$256$ \\
+\midrule
+$1$ & $72$  & $496$ & $513$ & $200$ & $217$ \\
+$2$ & $88$  & $254$ & $276$ & $67$  & $89$ \\
+$3$ & $14$  & $20$  & $28$  & $0$   & $7$ \\
+\midrule
+Total & $174$ & $770$ & $817$ & $267$ & $313$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}[First escapes of $2T(n) \bmod 256$ and $T(n) \bmod 256$]\label{cor:first-escapes}
+Within the slice $\mathcal A_{1,80}$:
+\begin{enumerate}
+\item The \emph{least} integer of algebraic rank~$0$ invisible to the Mod-$256$ test $2T(n) \not\equiv 0 \pmod{256}$ is the prime
+\[
+n \;=\; 149249, \qquad T(149249) \;=\; -128.
+\]
+Here $h(-4n) = 384$, $h(-8n) = 392$, $\Sha(E_{149249}/\Q)[2^\infty] \cong (\Z/32\Z)^2$ ($s_{32} = 2$, $s_{64} = 0$), and the exact divisor-sum test of Corollary~\ref{cor:divisor-sum-mod2k} detects $149249$ modulo~$512$ via $2T(149249) = -4\cdot 384 + 32\cdot 40 = -256$.
+\item Under the stronger divisibility condition $256 \mid T(n)$, the \emph{least} eligible integer with $T(n) \ne 0$ and $256 \mid T(n)$ is
+\[
+n \;=\; 1073569 \;=\; 7 \cdot 103 \cdot 1489, \qquad T(1073569) \;=\; -256,
+\]
+which satisfies $\rank E_n(\Q) = 0$, $c = 1$, $s_4 = 2$, and $\Sha(E_n/\Q)[2^\infty] \cong (\Z/16\Z)^2$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Extending the enumeration of Theorem~\ref{thm:mod256-completeness-100k} through $149249$ shows that $149249$ is the first eligible integer with $T(n) \ne 0$ and $128 \mid T(n)$, and all $242$ preceding integers with $T(n) = 0$ have certified rational points of infinite order in the companion certificate. Since $s_2(E_{149249}/\Q) = 2$ and $v_2(T(149249)) = 7$, Corollary~\ref{cor:exact-sha-s2} gives $e = 7 - 1 - 1 = 5$ and $\Sha[2^\infty] \cong (\Z/32\Z)^2$.
+
+(2) Continuing the exact enumeration through $1073569$ gives $T(1073569) = -256$ (with no smaller eligible nonzero multiple of~$256$), whence $\rank E_n(\Q) = 0$. The Laplacian $A_n$ for $(7,103,1489)$ has rows $(0,1,1), (0,1,1), (1,1,0)$, so $c = 1$ ($s_2 = 2$), and Corollary~\ref{cor:exact-sha-s2} gives $e = 8 - 1 - 3 = 4$ and $\Sha[2^\infty] \cong (\Z/16\Z)^2$. (Among the $1{,}203$ preceding eligible integers with $T(n) = 0$, the companion certificate supplies explicit nontorsion points for $1{,}183$, leaving $20$ unchecked cases; thus $1073569$ is unconditionally least among analytic rank-$0$ curves in $\mathcal A_{1,80}$, and predicted least among all algebraic rank-$0$ curves.)
+\end{proof}
+
+\subsection{Unconditional positive detection proportions in fixed-factor families}\label{subsec:fixed-omega-proportions}
+
+While the finite $817/817$ capture in Table~\ref{tab:completeness-100k} does not extrapolate to asymptotic density~$1$ (as Proposition~\ref{prop:tunnell-valuation-depth} shows for $t \ge 4$), the congruences of Section~\ref{sec:sturm-tunnell} yield unconditional positive lower detection proportions in fixed-factor slices $t = 1, 2, 3$, both in $\mathcal A_1$ and in $\mathcal A_{1,80}$.
+
+\begin{proposition}[Positive lower proportions in fixed-factor slices of $\mathcal A_1$]\label{prop:fixed-omega-A1}
+Let $C_t(X)$ count all positive squarefree integers $\le X$ with $t$ prime factors. For each fixed $t \in \{1,2,3\}$, the subset of $n \in \mathcal A_1$ with $\omega(n) = t$ for which $2T(n) \not\equiv 0 \pmod{256}$ has lower relative density at least $1/2, 1/8, 1/16$ inside $\{n \in \mathcal A_1 : \omega(n) = t\}$, and at least $1/8, 1/64, 1/256$ inside $C_t(X)$.
+\end{proposition}
+
+\begin{proof}
+Take distinct primes $p_1 < \cdots < p_t$ all $\equiv 1 \pmod 8$, choose $\alpha_j \in \{1,9\}$ prescribing $p_j \bmod 16$, and prescribe a symmetric binary matrix $B \in M_t(\F_2)$ with zero row sums and rank $t - 1$ as the Legendre matrix $A_n$. In Wang's distribution theorem~\cite[Thm.~1.4 and \S4, case~(i)]{wang2017}, the vector $b$ is zero, its distinguished kernel vector $z$ is $\mathbf 1$, and $d = n$, $d' = 1$. In the quartic-symbol condition defining $C_t(X,\alpha,B)$, the right-hand side is $(-1)^{(n-1)/8 + (n-5)/4}$; since $(n-5)/4$ is odd, this is the opposite of Wang's criterion for $r_8(-4n) = 1$, forcing $r_4(-4n) = 1$, $r_8(-4n) = 0$, and hence $v_2(h(-4n)) = t + 1$. By Lemma~\ref{lem:D2-splitting-bijection}, $v_2(h(-8n)) \ge t + 1$ as well. For $t = 1, 2$,~\eqref{eq:tunnell-mod32-master} gives $v_2(T(n)) = t + 2$; for $t = 3$,~\eqref{eq:Bpure-omega-ge-3-vanishing} gives $v_2(T(n)) = 5$. In every case $2T(n) \not\equiv 0 \pmod{256}$ (already at lower moduli).
+
+Each disjoint pair $(\alpha, B)$ has relative density $2^{-3t - \binom{t}{2} - 1}$ in $C_t(X)$ by~\cite[Thm.~1.4]{wang2017}. There are $2^t$ choices of $\alpha$, and deleting the last row and column identifies admissible~$B$ with nonsingular symmetric $(t-1)\times(t-1)$ matrices over $\F_2$, of which there are $1, 1, 4$ for $t = 1, 2, 3$ (in size~$2$, $\det\bigl(\begin{smallmatrix}a&b\\b&c\end{smallmatrix}\bigr) = ac + b$). Multiplying gives $1/8, 1/64, 1/256$ in $C_t(X)$. Since $\mathcal A_1$ has relative density $2^{-(t+1)}$ among $C_t(X)$ (of $4^t$ odd prime residue tuples modulo~$8$, $2^{t-1}$ are in $\{\pm 1\}^t$ with an even number of $7$'s), dividing gives $1/2, 1/8, 1/16$ inside $\mathcal A_1$.
+\end{proof}
+
+\begin{proposition}[Positive lower proportions in fixed-factor slices of $\mathcal A_{1,80}$]\label{prop:fixed-omega-A180}
+For each fixed $t \in \{1,2,3\}$, the subset of $n \in \mathcal A_{1,80}$ with $\omega(n) = t$ for which $2T(n) \not\equiv 0 \pmod{256}$ has lower relative density at least $1/2, 1/8, 1/16$ inside $\{n \in \mathcal A_{1,80} : \omega(n) = t\}$, and at least $1/32, 1/256, 1/1024$ inside $C_t(X)$.
+\end{proposition}
+
+\begin{proof}
+Consider distinct primes $p_1 < \cdots < p_t$ all $\equiv 1 \pmod 8$ with $\prod_{j=1}^t \varepsilon_2(p_j) = -1$, Legendre matrix $A_n$ of corank~$1$, and product $n \equiv 1, 49 \pmod{80}$. By Corollary~\ref{cor:double8-corank1}(3), $v_2(h(-4n)) = t + 1$ and $v_2(h(-8n)) \ge t + 1$; as in Proposition~\ref{prop:fixed-omega-A1},~\eqref{eq:tunnell-mod32-master} and~\eqref{eq:Bpure-omega-ge-3-vanishing} yield $2T(n) \not\equiv 0 \pmod{256}$.
+
+On primes split in $\Q(\zeta_8)$, $\varepsilon_2(p)$ records splitting in the dihedral degree-$8$ field $F = \Q(\zeta_8, \sqrt{1+i})$~\cite[\S6]{stevenhagen2022}. Since the maximal abelian subfield of~$F$ is $\Q(\zeta_8)$, we have $F \cap \Q(\zeta_{80}) = \Q(\zeta_8)$, so for each unit residue $a \bmod 80$ with $a \equiv 1 \pmod 8$, each sign $\varepsilon_2(p) = \pm 1$ corresponds to a single central Frobenius element in $F(\zeta_{80})$ of Chebotarev density~$1/64$.
+
+To combine fixed Frobenius labels (of Chebotarev densities $\delta_i$) with prescribed Legendre symbols $\leg{p_j}{p_i}$ ($i < j$) for $t \le 3$, put $L = \log X$, fix $K \ge 8$ and $0 < \eta < 1/4$, and partition the first $t - 1$ primes into nonadjacent bins $\exp(L^{j/K}) \le p < \exp(L^{(j+1)/K})$ ($1 \le j \le K - 2$), subdivided into geometric boxes $[P_i, (1+\eta)P_i)$, with the largest prime $p_t \in [\eta Q, (1+\eta)^{-(t-1)}Q)$ where $Q = X/\prod_{i<t} P_i$. Expanding the Legendre indicators, the trivial character term gives $\delta_1\cdots\delta_t 2^{-\binom{t}{2}}$ times the unrestricted box count by the Chebotarev density theorem. Any nonempty character product isolates an edge between two primes on scales $P < R$ ($P \ge \exp(L^{1/K})$, $R > P^M$ for every fixed~$M$); Cauchy--Schwarz and extending the outer sum to all integers bound the bilinear character sum by $O(R\sqrt P + P^{3/2}\sqrt{R\log(2P)}) = o(PR/(\log P\log R))$ via P\'olya--Vinogradov for distinct moduli $pp'$. Summing over the $N_K$ increasing nonadjacent bin tuples, dividing by Landau's asymptotic $X(\log\log X)^{t-1}/((t-1)!\log X)$, and letting $K \to \infty$ then $\eta \to 0$ yields the exact relative density $\delta_1\cdots\delta_t 2^{-\binom{t}{2}}$ (since the predicted densities across all label/sign patterns sum to~$1$).
+
+The all-$1\pmod 8$ constraint gives $4^{-t}$; imposing $n \equiv 1 \pmod{16}$ and $\leg{n}{5} = +1$ gives $1/4$; $\prod\varepsilon_2(p_j) = -1$ gives $1/2$; and corank-$1$ Legendre matrices occupy $1, 1/2, 1/2$ for $t = 1, 2, 3$. Multiplying yields $1/32, 1/256, 1/1024$ in $C_t(X)$. Since $\mathcal A_{1,80}$ itself has relative density $2^{-t-3}$ in $C_t(X)$, dividing proves $1/2, 1/8, 1/16$. (As in Proposition~\ref{prop:fixed-omega-A1}, this lower bound uses subclasses already detected at lower moduli and makes no claim about incremental Mod-$256$ gains or higher-Selmer strata.)
+\end{proof}
+
+\subsection{Application to Guy's Problem~D19}\label{subsec:d19-application}
+
+We conclude by recording the Diophantine application to Guy's Problem~D19~\cite[Problem~D19]{guy2004} (rational points $(x,y) \in \Q^2$ at positive rational distances from all four vertices of $[0,1]^2$). According to the Gaussian-field and $p$-adic formal-logarithm reduction established externally in~\cite{si2026monograph}, every non-degenerate rational solution $(x,y) \in \Q^2$ determines a canonical odd squarefree integer kernel $n \in \mathcal A_{1,80} \cup \mathcal A_{7,80}$ satisfying:
+\begin{enumerate}
+\item[(a)] $\rank E_n(\Q) \ge 2$; and
+\item[(b)] the $2$-covering $C_{(1,2,2)}$ has a rational point, forcing $\Lambda_n \equiv 1$ on $\Sel_2(E_n/\Q)$ (in particular $s_4(E_n/\Q) \ge 2$ whenever $n \in \mathcal A_{1,80}$).
+\end{enumerate}
+
+\begin{corollary}[Kernel exclusions for Problem~D19]\label{cor:d19-application}
+Conditioned on the external reduction (a)--(b) of~\cite{si2026monograph}, no rational point $(x,y) \in \Q^2$ at positive rational distances from the four corners of $[0,1]^2$ can have canonical kernel~$n$ in any of the following classes:
+\begin{enumerate}
+\item the relative-density-$1/2$ subfamily of Friedlander--Iwaniec primes $p = a^2 + 256c^4 \equiv 1 \pmod{16}$ ($a \equiv \pm 7 \pmod{16}$) certified by Theorem~\ref{thm:sturm-tunnell-mod64-mod128}(1);
+\item every $n \in \mathcal A_1$ with $2T(n) \not\equiv 0 \pmod{256}$ via Theorem~\ref{thm:mod256-sturm-tunnell} (or nonzero right-hand side in Corollary~\ref{cor:divisor-sum-mod2k}), including the $\Sha[2^\infty] \cong (\Z/8\Z)^2$ primes $\{4289,6449,7841,8081,8369\}$, the $\Sha[2^\infty] \cong (\Z/16\Z)^2$ primes $\{27329,29761,39521,49201\}$, the $\Sha[2^\infty] \cong (\Z/32\Z)^2$ prime $149249$, and the composite $1073569 = 7\cdot 103\cdot 1489$;
+\item all $817$ rank-zero integers in $\mathcal A_{1,80}(100{,}000)$ (including all $313$ in the $s_4 \ge 2$ stratum and the seven $\omega(n) = 3$ kernels of Theorem~\ref{thm:mod256-completeness-100k}), as well as the fixed-factor positive-proportion subclasses of Proposition~\ref{prop:fixed-omega-A180}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Immediate from hypothesis~(a) ($\rank E_n(\Q) \ge 2$) together with Corollary~\ref{cor:divisor-sum-mod2k}, Theorems~\ref{thm:sturm-tunnell-mod64-mod128}, \ref{thm:s8-wall-and-arbitrary-omega}, \ref{thm:mod256-sturm-tunnell}, and~\ref{thm:mod256-completeness-100k}, Corollary~\ref{cor:first-escapes}, and Proposition~\ref{prop:fixed-omega-A180}, each of which proves $\rank E_n(\Q) = 0$ unconditionally.
+\end{proof}

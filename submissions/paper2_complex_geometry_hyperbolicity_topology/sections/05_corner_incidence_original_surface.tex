@@ -1,0 +1,88 @@
+\section{Universal Corner-Incidence Obstructions Directly on \texorpdfstring{$\widetilde{\mathcal S}_\C$}{S\_tilde\_C}}\label{sec:corner-incidence}
+
+Directly on the original Bogomolov-negative surface $\widetilde{\mathcal S}_\C$, the product-quotient structure carries five $G$-invariant meromorphic orbifold quadratic differentials whose poles are confined to simple corner and infinity contacts, yielding both degree-sensitive and absolute genus-$0$/genus-$1$ incidence bounds on arbitrary smooth projective curves mapping to $\widetilde{\mathcal S}_\C$.
+
+Write $a:=x+iy$, $b:=x-iy$, $T:=\{c_0,c_1,c_2,c_3,\infty\}$ ($c_0=0,c_1=1,c_2=i,c_3=1+i$). On $C_0: w_j^2=a-c_j$ ($j=0,1,2,3$), consider the five elliptic quotients
+\[
+E_{\mathrm{all}}:\; w^2 = a(a-1)(a-i)(a-1-i)\quad(j=1728),
+\qquad
+E_{\widehat j}:\; y^2 = \prod_{k\ne j}(a-c_k)\quad(j=128),
+\]
+with holomorphic $1$-forms $\omega_{\mathrm{all}}=\frac{da}{w}$, $\omega_{\widehat j}=\frac{da}{y}$ and their conjugates in~$b$ on $\overline{C_0}$, forming five $G$-invariant quadratic differentials $\eta_{\mathrm{all}}=\omega_{\mathrm{all}}\odot\overline{\omega_{\mathrm{all}}}$ and $\eta_{\widehat j}=\omega_{\widehat j}\odot\overline{\omega_{\widehat j}}$.
+
+For any morphism $\phi:C\to\widetilde{\mathcal S}_\C$ from a smooth projective complex curve $C$ of genus~$g$ such that \emph{both} Gaussian coordinate functions $a\circ\phi, b\circ\phi:C\to\mathbf P^1_\C$ are non-constant (with degrees $d_a=\deg a$, $d_b=\deg b$ and local ramification indices $e_a(P),e_b(P)\ge 1$), define for each $t\in T$ (with $\bar\infty=\infty$) the simple-contact counts
+\begin{align*}
+N_t &\;:=\; \#\bigl\{P\in C : a(P)=t,\; b(P)=\bar t,\; e_a(P)=e_b(P)=1\bigr\}, \\
+M_t &\;:=\; \#\bigl\{P\in C : a(P)=t,\; b(P)=\bar t,\; \min(e_a(P),e_b(P))=1\bigr\}.
+\end{align*}
+Clearly $N_t\le M_t$, and at any individual real place $P$ of a real curve mapping to a real corner $c_j$, complex conjugation swaps $e_a(P)$ and $e_b(P)$ (so $e_a(P)=e_b(P)$ at that place).
+
+\begin{proposition}[Degree-sensitive contact lower bound]\label{prop:degree-sensitive-contacts}
+Let $C/\C$ be smooth and projective of genus~$g$, and let $a,b\in\C(C)$ be non-constant functions such that $(a-c_j)(b-\bar c_j)$ is a square in $\C(C)$ for all $0\le j\le 3$. Let $r$ be the number of places of~$C$ at which at least one of $a,b$ has a pole. Then
+\begin{equation}\label{eq:degree-sensitive-contacts}
+\sum_{t\in T} M_t \;\ge\; \max(d_a, d_b) + 4 - 4g,
+\qquad\text{and}\qquad
+\sum_{j=0}^3 M_j \;\ge\; \max(d_a, d_b) + 4 - 4g - r,
+\end{equation}
+valid for every $r\ge 1$ (including $r\ge 3$).
+\end{proposition}
+
+\begin{proof}
+At every place $P\in C$, the parity vector $(\ord_P(a-c_j)\bmod 2)_{j=0}^3\in\F_2^4$ equals $(\ord_P(b-\bar c_j)\bmod 2)_{j=0}^3$. Whenever $a(P)=t\in T$ with odd local degree $e_a(P)$, this parity vector is one of the four standard basis vectors (for $t=c_j$) or the all-ones vector $(1,1,1,1)$ (for $t=\infty$), which are distinct and nonzero. Hence $b(P)=\bar t$ with $e_b(P)$ odd as well (covering tangencies and nodal branches automatically). Let $n_1$ count all simple preimages ($e_a(P)=1$) in $a^{-1}(T)$, and let $R_{\mathrm{out}}$ be the total ramification of~$a$ outside $a^{-1}(T)$. Every point counted by $n_1$ satisfies $b(P)=\bar t$ and $\min(e_a(P),e_b(P))=1$, so $n_1\le\sum_{t\in T}M_t$. Summing local degrees over the five fibres gives $5d_a$, and Riemann--Hurwitz yields
+\[
+n_1 \;=\; d_a + 4 - 4g + \sum_{a(P)\in T}\max\bigl(e_a(P)-2,\,0\bigr) + 2R_{\mathrm{out}} \;\ge\; d_a + 4 - 4g.
+\]
+Interchanging $a$ and $b$ gives the first bound in~\eqref{eq:degree-sensitive-contacts}, and $M_\infty\le r$ gives the second.
+\end{proof}
+
+\begin{lemma}[Four-fibre \'etale elliptic lifting]\label{lem:four-fibre-etale}
+Let $C/\C$ be a smooth elliptic curve ($g=1$) with non-constant $a,b\in\C(C)$ as in Proposition~\ref{prop:degree-sensitive-contacts}, and let $J\subset T$ be any subset of size~$4$. If $\sum_{t\in J} M_t = 0$, then after a common connected \'etale base change $C'\to C$ (where $C'$ is an elliptic curve), the maps $a,b$ lift to non-constant morphisms from $C'$ to the two elliptic double covers of $\mathbf P^1$ branched over $J$ and $\bar J$ respectively.
+\end{lemma}
+
+\begin{proof}
+By the parity-vector argument of Proposition~\ref{prop:degree-sensitive-contacts}, $\sum_{t\in J} M_t = 0$ implies that every local degree of $a$ above~$J$ (and of~$b$ above~$\bar J$) is at least~$2$. In each of the four fibres over~$J$, the ramification of~$a$ is at least $d_a/2$, totaling at least $2d_a$. By Riemann--Hurwitz on the elliptic curve~$C$, total ramification equals $2d_a$, forcing equality everywhere: all local degrees over~$J$ equal~$2$ and $a$ is unramified outside~$J$ (and symmetrically for~$b$ over~$\bar J$). Thus the quadratic radicands defining the double covers branched over $J$ and $\bar J$ have even valuation at every place of~$C$, so normalizing the fibre products yields \'etale covers of~$C$; taking a connected component $C'$ of their compositum gives an elliptic curve carrying both lifts.
+\end{proof}
+
+\begin{theorem}[Universal corner-incidence obstruction on $\widetilde{\mathcal S}_\C$, Faltings finiteness, and multi-sections]\label{thm:corner-incidence-complex-curves}
+Let $\phi:C\to\widetilde{\mathcal S}_\C$ be any morphism from a smooth projective curve of genus~$g$ whose plane image is non-degenerate (both $a\circ\phi, b\circ\phi$ non-constant, and not a midline $x=\tfrac12, y=\tfrac12$ or diagonal $x=y, x+y=1$).
+\begin{enumerate}
+\item \emph{(Genus-$0$ and genus-$1$ corner-incidence floors.)}
+\begin{itemize}
+\item If $g=0$, then $\sum_{j=0}^3 N_j\ge 4$ and $\sum_{k\ne j} N_k+N_\infty\ge 4$ ($\forall j$), and strictly in terms of $M_t$:
+\begin{equation}\label{eq:corner-incidence-g0}
+\sum_{j=0}^3 M_j \;\ge\; 5 \qquad\text{and}\qquad \sum_{k\ne j} M_k + M_\infty \;\ge\; 5 \qquad (\forall\, j\in\{0,1,2,3\}).
+\end{equation}
+If $\phi$ is defined over a characteristic-$0$ field $k\not\ni\sqrt 2$, every $N_j,M_j$ ($0\le j\le 3$) is even, upgrading~\eqref{eq:corner-incidence-g0} to $\sum_{j=0}^3 M_j\ge 6$.
+\item If $g=1$, then
+\begin{equation}\label{eq:corner-incidence-g1}
+\sum_{j=0}^3 M_j \;\ge\; 1 \qquad\text{and}\qquad \sum_{k\ne j} M_k + M_\infty \;\ge\; 1 \qquad (\forall\, j\in\{0,1,2,3\})
+\end{equation}
+(upgraded to $\sum_{j=0}^3 M_j\ge 2$ when $\phi$ is defined over $k\not\ni\sqrt 2$).
+\end{itemize}
+
+\item \emph{(Arbitrary-degree, arbitrary-singularity Faltings finiteness.)}
+Let $D\subset\mathbf P^2_\C$ be any plane algebraic curve meeting $\mathbf A^2_\C$ such that every geometric irreducible component $D_0$ of~$D$ has both Gaussian projections $a,b$ non-constant and is neither a midline nor a diagonal. Suppose on every geometric component $D_0$ that \emph{either}: (i) $D_0$ has zero simple geometric branches at all four corners $c_0,c_1,c_2,c_3$; \emph{or} (ii) $D_0$ has simple geometric branches at at most one corner and zero simple simultaneous poles ($M_\infty=0$ on its normalization). Then every lift component of $D_0$ to $\widetilde{\mathcal S}_\C$ has geometric genus $g\ge 2$, and consequently $D$ contains at most finitely many rational four-distance points.
+
+\item \emph{(Multi-section non-existence across five pencils.)}
+Over any characteristic-$0$ field $k$, there is no non-degenerate $k$-rational $d$-section ($g=0$) of $\widetilde{\mathcal S}_k$ over: concentric circles $(x-\frac12)^2+(y-\frac12)^2=t$ or $x(1-x)y(1-y)=t$ for $d\le 4$ ($d\le 5$ if $\sqrt 2\notin k$); vertical/horizontal lines $x=t$ or center rays $(2x-1)/(2y-1)=t$ for $d\le 2$; or diagonal-parallel lines $x\pm y=t$ for $d=1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For any $P\in C$, the parity-vector rule of Proposition~\ref{prop:degree-sensitive-contacts} implies $\ord_P(\phi^*\eta_{\mathrm{all}})\ge -1$ everywhere, with poles ($\ord_P=-1$) occurring solely at the $\sum_{j=0}^3 N_j$ places where $a(P)=c_j, b(P)=\bar c_j, e_a(P)=e_b(P)=1$ (at an isotropic-tangent branch $(e_a,e_b)=(1,2k+1)$ with $k\ge 1$, the order is $(e_a+e_b)/2-2=k-1\ge 0$). Since $a,b$ are non-constant, $\phi^*\eta_{\mathrm{all}}\not\equiv 0$, so $2(2g-2)=\deg(\phi^*\eta_{\mathrm{all}})\ge -\sum_{j=0}^3 N_j$, giving $\sum N_j\ge 4$ when $g=0$; repeating with $\eta_{\widehat j}$ gives $\sum_{k\ne j} N_k+N_\infty\ge 4$.
+
+Now suppose $g=1$.
+\begin{itemize}
+\item If $\sum_{j=0}^3 M_j=0$, Lemma~\ref{lem:four-fibre-etale} for $J=\{c_0,c_1,c_2,c_3\}$ produces an \'etale elliptic cover $C'\to C$ with two non-constant morphisms $\alpha:C'\to E_{\mathrm{all}}$, $\beta:C'\to\overline{E_{\mathrm{all}}}$ covering $a,b$. Because $a,b$ are unramified at $\infty$, every pole of $a,b$ on $C'$ is simple, so parity forces $\alpha^{-1}(\{\infty_+,\infty_-\})=\beta^{-1}(\{\overline{\infty_+},\overline{\infty_-}\})$. Quotienting by $H_0=\langle\infty_+-\infty_-\rangle\subset E_{\mathrm{all}}[2]$ (sending $c=a-\tfrac{1+i}{2}$ to $u=c^2$ on $v^2=u(u^2+\tfrac14)$) gives $\alpha^{-1}(H_0)=\beta^{-1}(\overline{H_0})$ and an isomorphism $E_{\mathrm{all}}/H_0\xrightarrow{\sim}\overline{E_{\mathrm{all}}}/\overline{H_0}$ fixing the identity. Since $\operatorname{Aut}_0(v^2=u(u^2+\tfrac14))=\{\pm 1,\pm i\}$ acts on~$u$ by $u\mapsto\pm u$, we obtain $(b-\tfrac{1-i}{2})^2=\pm(a-\tfrac{1+i}{2})^2$, whose four components are the midlines and diagonals, contradiction.
+\item If $\sum_{k\ne j} M_k+M_\infty=0$ (take $j=0$ by symmetry), Lemma~\ref{lem:four-fibre-etale} for $J=T\setminus\{c_0\}$ gives an \'etale elliptic cover $C'\to C$ with non-constant morphisms $\alpha_0:C'\to E_{\widehat 0}$ and $\beta_0:C'\to\overline{E_{\widehat 0}}$ (isogenies up to translation after choosing origins). By parity at $c_0$ and simplicity of the fibre over $a=0$ on $E_{\widehat 0}$, $\alpha_0^{-1}(\{Q_0,-Q_0\})=\beta_0^{-1}(\{\overline{Q_0},-\overline{Q_0}\})$, where $Q_0=(0,\sqrt{1-i})$. The translation stabilizer of $\{Q_0,-Q_0\}$ on $E_{\widehat 0}$ is trivial: a nonidentity translation swapping $Q_0$ and $-Q_0$ would satisfy $4Q_0=0$, whereas $a(2Q_0)=\frac78(1+i)$ is not a branch value of the cubic, so $2Q_0\notin E_{\widehat 0}[2]$. Hence $\ker\alpha_0=\ker\beta_0$ as translation subgroups, so $\beta_0=\theta\circ\alpha_0$ for an isomorphism $\theta:E_{\widehat 0}\xrightarrow{\sim}\overline{E_{\widehat 0}}$ up to translation. Because $j(E_{\widehat 0})=128\notin\{0,1728\}$, the origin-preserving automorphisms are $\{\pm 1\}$; the explicit isomorphism $\iota_0:(a,y)\mapsto(-ia,\zeta_8 y)$ matches $\{\pm Q_0\}$ with $\{\pm\overline{Q_0}\}$, forcing the translation shift to stabilize $\{\pm\overline{Q_0}\}$, hence to vanish, giving $b=-ia$ (the diagonal $x=y$), contradiction.
+\end{itemize}
+This proves~\eqref{eq:corner-incidence-g1}. If $g=0$ and $\sum M_j=4$ (resp.\ $\sum_{k\ne j}M_k+M_\infty=4$), taking the double cover $\widehat C\to C\cong\mathbf P^1_\C$ branched at those $4$ points gives a morphism $\widehat C\to C\to\widetilde{\mathcal S}_\C$ from an elliptic curve with $\sum\widehat M_j=0$ (resp.\ $\sum_{k\ne j}\widehat M_k+\widehat M_\infty=0$), contradicting~\eqref{eq:corner-incidence-g1}. Over $k\not\ni\sqrt 2$, $\operatorname{Gal}(\overline k/k)$ pairs every corner preimage with a conjugate having opposite sign of $r_{3-j}=\pm\sqrt 2$, forcing $2\mid N_j, M_j$.
+
+(2) Under~(i) or~(ii), every lift component of $D_0$ has $g\ge 2$ by~(1). Note that the non-constant projection hypothesis is essential: the real-irreducible curve $x^2+y^2=0$ splits over $\C$ into $a=0$ and $b=0$, each lifting to genus~$1$ despite meeting only one corner. Any geometric lift component containing infinitely many $\Q$-points intersects its Galois conjugates infinitely often and therefore descends to~$\Q$, where Faltings' theorem~\cite{faltings1983} yields finiteness.
+
+(3) On any $k$-rational $d$-section over a pencil parameter $t:C\to\mathbf P^1$ of degree~$d$, the four corners lie in $1$, $2$, or $3$ fibres respectively, bounding $\sum M_j\le d, 2d, 3d$ and contradicting~\eqref{eq:corner-incidence-g0}.
+\end{proof}
+
+\begin{remark}[Compatibility with known genus-$0$ curves]\label{rem:corner-incidence-witnesses}
+Both the circumcircle $\mathbf P^1_{\Q(\sqrt 2)}$ (Theorem~\ref{thm:surface-curves}(3)) and each rational lift component of the singular sextic~$D$ (Theorem~\ref{thm:rational-sextic-Y22-reconciliation}) satisfy~\eqref{eq:corner-incidence-g0} with $\sum_{j=0}^3 M_j = 8$ ($N_j=M_j=2$ per corner).
+\end{remark}

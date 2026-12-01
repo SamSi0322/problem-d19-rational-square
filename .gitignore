@@ -1,0 +1,26 @@
+# Lean 4 build cache
+lean/.lake/
+lean/build/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.nav
+*.snm
+
+# Pre-packaged release archives (distributed via GitHub Releases & Zenodo)
+submissions/packages/*.zip
+
+# Python / OS / generated certificate scratch
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+submissions/paper3_mod256_tunnell_double_8rank/certificates/census.csv

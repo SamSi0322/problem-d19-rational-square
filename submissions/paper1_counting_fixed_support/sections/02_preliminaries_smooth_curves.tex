@@ -1,0 +1,186 @@
+\section{Preliminaries, Projective-Height Bounds, Generic Gonality, Three-Prime Denominators, and Smooth Plane Curves}\label{sec:prelim-smooth}
+
+\subsection{Degenerate loci and elementary local normalization}\label{subsec:degenerate-normalization}
+
+We begin by excluding the symmetry axes and boundary lines of the unit square and recording the elementary dyadic, mod-$3$, and Gaussian normalizations of~\eqref{eq:four-distances}.
+
+\begin{proposition}[Exclusion of degenerate loci]\label{prop:degenerate}
+No point $(x,y)\in\Q^2$ satisfying~\eqref{eq:four-distances} with $r_0,r_1,r_2,r_3>0$ lies on the vertices, the extended edges ($x\in\{0,1\}$ or $y\in\{0,1\}$), the midlines ($x=\frac{1}{2}$ or $y=\frac{1}{2}$), or the diagonals ($y=x$ or $y=1-x$) of $[0,1]^2$.
+\end{proposition}
+
+\begin{proof}
+At any vertex, one $r_j$ vanishes. Along $y=x$, one has $r_0=|x|\sqrt 2$ and $r_3=|1-x|\sqrt 2$; since $x\in\Q$ cannot equal both $0$ and $1$, at least one distance is irrational. The anti-diagonal $y=1-x$ is identical by symmetry.
+
+Along the midline $x=\frac{1}{2}$, set $u=2y-1\in\Q$. Then $(2r_0)^2=1+(u+1)^2$ and $(2r_2)^2=1+(u-1)^2$, so $(u,v):=(u,4r_0r_2)$ lies on the genus-$1$ curve
+\[
+C_{\mathrm{mid}}:\quad v^2=\bigl((u+1)^2+1\bigr)\bigl((u-1)^2+1\bigr)=u^4+4.
+\]
+Sending the rational point $(0,2)$ to infinity via $X=2(v+2)/u^2$, $Y=4(v+2)/u^3$ (with inverse $u=2X/Y$, $v=2X^3/Y^2-2$) yields the minimal Weierstrass model $E_1:Y^2=X^3-X$. Exact $2$-descent (\texttt{edge\_midline.gp}) gives $\rank E_1(\Q)=0$; since $E_1$ has full rational $2$-torsion and good reduction counts $\#E_1(\F_3)=4$ and $\#E_1(\F_5)=8$ (gcd $4$), we obtain $E_1(\Q)=E_1(\Q)[2]\cong\Z/2\Z\times\Z/2\Z$. Thus $C_{\mathrm{mid}}(\Q)=\{\infty_+,\infty_-,(0,\pm 2)\}$. The only finite solution $u=0$ gives $(x,y)=(\frac{1}{2},\frac{1}{2})$, where $r_0=1/\sqrt 2\notin\Q$.
+
+Along the extended edge $y=0$, the conditions $r_2^2=x^2+1$ and $r_3^2=(x-1)^2+1$ force $(x,v):=(x,r_2r_3)$ onto the genus-$1$ curve
+\[
+C_{\mathrm{edge}}:\quad v^2=(x^2+1)\bigl((x-1)^2+1\bigr).
+\]
+Putting $w=2x-1$ gives $(4v)^2=w^4+6w^2+25$; mapping a point at infinity $[1:1:0]$ to the identity yields the minimal Weierstrass model $E_{\mathrm{edge}}:Y^2=X^3-7X-6=(X+1)(X+2)(X-3)$ (explicitly $X=2(4v+w^2+3)-1$ on $w\ne 0$, sending $(w,4v)=(0,\pm 5)$ to the $2$-torsion point $(-1,0)$ and the two points at infinity to $O$ and $(3,0)$). Exact $2$-descent (\texttt{edge\_midline.gp}) certifies $\rank E_{\mathrm{edge}}(\Q)=0$, and good reduction counts $\#E_{\mathrm{edge}}(\F_3)=4$ and $\#E_{\mathrm{edge}}(\F_{11})=8$ together with full rational $2$-torsion yield $E_{\mathrm{edge}}(\Q)=E_{\mathrm{edge}}(\Q)[2]\cong\Z/2\Z\times\Z/2\Z$. Hence $C_{\mathrm{edge}}(\Q)=\{\infty_+,\infty_-,(\frac{1}{2},\pm\frac{5}{4})\}$. At $x=\frac{1}{2}$, one has $r_2^2=r_3^2=\frac{5}{4}\notin\Q^{\times 2}$. All remaining edges and the other midline follow by $D_4$-symmetry of the square.
+\end{proof}
+
+\begin{lemma}[Dyadic, mod-$3$, and Gaussian normalization]\label{lem:dyadic-mod3-normalization}
+Let $(x,y)=(a/q,b/q)\in\Q^2$ ($q>0$, $\gcd(a,b,q)=1$) satisfy~\eqref{eq:four-distances} with $R_j=qr_j\in\Z_{>0}$. Then:
+\begin{enumerate}
+\item Up to exchanging $x$ and $y$, $a$ is odd, $4\mid b$, $4\mid q$, and all four $R_j$ are odd.
+\item $3\mid q$ (hence $12\mid q$), and $3$ divides exactly one of $a,b$.
+\item Under the coordinate orientation of~\textup{(1)} ($a$ odd, $4\mid b$), setting $U_j=(a+ib)-qc_j\in\Z[i]$ ($c_0=0,c_1=1,c_2=i,c_3=1+i$), $b_j=\gcd(|\operatorname{Re}U_j|,|\operatorname{Im}U_j|)$, and $m_j=\sfpart(b_j)$, the four integers $m_0,m_1,m_2,m_3$ are odd, positive, squarefree, pairwise coprime, coprime to~$q$, and supported solely on primes $p\equiv\pm 1\pmod 8$; moreover, for each $j$ there exists $w_j\in\Z[i]$ such that
+\[
+U_j=m_jw_j^2,\qquad \Nm_{\Q(i)/\Q}(w_j)=\frac{R_j}{m_j}>0,\qquad R_j\equiv m_j\pmod 4.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $q$ were odd, one of the four displacements $U_j$ would have both real and imaginary parts odd, forcing $R_j^2\equiv 2\pmod 4$, impossible. Thus $2\mid q$. By $\gcd(a,b,q)=1$, not both $a,b$ are even, and $a^2+b^2=R_0^2$ rules out both odd. Exchanging $x$ and $y$ if necessary, $a$ is odd and $b$ is even. Then at every corner~$j$, $\operatorname{Re}U_j$ is odd and $\operatorname{Im}U_j$ is even, so $b_j$ is odd and $(\operatorname{Re}U_j/b_j,\,\operatorname{Im}U_j/b_j,\,R_j/b_j)$ is a primitive Pythagorean triple with odd first leg and even second leg. In particular $4\mid\operatorname{Im}U_j$ for every~$j$, giving $4\mid b$ and $4\mid q$, while all four $R_j$ are odd.
+
+(2) If $3\nmid q$, let $(\bar x,\bar y)\in\F_3^2$ be the reduction of $(x,y)$ modulo~$3$. Because each of $\{\bar x,\bar x-1\}$ and $\{\bar y,\bar y-1\}$ contains a nonzero element of $\F_3$, there is a corner $(e,f)\in\{0,1\}^2$ with $\bar x-e\not\equiv 0$ and $\bar y-f\not\equiv 0\pmod 3$, giving $r_{(e,f)}^2\equiv 1+1=2\pmod 3$, a non-square. Hence $3\mid q$ and $12\mid q$. Since $a^2+b^2=R_0^2$ and $\gcd(a,b,q)=1$, reducing modulo~$3$ forces $3$ to divide exactly one of $a,b$.
+
+(3) If an odd prime $p$ divided both $b_j$ and $q$, then $p\mid a,b,q$, contradicting $\gcd(a,b,q)=1$. If $p\mid b_j$ and $p\mid b_k$ ($j\ne k$), then $p\mid(U_j-U_k)=q(c_k-c_j)$, so $p\mid q$, again impossible. If $p\mid b_j$, then $U_j\equiv 0\pmod p$ and $p\nmid q$, so the opposite corner $3-j$ satisfies $R_{3-j}^2=|U_{3-j}|^2\equiv |q(1+i)|^2=2q^2\pmod p$, forcing $\leg{2}{p}=1$, i.e.\ $p\equiv\pm 1\pmod 8$. Finally, for each primitive Pythagorean triple $(u,v,k)=(\operatorname{Re}U_j/b_j,\,\operatorname{Im}U_j/b_j,\,R_j/b_j)$ with $u$ odd and $v$ even, $(k+u)/2$ and $(k-u)/2$ are coprime positive integers with product $(v/2)^2$, hence squares $s^2,t^2$; choosing the sign of~$t$ gives $u+iv=(s+it)^2$. Setting $w_j=\sqrt{b_j/m_j}\,(s+it)\in\Z[i]$ gives $U_j=m_jw_j^2$ and $\Nm(w_j)=R_j/m_j\equiv 1\pmod 4$, whence $R_j\equiv m_j\pmod 4$.
+\end{proof}
+
+\subsection{Projective-height counting and curve-degree parity}\label{subsec:projective-height-parity}
+
+Let $X\subset\mathbf P^6_{[A:B:T:R_{00}:R_{10}:R_{01}:R_{11}]}$ denote the projective signed four-distance surface cut out by the four quadrics $R_v^2=(A-v_x T)^2+(B-v_y T)^2$ ($v=(v_x,v_y)\in\{0,1\}^2$). For $(x,y)=(a/q,b/q)\in\Q^2$ ($q>0$, $\gcd(a,b,q)=1$), set $H=\max(|a|,|b|,q)$ and let $N(B)$ count all positive rational four-distance points with $H\le B$.
+
+\begin{theorem}[Global projective-height bound and curve-degree parity]\label{thm:projective-height-parity}
+\leavevmode
+\begin{enumerate}
+\item For every $\varepsilon>0$ and $B\ge 2$,
+\[
+N(B) \;\ll_\varepsilon\; B^{3/4+\varepsilon}.
+\]
+In particular, in any fixed bounded region of $\R^2$, at most $O_{\varepsilon,\mathrm{region}}(Q^{3/4+\varepsilon})$ reduced denominators $q\le Q$ support a four-distance point.
+\item Every geometrically integral curve $C\subset X$ defined over~$\Q$ has \emph{even} projective degree $\deg C$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By monic division and valuation independence along the eight distinct isotropic lines, $X\subset\mathbf P^6$ is geometrically integral of degree~$16$, with finite projection $\pi:X\to\mathbf P^2$ satisfying $\pi^*\OO(1)=\OO_X(1)$, and of general type~\cite{corvajaturchetzannier2025}. Every counted point lifts to height $\le H_0:=2\sqrt 2\,B$ on $X(\Q)$. No plane lies on~$X$, so plane curves on~$X$ have degree $\le 2$. A nonplanar integral curve of degree~$5$ on~$X$ cannot span~$\mathbf P^3$: any nonzero restricted quadric is irreducible (since the curve is nonplanar), so two independent restrictions violate B\'ezout ($2\cdot 2<5$), while $\le 1$ forces a surface of degree $\le 2$ inside~$X$. By Castelnuovo's bound, every integral curve on~$X$ of degree $\le 5$ has arithmetic (hence geometric) genus $\le 1$, so their Hilbert polynomials are finite in number. If infinitely many occurred in a positive-dimensional Hilbert component, taking a $1$-parameter subfamily covering~$X$ and resolving would produce a smooth fibred surface~$Y$ with a generically finite dominant map $Y\to X$ (so $K_Y$ is big) whose general fibre~$F$ satisfies $K_Y\cdot F=2g(F)-2\le 0$, contradicting bigness of $K_Y$. Hence degree-$\le 5$ curves on~$X$ form a fixed finite list.
+
+For a $\Q$-curve $C\subset X$ of degree $\le 2$ meeting $T\ne 0$: if $D=\pi(C)$ is a line, each off-line reflection class of vertices contributes an independent complex-conjugate root pair, so $\deg(C\to D)\le 2$ forces $D$ to contain two vertices with the other two reflected across it---leaving only the diagonals, which have no affine rational four-distance points by Proposition~\ref{prop:degenerate}. If $D$ is a smooth conic ($\deg(C\to D)=1$), then for each vertex~$v$ the divisor $(L_v^+ + L_v^-)|_D$ is even; $v\in D$ would leave a residual simple intersection on a nontangent isotropic line, so $v\notin D$ and all four parallel isotropic lines $L_v^+$ would be tangent to~$D$, contradicting dual B\'ezout ($\deg 2<4$). Applying Salberger's covering theorem~\cite[Theorem~0.9(b), Corollary~3.23, Theorem~1.17]{salberger2023} to the degree-$16$ surface $X\subset\mathbf P^6$ covers all points of height $\le H_0$ by $O(H_0^{3/8}\log H_0+1)$ integral curves of bounded degree plus an exceptional set of $O_\varepsilon(H_0^{3/4+\varepsilon})$ points. Curves of degree $\ge 6$ contribute $O(H_0^{3/8+1/3}(\log H_0)^2)=O(H_0^{17/24}(\log H_0)^2)$, the fixed finite list of degree $3$--$5$ curves contributes $O(H_0^{2/3}\log H_0)$, and degree-$\le 2$ curves contribute $O(1)$ affine points.
+
+(2) Pass to the smooth normalization $\widetilde C$ over $K=\Q(i)$ and fix corner $v=(0,0)$ with isotropic lines $L_\pm: A\pm iB=0$. Since $C$ is $\Q$-defined and $\pi$ is finite, $\pi(C)\not\subset L_\pm$, so the hyperplane section divisors $D_+ := (A+iB=0)|_{\widetilde C}$ and $D_- := (A-iB=0)|_{\widetilde C}$ satisfy $D_+ + D_- = 2(R_{00}=0)|_{\widetilde C}$ as effective Cartier divisors on $\widetilde C_K$. Every closed point $P\in\operatorname{supp}(D_+)$ of odd multiplicity in $D_+$ must also lie in $\operatorname{supp}(D_-)$, hence in $L_+\cap L_-=\{v\}$ ($T\ne 0$), where the opposite corner equation $R_{11}^2=2T^2$ forces $\sqrt 2\in K(P)$, whence $[K(P):K]$ is even. Thus $\deg C=\deg_K D_+=\sum_P\ord_P(D_+)[K(P):K]$ is even.
+\end{proof}
+
+\subsection{The signed half-sum pencil: least extension degree four and gonality four}\label{subsec:least-degree-four}
+
+Give the four Euclidean distances from $(x,y)$ to $(0,0),(1,0),(0,1),(1,1)$ independent signs, writing them as $r_a,r_b,r_c,r_d$ in corner order $00,10,01,11$. Set
+\[
+S:=r_a+r_d,\quad T_0:=r_b+r_c,\quad P:=r_a-r_d,\quad Q_0:=r_b-r_c,\quad
+t:=\frac{S-T_0}{2},\quad z:=\frac{S+T_0}{2},
+\]
+and define
+\[
+D_t(z):=z^2+t^2-1,\qquad N_t(z):=\bigl(2-(z-t)^2\bigr)(2tz-1),
+\]
+\[
+F_t(U):=(1-4t^2U)\bigl(U^2-(4+2t^2)U+(2-t^2)^2\bigr).
+\]
+Direct expansion of the British-flag identity $r_a^2+r_d^2=r_b^2+r_c^2$ and $r_a^2+r_d^2=(x+y-1)^2+(y-x)^2+1$ gives $Q_0^2-P^2=S^2-T_0^2=4tz$ and $2(S^2+P^2)=S^2P^2+T_0^2Q_0^2+4$, so on $D_t(z)\ne 0$ the signed four-distance system at half-sum parameter~$t$ is birationally equivalent (via $x+y-1=SP/2$ and $y-x=T_0Q_0/2$) to the smooth projective normalization $C_t$ of
+\begin{equation}\label{eq:Ct-model}
+P^2 \;=\; \frac{N_t(z)}{D_t(z)},\qquad Q_0^2 \;=\; \frac{N_t(-z)}{D_t(z)},
+\end{equation}
+with non-degenerate affine open $U_t\subset C_t$ away from $D_t(z)=0$, the extended edges, the midlines, and the diagonals. Its $D_4$-quotients include the genus-$2$ hyperelliptic curve $C_t^{(+)}:Y^2=N_t(z)D_t(z)$ (with Jacobian $J_H:=\operatorname{Jac}(C_t^{(+)})$) and the elliptic curve $E_t:W^2=UF_t(U)$ ($U=z^2$, $W=zD_tPQ_0$). Over $K_0:=\Q(t)$ with $t$ transcendental, the companion descent in~\cite{si2026monograph} establishes $E_t(K_0)=\{O,(0,0)\}\cong\Z/2\Z$ and $J_H(K_0)\cong\Z/2\Z\times\Z/4\Z$.
+
+\begin{lemma}[Universal $J{[4]}$-exclusion on genus-$2$ curves]\label{lem:universal-J4-exclusion}
+Let $C/k$ be any smooth projective genus-$2$ hyperelliptic curve ($\operatorname{char} k\ne 2$) with a Weierstrass point $\infty\in C(k)$ and hyperelliptic involution~$\iota$. No non-Weierstrass point $P\in C(\overline k)$ satisfies $4[P-\infty]=0$ in $\operatorname{Jac}(C)(\overline k)$.
+\end{lemma}
+
+\begin{proof}
+Suppose $P\in C(\overline k)$ satisfies $P\ne\iota(P)$ and $4[P-\infty]=0$. Put $T:=2[P-\infty]\in\operatorname{Jac}(C)[2](\overline k)$. Because every element of $\operatorname{Jac}(C)[2](\overline k)$ (all $1+5+\binom52=16$ classes) has the form $[W_1+W_2-2\infty]$ for Weierstrass points $W_1,W_2\in C(\overline k)$ (with $W_1=W_2=\infty$ when $T=0$, and $W_1\ne W_2$ when $T\ne 0$), we obtain a linear equivalence $2P\sim W_1+W_2$ of effective degree-$2$ divisors. Since $P$ is non-Weierstrass while $W_1,W_2$ are Weierstrass, $2P\ne W_1+W_2$ as divisors, whence $h^0(C_{\overline k},\OO(2P))\ge 2$. By Riemann--Roch, $h^0(2P)-h^0(K_C-2P)=2+1-2=1$, so $h^0(K_C-2P)\ge 1$ and $2P\sim K_C$. Because every effective divisor in $|K_C|=g^1_2$ has the form $Q+\iota(Q)$, this forces $P=\iota(P)$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Least extension degree four and geometric gonality four]\label{thm:least-degree-four-gonality}
+Over $K_0=\Q(t)$:
+\begin{enumerate}
+\item Assuming $E_t(K_0)=\{O,(0,0)\}$ and $J_H(K_0)\cong\Z/2\Z\times\Z/4\Z$ (from~\cite{si2026monograph}), one has $U_t(L)=\emptyset$ for every field extension $L/K_0$ of degree $[L:K_0]\le 3$. Thus the signed four-distance surface admits no non-degenerate rationally defined section, bisection, or trisection of the half-sum pencil of any geometric genus.
+\item Over the biquadratic degree-$4$ extension $K_0(\sqrt{N_t(2)/D_t(2)},\sqrt{N_t(-2)/D_t(2)})$, the fibre $z=2$ yields an explicit non-degenerate point in $U_t(L)$. Hence the least degree of a closed point on $U_t$ is exactly~$4$.
+\item Unconditionally over $\overline{K_0}$, the smooth genus-$6$ curve $C_t$ is neither hyperelliptic nor trigonal; its geometric gonality is exactly~$4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) If $[L:K_0]\le 2$ with $z\in K_0$, then either $(z,D_tP)$ or $(-z,D_tQ_0)$ lies in $C_t^{(+)}(K_0)$ (forced to be Weierstrass by Lemma~\ref{lem:universal-J4-exclusion}, impossible on~$U_t$), or $PQ_0\in K_0$ yields a finite point in $E_t(K_0)=\{O,(0,0)\}$, forcing $z=0$ (midline) or $z=\pm 1/(2t)$ (diagonal). If $[K_0(z):K_0]=2$, the trace divisor $B+B^\sigma-2\infty\in J_H(K_0)$ is non-canonical and non-$2$-torsion, hence equals one of the four order-$4$ Mumford classes $(u_i(z),\pm v_i(z))$ with $u_3(z)=z^2-t^2+2t-1/t$, $v_3(z)=D_t(z)\bigl(\frac{tz}{t-1}-(t-1)\bigr) \bmod u_3(z)$ and $(u_4(z),v_4(z))$ obtained by replacing $t\mapsto -t$ (with $P=\pm p(z,t)$, $p(z,t)=\frac{tz}{t-1}-(t-1)$); for every sign choice, the inverse formula lands on an extended edge $x\in\{0,1\}$ or $y\in\{0,1\}$.
+
+If $[L:K_0]=3$, $z\in K_0$ forces $P,Q_0\in K_0$ (impossible), so $[K_0(z):K_0]=3$ and the prime trace divisors of $(z,D_tP)$ and $(-z,D_tQ_0)$ lie in two of the six non-basepoint pencils $|3\infty+T|$ ($T\in J_H(K_0)\setminus\{0,[W-\infty]\}$). Writing $F(z)=N_t(z)D_t(z)$, the four Mumford support pairs $(u_i,v_i)$ ($i=1,2,3,4$) are:
+\[
+(u_1,v_1)=(D_t,0),\qquad (u_2,v_2)=\bigl((z-t)^2-2,\,0\bigr),
+\]
+and $(u_3,v_3),(u_4,v_4)$ for the order-$4$ classes above, yielding the four cubic support families $g_i(z;c)=(F(z)-(cu_i(z)-v_i(z))^2)/(-2tu_i(z))$. Exact elimination of $g_i(z;c)+g_j(-z;d)=0$ in $K_0[c,d]$ across all $16$ ordered pairs (\texttt{check\_cubic\_support.py}) produces the unit ideal in $14$ cases and isolates uniquely $(3,4)$ at $(c,d)=(2t-1,-2t-1)$ and $(4,3)$ at $(c,d)=(-2t-1,2t-1)$, both yielding the single irreducible cubic $g(z)=z^3-2z^2-t^2z+1$ with $P=(-tz+t+z^2-z-1)/t$, $Q_0=-(tz-t+z^2-z-1)/t$, which forces $y=0$ (and extended edges for all sign choices). At $z=2$, valuation vectors at the distinct primes $4t\pm 1\in\Q[t]$ are $(1,0)$ and $(0,1)$, so $N_t(\pm 2)/D_t(2)$ are independent squareclasses giving a non-degenerate degree-$4$ point.
+
+(3) Over $\overline{K_0}$, $z:C_t\to\mathbf P^1$ has degree~$4$ with Klein-$4$ deck group~$G$ and nine branch points partitioned into three disjoint triples (roots of $N_t(z)$, $N_t(-z)$, and $D_t(z)\cup\{\infty\}$), so each involution fixes $6$ points (quotient genus~$2$). A $g^1_2$ would be unique, hence $G$-invariant with faithful $\operatorname{PGL}_2$ action, allowing at most $4$ fixed points per involution ($4<6$). A $g^1_3$ would likewise be unique (two distinct $g^1_3$'s map birationally to a bidegree-$(3,3)$ curve of arithmetic genus $4<6$), hence $G$-equivariant. Its kernel in $G$ is trivial (a degree-$3$ cover of $\mathbf P^1$ has no nontrivial deck involution), so quotienting by $G$ induces a degree-$3$ map $\mathbf P^1\to\mathbf P^1$ under which each of the three disjoint branch triples consists of odd-multiplicity preimages of a branch value of the Klein-$4$ quotient and therefore forms a whole reduced fibre. Thus the three binary cubics $N_t(z)$, $N_t(-z)$, and $D_t(z)$ (homogenized with $\infty$) must lie in a single pencil; yet $N_t(z)+N_t(-z)=2((1+4t^2)z^2+t^2-2)$ is not proportional to $D_t(z)=z^2+t^2-1$ since $(1+4t^2)(t^2-1)-(t^2-2)=(2t^2-1)^2\ne 0$. Hence the geometric gonality is~$4$.
+\end{proof}
+
+\subsection{The three-prime common-denominator theorem}\label{subsec:three-prime-denom}
+
+Write $(x,y)=(a/q,b/q)$ with $q>0$, $\gcd(a,b,q)=1$, $R_j=qr_j\in\Z_{>0}$ ($j\in\{0,1,2,3\}$), and corner labels $m_j=\sfpart(b_j)$ from Lemma~\ref{lem:dyadic-mod3-normalization}.
+
+\begin{theorem}[Sign-matrix rank four and $\omega(q)\ge 3$]\label{thm:three-prime-denom}
+For every rational four-distance point $(x,y)=(a/q,b/q)\in\Q^2$ in the entire affine plane:
+\begin{enumerate}
+\item No solution satisfies $|r_i-r_j|\in\Z_{>0}$ for any $i\ne j$.
+\item Whenever $\gcd(R_0,q)=1$, the sign matrix $M$ with first row $(1,1,1,1)$ and rows $s_p\in\{\pm 1\}^4$ defined by $s_{p,j}R_j\equiv R_0\pmod{p^{v_p(q)}}$ (for odd $p\mid q$) and $s_{2,j}R_j\equiv R_0\pmod 4$ satisfies $\rank_\Q(M)=4$.
+\item Consequently, \emph{every four-distance point requires at least three distinct prime divisors in~$q$} ($\omega(q)\ge 3$, ruling out all points in $\Z[1/6]^2$). Moreover, if $k$ of the four Gaussian labels $m_j$ exceed~$1$ and $\gcd(R_0,q)=1$, then at least $3-k$ distinct split primes $p\equiv 1\pmod 4$ divide~$q$; if $p\mid\gcd(R_0,q)$, then $p\equiv 1\pmod 4$ and $p^2\mid q$ (with $125\mid q$ when $p=5$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Adjacent differences satisfy $0<|r_i-r_j|<1$ off midlines and extended edges, and opposite differences satisfy $0<|r_0-r_3|<\sqrt 2$ off diagonals (Proposition~\ref{prop:degenerate}). If $|r_0-r_3|=1$, putting $g_0=x+y-1$, $h_0=y-x$, and $u=2h_0$ yields $g_0^2=h_0^2+\frac12$ and $(4r_1r_2)^2=u^4+2u^2+9$, mapping $(u^2,4ur_1r_2)$ to the elliptic curve $F:y^2=x(x^2+2x+9)$. Exact $2$-descent (\texttt{edge\_midline.gp}) proves $\rank F(\Q)=0$ and $F(\Q)_{\mathrm{tors}}=\{O,(0,0)\}$ (good reduction at $p=5,7$ gives $\#F(\F_5)=8$ and $\#F(\F_7)=10$, gcd~$2$, matching the single rational $2$-torsion point $(0,0)$). Hence $u^2=0$, i.e.\ $y=x$ (a diagonal), contradiction.
+
+(2) Under the dyadic normalization of Lemma~\ref{lem:dyadic-mod3-normalization}(1) ($a$ odd, $4\mid b$, $4\mid q$, $R_j$ odd), for corner $c_j=(u_j,v_j)\in\{0,1\}^2$ we have
+\[
+(s_{2,j}R_j-R_0)(s_{2,j}R_j+R_0) \;=\; R_j^2-R_0^2 \;=\; q\bigl(-2(u_ja+v_jb)+(u_j+v_j)q\bigr).
+\]
+Since $s_{2,j}R_j\equiv R_0\pmod 4$ and $R_0$ is odd, $v_2(s_{2,j}R_j+R_0)=1$, whereas $4\mid b$ and $4\mid q$ make $-2(u_ja+v_jb)+(u_j+v_j)q\equiv 2u_j\pmod 4$. Dividing by $q(s_{2,j}R_j+R_0)$ shows $s_{2,j}r_j-r_0\in\Z_2$ with residue $u_j\pmod 2$. At every odd prime $p\mid q$, $\gcd(R_0,q)=1$ gives $p\nmid R_0$ and $s_{p,j}r_j-r_0\in\Z_p$.
+
+Suppose $\rank_\Q(M)\le 3$. Exhausting all $128$ normalized sign-row subsets of $\{\pm 1\}^4$ containing $(1,1,1,1)$ (\texttt{check\_p1a.py}) produces a nonzero vector $c\perp M$ of shape $e_i-e_j$ ($i\ne j$) or balanced $(\pm 1,\pm 1,\pm 1,\pm 1)$ (two $+1$'s and two $-1$'s). For each prime $p\mid q$, writing $c_jr_j=c_js_{p,j}(s_{p,j}r_j-r_0)+c_js_{p,j}r_0$ and using $\sum c_js_{p,j}=0$ yields $L:=\sum c_jr_j\in\Z_p$, hence $L\in\Z$. If $c=e_i-e_j$, then $|r_i-r_j|=|L|\in\Z$, contradicting~(1) and Proposition~\ref{prop:degenerate}. If $c$ is balanced, then in $\Z_2$ we have
+\[
+L \;=\; \sum_{j=0}^3 c_js_{2,j}(s_{2,j}r_j-r_0) \;\equiv\; \sum_{j=0}^3 u_j \;=\; 0+1+0+1 \;\equiv\; 0 \pmod 2,
+\]
+while every balanced partition of the four vertices admits a matching into two unit-length edges, giving $|L|<2$. Thus $L=0$, forcing $r_i+r_j=r_k+r_l$ and hence (together with $r_0^2+r_3^2=r_1^2+r_2^2$) a midline or diagonal, contradicting Proposition~\ref{prop:degenerate}. Hence $\rank_\Q(M)=4$.
+
+(3) By Lemma~\ref{lem:dyadic-mod3-normalization}, $12\mid q$, and $2,3\nmid R_0$ (as $a^2+b^2=R_0^2$ with $\gcd(a,b,q)=1$). If $\gcd(R_0,q)=1$, then $\rank_\Q(M)=4$ forces at least three finite rows in~$M$, so $\omega(q)\ge 3$. If instead some prime $p$ divides $\gcd(R_0,q)$, then $p\ge 5$ already supplies a third prime divisor of~$q$, and $a^2+b^2=R_0^2\equiv 0\pmod p$ with $p\nmid a,b$ forces $p\equiv 1\pmod 4$. For an inert prime $p\equiv 3\pmod 4$ dividing~$q$, $U_j\equiv U_0\pmod p$ with $U_j=m_jw_j^2$ gives $(w_j/w_0)^2\equiv m_0/m_j\pmod p$ in $\F_{p^2}^\times$; taking the norm $x\mapsto x^{p+1}$ gives $\Nm(w_j)/\Nm(w_0)\equiv (m_0/m_j)\leg{m_jm_0}{p}\pmod p$, so $R_j/R_0=(m_j/m_0)\Nm(w_j)/\Nm(w_0)\equiv\leg{m_jm_0}{p}\pmod p$. Thus the rows $(1,1,1,1)$, $s_2$, and all inert $s_p$ merge all columns with $m_j=1$ into rank $\le 1+k$, requiring at least $3-k$ distinct split primes $p\equiv 1\pmod 4$ dividing~$q$ to reach rank~$4$. Finally, if $p\mid\gcd(R_0,q)$, then $p\nmid a$ makes $v_p(R_1^2-R_0^2)=v_p(q(-2a+q))=v_p(q)$, forcing $p^2\mid q$ since $p^2\mid R_0^2$ and $v_p(R_1^2)$ is even. At $p=5$, if $v_5(q)=2$, write $q=25q_0$ ($5\nmid q_0$); reducing $R_j^2/25$ modulo~$5$ gives the four residues $\{c,\,c+d,\,c+e,\,c+d+e\}\subset\F_5$ with $c=(R_0/5)^2$, $d=-2q_0a\not\equiv 0$, $e=-2q_0b\not\equiv 0$, and $e/d=b/a\equiv\pm 2\pmod 5$. These four residues are pairwise distinct in $\F_5$, which has only three squares $\{0,1,4\}$, contradiction; hence $125\mid q$.
+\end{proof}
+
+\subsection{Complete unconditional finiteness on every smooth plane curve over \texorpdfstring{$\Q$}{Q}}\label{subsec:smooth-plane-curves}
+
+\begin{theorem}[Unconditional finiteness on every smooth plane curve over $\Q$]\label{thm:all-smooth-plane-curves}
+Let $D\subset\mathbf P^2$ be a geometrically integral plane algebraic curve defined over~$\Q$ whose projective closure is smooth.
+\begin{enumerate}
+\item \emph{(Rational lines, circles, and smooth conics.)}
+For a line, a Euclidean circle, or a smooth noncircular conic $D$ defined over~$\Q$, every irreducible component of its geometric signed four-distance lift over~$\C$ has geometric genus $\ge 2$---hence $D$ carries only finitely many rational four-distance points---except for: the extended edges, midlines, and diagonals; the four vertex unit circles and the circumcircle; and the two square-symmetric diagonal confocal ellipses $u^2+2v^2=2$ ($u=x+y-1$, $v=y-x$). Every exceptional curve is arithmetically empty of positive rational four-distance points (the diagonal ellipses fail $4\mid q$ in~$\Q_2$).
+
+\item \emph{(Every smooth complex plane cubic has lift genus $\ge 3$.)}
+For \emph{every} smooth projective complex plane cubic $D\subset\mathbf P^2_\C$---irrespective of its intersections or isotropic tangencies with the corners and line at infinity---every irreducible component of its normalized signed four-distance lift $p:C\to D$ has geometric genus $g(C)\ge 3$.
+
+\item \emph{(All smooth plane curves over~$\Q$.)}
+Every fixed smooth projective plane curve $D\subset\mathbf P^2_\Q$ of arbitrary degree $d\ge 1$ contains at most finitely many rational four-distance points.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Necessity of rationality in part~(1)]\label{rem:real-ellipse-counterexample}
+In part~(1), the hypothesis that the conic be defined over~$\Q$ cannot be weakened to~$\R$: in coordinates $X'=2x-1, Y'=2y$, the real irrational ellipse $X'^2/\alpha + Y'^2/(\alpha-1) = 1$ with $\alpha = 3+2\sqrt 2$ has foci at the adjacent corners $(\pm 1,0)$ and passes through the other two corners $(\pm 1,2)$ (since $\alpha^2 - 6\alpha + 1 = 0$), so its connected multiquadratic lifts over~$\C$ have at most $4$ branch places and geometric genus $\le 1$. (Any such irrational curve nevertheless contains at most $4$ rational points by intersection with its Galois conjugate.)
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-smooth-plane-curves}]
+(1) For a rational line or Euclidean circle with reflection or inversion~$J$, the inertia labels in $\F_2^4$ on $S=\{0,1,i,1+i,\infty\}$ and $J(S)$ cancel only at fixed labels ($s$ of them), leaving $m=10-2s-u$ ramified places ($u$ even swapped pairs) and lift genus $1+d(m-4)/4\ge 2$ whenever $m\ge 6$. Enumerating $m\le 4$ isolates precisely the extended edges, midlines, and diagonals (empty by Proposition~\ref{prop:degenerate}), the four vertex unit circles, and the circumcircle. On the vertex unit circle $x^2+y^2=1$, parametrizing $(x,y)=((1-t^2)/(1+t^2),\,2t/(1+t^2))$ gives $r_{10}^2=4t^2/(1+t^2)$ and $r_{01}^2=2(1-t)^2/(1+t^2)$, hence $r_{01}^2/r_{10}^2=(1-t)^2/(2t^2)\in 2\Q^{\times 2}$ ($t\ne 0,1$ off the vertices), contradicting $\sqrt 2\notin\Q$. Similarly, parametrizing the circumcircle $x^2+y^2-x-y=0$ by $x=(t^2+t)/(1+t^2)$, $y=(t^2-t)/(1+t^2)$ yields $r_{11}^2=2/(1+t^2)$ and $r_{10}^2=(t-1)^2/(1+t^2)$, so $r_{11}^2/r_{10}^2=2/(t-1)^2\in 2\Q^{\times 2}$, again contradicting $\sqrt 2\notin\Q$.
+
+For a smooth noncircular conic $Aa^2+Bab+Cb^2+Da+Eb+G=0$ ($AC\ne 0$) defined over~$\Q$ in isotropic coordinates $a=u+iv,b=u-iv$ ($u=x+y-1,v=y-x$) with $f\le 2$ corner foci and $h$ corners on~$D$, the branch locus $U_a\cup U_b$ has $|U_a|=|U_b|=8-2f-h$, so $s=|U_a\cup U_b|\le 4$ forces $2f+h\ge 4$:
+\begin{itemize}
+\item $f=0,h=4$: testing all $9$ derangements of the residual points over $\Q(i)$ gives eight rank-$6$ incidence matrices and one reducible conic $(a-ib)(a+ib-1-i)=0$;
+\item $f=1$: $ab=kL^2$ rules out $h=3$ ($1=kL(1,0)^2$, $2=kL(1,1)^2$), while $h=2$ leaves one rank-$5$ candidate failing focus tangency ($\operatorname{disc}_b F(0,b)=-4i/9\ne 0$);
+\item $f=2$: $h=0$ is impossible ($4>2$ off-diagonal pairs); normalizing foci to $a=\pm 1$ yields $u^2/\alpha+v^2/(\alpha-1)=1$ with $\alpha\in\Q$, where adjacent foci require $\alpha^2-6\alpha+1=0$ (impossible for $\alpha\in\Q$) and opposite foci force $\alpha=2$, i.e.\ $u^2+2v^2=2$ ($4$ branch places). On $u^2+2v^2=2$, since $v_2(u^2)$ is even and $v_2(2v^2)$ is odd, $\min(v_2(u),v_2(v))<0$ would give $v_2(u^2+2v^2)<0<v_2(2)$, impossible; hence $u,v\in\Z_2$, so $2x=1+u-v\in\Z_2$ and $2y=1+u+v\in\Z_2$, forcing $v_2(q)\le 1$ and contradicting $4\mid q$ (Lemma~\ref{lem:dyadic-mod3-normalization}(1)).
+\end{itemize}
+
+(2) Let $p:C\to D$ be a normalized irreducible component of degree~$d$ with $m$ ramified places. Since $p$ is an elementary abelian $2$-cover of the elliptic curve~$D$, the product of inertia generators in its Galois group is trivial, forcing $m\ne 1$, and Riemann--Hurwitz gives $2g(C)-2=dm/2$ ($m=0$ or $m\ge 2$). If $g(C)=1$, then $m=0$, so all four divisors $(Q_v/Z^2)|_D$ are even: every corner~$v$ lies on~$D$ and each of the $8$ isotropic lines through the corners is tangent to~$D$ at its residual point. Centering the corners at $(\pm 1,\pm 1)$, every cubic through them has the form $(X^2-Z^2)(aX+bY+cZ)+(Y^2-Z^2)(dX+eY+fZ)$. The $8$ discriminant vanishing equations generate an ideal $I_{\mathrm{cub}}\subset\Q[a,b,c,d,e,f]$ containing $a^5,b^5,(c-f)^3,d^5,e^5$ (certified directly over~$\Q$ by exact Macaulay matrices of rank~$44$ at degree~$3$ and rank~$244$ at degree~$5$ in \texttt{check\_smooth\_cubic.py}), forcing $[a:b:c:d:e:f]=[0:0:1:0:0:1]$, i.e.\ the reducible cubic $Z(X^2+Y^2-2Z^2)$, a contradiction.
+
+If $g(C)=2$, then $dm=4$ with $m\ge 2$. No $Q_v/Z^2$ can be a square in $\C(D)$: if $\sqrt{Q_v}/Z\in\C(D)$, then by pole control at $Z=0$ it would lie in $H^0(D,\OO_D(1))$, which consists solely of linear forms on the smooth plane cubic~$D$, contradicting the fact that $Q_v$ splits into two distinct isotropic lines. Thus $d\ge 2$, forcing $d=m=2$. Hence the deck involution~$\tau$ negates all four sections $R_v\in H^0(C,p^*\OO_D(1))$. Since $\deg(p^*\OO_D(1))=6>2g(C)-2$, Riemann--Roch gives $h^0(C,p^*\OO_D(1))=5$, with $\dim H^0(C,p^*\OO_D(1))^+=h^0(D,\OO_D(1))=3$, leaving $\dim H^0(C,p^*\OO_D(1))^-=2$. Thus $[R_0:R_1:R_2:R_3]$ maps $C$ onto a line~$\ell$ lying on the smooth quadric $R_0^2+R_3^2=R_1^2+R_2^2$. Examining the three intersections $D\cap\{Z=0\}$ (counted with multiplicity): either $D$ meets $\{Z=0\}$ at a non-circular point $P_\infty$ (where $Q_v/Q_0\to 1$ immediately), or all three intersections lie at the two circular points $[1:\pm i:0]$, in which case at least one circular point~$P_0$ has contact multiplicity $\ord_{P_0}(Z)\ge 2$, while smoothness of~$D$ forces $\ord_{P_0}(X\pm iY)=1$ for at least one isotropic sign, so $Q_v/Q_0 = ((X-v_xZ)^2+(Y-v_yZ)^2)/(X^2+Y^2) \to 1$ at $P_0$ as well. Hence $[R_0:R_1:R_2:R_3]$ attains a limit $[\pm 1:\pm 1:\pm 1:\pm 1]$. Adjusting signs, $\ell$ lies in the tangent plane $R_0+R_3=R_1+R_2$, whose intersection with the quadric factors as $2(R_0-R_1)(R_0-R_2)=0$, forcing $Q_0=Q_1$ or $Q_0=Q_2$ on~$D$ (a midline), contradiction. Hence $g(C)\ge 3$.
+
+(3) Degrees $d=1,2$ follow from~(1), degree $d=3$ from~(2) and Faltings~\cite{faltings1983}, and degrees $d\ge 4$ directly from Faltings since $g(D)=(d-1)(d-2)/2\ge 3$.
+\end{proof}

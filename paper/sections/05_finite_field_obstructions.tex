@@ -1,0 +1,75 @@
+\section{Finite-Field Torsion Collapses and Exact-Exponent Sieving on $E_n(\Q(i))$}\label{sec:sieve}
+
+\subsection{Torsion collapses at $q=3$, $q=5$, $q=7$, and $q=11$}
+
+At the four smallest odd primes $q\in\{3,5,7,11\}$, the reduction of $Q\in E_n(K)$ modulo~$q$ is tightly constrained to explicit small subsets.
+
+\begin{proposition}[Mod-$3$, mod-$5$, mod-$7$, and mod-$11$ collapses]\label{prop:mod7}
+Let $Q\in E_n(K)$ arise from a solution $(x,y)$ to~\eqref{eq:four-distances} with admissible kernel $n$.
+\begin{enumerate}
+\item \textbf{Mod $3$ ($3\nmid n$):} $Q\bmod 3$ lies in the two-element set $\{x=+ni\}\subset E_n(\F_9)[4]$ out of $\#E_n(\F_9)=16$ points. In particular, $4Q\equiv O\pmod 3$.
+\item \textbf{Mod $5$ ($5\nmid n$):} Let $5=\pi_5\overline{\pi_5}$ with $i\equiv 2\pmod{\pi_5}$ and $i\equiv 3\pmod{\overline{\pi_5}}$.
+\begin{itemize}
+\item If $\leg{m_0m_3}{5}=\leg{m_1m_2}{5}=1$, then $5\mid L$ and either $x(Q)\equiv 2n\pmod{\pi_5}$ or $x(Q)\equiv -2n\pmod{\overline{\pi_5}}$ in $E_n(\F_5)$.
+\item If $\leg{m_0m_3}{5}=\leg{m_1m_2}{5}=-1$, then $Q\bmod\pi_5$ and $Q\bmod\overline{\pi_5}$ both lie in $E_n(\F_5)[2]$ with sum $(Q\bmod\pi_5)+(Q\bmod\overline{\pi_5})\in\{(n,0),(-n,0)\}$.
+\end{itemize}
+\item \textbf{Mod $7$ ($7\nmid n$):} $Q\bmod 7$ lies in the eight-element set
+\[
+E_n(\F_{49})[2]\;\cup\;\{P\in E_n(\F_{49}): x(P)=\pm ni\}
+\]
+out of $\#E_n(\F_{49})=64$ points. In particular, $4Q\equiv O\pmod 7$.
+\item \textbf{Mod $11$ (all $n$, no exceptions):} Because $11\equiv 3\pmod 8$, we unconditionally have $11\nmid n$ and $11\nmid g_j$ for all~$j$, while $E_n(\F_{121})\cong\Z/12\Z\times\Z/12\Z$ has order~$144$. Either $11\mid L$ and $Q\bmod 11\in\{x=+ni\}$ (two points of exact order~$4$), or $11\nmid L$ and $(x,y)\bmod 11\in\{(0,6),(1,6),(6,0),(6,1)\}$ (the four edge midpoints), sending $x(Q)\bmod 11$ to $\{n/(2+i),-ni/(1+2i),-n(2+i),n(2-i)\}$ (eight points of exact order~$12$). In every case, $Q\bmod 11$ lies in an explicit $10$-point subset of $E_n(\F_{121})$ and satisfies $6Q\not\equiv O\pmod{11}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Parts~(1) and~(2) follow directly from Theorems~\ref{thm:main-mod5} and~\ref{thm:main-padic}(2). For part~(3), assume $7\nmid n$. Because $7\equiv 3\pmod 4$ is inert in $\Z[i]$, $E_n(\F_{49})\cong\Z/8\Z\times\Z/8\Z$ has order~$64$. If $7\mid L$, then $7\nmid U_3$ (as $X^2+Y^2$ is anisotropic over $\F_7$), so $x(Q)=ni\,U_0/U_3\equiv +ni\pmod 7$. If $7\nmid L$, exhaustive inspection of $\F_7^2$ reveals exactly five points where all four squared distances are squares modulo~$7$: the center $(4,4)\equiv(\frac{1}{2},\frac{1}{2})\pmod 7$, and the four corners $(0,0),(1,0),(0,1),(1,1)$. At $(4,4)$, $z=4+4i$ satisfies $z/(z-1-i)=-1$, giving $x(Q)\equiv -ni\pmod 7$ (two points of order~$4$). At a corner $c_j$, since $7\nmid n$ one can still have $7^2\mid g_j$ (as $\leg{2}{7}=1$ permits $r_{3-j}^2\equiv 2\pmod 7$); by~\eqref{eq:factor0}--\eqref{eq:factor2}, $7^2\mid U_0,U_1,U_2,U_3$ send $Q\bmod 7$ to $(0,0),(-n,0),(n,0),O\in E_n(\F_{49})[2]$, respectively. All eight allowed points satisfy $4Q\equiv O\pmod 7$.
+
+For part~(4), since $11\equiv 3\pmod 8$ has $\leg{2}{11}=-1$, Lemma~\ref{lem:gaussian-roots} gives $11\nmid g_j$ for all~$j$, hence $11\nmid n$ and no corner reduction occurs modulo~$11$. Since $11\equiv 3\pmod 4$ is inert, $E_n$ is supersingular at~$11$ with $E_n(\F_{121})\cong(\Z/12\Z)^2$. If $11\mid L$, then $x(Q)\equiv +ni\pmod{11}$ (exact order~$4$). If $11\nmid L$, exhaustive verification over $\F_{11}^2$ shows that the only non-corner affine points with all four squared distances squares modulo~$11$ are the four edge midpoints $(0,6),(1,6),(6,0),(6,1)$, whose images under $x(Q)=ni\,u/(u-1-i)$ are the four stated abscissae; direct evaluation for all $n\bmod 11\in\{1,\dots,10\}$ confirms that all eight lifts have exact order~$12$ in $E_n(\F_{121})$.
+\end{proof}
+
+\subsection{Exact-image-exponent Mordell--Weil sieve on $E_n(\Q(i))$}
+
+Let $n\equiv 1,31,49,79\pmod{80}$ be an admissible kernel for which $E_n(\Q)$ has certified Mordell--Weil rank $r\ge 2$ and saturated basis $P_1,\dots,P_r\in E_n(\Q)$. Because $E_n$ has CM by $\Z[i]$ and $\rank E_n(K)=2r$, the $2r$ points $P_1,[i]P_1,\dots,P_r,[i]P_r$ generate a finite-index subgroup of $E_n(K)/E_n(K)[2]$ whose index divides a power of~$2$ (as $2Q=(Q+\overline Q)-[i]\bigl([i](Q-\overline Q)\bigr)\in E_n(\Q)+[i]E_n(\Q)$ for every $Q\in E_n(K)$). Saturating this lattice iteratively at~$2$ via division by~$2$ in $E_n(K)$ produces an exact basis $B_1,\dots,B_{2r}$ of the free part of $E_n(K)$, so that every point $Q\in E_n(K)$ has a unique representation
+\[
+Q=\sum_{j=1}^{2r} c_j B_j + T,\qquad c=(c_1,\dots,c_{2r})\in\Z^{2r},\quad T\in E_n(K)[2]=\{O,(0,0),(n,0),(-n,0)\}.
+\]
+(Notice that $E_n(K)_{\mathrm{tors}}=E_n(K)[2]$ for every odd squarefree $n>1$: the $4$-torsion points require $\sqrt 2\notin K$ or $\sqrt n\notin K$.)
+
+\begin{enumerate}
+\item \textbf{Base level $B=2$ (exact Kummer + mod-$16$ + mod-$5$ cosets):} Among the $2^{2r}\cdot 4$ cosets $(c\bmod 2, T)$, retain only those whose $\Q(i)$-Kummer class matches~\eqref{eq:factor0}--\eqref{eq:factor2} for some factorization $n=m_0m_1m_2m_3$ satisfying both Theorem~\ref{thm:mod16-opposite} ($m_0m_3,m_1m_2\equiv 1,15\pmod{16}$) and Theorem~\ref{thm:main-mod5}(2) (either $\leg{m_0m_3}{5}=\leg{m_1m_2}{5}=-1$, or $\leg{m_0}{5}=\leg{m_1}{5}=\leg{m_2}{5}=\leg{m_3}{5}$). Each surviving coset inherits a unique flag recording whether $5\mid L$ is forced (distinct splittings $(m_0,m_1,m_2,m_3)$ yield distinct Kummer classes in $(K^\times/K^{\times 2})^3$ because $n>1$ is odd squarefree).
+
+\item \textbf{Stage lifting $B_{\mathrm{cur}}\to B_{\mathrm{next}}$ via exact image exponent $e_q$:} Given a strictly divisible target chain $B_{\mathrm{cur}}\mid B_{\mathrm{next}}$ (specifically $B\in\{4,12,24,120,240,720\}$, with an optional strictly divisible branch $120\to 840$ adding the prime factor~$7$ when needed), for each odd prime $q\nmid n$ compute the exact reduction of $B_1,\dots,B_{2r}$ in $E_n(\F_{q^2})$ (if $q\equiv 3\pmod 4$) or in $E_n(\F_q)\times E_n(\F_q)$ (if $q\equiv 1\pmod 4$, using exact $q$-adic valuations whenever $q$ divides a basis denominator, so no good prime is ever skipped). Define the \emph{exact image exponent}
+\[
+e_q := \begin{cases}
+\operatorname{lcm}_{1\le j\le 2r}\ord\bigl(B_j\bmod q\bigr), & q\equiv 3\pmod 4,\\
+\operatorname{lcm}_{1\le j\le 2r}\bigl(\ord(B_j\bmod\pi_q),\,\ord(B_j\bmod\overline{\pi_q})\bigr), & q\equiv 1\pmod 4.
+\end{cases}
+\]
+Whenever $e_q\mid B_{\mathrm{next}}$, the reduction $Q\bmod q$ is determined solely by $(c\bmod B_{\mathrm{next}},T)$. Using $e_q$ rather than the ambient group exponent $\exp(E_n(\F_q[i]))$ admits $3$--$5\times$ more primes at small moduli $B\le 120$.
+
+\item \textbf{Local admissibility tests at each prime $q$ with $e_q\mid B_{\mathrm{next}}$:}
+\begin{itemize}
+\item For $q\in\{3,5,7,11\}$, enforce the exact torsion-collapse conditions of Proposition~\ref{prop:mod7} (including $6Q\not\equiv O\pmod{11}$ whenever $e_{11}\mid B_{\mathrm{next}}$).
+\item For inert $q\equiv 3\pmod 4$, $q\notin\{3,7\}$, retain $(c,T)$ if $Q_q=O$, or $x(Q_q)=ni$ (representing $q\mid L$), or $\frac{1}{2}(x(Q_q)-ni)^{q+1}\in\F_q^{\times 2}$. (Note: when $q\equiv 3\pmod 8$, $\leg{2}{q}=-1$, so $x(Q_q)=-ni$ has $\frac{1}{2}\Nm(-2ni)=2n^2\notin\F_q^{\times 2}$ and is properly rejected.)
+\item For split $q\equiv 1\pmod 4$, $q\ne 5$, retain $(c,T)$ if $Q_{\pi_q}=O$, $Q_{\overline{\pi_q}}=O$, $x(Q_{\pi_q})=ni$, $x(Q_{\overline{\pi_q}})=-ni$, or $\frac{1}{2}(x(Q_{\pi_q})-ni)(x(Q_{\overline{\pi_q}})+ni)\in\F_q^{\times 2}$.
+\end{itemize}
+
+\item \textbf{Sharp formal-logarithm pruning ($p=2,3$):} Compute $\log_2(R_\pm(B_j))\bmod 2^{16}$ and $\log_3(R_\pm(B_j))\bmod 3^8$ via~\eqref{eq:log-exact} applied to $4B_j$, and set
+\[
+v_{\min,2}:=\min_j v_2\bigl(\log_2 R_\pm(B_j)\bigr)\ge 2,\qquad v_{\min,3}:=\min_j v_3\bigl(\log_3 R_\pm(B_j)\bigr)\ge 1
+\]
+(taking the minimum over non-zero basis logarithms; $v_{\min,2}\ge 2$ by Remark~\ref{rem:v2-ge-2} and $v_{\min,3}\ge 1$ since $\#E_n(\F_3)=4$). At every stage $B_{\mathrm{next}}$ with $v_2(B_{\mathrm{next}})=k$, shifting $c$ by $B_{\mathrm{next}}\Z^{2r}$ perturbs $\log_2(R_\pm(Q))$ by multiples of $2^{k+v_{\min,2}}$, so $\log_2(R_\pm(Q))\bmod 2^{k+v_{\min,2}}$ (capped at $2^{16}$) is an exact invariant of $c\bmod B_{\mathrm{next}}$; \emph{conservatively retain} any coset for which either residue vanishes modulo $2^{\mathrm{prec}_2}$ (since a zero residue supplies only a lower bound $v_2\ge\mathrm{prec}_2$, compatible with a gap $\ge 2$ even when the other valuation equals $\mathrm{prec}_2-1$), and discard a coset only when both valuations are strictly below $\mathrm{prec}_2$ (hence exact) and violate~\eqref{eq:2adic-gap}. Similarly, whenever $3^m\mid B_{\mathrm{next}}$ ($m\ge 1$), $\log_3(R_\pm(Q))\bmod 3^{m+v_{\min,3}}$ (capped at $3^8$) is exact; retain any coset with either residue zero modulo $3^{\mathrm{prec}_3}$, and discard only when both valuations are strictly below $\mathrm{prec}_3$ and equal, violating~\eqref{eq:3adic-gap}.
+\end{enumerate}
+
+\subsection{Direct $B=4$ eliminations and $2$-adic $\times$ mod-$3$ hyperplane collisions at rank~$3$}
+
+Even before higher primes enter, the interaction of Theorem~\ref{thm:main-mod5}, Theorem~\ref{thm:main-padic}, and Proposition~\ref{prop:mod7} at modulus $B=4$ eliminates high-rank kernels directly:
+
+\begin{itemize}
+\item \textbf{Single-prime mod-$5$ kill ($n=1649=17\cdot 97$, rank~$2$):} Here $17,97\equiv 1\pmod{16}$ and $\leg{17}{5}=\leg{97}{5}=-1$, so Theorem~\ref{thm:main-mod5}(2) forces $5\mid L$ for the unique surviving $(1649,1,1,1)$ splitting. The image of the admissible cosets in $E_{1649}(\F_5)^2$ has cardinality~$2$ (out of $64$) and is disjoint from $\{x_{\pi_5}=2n\}\cup\{x_{\overline{\pi_5}}=-2n\}$, eliminating $n=1649$ at $q=5$ alone.
+
+\item \textbf{Single-prime mod-$3$ kill at rank~$3$ ($n=23359=7\cdot 47\cdot 71$, rank~$3$ over $\Q$, rank~$6$ over $K$):} Among $256$ mod-$2$ cosets, $24$ survive Theorems~\ref{thm:mod16-opposite} and~\ref{thm:main-mod5}, lifting to $1{,}536$ mod-$4$ cosets. Modulo~$3$, the six basis vectors of $E_{23359}(K)$ have orders $[2,2,2,2,1,4]$, with $\langle 2B_j\bmod 3\rangle=\{O,(0,0)\}$. Every one of the $24$ admissible cosets carries an odd sum of $(\pm n,0)$ shifts modulo~$3$, landing outside $\{x=\pm ni\}\subset E_{23359}(\F_9)[4]$. Thus Proposition~\ref{prop:mod7}(1) eliminates all $1{,}536/1{,}536$ cosets at $q=3$ alone.
+
+\item \textbf{$2$-adic $\times$ mod-$3$ hyperplane collision at rank~$3$ ($n=6671=7\cdot 953$, rank~$3$ over $\Q$, rank~$6$ over $K$):} Since $7\equiv 7$, $953\equiv 9\pmod{16}$ and $\leg{7}{5}=\leg{953}{5}=-1$, Theorems~\ref{thm:mod16-opposite} and~\ref{thm:main-mod5} leave only $4$ mod-$2$ cosets (all with $5\mid L$), lifting to $256$ mod-$4$ cosets. The $2$-adic condition~\eqref{eq:2adic-gap} modulo $2^4$ retains exactly $128/256$ cosets (requiring odd parity on the two $v_2=2$ basis generators $B_5,B_6$ to create cancellation at level~$3$), while $Q\equiv\pm S_i\pmod 3$ retains exactly $128/256$ cosets (since $B_5,B_6$ have order~$4$ modulo~$3$, $2B_5\equiv 2B_6\equiv(0,0)\pmod 3$ swaps $+S_i\leftrightarrow -S_i$, forcing even parity on $B_5,B_6$). The two affine hyperplanes in $(\Z/2\Z)^6$ are exact complements, with intersection $0/256$.
+\end{itemize}

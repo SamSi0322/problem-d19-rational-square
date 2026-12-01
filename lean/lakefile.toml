@@ -1,0 +1,6 @@
+name = "FourCornerV2"
+version = "2.0.0"
+defaultTargets = ["FourCornerV2"]
+
+[[lean_lib]]
+name = "FourCornerV2"

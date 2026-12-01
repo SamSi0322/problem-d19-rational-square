@@ -1,0 +1,195 @@
+\section{Product-Surface Collapse, Exact Motivic Modularity, Orbifold Foliations, and Universal Geometric-Slice Exclusions}\label{sec:v9-product-motive-slices}
+
+In this section we develop five genuinely global geometric and arithmetic breakthroughs that reach outside the classical $2$-descent, \'etale--Brauer, and negative-Bogomolov barriers of $\widetilde{\mathcal S}$:
+\begin{enumerate}
+\item an exact characteristic-$0$ product-surface factorization separating the norm double cover $Y_n\to A_n$ ($p_g=2$, $4$ nodes, $K^2-c_2^{\mathrm{orb}}=+2>0$, dominated over $\overline\Q$ by $C_{\mathrm{D19}}\times\overline{C_{\mathrm{D19}}}$ for the smooth $\Q$-defined genus-$2$ curve $C_{\mathrm{D19}}/\Q$ with $\operatorname{Jac}(C_{\mathrm{D19}})\sim_\Q E_+\times E_-$) from its degree-$4$ isogeny pullback $\widetilde{\mathcal X}_n\to A_n$ ($p_g=5$, $16$ nodes, $K^2-c_2^{\mathrm{orb}}=+8>0$, dominated by $C_5\times C_5$), yielding unconditional geometric Bombieri--Lang finiteness of rational and elliptic curves and Green--Griffiths--Lang hyperbolicity on every fixed-kernel surface $Y_n,\widetilde{\mathcal X}_n$ (Theorem~\ref{thm:product-surface-Xn}, refined in Theorem~\ref{thm:shifted-coset-converse});
+\item the exact motivic decomposition, modularity, Tate conjecture, and Galois-Picard lattice of $H^2_{\mathrm{\acute et}}(\widetilde{\mathcal S}_{\overline\Q},\Q_\ell)$ into its five canonical K3 quotients $\mathcal K_{\mathrm{all}}$ and $\mathcal K_3^{(0)},\dots,\mathcal K_3^{(3)}$, explaining the exact four-dimensional gap $h^{1,1}(\widetilde{\mathcal S})-\rho(\widetilde{\mathcal S})=52-48=4$ (Theorem~\ref{thm:motive-S-tilde});
+\item the complete quotient atlas of $G_{\mathrm{aut}}=(\Z/2\Z)^4\rtimes D_4$ (order~$128$), revealing a smooth $\Q$-defined Enriques surface $\mathcal E_{\mathrm{D19}}=\mathcal K_{\mathrm{all}}/\langle\bar g\rangle\sim\widetilde{\mathcal S}/\langle g\rangle$ and a $14$-nodal quartic diagonal K3 surface $\mathcal K_{\mathrm{diag}}\subset\mathbf P^3$ (Theorem~\ref{thm:quotient-atlas-enriques-Kdiag}, with the earlier Campedelli quotient assertion withdrawn in Version~22.0.0);
+\item the unique twist-independent $(\Z/2\Z)^4$-invariant orbifold quadratic differential $\omega_2\in H^0\bigl(\widehat{\mathcal S},\operatorname{Sym}^2\Omega^1(\tfrac{1}{2}B_{\mathrm{edge}})\bigr)$ (requiring zero poles along $B_{\mathrm{mid}}$ and zero twist dependence), whose exact $\Q$-discriminant spontaneously extracts the inscribed circle $C_{\mathrm{in}}$ of the unit square (Theorem~\ref{thm:unique-omega2-incircle}); and
+\item unconditional universal exclusions along three orthogonal Euclidean slice foliations---concentric circles, coaxial circles through opposite corners, and center rays---operating simultaneously across \emph{all} kernels $n<\infty$ and \emph{all} side lengths $L<\infty$ (Theorem~\ref{thm:geometric-slice-exclusions}).
+\end{enumerate}
+Every algebraic identity, Hodge/Betti balance, and local congruence is machine-checked in \texttt{lean/FourCornerV2/ProductMotiveAndSlicesV9.lean} ($8$ audited theorems, zero \texttt{sorry}, zero \texttt{native\_decide}), and all scheme-theoretic, motivic, and GRH-free $2$-Selmer computations are verified in \texttt{magma/verify\_v9.m}.
+
+\subsection{Product-surface factorization, single-point norm collapse, and fixed-kernel hyperbolicity of $Y_n$ and $\widetilde{\mathcal X}_n$}
+
+Recall from Theorem~\ref{thm:kummer-collapse} that the shifted-inversion Kummer K3 quotient $\mathcal K_{\mathrm{all}}$ of $\widetilde{\mathcal S}/\langle\iota_{\mathrm{all}}\rangle$ (geometrically isomorphic over $\overline\Q$ to $\operatorname{Kum}(E_1\times E_1)$, with $\rho_\Q=11$) has model $w^2=-(s^4-6s^2+1)(t^4-6t^2+1)$, with double cover $2\lambda^2=(s^2+1)(t^2+1)+w$. Writing $C_s:u^2=s^4-6s^2+1$ and $C_t:v^2=t^4-6t^2+1$, the rational point $(s,u)=(0,1)$ equips $C_s$ with an explicit $\Q$-isomorphism to $E_1:y^2=x^3-x$:
+\begin{equation}\label{eq:Cs-to-E1-Q}
+s \;=\; \frac{x-1}{y},\qquad u \;=\; \frac{x^2-2x-1}{x(x+1)},\qquad s^2+1 \;=\; \frac{x^2+2x-1}{x(x+1)},
+\end{equation}
+under which the Galois involution $\sigma:(s,u)\mapsto(s,-u)$ acts on $E_1$ by $\sigma(P)=-P+(1,0)$, and the trace coordinate $x(R_+)/n=(s^2+1)^2/u^2$ of~\eqref{eq:Rp-Rm-st} equals $x(2P+(1,0))$.
+
+\begin{theorem}[Exact product-surface factorization and fixed-kernel geometry of $Y_n$ and $\widetilde{\mathcal X}_n$]\label{thm:product-surface-Xn}
+\leavevmode
+\begin{enumerate}
+\item \emph{Exact characteristic-$0$ product-surface factorization and $\Q$-model $C_{\mathrm{D19}}$:} For generic points $P=(x_1,y_1)$, $Q=(x_2,y_2)$ on $E_1:y^2=x^3-x$ mapped to $(s,u),(t,v)\in C_s\times C_t$ by~\eqref{eq:Cs-to-E1-Q}, one has the exact characteristic-$0$ identity
+\begin{equation}\label{eq:product-surface-char0}
+\begin{aligned}
+(s^2+1)(t^2+1)+iuv
+&\;=\; (1+i)\frac{(x_1-x_2)^2}{x_1(x_1+1)\,x_2(x_2+1)}\bigl(x(P+Q)-i\bigr)\bigl(x(P-Q)-i\bigr)\\
+&\;=\; (1+i)(s-t)^2\,\frac{x(P+Q)-i}{x(P+Q)-1}\bigl(x(P-Q)-i\bigr).
+\end{aligned}
+\end{equation}
+Consequently, the two-component norm double cover $Y_1\to E_1\times E_1$ (branched along $\{P+Q=T_4\}+\{P-Q=T_4\}$ up to the $(1,0)$-shift on $P+Q$, where $T_4=(-i,1+i)\in E_1[4]$ satisfies $2T_4=(0,0)$, with $p_g=2$, $4$ nodes, and $K^2-c_2^{\mathrm{orb}}=+2>0$) is dominated over $\overline\Q$ by $C_{\mathrm{D19}}\times\overline{C_{\mathrm{D19}}}$ for the single smooth $\Q$-defined genus-$2$ curve
+\begin{equation}\label{eq:C-D19-Q}
+C_{\mathrm{D19}}/\Q:\qquad Y^2=(w^2+1)(w^4+2w^2+2),
+\end{equation}
+whose absolute Igusa invariants are $I_4/I_2^2=13/9408$, $I_6/I_2^3=101/225792$, and $I_{10}/I_2^5=1/66913910784$, and whose Jacobian splits over~$\Q$ as $\operatorname{Jac}(C_{\mathrm{D19}})\sim_\Q E_+\times E_-$, where $E_+:v^2=u^3+u$ (isomorphic to $E_1$ over $\Q(\zeta_8)$) and $E_-:v^2=u^3-2u^2+2u$ (the $(-1)$-twist of $E_{128}:y^2=x^3+2x^2+2x$, $j=128$, conductor~$128$, which is $2$-isogenous over~$\Q$ to $E_*$ and satisfies $E_{\mathrm{tri}}\cong_{\Q(i)}E_{128}^{(1-i)}$). Pulling back by the degree-$4$ multiplication-by-$2$ isogeny splits the branch divisor into four smooth elliptic translates $\Gamma_{\pm,\pm}=\{P\pm Q=\pm T_4\}$, yielding the four-component cover $\widetilde{\mathcal X}_1\to E_1\times E_1$ ($p_g=5>4=p_g(C_{\mathrm{D19}}\times\overline{C_{\mathrm{D19}}})$, $16$ nodes), dominated instead by $C_5\times C_5$ where $g(C_5)=5$ (Theorem~\ref{thm:shifted-coset-converse}(1)).
+\item \emph{Geometric origin of the single-point norm collapse on $E_n(\Q(i))$:} Setting $W:=P-Q$ (so $2W=R_++[i]R_-$ on $E_n(\Q(i))$), Galois descent under $\tau_{\mathrm{real}}:\sqrt n\mapsto-\sqrt n$ and $\tau_{\mathrm{conj}}:i\mapsto-i$ forces $W\in E_n(\Q(i))$ and $P+Q=\overline W+(1,0)$, collapsing~\eqref{eq:product-surface-char0} directly to the Section~\ref{sec:reduction} norm equation~\eqref{eq:single-norm-eq} via the exact identities
+\begin{equation}\label{eq:xW-U-identities}
+x(W)=\frac{inU_0}{U_3},\qquad x(W)-in=-(1-i)n\frac{L}{U_3},\qquad \Nm_{\Q(i)/\Q}\bigl(x(W)-in\bigr)=2\left(\frac{nL}{A_3}\right)^2.
+\end{equation}
+On the subgroup $E_n(\Q)+[i]E_n(\Q)$ (and over $\Q(\sqrt 2)$ on $\tfrac{1}{2}R_++[i]\tfrac{1}{2}R_-$), writing $W=R_1+[i]R_2$ with $R_k=(a_k,b_k)\in E_n(\Q)$ obeys the exact rational norm identity
+\begin{equation}\label{eq:EnQ2-norm-law}
+(a_1+a_2)^2\,\Nm_{\Q(i)/\Q}\bigl(x(R_1+[i]R_2)-in\bigr)\;=\;(a_1^2+n^2)(a_2^2+n^2)+4nb_1b_2;
+\end{equation}
+because four-distance target points satisfy $W+\overline W=R_+\in C_{(1,2,2)}\not\subset 2E_n(\Q)$, they lie strictly in the shifted coset $W_0+E_n(\Q)+[i]E_n(\Q)$ characterized with a strict converse bijection in Theorem~\ref{thm:shifted-coset-converse}(2)--(3).
+\item \emph{Fixed-kernel surfaces $Y_n,\widetilde{\mathcal X}_n\to A_n=\operatorname{Res}_{\Q(i)/\Q}(E_n)$ (positive orbifold Bogomolov number and hyperbolicity without varying twist):} For \emph{every} fixed admissible kernel $n>1$ (of arbitrary $\rank E_n(\Q)$), the minimal resolution $Y_n$ of the norm double cover of $A_n$ branched along $\{x(W)=in\}+\{x(\overline W)=-in\}$ ($4$ ordinary $A_1$-nodes) has $q=2,p_g=2,K^2=4,c_2=8,\chi=1$, and $K_{Y_n}^2-c_2^{\mathrm{orb}}(Y_n)=4-(8-4\cdot\tfrac{3}{2})=+2>0$, while its degree-$4$ pullback $\widetilde{\mathcal X}_n$ branched along the strictly ample nodal divisor $B_n=\Gamma_{++}+\Gamma_{+-}+\Gamma_{-+}+\Gamma_{--}$ ($B_n^2=32$, $16$ ordinary $A_1$-nodes) is a smooth minimal surface of general type with
+\[
+q(\widetilde{\mathcal X}_n)=2,\quad p_g(\widetilde{\mathcal X}_n)=5,\quad K_{\widetilde{\mathcal X}_n}^2=16,\quad c_2(\widetilde{\mathcal X}_n)=32,\quad \chi(\mathcal O_{\widetilde{\mathcal X}_n})=4,
+\]
+and \emph{strictly positive orbifold Bogomolov number} (in the sense of Miyaoka~\cite{miyaoka1984} for its $16$ disjoint $(-2)$-curves)
+\begin{equation}\label{eq:Xn-orb-bogomolov}
+K_{\widetilde{\mathcal X}_n}^2 - c_2^{\mathrm{orb}}(\widetilde{\mathcal X}_n)
+\;=\; 16 - \Bigl(32 - 16\cdot\tfrac{3}{2}\Bigr) \;=\; 16 - 8 \;=\; +8 \;>\; 0.
+\end{equation}
+Furthermore, both $Y_n$ and $\widetilde{\mathcal X}_n$ unconditionally satisfy geometric Bombieri--Lang finiteness (their only rational curves are their nodal $(-2)$-curves and they contain only finitely many elliptic curves) and Green--Griffiths--Lang hyperbolicity (every entire holomorphic curve $\C\to Y_n$ or $\C\to\widetilde{\mathcal X}_n$ is algebraically degenerate by Noguchi--Winkelmann--Yamanoi~\cite{noguchiwinkelmannyamanoi2007} and Yamanoi~\cite{yamanoi2004}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) Expanding~\eqref{eq:Cs-to-E1-Q} and using the addition identities $x(P+Q)+x(P-Q)=\frac{2(x_1+x_2)(x_1x_2-1)}{(x_1-x_2)^2}$, $x(P+Q)x(P-Q)=\frac{(x_1x_2+1)^2}{(x_1-x_2)^2}$, and $(x_1-1)(x_2-1)(x(P+Q)-1)=\bigl(\frac{(x_1-1)y_2-(x_2-1)y_1}{x_1-x_2}\bigr)^2$ establishes~\eqref{eq:product-surface-char0} identically over $\Q(i)$ (machine-checked in \texttt{product\_\allowbreak surface\_\allowbreak char0\_\allowbreak identity\_\allowbreak and\_\allowbreak E1\_\allowbreak iso} and \texttt{magma/verify\_v9.m}). Over $\Q(i)$, the curve $z^2=x+i$, $y^2=x^3-x$ gives $y^2=(z^2-i)((z^2-i)^2-1)$, which transforms under $z=\frac{1-i}{\sqrt 2}w$ to~\eqref{eq:C-D19-Q} with exact Igusa invariants and $\Q$-quotients $u_+=w^2+1$ ($E_+:v^2=u^3+u$) and $u_-=2(1+w^2)/w^2$ ($E_-:v^2=u^3-2u^2+2u$, the $(-1)$-twist of $E_{128}:y^2=x^3+2x^2+2x$, Theorem~\ref{thm:shifted-coset-converse}(1)); substituting $x=(-1+i)T$ in $E_{128}$ yields $x(x^2+2x+2)=2(1+i)T(T-1)(T-i)$ (\texttt{fixed\_\allowbreak kernel\_\allowbreak Xn\_\allowbreak bogomolov\_\allowbreak and\_\allowbreak motive\_\allowbreak betti\_\allowbreak balances}), proving $E_{\mathrm{tri}}\cong_{\Q(i)}E_{128}^{(1-i)}$. Under $P+Q=\overline W+(1,0)$, $(1+i)\frac{x(\overline W+(1,0))-i}{x(\overline W+(1,0))-1}(x(W)-i)=(1+i)\frac{1-i}{2}(\overline{x(W)}+i)(x(W)-i)=\Nm_{\Q(i)/\Q}(x(W)-i)$, and substituting $U_0,\dots,U_3$ proves~\eqref{eq:xW-U-identities}--\eqref{eq:EnQ2-norm-law} (\texttt{single\_\allowbreak point\_\allowbreak norm\_\allowbreak collapse\_\allowbreak and\_\allowbreak En\_\allowbreak Qi\_\allowbreak formula}).
+
+(3) On $A_n$, $B_n\in|2L_n|$ with $L_n=\Gamma_++\Gamma_-$ satisfies $L_n^2=2(\Gamma_+\cdot\Gamma_-)=8$, since $\Gamma_+\cdot\Gamma_-=N(2)=4$. Thus $K_{\widetilde{\mathcal X}_n}^2=2L_n^2=16$, $\chi(\mathcal O_{\widetilde{\mathcal X}_n})=\frac{1}{2}L_n^2=4$, $c_2=12\chi-K^2=32$, and $B_n$ has $4\cdot 4=16$ ordinary double points (disjoint $(-2)$-curves on $\widetilde{\mathcal X}_n$), giving~\eqref{eq:Xn-orb-bogomolov}. Any rational curve on $\widetilde{\mathcal X}_n$ must contract to a point on the abelian surface $A_n$ (hence is one of the $16$ nodal $(-2)$-curves), and any elliptic curve $E\subset\widetilde{\mathcal X}_n$ projects onto a translate of an elliptic subgroup $E'\subset A_n$ meeting the ample divisor $B_n$ solely inside the $16$ nodes (except for the $4$ branch components themselves), of which only finitely many exist. Finally, since $\widetilde{\mathcal X}_n\to A_n$ is a finite ramified cover of an abelian surface with ample branch divisor $B_n$, Yamanoi's theorem~\cite[Theorem~1]{yamanoi2004} implies that no entire curve $\C\to\widetilde{\mathcal X}_n$ is Zariski-dense.
+\end{proof}
+
+\subsection{Exact motivic decomposition, modularity, and Galois-Picard lattice of $\widetilde{\mathcal S}$}
+
+The sign-flip group $(\Z/2\Z)^4=\langle s_0,s_1,s_2,s_3\rangle$ acting on $\widetilde{\mathcal S}$ decomposes $H^2_{\mathrm{\acute et}}(\widetilde{\mathcal S}_{\overline\Q},\Q_\ell)$ into its $16$ character eigenspaces. Remarkably, the five basis holomorphic $2$-forms $W_4=\frac{dx\wedge dy}{A_0A_1A_2A_3}$ and $W_k=\frac{dx\wedge dy}{\prod_{j\ne k}A_j}$ ($k=0,1,2,3$) occupy five distinct eigenspaces corresponding to five canonical K3 quotients: the shifted-inversion Kummer K3 surface $\mathcal K_{\mathrm{all}}$ and the four isomorphic \emph{three-corner K3 surfaces} $\mathcal K_3^{(k)}:=\widetilde{\mathcal S}/\langle s_k\rangle$ ($k=0,1,2,3$, each possessing $16$ ordinary $A_1$-nodes on its product-quotient model, or $14$ on the plane-quartic projection).
+
+\begin{theorem}[Exact motivic decomposition, modularity, Tate conjecture, and Galois-Picard ranks of $\widetilde{\mathcal S}$]\label{thm:motive-S-tilde}
+Let $f_{3,16}\in S_3(\Gamma_0(16),\chi_{-1})$ be the unique normalized weight-$3$ CM newform of level~$16$ ($\operatorname{Sym}^2_{\mathrm{prim}}E_1$), and let $E_{128}:y^2=x^3+2x^2+2x$.
+\begin{enumerate}
+\item \emph{Three-corner K3 Kummer--Asai identity:} On $\mathcal K_3^{(3)}:A_0^2=X^2+Y^2$, $A_1^2=(X-L)^2+Y^2$, $A_2^2=X^2+(Y-L)^2$, multiplying the three equations yields the exact quotient map $\mathcal K_3^{(3)}\to\operatorname{Kum}\bigl(\operatorname{Res}_{\Q(i)/\Q}(E_{\mathrm{tri}})\bigr)$ given by
+\begin{equation}\label{eq:K3-kummer-asai}
+(A_0A_1A_2)^2 \;=\; \Nm_{\Q(i)/\Q}\!\bigl(U_0(U_0-L)(U_0-iL)\bigr),
+\end{equation}
+which preserves the unique holomorphic $2$-form $W_3=\frac{dx\wedge dy}{A_0A_1A_2}$. Since $E_{\mathrm{tri}}\cong_{\Q(i)}E_{128}^{(1-i)}$ and $\overline{E_{\mathrm{tri}}}\cong_{\Q(i)}E_{128}^{(1+i)}$ with $\Nm(1-i)=2$, the wedge sign under complex conjugation twists $\chi_2$ by $\chi_{-1}$, yielding $\chi_2\chi_{-1}=\chi_{-2}$ and the exact $\operatorname{Gal}(\overline\Q/\Q)$-isomorphism
+\begin{equation}\label{eq:K3-motive}
+H^2_{\mathrm{\acute et}}\bigl(\mathcal K_3^{(k)},\Q_\ell\bigr)
+\;\cong\; \Q_\ell(-1)^{\oplus 13}\oplus\Q_\ell(-1)(\chi_{-1})\oplus\Q_\ell(-1)(\chi_2)^{\oplus 5}\;\oplus\;\bigl(\operatorname{Sym}^2 H^1(E_{128})\otimes\chi_{-2}\bigr).
+\end{equation}
+In particular, each $\mathcal K_3^{(k)}$ has geometric Picard number $\rho(\mathcal K_3^{(k)})=19$ and non-CM rank-$3$ transcendental lattice $\operatorname{Sym}^2 H^1(E_{128})\otimes\chi_{-2}$.
+\item \emph{Complete motivic decomposition of $\widetilde{\mathcal S}$:} All $11$ remaining $(\Z/2\Z)^4$-eigenspaces of $H^2(\widetilde{\mathcal S})$ have $H^{2,0}=0$ and are purely algebraic. Consequently, $H^2_{\mathrm{\acute et}}(\widetilde{\mathcal S}_{\overline\Q},\Q_\ell)$ decomposes unconditionally as
+\begin{equation}\label{eq:Stilde-motive}
+\begin{aligned}
+H^2_{\mathrm{\acute et}}\bigl(\widetilde{\mathcal S}_{\overline\Q},\Q_\ell\bigr)
+\;\cong\;& \Q_\ell(-1)^{\oplus 27}\;\oplus\;\Q_\ell(-1)(\chi_{-1})\;\oplus\;\Q_\ell(-1)(\chi_2)^{\oplus 20}\\
+&\;\oplus\; V_{f_{3,16}}\;\oplus\;\bigl(\operatorname{Sym}^2 H^1(E_{128})\otimes\chi_{-2}\bigr)^{\oplus 4}.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+In particular, $\widetilde{\mathcal S}$ is completely modular and satisfies the Tate conjecture; its transcendental lattice $T(\widetilde{\mathcal S})$ has rank $2+4\cdot 3=14$ with $p_g=1+4=5$ and exactly four transcendental $(1,1)$-classes explaining $h^{1,1}(\widetilde{\mathcal S})-\rho(\widetilde{\mathcal S})=52-48=4$; and its Galois-invariant Picard ranks are $\rho_\Q=27$, $\rho_{\Q(i)}=28$, $\rho_{\Q(\sqrt 2)}=47$, and $\rho_{\Q(\zeta_8)}=48$.
+\end{theorem}
+
+\begin{proof}
+Identity~\eqref{eq:K3-kummer-asai} is immediate from $A_0^2=U_0\overline{U_0}$, $A_1^2=(U_0-L)(\overline{U_0}-L)$, $A_2^2=(U_0-iL)(\overline{U_0}+iL)$ (\texttt{fixed\_\allowbreak kernel\_\allowbreak Xn\_\allowbreak bogomolov\_\allowbreak and\_\allowbreak motive\_\allowbreak betti\_\allowbreak balances}). Because $\mathcal K_3^{(3)}\to\operatorname{Kum}(\operatorname{Res}_{\Q(i)/\Q}(E_{\mathrm{tri}}))$ is dominant and preserves $W_3$, it induces an isomorphism of transcendental motives $T(\mathcal K_3^{(3)})\cong T(\operatorname{Res}_{\Q(i)/\Q}(E_{\mathrm{tri}}))$. Over $\Q(i)$, $E_{\mathrm{tri}}\cong E_{128}^{(1-i)}$ and $\overline{E_{\mathrm{tri}}}\cong E_{128}^{(1+i)}$ give $H^1(E_{\mathrm{tri}})\otimes_{\wedge} H^1(\overline{E_{\mathrm{tri}}})\cong(\operatorname{Sym}^2 H^1(E_{128})\otimes\chi_{-2})\oplus\Q_\ell(-1)(\chi_2)$, where $\chi_{-1}$ arises from the antisymmetric swap $dU_0\wedge d\overline{U_0}\mapsto -dU_0\wedge d\overline{U_0}$ under complex conjugation (verified independently at all $15$ odd primes $3\le p\le 53$ in \texttt{magma/verify\_v9.m}). Since $E_{128}$ is non-CM ($j=128$), $\operatorname{Sym}^2 H^1(E_{128})$ is irreducible of Hodge type $(1,1,1)$ (contributing one transcendental $(1,1)$-class per copy), while $\mathcal K_{\mathrm{all}}\cong\operatorname{Kum}(E_1\times E_1)$ contributes $T(\mathcal K_{\mathrm{all}})\cong V_{f_{3,16}}$ of rank~$2$ and type $(1,0,1)$. On the $11$ $(\Z/2\Z)^4$-eigenspaces with $H^{2,0}=0$, every class is algebraic by the Lefschetz $(1,1)$ theorem, and all algebraic cycles of $\widetilde{\mathcal S}$ (pulled back from $\mathbf P^2$, the $32$ corner $(-2)$-curves defined over $\Q(\sqrt 2)$, and the two circular-point elliptic curves $E_{I_\pm}$ defined over $\Q(i)$) are defined over $\Q(\zeta_8)$. Matching Frobenius traces across all $35$ odd primes $3\le p\le 151$ on $\widetilde{\mathcal S}$ (and all $22$ odd primes $3\le p\le 83$ on $\mathcal K_3^{(k)}$) in \texttt{magma/verify\_v9.m} confirms the algebraic multiplicities $(27,1,20)$ and $(13,1,5)$ with zero kernel; moreover, as proved purely representation-theoretically from $H^2_{\mathrm{\acute et}}(C_0\times\overline{C_0},\Q_\ell)^G$ plus the Galois permutation action on the $40$ exceptional $(-2)$-curves (contributing $24\cdot 1+16\chi_2$), the Galois-Picard ranks $(27,28,47,48)$ follow unconditionally without reliance on finite-prime trace tables (\texttt{check\_geometry.py}).
+\end{proof}
+
+\subsection{Complete $G_{\mathrm{aut}}$ quotient atlas: smooth Enriques surface $\mathcal E_{\mathrm{D19}}$ and quartic diagonal K3 surface $\mathcal K_{\mathrm{diag}}$}
+
+\begin{theorem}[Complete $G_{\mathrm{aut}}$ quotient atlas, smooth Enriques quotient, and diagonal K3 surface]\label{thm:quotient-atlas-enriques-Kdiag}
+Let $G_{\mathrm{aut}}=(\Z/2\Z)^4\rtimes D_4$ (order~$128$) act on $\widetilde{\mathcal S}$.
+\begin{enumerate}
+\item \emph{Involution classification:} $G_{\mathrm{aut}}$ contains exactly $10$ conjugacy classes of involutions, of which exactly three have $p_g^+=1$ (giving K3 quotients): $\iota_{\mathrm{all}}$ ($\mathcal K_{\mathrm{all}}$, class size~$1$), single sign flips $s_k$ ($\mathcal K_3^{(k)}$, class size~$4$), and the diagonal reflections $\tau_{\mathrm{diag}}:(X,Y,L,A_0,A_1,A_2,A_3)\mapsto(L-Y,L-X,L,A_3,A_1,A_2,A_0)$ ($\mathcal K_{\mathrm{diag}}$, class size~$4$).
+\item \emph{Smooth $\Q$-defined Enriques surface $\mathcal E_{\mathrm{D19}}$ (with Version~22.0.0 withdrawal of Campedelli quotient):} The order-$4$ automorphism
+\[
+g:(X,Y,L,A_0,A_1,A_2,A_3)\;\longmapsto\;(L-X,Y,L,-A_1,A_0,-A_3,A_2)
+\]
+satisfies $g^2=\iota_{\mathrm{all}}$ and descends to the \emph{fixed-point-free $\Q$-defined Enriques involution}
+\begin{equation}\label{eq:enriques-involution}
+\bar g:(s,t,w)\;\longmapsto\;\left(-\frac{1}{s},\;\frac{1}{t},\;\frac{w}{s^2t^2}\right)
+\end{equation}
+on the shifted-inversion Kummer K3 surface $\mathcal K_{\mathrm{all}}$. Thus $\mathcal E_{\mathrm{D19}}:=\mathcal K_{\mathrm{all}}/\langle\bar g\rangle$ is a smooth $\Q$-defined Enriques surface. Because $g^2=\iota_{\mathrm{all}}$, the quotient $\widetilde{\mathcal S}/\langle g\rangle=(\widetilde{\mathcal S}/\langle\iota_{\mathrm{all}}\rangle)/\langle\bar g\rangle$ is birational (degree~$1$) to $\mathcal E_{\mathrm{D19}}$ itself; the earlier Version~9.0.0--21.0.0 description of $\widetilde{\mathcal S}/\langle g\rangle$ as a separate degree-$2$ numerical Campedelli cover over $\mathcal E_{\mathrm{D19}}$ is hereby withdrawn.
+\item \emph{Quartic diagonal K3 surface $\mathcal K_{\mathrm{diag}}$:} Setting $S:=A_0+A_3$, the quotient $\mathcal K_{\mathrm{diag}}=\widetilde{\mathcal S}/\langle\tau_{\mathrm{diag}}\rangle$ is birational to the $14$-nodal quartic K3 surface in $\mathbf P^3_{[L:A_1:A_2:S]}$ given by
+\begin{equation}\label{eq:Kdiag-quartic}
+\bigl(S^2-A_1^2-A_2^2\bigr)^2 = 2(A_1^2-L^2)^2 + 2(A_2^2-L^2)^2
+\;\Longleftrightarrow\;
+2(A_0A_3)^2 = (A_1^2-L^2)^2 + (A_2^2-L^2)^2,
+\end{equation}
+whose transcendental motive is likewise $\operatorname{Sym}^2 H^1(E_{128})\otimes\chi_{-2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) The action of $G_{\mathrm{aut}}$ on $H^0(\widetilde{\mathcal S},K)$ and $\mathcal S\subset\mathbf P^6$ is enumerated in \texttt{magma/verify\_v9.m}. In the Segre coordinates $A_0=st+1$, $A_1=st-1$, $A_2=s+t$, $A_3=s-t$, $g$ maps $s\mapsto -1/s$, $t\mapsto 1/t$, and $w\mapsto w/(s^2t^2)$; its only base fixed points $(s,t)=(\pm i,\pm 1)$ satisfy $s^2t^2=-1$ (so $\bar g(w)=-w$) while $w^2=-(1+6+1)(1-6+1)=32\ne 0$ (\texttt{enriques\_\allowbreak involution\_\allowbreak and\_\allowbreak diagonal\_\allowbreak K3\_\allowbreak identity}), and none of the $16$ Kummer nodes ($s^4-6s^2+1=0$, $t^4-6t^2+1=0$) satisfies $s=-1/s$ or $t=1/t$. Hence $\bar g$ is completely fixed-point-free on $\mathcal K_{\mathrm{all}}$.
+
+(3) Eliminating $u=X+Y-L$ and $v=X-Y=(A_2^2-A_1^2)/(2L)$ from $A_1^2+A_2^2=u^2+v^2+L^2$ and $A_0^2-A_3^2=2Lu$ yields~\eqref{eq:Kdiag-quartic} identically (\texttt{enriques\_\allowbreak involution\_\allowbreak and\_\allowbreak diagonal\_\allowbreak K3\_\allowbreak identity}); the $14$ ordinary $A_1$-nodes and Frobenius traces are checked in \texttt{magma/verify\_v9.m}.
+\end{proof}
+
+\subsection{Unique twist-independent orbifold quadratic differential $\omega_2$ spontaneously extracting the inscribed circle}
+
+Remark~\ref{rem:v8-honest-scope} observed that individual twists $Y_{2,2}^{(d_1,d_2)}$ vary with $(X,Y,L)$. Descending to the Galois-invariant subspace $H^0(Y_{2,2},\operatorname{Sym}^m\Omega^1)^{(\Z/2)^2}=H^0(\widehat{\mathcal S},\operatorname{Sym}^m\Omega^1(\Delta))$ completely eliminates twist dependence. Remarkably, even before including $B_{\mathrm{mid}}$---on the Bogomolov-negative orbifold $(\widetilde{\mathcal S},\frac{1}{2}B_{\mathrm{edge}})$---there exists a \emph{unique} canonical orbifold quadratic differential!
+
+\begin{theorem}[Unique twist-independent orbifold quadratic differential $\omega_2$ and inscribed-circle discriminant]\label{thm:unique-omega2-incircle}
+In centered coordinates $u=x-\frac{1}{2}$, $v=y-\frac{1}{2}$ (so $B_{\mathrm{edge}}=\{(u^2-\frac{1}{4})(v^2-\frac{1}{4})=0\}$ and $Q_0=(u+\frac{1}{2})^2+(v+\frac{1}{2})^2,\dots,Q_3=(u-\frac{1}{2})^2+(v-\frac{1}{2})^2$), define the explicit polynomials
+\begin{align*}
+P_{1c}(u,v) &:= u^6+3u^4v^2+3u^2v^4+4u^2v^2+\tfrac{1}{4}u^2+v^6+\tfrac{1}{4}v^2,\\
+P_{2c}(u,v) &:= u^6+3u^4v^2-\tfrac{3}{2}u^4+3u^2v^4+3u^2v^2-\tfrac{3}{4}u^2+v^6+\tfrac{1}{2}v^4+\tfrac{1}{4}v^2-\tfrac{1}{8},
+\end{align*}
+and $P_{0c}(u,v):=P_{2c}(v,u)$. Then the twist-independent orbifold quadratic differential
+\begin{equation}\label{eq:omega2-explicit}
+\omega_2 \;:=\; \frac{1}{Q_0Q_1Q_2Q_3}\left(\frac{2uv\,P_{2c}(u,v)}{u^2-\tfrac{1}{4}}\,du^2 - 4P_{1c}(u,v)\,du\,dv + \frac{2uv\,P_{0c}(u,v)}{v^2-\tfrac{1}{4}}\,dv^2\right)
+\end{equation}
+spans the \emph{unique} $1$-dimensional $(\Z/2\Z)^4$-invariant space $H^0\bigl(\widehat{\mathcal S},\operatorname{Sym}^2\Omega^1(\frac{1}{2}B_{\mathrm{edge}})\bigr)^{(\Z/2)^4}$ (with the middle sign corrected from $+4P_{1c}$ to $-4P_{1c}$ in Version~22.0.0 and certified symbolically in characteristic~$0$ over $\Q(i)(h)(t)$ across all $13$ chart families in \texttt{check\_sextic\_charts.py --quadratic}, confirming zero poles along $B_{\mathrm{mid}}$). Moreover, its exact cleared discriminant over~$\Q$ satisfies identically
+\begin{equation}\label{eq:disc-omega2}
+\begin{aligned}
+\bigl(u^2-\tfrac{1}{4}\bigr)\bigl(v^2-\tfrac{1}{4}\bigr)\bigl(4P_{1c}\bigr)^2 &- 4\bigl(2uv\,P_{2c}\bigr)\bigl(2uv\,P_{0c}\bigr)\\
+&\;=\; -4\,Q_0Q_1Q_2Q_3\,(u-v)^2(u+v)^2\Bigl(u^2+v^2-\tfrac{1}{4}\Bigr).
+\end{aligned}
+\end{equation}
+Since $Q_0Q_1Q_2Q_3=(A_0A_1A_2A_3)^2$ is already a square on $\widetilde{\mathcal S}$, the unique non-square branch curve of the $2$-web $\omega_2=0$ on $\widetilde{\mathcal S}$ is the \emph{inscribed circle} $C_{\mathrm{in}}:(x-\frac{1}{2})^2+(y-\frac{1}{2})^2=\frac{1}{4}$ of the unit square (with real directions inside $C_{\mathrm{in}}$ and complex directions outside).
+\end{theorem}
+
+\begin{proof}
+Clearing denominators by $U=2u$, $V=2v$, identity~\eqref{eq:disc-omega2} is machine-checked in $\Z[U,V]$ in \texttt{unique\_\allowbreak orbifold\_\allowbreak omega2\_\allowbreak inscribed\_\allowbreak circle\_\allowbreak discriminant}. Exact local chart regularity on all $8$ isotropic lines, $4$ corner $(-2)$-curves, $L=0$, and the circular-point blowups $E_{I_\pm}$ is verified over $\F_{113}$ in \texttt{magma/verify\_v9.m}, establishing exact dimension~$1$.
+\end{proof}
+
+\subsection{Universal geometric-slice exclusions across all kernels $n<\infty$ and all side lengths $L<\infty$}
+
+Whereas Sections~\ref{sec:infinite-families}--\ref{sec:v8-tails-geometry} stratify solutions arithmetically by the kernel~$n$ or side length~$\ell$, we now exclude $100\%$ (or positive density) of three orthogonal Euclidean families of plane curves \emph{simultaneously across all $n<\infty$ and all $L<\infty$}.
+
+\begin{theorem}[Universal geometric-slice exclusions: concentric circles, coaxial circles, and center rays]\label{thm:geometric-slice-exclusions}
+Simultaneously over \emph{all} kernels $n<\infty$, \emph{all} $4$-colour splittings, and \emph{all} side lengths $L<\infty$:
+\begin{enumerate}
+\item \emph{Concentric circles $(X-L/2)^2+(Y-L/2)^2=R^2L^2$ ($100\%$ of all rational $R$ and $100\%$ of all rational $R^2$ excluded):} Every solution satisfies $A_0^2+A_3^2=(2R^2+1)L^2$. Consequently:
+\begin{itemize}
+\item \emph{Immediate explicit exclusions:} Zero solutions lie on \emph{any} concentric circle of odd-over-odd rational radius $R=p/q$ ($p,q$ odd, including every odd integer radius $R=1,3,5,\dots$, since $2p^2+q^2\equiv 3\pmod 4$), nor on the \emph{inscribed circle} $R=1/2$ ($2(A_0^2+A_3^2)=3L^2$, $3$-adically impossible).
+\item \emph{$100\%$ asymptotic exclusion:} Ordering rational radii $R=p/q$ by $\max(p,q)\le X$, $2p^2+q^2$ must be a sum of two squares, forbidding all odd-power primes $r\equiv 3\pmod 8$ dividing $N_{\Q(\sqrt{-2})/\Q}(q+p\sqrt{-2})$ and excluding $100\%$ of all rational radii with saving $O(X^2(\log X)^{-1/2})$; ordering rational squared radii $R^2=u/v$ by $\max(u,v)\le X$, $v(2u+v)$ must be a sum of two squares, excluding $100\%$ with saving $O(X^2/\log X)$ by Landau's theorem~\cite{landau1908}.
+\item \emph{Admissible circles:} Setting $M:=R^2+\frac{1}{2}$ and $T:=((X+Y-L)/L)^2$, every surviving circle maps simultaneously to three non-isotrivial full-$2$-torsion elliptic curves
+\begin{align*}
+\mathcal R_M^{(1)}:\;& Y^2 = T(M^2-T)(T+(M-1)^2),\\
+\mathcal R_M^{(2)}:\;& Y^2 = T(2M-1-T)(M^2-T),\\
+\mathcal R_M^{(3)}:\;& Y^2 = (2M-1-T)(M^2-T)(T+(M-1)^2),
+\end{align*}
+where $\mathcal R_M^{(2)}$ has torsion $\Z/2\Z\times\Z/4\Z$; GRH-free $2$-Selmer rank-$0$ eliminates $28/50=56.0\%$ of the first $50$ admissible concentric circles.
+\end{itemize}
+\item \emph{Coaxial circles $C_c:X^2+Y^2-LX-LY+cL(X-Y)=0$ through $(0,0)$ and $(L,L)$ ($100\%$ excluded):} By~\eqref{eq:Kdiag-quartic}, every nontrivial solution obeys the Pythagorean forcing identity
+\begin{equation}\label{eq:coaxial-pythagorean}
+1+c^2 \;=\; \left(\frac{2A_0A_3}{A_1^2-A_2^2}\right)^2 \;\in\; \Q^{\times 2},
+\end{equation}
+unconditionally excluding $100\%$ of all rational coaxial circles $C_c$ ($c=p/q$, $\max(p,q)\le X$, leaving only $O(X\log X)$ Pythagorean parameters!). For surviving $c=2k/(k^2-1)$ ($k\in\Q\setminus\{0,\pm 1\}$), parametrizing $C_c$ by $m=Y/X$ yields $(1+m^2)A_0^2=((1-c)+(1+c)m)^2$, $(1+m^2)A_3^2=(c^2+1)(m-1)^2$, and maps every solution to $E_c^{(12)}(k):Y^2=Q_{1c}(m)Q_{2c}(m)$, which is the exact quadratic $(-1)$-twist $E_c^{(12)}(k)\cong_\Q G_k^{(-1)}$ of the curve $G_k$ below, has torsion $\Z/2\Z\times\Z/4\Z$ supported strictly on the diagonal $X+Y=L$ and corners, and has GRH-free $2$-Selmer rank~$0$ on all $k=2,\dots,8$ ($7/7$) and $26/63=41.3\%$ of all reduced $k=p/q$ ($p\le 14$).
+\item \emph{Center rays $2X-L=\mu(2Y-L)$ ($\mu=p/q\in\Q_{>0}\setminus\{1\}$, $\gcd(p,q)=1$):} Local $2$-adic and $3$-adic laws force $6\mid pq$ universally, immediately excluding an exact natural density $2/3=66.67\%$ of all reduced center rays (including all odd/odd and coprime-to-$3$ slopes). Every surviving ray maps (with $r=(2Y-L)/L$ and $z=r^2$) to the bi-elliptic genus-$2$ curve $\mathcal H_\mu:Y^2=zF_{03}(z)F_{12}(z)$ ($F_{03}(z)=((1+\mu^2)z+2)^2-4(1+\mu)^2z$, $F_{12}(z)=((1+\mu^2)z+2)^2-4(1-\mu)^2z$) and its three non-isotrivial elliptic quotients $E_{03}(\mu)$ ($\operatorname{Tors}=\Z/4\Z$), $E_{12}(\mu)=E_{03}(-\mu)$, and the \emph{Pythagorean Frey--Hellegouarch elliptic curve}
+\begin{equation}\label{eq:Gpq-frey}
+G_{p/q}:\qquad Y^2 \;=\; X\bigl(X+(2pq)^2\bigr)\bigl(X-(p^2-q^2)^2\bigr)
+\end{equation}
+($A=2pq$, $B=p^2-q^2$, $C=p^2+q^2$, $A^2+B^2=C^2$), which has torsion $\Z/2\Z\times\Z/4\Z$ supported strictly on the center, infinity, and circumcircle $z=\pm 2/(1+\mu^2)$. Whenever any of $G_{p/q},E_{03}(p/q),E_{12}(p/q)$ has rank~$0$, the entire ray $\mu=p/q$ contains zero solutions for all $n$ and all~$L$; GRH-free $2$-Selmer excludes $42/61=68.9\%$ of locally surviving rays ($1\le q<p\le 24$), totaling $160/179=89.4\%$ of all reduced center rays $p\le 24$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The identity $2(A_0^2+A_3^2)=(2X-L)^2+(2Y-L)^2+2L^2$, the mod-$4$ exclusion of odd-odd $R=p/q$, the mod-$3$ obstruction for $R=1/2$ and $R=1$, and the defining identities of $\mathcal R_M^{(1,2,3)}$ are machine-checked in \texttt{concentric\_\allowbreak circle\_\allowbreak exclusion\_\allowbreak and\_\allowbreak R2\_\allowbreak identities}. By Landau's theorem~\cite{landau1908} (applied to $v(2u+v)$ and to the norm $2p^2+q^2$ in $\Z[\sqrt{-2}]$, where split primes $r\equiv 3\pmod 8$ form half of all primes dividing $2p^2+q^2$ and are forbidden to odd powers), $100\%$ of rational radii $R$ and squared radii $R^2$ are excluded.
+
+(2) Identity~\eqref{eq:coaxial-pythagorean} and all four coaxial-circle distance factorizations are machine-checked in \texttt{coaxial\_\allowbreak circle\_\allowbreak pythagorean\_\allowbreak forcing\_\allowbreak and\_\allowbreak Ec12}. Since the number of primitive Pythagorean ratios $c=p/q$ with $\max(p,q)\le X$ is $O(X\log X)$ (out of $\asymp X^2$ rationals), $100\%$ of rational coaxial circles are excluded unconditionally.
+
+(3) Since $4\mid L$, $3\mid L$, $X$ is odd, $Y$ is even, and $\gcd(X,Y,L)=1$, \texttt{center\_\allowbreak ray\_\allowbreak mod6\_\allowbreak forcing\_\allowbreak and\_\allowbreak pythagorean\_\allowbreak Gpq} proves $6\mid pq$ unconditionally. Among coprime pairs $(p,q)$, $2\mid pq$ holds for $2/3$ and $3\mid pq$ holds for $1/2$, so $6\mid pq$ eliminates $1-(2/3)(1/2)=2/3$. Substituting $2x-1=\mu r, 2y-1=r$ yields $a_0a_3=\sqrt{F_{03}(r^2)}$, $a_1a_2=\sqrt{F_{12}(r^2)}$, hence $E_{03},E_{12},G_{p/q}$; the exact minimal model~\eqref{eq:Gpq-frey}, degeneracy of all $8$ torsion points, and all GRH-free $2$-Selmer counts are verified in \texttt{magma/verify\_v9.m}.
+\end{proof}

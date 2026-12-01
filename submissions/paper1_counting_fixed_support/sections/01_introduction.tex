@@ -1,0 +1,69 @@
+\section{Introduction}\label{sec:intro}
+
+Problem~D19 in Guy's collection~\cite{guy2004} asks whether there exists a point $(x,y)\in\R^2$ whose four Euclidean distances to the vertices
+\[
+c_0=(0,0),\qquad c_1=(1,0),\qquad c_2=(0,1),\qquad c_3=(1,1)
+\]
+of the unit square $[0,1]^2$ are all rational. Whenever the four distances $r_0,r_1,r_2,r_3$ are rational, the linear identities
+\[
+x=\frac{1+r_0^2-r_1^2}{2},\qquad y=\frac{1+r_0^2-r_2^2}{2}
+\]
+automatically force $(x,y)\in\Q^2$. The problem therefore asks for rational tuples $(x,y;\,r_0,r_1,r_2,r_3)\in\Q^2\times\Q_{>0}^4$ solving the simultaneous system
+\begin{equation}\label{eq:four-distances}
+r_0^2=x^2+y^2,\quad
+r_1^2=(x-1)^2+y^2,\quad
+r_2^2=x^2+(y-1)^2,\quad
+r_3^2=(x-1)^2+(y-1)^2.
+\end{equation}
+We study~\eqref{eq:four-distances} across the entire affine plane $\Q^2$ (both interior and exterior points). Earlier work of Berry~\cite{berry1990} and Bremner--Ulas~\cite{bremnerulas2016} analyzed the underlying geometry and related configurations, while Corvaja, Turchet, and Zannier~\cite{corvajaturchetzannier2025} proved that the associated projective signed four-distance surface $X\subset\mathbf P^6$, defined by homogenizing~\eqref{eq:four-distances} with arbitrary signs on the four distances, is a geometrically integral complete intersection of four quadrics of degree~$16$ and of general type (so the Bombieri--Lang conjecture predicts Zariski non-density of $X(\Q)$).
+
+Write a rational solution in reduced form as $(x,y)=(a/q,b/q)$ with $q\in\Z_{>0}$ and $\gcd(a,b,q)=1$, let $H:=\max(q,|a|,|b|)$ be its naive projective height, and set
+\[
+R_j:=qr_j\in\Z_{>0}\qquad(j\in\{0,1,2,3\}),\qquad
+g:=\gcd(q,R_0,R_1,R_2,R_3).
+\]
+Identifying the corners with Gaussian integers $c_0=0$, $c_1=1$, $c_2=i$, $c_3=1+i$ (or double-indexed as $v=(u_j,v_j)\in\{0,1\}^2$), the four integer corner displacements $U_j:=(a+ib)-qc_j\in\Z[i]$ have corner contents and squarefree labels
+\[
+b_j:=\gcd\bigl(|\operatorname{Re}U_j|,|\operatorname{Im}U_j|\bigr),\qquad
+m_j:=\sfpart(b_j)\qquad(j\in\{0,1,2,3\}).
+\]
+Here $q$ is the reduced coordinate denominator, $q/g$ is the least common denominator of the four distances $r_j$, and $g>1$ occurs precisely when a split prime $p\equiv 1\pmod 4$ dividing~$q$ simultaneously divides all four integer distances $R_j$.
+
+All results in this paper are unconditional. They organize around four themes:
+
+\paragraph{1. Smooth plane curves, the hidden rational sextic, and curvewise $S$-integral finiteness on arbitrary singular curves (Sections~\ref{sec:prelim-smooth}--\ref{sec:sextic-orbifold}).}
+We prove unconditional finiteness of rational four-distance points on \emph{every} smooth plane curve $D\subset\mathbf P^2_\Q$ of arbitrary degree (Theorem~\ref{thm:all-smooth-plane-curves}): classifying all rational lines, Euclidean circles, and smooth noncircular conics over~$\Q$ (noting that real irrational ellipses with adjacent corner foci admit genus-$\le 1$ lifts over~$\C$), and proving that every smooth complex plane cubic lifts to components of geometric genus $\ge 3$. On $X_\C$, we uncover sixteen non-degenerate rational degree-$6$ curves (defined over $\Q(\sqrt 2)$, empty over~$\Q$) projecting onto the singular plane sextic
+\[
+D:\qquad (T-1)^2(T-3) + U^2V^2 \;=\; 0 \qquad (U=x+y-1,\; V=y-x,\; T=U^2+V^2),
+\]
+normalized by the pointless conic $M:a^2+b^2=3d^2$, and locate $D$ uniquely at $t=\pm 1/\sqrt 2$ in the complete complex fibre genus table $g\in\{0,2,4,5,6\}$ of the signed half-sum pencil (Theorem~\ref{thm:rational-sextic}). Exploiting the action of the Hecke $(2,4,\infty)$ triangle group $\Gamma=\langle T,J\rangle\subset\mathrm{PGL}_2(\Z[1/2])$ on $\mathbf P^1(\Z/p^e\Z)$, we prove that every irreducible complex genus-$0$ curve on $X^{\mathrm{aff}}_\C$ with at most two geometric points at infinity projects onto a diagonal, the circumcircle, or~$D$ (Proposition~\ref{prop:two-puncture-triangle-orbifold}). By Siegel's theorem~\cite{corvajazannier2004}, this yields unconditional \emph{curvewise $S$-integral finiteness on every plane algebraic curve $D_0\subsetneq\mathbf A^2_\Q$}---smooth or singular, of arbitrary degree, with no restriction on~$g$---reducing unrestricted fixed-$S$ finiteness on the whole plane strictly to Zariski non-density of fixed-$S$ points on~$X$ (Theorem~\ref{thm:curvewise-S-integral}).
+
+\paragraph{2. Whole-plane fixed-support Subspace bounds (Section~\ref{sec:fixed-support}).}
+Following a degree-$7$ rational-filtration baseline ($\delta<127/5070$, Proposition~\ref{prop:subspace-1-56}), we work in the Gaussian bidegree-$(N,N)$ function space $\mathcal V_N$ ($\dim = 8N^2+2$) over $K=\Q(i)$ with simultaneous dual-flag filtrations and establish an $8N$ row-dimension cap on weighted $(Z,W)$-jets (Lemma~\ref{lem:gaussian-weighted-rows}). Applying Corvaja--Zannier's Subspace Theorem~\cite{corvajazannier2004} together with Theorem~\ref{thm:curvewise-S-integral}, we prove whole-plane finiteness for any fixed finite prime set~$S$ whenever either
+\[
+g \;\le\; H^\delta \quad\Bigl(\delta<\frac{2}{7}\Bigr)
+\qquad\text{or}\qquad
+v_p(g) \;\le\; \kappa\,v_p(q)\;\;\text{for all }p\mid q \quad\Bigl(\kappa<\frac{7+\sqrt{33}}{32}\approx 0.39827\Bigr),
+\]
+in particular whenever $g^3\mid q$ (Theorem~\ref{thm:fixed-S-whole-plane}), contrasted with a $p=37$ local feasibility witness at $v_{37}(g)/v_{37}(q)=1/2$.
+
+\paragraph{3. Whole-plane denominator counting, intrinsic models, and uniform label incidence (Sections~\ref{sec:prelim-smooth} and~\ref{sec:whole-plane-counting}).}
+Alongside the projective-height bound $N(B)\ll_\varepsilon B^{3/4+\varepsilon}$ and evenness of projective degrees of $\Q$-curves on~$X$ (Theorem~\ref{thm:projective-height-parity}), a weighted initial-ideal determinant construction on $X\subset\mathbf P^6$ establishes the unconditional whole-plane denominator bound
+\[
+N_{\mathrm{den}}(Q) \;\ll\; Q^{3/4}\bigl(\log(2Q)\bigr)^C
+\]
+across the \emph{entire unbounded affine plane} with no restriction on height, $g$, or prime support (Theorem~\ref{thm:whole-plane-3-4}). Analogous weighted determinant constructions on the intrinsic degree-$8$ distance surface and degree-$6$ difference surface give $N_r(B)\ll B^{3/\sqrt 8}(\log(2B))^C$ and $N_\Delta(B)\ll B^{3/\sqrt 6}(\log(2B))^C$ (with $g\mid b_\Delta\mid b$), while the British-flag quartet identity gives $\prod_s\operatorname{den}(t_s)\ge q^4$ and $\operatorname{den}(t_s)\ge g^3/q$, proving natural density zero ($O(B^{3/2}(\log(2B))^C)$) for all rational signed half-sum parameters admitting a witness with $\operatorname{den}(t)\ge\sqrt q$ (Theorem~\ref{thm:intrinsic-counts-halfsums}). Theorem~\ref{thm:uniform-mordell-lang-labels} complements these global counts with uniform Mordell--Lang incidence bounds for one or two Gaussian corner labels via~\cite{gaogekuhne2026,dimitrovgaohabegger2021}.
+
+\paragraph{4. Universal denominator obstructions, unramified Brauer class, pair-sum exclusions, and singular plane images (Sections~\ref{sec:prelim-smooth} and~\ref{sec:24divq-brauer-singular}).}
+A four-row sign-matrix rank theorem yields $|r_i-r_j|\notin\Z_{>0}$ and universal $\omega(q)\ge 3$ (Theorem~\ref{thm:three-prime-denom}). In Section~\ref{sec:24divq-brauer-singular}, we upgrade $12\mid q$ to universal $24\mid q$, $a\pm b\in\{1,7\}\pmod 8$, and $\Q(\sqrt 2)$-splitting of corner sums and differences (Proposition~\ref{prop:24divq-splitting}); prove via an all-valuations argument covering all nodal exceptional divisors that
+\[
+\alpha \;=\; \left(2,\,\frac{x+y}{x+y-1}\right) \;\in\; \operatorname{Br}(V)[2]\setminus\operatorname{Br}(\Q)
+\]
+is unramified and nonconstant on every smooth proper model $V/\Q$ of~$X$ (Proposition~\ref{prop:brauer-alpha}); prove unrestrictedly (for arbitrary $g\ge 1$) that integer opposite and adjacent pair sums satisfy
+\[
+N_{\mathrm{opp}} \;\ge\; 97 \qquad\text{and}\qquad N_{\mathrm{adj}} \;\ge\; 12
+\]
+via two-chart mod-$11$ exclusions, $2$-descent on $E_A(N)$, and certified positive central $L$-values $L(B_{23},1)>1.26$, $L(B_{47},1)>0.55$ on the second elliptic quotient $B_N$ (Proposition~\ref{prop:pairsums97}); deduce that every solution with $g=1$ and $\sum_{j=0}^3 r_j < 12$---covering the closed disk $(x-\frac12)^2+(y-\frac12)^2\le \frac{17}{2}$ (radius $\sqrt{17/2}\approx 2.915$) and $[-1,2]^2$---requires $\omega(q)\ge 4$, alongside compact varying-prime finiteness for $g\le G$ (Corollary~\ref{cor:omega4-compact}); and establish Gaussian degree parity and unrestricted rational-point finiteness on singular genus-$1$ plane curves of odd Gaussian degree, Gaussian degree~$2$, or unibranch corner geometry, as well as on unibranch rational signed plane curves over~$\Q$ (Theorem~\ref{thm:singular-elliptic-rational-images}).
+
+\paragraph{Reproducibility.}
+All finite symbolic eliminations, Macaulay ideal-membership certificates, exact $2$-descents, integer-interval central $L$-value bounds, and mod-$11$ / sign-subset enumerations are backed by standalone executable Python and PARI/GP scripts in the companion verification package, alongside the Lean~4 and Magma archive accompanying~\cite{si2026monograph}.

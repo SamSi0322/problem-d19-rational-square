@@ -1,0 +1,206 @@
+\section{The R\'edei--Selmer Matrix \texorpdfstring{$A_n$}{A\_n}, Jacobi--Tunnell Identities, and Descent Depth}\label{sec:redei-jacobi}
+
+We set up the notation for admissible congruent-number twists $E_n: y^2 = x^3 - n^2 x$, prove the exact $2$-Selmer--R\'edei matrix correspondence on $\mathcal A_7$ and $\mathcal A_1$, derive the Jacobi triple-product identity and arbitrary-power-of-$2$ divisor-sum formula for $2T(n)$, and establish the exact relation between $v_2(T(n))$ and the $2^k$-Selmer hierarchy.
+
+\subsection{Admissible integers, the Laplacian \texorpdfstring{$A_n$}{A\_n}, and exact \texorpdfstring{$2$}{2}-Selmer--R\'edei identities}\label{subsec:redei-selmer}
+
+Let $\mathcal A$ denote the set of \emph{admissible} odd squarefree integers $n = p_1\cdots p_t > 1$ whose prime divisors all satisfy $p_j \equiv 1$ or $7 \pmod 8$. We partition $\mathcal A = \mathcal A_1 \sqcup \mathcal A_7$ according to $n \bmod 8 \in \{1,7\}$, set $\mathcal A(X) := \mathcal A \cap [1,X]$, $\mathcal A_r(X) := \mathcal A_r \cap [1,X]$ ($r \in \{1,7\}$), and define the mod-$80$ slices
+\[
+\mathcal A_{1,80} \;:=\; \{n \in \mathcal A : n \equiv 1, 49 \pmod{80}\}, \qquad
+\mathcal A_{7,80} \;:=\; \{n \in \mathcal A : n \equiv 31, 79 \pmod{80}\},
+\]
+with $\mathcal A_{r,80}(X) := \mathcal A_{r,80} \cap [1,X]$. Every $n \in \mathcal A_{1,80}$ satisfies $n \equiv 1 \pmod{16}$ and $n \equiv 1,4 \pmod 5$.
+
+For $n = p_1\cdots p_t \in \mathcal A$, set $S_1(n) := \{i \in \{1,\dots,t\} : p_i \equiv 1 \pmod 8\}$, $S_7(n) := \{i \in \{1,\dots,t\} : p_i \equiv 7 \pmod 8\}$, and let $v_7 \in \F_2^t$ be the indicator column vector of $S_7(n)$. Define the $t \times t$ \emph{Legendre-symbol Laplacian} $A_n \in M_t(\F_2)$ by
+\begin{equation}\label{eq:laplacian-def}
+(A_n)_{ij} \;:=\; \begin{cases}
+1 & \text{if } i \ne j \text{ and } \leg{p_j}{p_i} = -1,\\
+0 & \text{if } i \ne j \text{ and } \leg{p_j}{p_i} = +1,\\
+\sum_{k \ne i} (A_n)_{ik} \pmod 2 & \text{if } i = j.
+\end{cases}
+\end{equation}
+Every row of $A_n$ sums to~$0$, so $\mathbf 1 = (1,\dots,1)^T \in \ker(A_n)$ and $c := \operatorname{corank}_{\F_2}(A_n) := t - \operatorname{rank}_{\F_2}(A_n) \ge 1$.
+
+Every prime $p \equiv \pm 1 \pmod 8$ splits completely in the PID $\Z[\sqrt 2]$, whose fundamental unit $1+\sqrt 2$ has norm $-1$ and whose totally positive norm-$+1$ units are $(3+2\sqrt 2)^k = (1+\sqrt 2)^{2k}$. For a \emph{prime} $p \equiv 1 \pmod 8$, choose a totally positive generator $A_p + B_p\sqrt 2$ of a prime ideal of norm~$p$ ($A_p > 0$ odd, $B_p$ even, $A_p^2 - 2B_p^2 = p$, $A_p \pm B_p\sqrt 2 > 0$) and set
+\begin{equation}\label{eq:eps2-def}
+\varepsilon_2(p) \;:=\; (-1)^{(A_p + B_p - 1)/2} \;\in\; \{\pm 1\}.
+\end{equation}
+Conjugation sends $B_p \mapsto -B_p$ and preserves $A_p + B_p \pmod 4$ since $B_p$ is even; multiplication by $3+2\sqrt 2$ sends $A_p + B_p$ to $5A_p + 7B_p \equiv A_p + B_p \pmod 4$. Thus $\varepsilon_2(p)$ is independent of both the generator and the prime above~$p$. (By contrast, composite norms such as $161 = 7\cdot 23$ admit inequivalent totally positive generators $13+2\sqrt 2$ and $17+8\sqrt 2$ with opposite values of $(A+B-1)/2 \bmod 2$, so we restrict~\eqref{eq:eps2-def} strictly to primes.) For $p \equiv 1 \pmod 8$, $\varepsilon_2(p)$ coincides with the quartic symbol $(-1)^{(p-1)/8}\leg{2}{p}_4 = \leg{1+\sqrt 2}{p}$; writing the unique positive representation in the UFD $\Z[\sqrt{-2}]$ as $p = u_p^2 + 2v_p^2$ ($u_p$ odd, $2 \mid v_p$), Barrucand--Cohn's quartic reciprocity theorem~\cite{barrucandcohn1969} identifies
+\begin{equation}\label{eq:eps2-barrucand-cohn}
+\varepsilon_2(p) = +1 \;\Longleftrightarrow\; 4 \mid v_p \;\Longleftrightarrow\; p = u_p^2 + 32d^2,
+\qquad
+\varepsilon_2(p) = -1 \;\Longleftrightarrow\; 2 \parallel v_p \;\Longleftrightarrow\; p = u_p^2 + 8\cdot\mathrm{odd}^2.
+\end{equation}
+
+For every integer $k \ge 1$, let $\rho_k : \Sel_{2^k}(E_n/\Q) \to \Sel_2(E_n/\Q)$ be the homomorphism induced by multiplication by $2^{k-1}$ on $E_n[2^k]$, and let $D := \delta_2(E_n(\Q)_{\mathrm{tors}}) \subset \Sel_2(E_n/\Q)$ denote the $2$-dimensional image of rational torsion. By compatibility of the Kummer maps, $D \subset \operatorname{im}\rho_k$ for every $k \ge 1$ (since rational $2$-torsion lifts to every $2^k$-Selmer group), and we define the \emph{pure $2^k$-Selmer rank} by
+\begin{equation}\label{eq:pure-selmer-def}
+s_{2^k}(E_n/\Q) \;:=\; \dim_{\F_2}\!\bigl((\operatorname{im}\rho_k)/D\bigr).
+\end{equation}
+Thus $s_2(E_n/\Q) = \dim_{\F_2}\Sel_2(E_n/\Q) - 2$, and $s_2 \ge s_4 \ge s_8 \ge \cdots \ge \rank E_n(\Q)$. Because every prime $p \mid n$ satisfies $p \equiv \pm 1 \pmod 8$, Monsky's $2$-Selmer matrix~\cite{monsky1990} for $E_n: y^2 = X(X-n)(X+n)$ collapses to a direct identity with $A_n$ and splits canonically into Type~I and Type~II classes modulo the distinguished everywhere-locally-soluble $2$-covering
+\[
+C_{(1,2,2)} \;:\; w_2^2 + w_3^2 = w_1^2, \qquad w_3^2 - w_2^2 = n w_0^2.
+\]
+Write $\langle\cdot,\cdot\rangle_{\mathrm{CT}} : \Sel_2(E_n/\Q) \times \Sel_2(E_n/\Q) \to \F_2$ for the alternating Cassels--Tate pairing on $2$-Selmer classes, and set $\Lambda_n(\eta) := (-1)^{\langle C_{(1,2,2)},\,\eta\rangle_{\mathrm{CT}}} \in \{\pm 1\}$. When $s_2(E_n/\Q) = 2$ (all $n \in \mathcal A_1$ with $c = 1$), $\Sel_2(E_n/\Q)/D \cong \F_2^2$ is spanned by $C_{(1,2,2)}$ and a single complementary class $\eta_1$, so $\Lambda_n \equiv 1$ holds if and only if $s_4(E_n/\Q) = 2$. Explicitly (see~\cite{si2026monograph} for the local Hilbert-symbol evaluation of $\langle C_{(1,2,2)},\eta\rangle_{\mathrm{CT}}$):
+\begin{itemize}
+\item for a prime $p \equiv 1 \pmod 8$, $\Lambda_p \equiv 1 \iff \varepsilon_2(p) = +1$; in particular, for $p \equiv 1 \pmod{16}$, $\Lambda_p \equiv 1 \iff p = a^2 + 64b^2 = c^2 + 32d^2$;
+\item for a $(7,7)$ semiprime $n = pq$ oriented so that $\leg{p}{q} = +1$ and $\leg{q}{p} = -1$ with $p = u_p^2 - 2v_p^2$ ($u_p > 0$ totally positive), $\Lambda_{pq} \equiv 1 \iff \leg{u_p + v_p\sqrt 2}{q} = +1$ (well-defined because $(u_p+v_p\sqrt 2)(u_p-v_p\sqrt 2) = p$ is a square modulo~$q$, so both choices of $\sqrt 2 \bmod q$ give the same Legendre symbol);
+\item for a $(1,1)$ semiprime $n = pq$ with $\leg{p}{q} = -1$, $\Lambda_{pq} \equiv 1 \iff \varepsilon_2(p) = \varepsilon_2(q)$;
+\item for a $(1,1)$ semiprime $n = pq$ with $\leg{p}{q} = +1$ ($s_2 = 4$), $\Lambda_{pq} \equiv 1 \iff \varepsilon_2(p) = \varepsilon_2(q) = +1$ and $\leg{A_p + B_p\sqrt 2}{q} = +1$.
+\end{itemize}
+
+\begin{theorem}[Exact $2$-Selmer--R\'edei identities and direct-sum splitting]\label{thm:selmer-redei}
+Let $n = p_1\cdots p_t \in \mathcal A$ be an admissible odd squarefree integer, and let $v_7 \in \F_2^t$ be the indicator vector of $S_7(n)$.
+\begin{enumerate}
+\item \emph{(Exact transpose identity.)} In $M_t(\F_2)$,
+\[
+A_n + \operatorname{diag}(v_7) + v_7 v_7^T \;=\; A_n^T.
+\]
+When $n \equiv 7 \pmod 8$ ($|S_7(n)|$ odd), $A_n^T$ equals the classical R\'edei matrix of $\Q(\sqrt{-n})$ with $A_n^T \mathbf 1 = 0$.
+
+\item \emph{(Exact $2$-Selmer direct-sum splitting.)} Modulo $C_{(1,2,2)}$, every class in $\Sel_2(E_n/\Q)$ is represented by a triple $(\xi,\eta,a) \in \F_2^t \times \F_2^t \times \F_2$ (encoding the Kummer squareclasses $d_1 \equiv (-1)^a \prod p_k^{\xi_k}$ for $X$ and $d_2 \equiv (-1)^a \prod p_k^{\eta_k}$ for $X-n$ modulo powers of~$2$) satisfying
+\begin{equation}\label{eq:exact-selmer-En}
+(A_n \xi)_k \oplus (v_7)_k(a \oplus \eta_k) = 0, \qquad
+(A_n \eta)_k \oplus (v_7)_k(a \oplus \eta_k) = 0 \qquad (1 \le k \le t),
+\end{equation}
+together with $a = v_7 \cdot \eta$ if $n \equiv 7 \pmod 8$, or $v_7 \cdot (\xi \oplus \eta) = 0$ if $n \equiv 1 \pmod 8$. Setting $\zeta := \xi \oplus \eta$, every solution decomposes canonically as $(\xi,\eta,a) = (\zeta,0,0) + (\eta,\eta,a)$ into:
+\begin{itemize}
+\item \emph{Type~I} classes $(\eta,\eta,a) \longleftrightarrow C_{((-1)^a U,(-1)^a U,1)}$ ($U = \prod_{\eta_k=1} p_k$, $W = n/U$), where modulo $T_2 = (-n,-2n,2) \leftrightarrow (\mathbf 1,\mathbf 1,1)$ one may fix the transversal $a = 1$ (giving $C_{(-U,-U,1)}$ with $\leg{W}{q}=+1$ for $q\mid U$ and $\leg{-U}{p}=+1$ for $p\mid W$), or equivalently on $\mathcal A_1$ fix the complementary transversal $a = 0$;
+\item \emph{Type~II} classes $(\zeta,0,0) \longleftrightarrow C_{(d,1,d)}$ ($d = \prod_{\zeta_k=1} p_k$, $e = n/d$) with $A_n \zeta = 0$ (and $v_7 \cdot \zeta = 0$ if $n \equiv 1 \pmod 8$), where modulo $T_1 = (n,2,2n) \leftrightarrow (\mathbf 1,0,0)$ the unordered pair $\{d, n/d\}$ is normalized uniquely by $d \equiv 1 \pmod 8$ when $n \equiv 7 \pmod 8$, and by $p_1 \nmid d$ when $n \equiv 1 \pmod 8$ (in which case both $d$ and $n/d$ are $\equiv 1 \pmod 8$).
+\end{itemize}
+
+\item \emph{(Exact $2$-Selmer--R\'edei formula on $\mathcal A_7$.)} For every $n \in \mathcal A_7$,
+\begin{equation}\label{eq:selmer-redei-A7}
+s_2(E_n/\Q) \;=\; 2\operatorname{corank}_{\F_2}(A_n) - 1 \;=\; 2\operatorname{rk}_4\mathrm{Cl}\bigl(\Q(\sqrt{-n})\bigr) + 1.
+\end{equation}
+In particular, every $n \in \mathcal A_7$ with $\operatorname{rank}_{\F_2}(A_n) = t - 1$ satisfies $s_2(E_n/\Q) = 1$, hence $\rank E_n(\Q) \le 1$; this includes every prime $p \equiv 7 \pmod 8$, every $(1,7)$ semiprime $pq$ with $\leg{p}{q} = -1$, and infinitely many $k$-prime products $n \in \mathcal A_7$ for every $k \ge 1$.
+
+\item \emph{(Exact $2$-Selmer formula on $\mathcal A_1$.)} For every $n \in \mathcal A_1$, the linear involution $\phi(\eta) := \eta \oplus (v_7 \cdot \eta)\mathbf 1$ maps $\ker(A_n + \operatorname{diag}(v_7))$ bijectively onto $\ker(A_n^T)$, and $v_7 \cdot \zeta = 0$ holds automatically for every $\zeta \in \ker(A_n)$; consequently
+\begin{equation}\label{eq:selmer-redei-A1}
+s_2(E_n/\Q) \;=\; 2\operatorname{corank}_{\F_2}(A_n) \qquad \forall\, n \in \mathcal A_1.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For $i \ne j$, quadratic reciprocity gives $(A_n)_{ij} \oplus (A_n)_{ji} = [p_i \equiv p_j \equiv 3 \pmod 4] = (v_7)_i (v_7)_j$, while for $i = j$ we have $(v_7)_i \oplus (v_7)_i^2 = 0$, proving $A_n + \operatorname{diag}(v_7) + v_7 v_7^T = A_n^T$. For $n \equiv 7 \pmod 8$, $D = -n \equiv 1 \pmod 8$ is the fundamental discriminant of $\Q(\sqrt{-n})$; the prime discriminants $p_j^* = (-1)^{(p_j-1)/2} p_j$ give R\'edei entries $[\leg{p_j^*}{p_i} = -1] = (A_n)_{ji}$ for $i \ne j$ and $[\leg{-n/p_i^*}{p_i} = -1] = (A_n)_{ii}$ on the diagonal, so the R\'edei matrix is $A_n^T$, with $A_n^T \mathbf 1 = 0$ since $|S_7(n)|$ is odd.
+
+(2) On $E_n: y^2 = X(X-n)(X+n)$ over~$\Q$, put $S = \{\infty,2,p_1,\dots,p_t\}$ and represent $(d_1,d_2) \in \Q(S,2)^2$ by $d_1 = (-1)^{a_1} 2^{b_1} \prod p_k^{\xi_k}$, $d_2 = (-1)^{a_2} 2^{b_2} \prod p_k^{\eta_k}$ (unramified conditions outside~$S$ hold automatically). The $2$-torsion images are $T_0 = (-1,-n)$, $T_1 = (n,2)$, $T_2 = (-n,-2n)$ in $\Q(S,2)^2$. At $v = \infty$, $\operatorname{im}(\delta_\infty) = \langle(-1,-1)\rangle$ forces $a_1 = a_2 =: a$. At $v = 2$, write a class in $\Q_2^\times/\Q_2^{\times 2} \cong \F_2^3$ by its $(\ord_2, \operatorname{bit}_{-1}, \operatorname{bit}_5)$-coordinates, where every $p_k \equiv \pm 1 \pmod 8$ has $(0, (v_7)_k, 0)$ and $n$ has $(0, \epsilon_7, 0)$ with $\epsilon_7 := [n \equiv 7 \pmod 8]$. The local Kummer image $\operatorname{im}(\delta_2)$ has dimension~$3$, spanned by the two torsion images $T_0 = ((0,1,0),(0,1\oplus\epsilon_7,0))$, $T_1 = ((0,\epsilon_7,0),(1,0,0))$, and the $2$-adic point $X = 9/4$ (where $X = (3/2)^2$, $X-n = (9-4n)/4 \equiv 5 \pmod 8$, and $X^2-n^2 = (81-16n^2)/16 \equiv 1 \pmod 8$), which yields $(1,5) \leftrightarrow ((0,0,0),(0,0,1))$. Expanding $(d_1,d_2)$ in these coordinates forces $\ord_2(d_1) = b_1 = 0$, leaves $b_2 = \ord_2(d_2)$ unconstrained (corresponding to $C_{(1,2,2)}$, which is locally soluble at every $p_k \mid n$ since $2 \in \F_{p_k}^{\times 2}$), and imposes the $\operatorname{bit}_{-1}$ relation:
+\[
+(a \oplus v_7\cdot\xi,\; a \oplus v_7\cdot\eta) \in \langle (1, 1\oplus\epsilon_7),\; (\epsilon_7, 0)\rangle,
+\]
+which reduces to $v_7\cdot(\xi\oplus\eta) = 0$ if $\epsilon_7 = 0$ ($n \equiv 1 \pmod 8$), and to $a = v_7\cdot\eta$ if $\epsilon_7 = 1$ ($n \equiv 7 \pmod 8$). At each odd prime $p_k \mid n$, $\operatorname{im}(\delta_{p_k})$ has dimension~$2$ and equals $\delta_{p_k}(E_n[2])$ (since $\delta_{p_k}(T_0)$ and $\delta_{p_k}(T_1)$ have independent $p_k$-valuations $(0,1)$ and $(1,0)$), imposing~\eqref{eq:exact-selmer-En}. Subtracting the two equations in~\eqref{eq:exact-selmer-En} gives $A_n(\xi\oplus\eta) = 0$, proving the direct-sum decomposition $(\xi,\eta,a) = (\zeta,0,0) + (\eta,\eta,a)$ and the $T_1,T_2$-transversals.
+
+(3) When $n \equiv 7 \pmod 8$, substituting $a = v_7 \cdot \eta$ and applying~(1) transforms~\eqref{eq:exact-selmer-En} into $A_n\zeta = 0$ and $A_n^T\eta = 0$. Modding out the $2$-dimensional torsion span $\langle(\mathbf 1,0),(0,\mathbf 1)\rangle$ and adding the free bit $b_2$ gives~\eqref{eq:selmer-redei-A7} by R\'edei's theorem~\cite{redei1934}. For $t = 1$ ($p \equiv 7 \pmod 8$, $A_p = (0)$) and $t = 2$ ($p \equiv 1, q \equiv 7 \pmod 8$, $\leg{p}{q}=-1$), one has $c = 1$, hence $s_2 = 1$. For arbitrary $k \ge 1$, starting from any $p_1 \equiv 7 \pmod 8$ and inductively appending primes $p_{j+1} \equiv 1 \pmod 8$ with $\leg{p_{j+1}}{p_1} = -1$ and $\leg{p_{j+1}}{p_r} = +1$ ($2 \le r \le j$)—which exist infinitely often by Dirichlet's theorem and the Chinese remainder theorem—preserves $\ker(A_n) = \{0,\mathbf 1\}$ by leaf attachment.
+
+(4) When $n \in \mathcal A_1$, $|S_7(n)|$ is even (so $v_7\cdot\mathbf 1 = 0$) and $A_n\mathbf 1 = 0$, so~(1) yields $A_n^T\mathbf 1 = (A_n + \operatorname{diag}(v_7) + v_7v_7^T)\mathbf 1 = v_7$. Hence $v_7\cdot\zeta = (A_n^T\mathbf 1)^T\zeta = \mathbf 1^T(A_n\zeta) = 0$ holds automatically for every $\zeta \in \ker(A_n)$. Moreover $v_7\cdot\phi(\eta) = v_7\cdot\eta$ gives $\phi^2 = \mathrm{id}$, and
+\[
+A_n^T\phi(\eta) \;=\; (A_n + \operatorname{diag}(v_7) + v_7v_7^T)\eta + (v_7\cdot\eta)v_7 \;=\; (A_n + \operatorname{diag}(v_7))\eta,
+\]
+so $\phi : \ker(A_n + \operatorname{diag}(v_7)) \xrightarrow{\sim} \ker(A_n^T)$. Choosing the $T_2$-transversal $a = 0$ in the Type~I system~\eqref{eq:exact-selmer-En} leaves $(A_n + \operatorname{diag}(v_7))\eta = 0$ of dimension~$c$; Type~II modulo $T_1$ has dimension $c - 1$, and $C_{(1,2,2)}$ adds~$1$, proving~\eqref{eq:selmer-redei-A1}.
+\end{proof}
+
+\subsection{Jacobi--Tunnell identity and arbitrary-power-of-\texorpdfstring{$2$}{2} divisor-sum formula}\label{subsec:jacobi-mod32}
+
+For any positive odd squarefree integer~$n$, let
+\begin{align*}
+c_1(n) &\;:=\; \#\bigl\{(x,y,z) \in \Z^3 : y^2 + 2x^2 + 8z^2 = n\bigr\}, \\
+c_2(n) &\;:=\; \#\bigl\{(x,y,z) \in \Z^3 : y^2 + 2x^2 + 32z^2 = n\bigr\}.
+\end{align*}
+Tunnell's normalized coefficient~\cite{tunnell1983} is $A(n) := c_2(n) - \tfrac12 c_1(n)$; we denote its doubled integer invariant by $T(n) := 2A(n) = 2c_2(n) - c_1(n)$ and its negation by $a(n) := c_1(n) - 2c_2(n) = -T(n)$.
+
+\begin{theorem}[Jacobi--Tunnell mod-$32$ congruence]\label{thm:jacobi-tunnell}
+Let $a(n) = c_1(n) - 2c_2(n) = -T(n)$, and define
+\[
+A_{EE}(n) \;:=\; \#\bigl\{(y,U,Z) \in \Z^3 : y^2 + 32 U^2 + 32 Z^2 = n\bigr\}.
+\]
+\begin{enumerate}
+\item For every squarefree integer $n \equiv 1 \pmod 8$ ($n > 1$),
+\begin{equation}\label{eq:jacobi-tunnell}
+a(n) \;=\; 2\,h(-4n) - 2\,A_{EE}(n).
+\end{equation}
+\item If either (i) $n = p \equiv 1 \pmod{16}$ is a prime of the form $p = a^2 + 64b^2$, or (ii) $n \equiv 1 \pmod 8$ is squarefree and divisible by at least one prime $q \equiv 7 \pmod 8$, then $16 \mid A_{EE}(n)$, and consequently
+\begin{equation}\label{eq:tunnell-mod32}
+a(n) \;\equiv\; 2\,h(-4n) \pmod{32}.
+\end{equation}
+In particular, whenever $h(-4n) \equiv 8 \pmod{16}$ under~(i) or~(ii), we have $T(n) = -a(n) \equiv 16 \pmod{32} \ne 0$, whence $L(E_n,1) \ne 0$ by Tunnell~\cite{tunnell1983} and $\rank E_n(\Q) = 0$ unconditionally by Coates--Wiles~\cite{coateswiles1977} and Rubin~\cite{rubin1987}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) In $y^2 + 2x^2 + 8z^2 = n$ ($n \equiv 1 \pmod 8$), $y$ is odd, so $2x^2 \equiv 0 \pmod 8$ forces $x = 2u$. Partitioning solutions of $y^2 + 8u^2 + 8z^2 = n$ by the parities of $(u,z)$ into $A_{EE}$ (both even), $A_{OO}$ (both odd), and $A_{OE} = A_{EO}$ (opposite parity) gives $c_1(n) = A_{EE} + A_{OO} + 2A_{OE}$ and $c_2(n) = A_{EE} + A_{OE}$, whence $a(n) = A_{OO} - A_{EE}$. By the bijection $(u,z) \mapsto (u+z, u-z)$ between $\Z^2$ and $\{(r,s) \in \Z^2 : r \equiv s \pmod 2\}$, we have $c_1(n) = \#\{y^2 + 4r^2 + 4s^2 = n\} = \frac13 r_3(n) = 4h(-4n)$ by Gauss's three-square theorem ($n > 1$ squarefree). On the other hand, writing $\theta_4(x) = \sum_{u\in\Z} (-1)^u x^{u^2} = \prod_{m\ge 1} (1-x^m)/(1+x^m)$, Jacobi's triple-product identity~\cite{jacobi1829} yields
+\begin{align*}
+\left(\sum_{y\text{ odd}} q^{y^2}\right)\theta_4(q^8)^2
+&= 2q\prod_{m=1}^\infty (1-q^{8m})(1+q^{8m})^2 \cdot \prod_{m=1}^\infty \frac{(1-q^{8m})^2}{(1+q^{8m})^2}\\
+&= 2q\prod_{m=1}^\infty (1-q^{8m})^3
+= 2\sum_{k=0}^\infty (-1)^k (2k+1)\, q^{(2k+1)^2}.
+\end{align*}
+The coefficient of $q^n$ on the left-hand side is $A_{EE}(n) + A_{OO}(n) - 2A_{OE}(n)$; since $n > 1$ is squarefree (hence not an odd square), this vanishes identically. Thus $A_{EE} + A_{OO} = 2A_{OE} = 2h(-4n)$, and subtracting from $a(n) = A_{OO} - A_{EE}$ proves~\eqref{eq:jacobi-tunnell}.
+
+(2) The $16$-element symmetry group $(\Z/2\Z)^3 \rtimes S_2$ acting on $(y,U,Z)$ by sign flips and swapping $U \leftrightarrow Z$ acts freely on all solutions of $y^2 + 32U^2 + 32Z^2 = n$ with $U,Z \ne 0$ and $|U| \ne |Z|$, contributing $0 \pmod{16}$ to $A_{EE}(n)$. The only non-free orbits are diagonal solutions ($|U| = |Z| > 0$: $y^2 + 64U^2 = n$, orbits of size~$8$) and boundary solutions ($U = 0$ or $Z = 0$: $y^2 + 32W^2 = n$, each forming a single orbit of size~$8$ under sign flips and swapping $U \leftrightarrow Z$, split into two size-$4$ halves before the swap).
+\begin{itemize}
+\item In case~(i), $p = a^2 + 64b^2$ is unique in the UFD $\Z[i]$ ($8$ diagonal solutions). By Barrucand--Cohn's quartic identity~\cite{barrucandcohn1969}, writing $p = a^2 + 16f^2 = c^2 + 8e^2$ ($f = 2b$ even), we have $e \equiv f + (p-1)/8 \equiv 0 \pmod 2$, so $p = c^2 + 32W^2$ also has a unique positive solution in the UFD $\Z[\sqrt{-2}]$ ($8$ boundary solutions). Hence $A_{EE}(p) \equiv 8 + 8 \equiv 0 \pmod{16}$.
+\item In case~(ii), a prime $q \equiv 7 \pmod 8$ dividing~$n$ has $\leg{-1}{q} = \leg{-2}{q} = -1$, ruling out both $y^2 + 64U^2 = n$ and $y^2 + 32W^2 = n$. Hence $A_{EE}(n)$ has zero diagonal and zero boundary solutions, so $16 \mid A_{EE}(n)$.
+\end{itemize}
+In both cases~\eqref{eq:tunnell-mod32} follows immediately.
+\end{proof}
+
+\begin{remark}
+The hypothesis (i) or (ii) in Theorem~\ref{thm:jacobi-tunnell}(2) cannot be omitted: for $n = 73 \equiv 9 \pmod{16}$, one has $T(73) = 8$ and $h(-292) = 4$, so $-T(73) = -8$ and $2h(-292) = 8$ differ by $16 \pmod{32}$.
+\end{remark}
+
+\begin{corollary}[An exact divisor-sum formula at arbitrary powers of~$2$]\label{cor:divisor-sum-mod2k}
+Let $n > 1$ be squarefree with $n \equiv 1 \pmod 8$, and put $b(m) := \sum_{d \mid m} \chi_{-4}(d)$ for $m > 0$. Then
+\begin{equation}\label{eq:divisor-sum-exact}
+2\,T(n) \;=\; -4\,h(-4n) + 32\!\sum_{\substack{0 < y < \sqrt n,\ y\text{ odd}\\ y^2 \equiv n\,(\mathrm{mod}\,32)}} b\bigl((n - y^2)/32\bigr).
+\end{equation}
+In particular, evaluating $2T(n) \bmod 512$ requires only $b(m) \bmod 16$. If any prime $\ell \equiv 3 \pmod 4$ has odd valuation in~$m$, then $b(m) = 0$; otherwise $b(m) = \prod_{\ell \equiv 1\,(4)} (v_\ell(m) + 1)$, and terms with $16 \mid b(m)$ vanish modulo~$512$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:jacobi-tunnell}(1), $2T(n) = -2a(n) = -4h(-4n) + 4A_{EE}(n)$. For each positive odd~$y$ with $y^2 \equiv n \pmod{32}$, put $m = (n - y^2)/32 > 0$. Both signs $\pm y$ occur, and by Jacobi's two-square theorem each allows $r_2(m) = 4\sum_{d\mid m}\chi_{-4}(d) = 4b(m)$ ordered signed pairs $(U,Z) \in \Z^2$ with $U^2 + Z^2 = m$, contributing $4 \cdot 2 \cdot 4b(m) = 32b(m)$ to $4A_{EE}(n)$. Multiplicativity of~$b(m)$ yields the stated local factorization.
+\end{proof}
+
+\subsection{Tunnell valuation, exact \texorpdfstring{$2$}{2}-primary \texorpdfstring{$\Sha$}{Sha}, and descent depth}\label{subsec:tunnell-valuation-depth}
+
+Combining Tunnell's normalization with the unconditional rank-zero $2$-part BSD theorem for rational CM elliptic curves of Burungale--Flach~\cite{burungaleflach2024} gives a sharp exact formula linking $v_2(T(n))$ directly to the pure $2^k$-Selmer ranks $s_{2^k}(E_n/\Q)$ of~\eqref{eq:pure-selmer-def}.
+
+\begin{proposition}[Tunnell valuation and descent depth]\label{prop:tunnell-valuation-depth}
+Let $n > 1$ be squarefree with $n \equiv 1 \pmod 8$ and $t = \omega(n)$, and use the pure-image Selmer ranks $s_{2^j}(E_n/\Q)$ of~\eqref{eq:pure-selmer-def}. If $T(n) \ne 0$, then
+\begin{equation}\label{eq:tunnell-valuation-depth}
+v_2\bigl(T(n)\bigr) \;=\; 1 + t + \tfrac12 v_2\bigl(\#\Sha(E_n/\Q)\bigr) \;=\; 1 + t + \tfrac12\sum_{j \ge 1} s_{2^j}(E_n/\Q).
+\end{equation}
+In particular, for $n \in \mathcal A_1$ with $c = \operatorname{corank}_{\F_2}(A_n)$, the test $2T(n) \not\equiv 0 \pmod{256}$ cannot succeed whenever $t + c + \frac12 s_4(E_n/\Q) \ge 6$; inside the $s_4(E_n/\Q) \ge 2$ stratum it can never succeed for $t = \omega(n) \ge 4$.
+\end{proposition}
+
+\begin{proof}
+With $a_{\mathrm{T}}(n)$ denoting the coefficient of Tunnell's normalized weight-$3/2$ eigenform ($a_{\mathrm{T}}(1) = 1$), Tunnell's count gives $a_{\mathrm{T}}(n) = \pm T(n)/2$ on $n \equiv 1 \pmod 8$. By Burungale--Flach~\cite[Cor.~2 and p.~5]{burungaleflach2024}, the exact rank-zero BSD formula holds unconditionally over~$\Q$ (including at $p = 2$) for every rational CM elliptic curve with $L(E,1) \ne 0$; in this normalization (with Tamagawa numbers $c_2 = 2$, $c_p = 4$ for $p \mid n$, and $\#E_n(\Q)_{\mathrm{tors}} = 4$; see Burungale--Tian~\cite[App.~B, (B.1)--(B.2)]{burungaletian2026}),
+\[
+\tfrac12 v_2\bigl(\#\Sha(E_n/\Q)\bigr) \;=\; v_2\bigl(a_{\mathrm{T}}(n)\bigr) - t \;=\; v_2\bigl(T(n)\bigr) - 1 - t.
+\]
+Since $T(n) \ne 0$ implies $\rank E_n(\Q) = 0$ and $\#\Sha(E_n/\Q) < \infty$, the Kummer exact sequences for $2^j$ and $2$ identify the pure image $(\operatorname{im}\rho_j)/D$ canonically with $2^{j-1}\Sha(E_n/\Q)[2^j] \subset \Sha(E_n/\Q)[2]$. Each cyclic direct summand $\Z/2^e\Z$ of $\Sha(E_n/\Q)[2^\infty]$ contributes~$1$ to $s_{2^j}$ for precisely $1 \le j \le e$; summing over $j \ge 1$ yields $\sum_{j\ge 1} s_{2^j}(E_n/\Q) = v_2(\#\Sha(E_n/\Q))$, proving~\eqref{eq:tunnell-valuation-depth}. On $\mathcal A_1$, Theorem~\ref{thm:selmer-redei}(4) gives $s_2 = 2c$, so $v_2(2T(n)) \ge 2 + t + c + \tfrac12 s_4$; hence $t + c + \tfrac12 s_4 \ge 6$ forces $256 \mid 2T(n)$ (if $T(n) = 0$, $256 \mid 2T(n)$ holds trivially). For $s_4 \ge 2$ and $t \ge 4$, $c \ge 1$ gives $t + c + \tfrac12 s_4 \ge 6$.
+\end{proof}
+
+\begin{corollary}[Exact $2$-primary $\Sha$ when $s_2 = 2$]\label{cor:exact-sha-s2}
+Under the hypotheses of Proposition~\ref{prop:tunnell-valuation-depth}, if additionally $s_2(E_n/\Q) = 2$ and $T(n) \ne 0$, set $e := v_2(T(n)) - 1 - t$. Then
+\[
+\Sha(E_n/\Q)[2^\infty] \;\cong\; (\Z/2^e\Z)^2;
+\]
+in particular, $s_{2^e}(E_n/\Q) = 2$ and $s_{2^{e+1}}(E_n/\Q) = 0$.
+\end{corollary}
+
+\begin{proof}
+Here $\Sha(E_n/\Q)[2^\infty]$ is finite of $2$-rank~$s_2 = 2$ and order $2^{2e}$ by Proposition~\ref{prop:tunnell-valuation-depth}. Since the Cassels--Tate pairing on finite $\Sha$ is alternating and nondegenerate, every cyclic elementary divisor occurs with even multiplicity, forcing $(\Z/2^e\Z)^2$.
+\end{proof}
+
+\begin{corollary}[Exact descent criterion at three prime factors]\label{cor:three-prime-exact-criterion}
+For $n \in \mathcal A_1$ with $\omega(n) = 3$ and $s_4(E_n/\Q) \ge 2$,
+\[
+2\,T(n) \not\equiv 0 \pmod{256}
+\quad\Longleftrightarrow\quad
+s_2(E_n/\Q) = s_4(E_n/\Q) = 2 \;\text{ and }\; s_8(E_n/\Q) = 0.
+\]
+\end{corollary}
+
+\begin{proof}
+If $2T(n) \not\equiv 0 \pmod{256}$, then $T(n) \ne 0$ and $v_2(T(n)) \le 6$, so Proposition~\ref{prop:tunnell-valuation-depth} gives $\sum_{j\ge 1} s_{2^j} \le 4$; combined with $s_2 \ge s_4 \ge 2$, this forces $s_2 = s_4 = 2$ and $s_8 = 0$. Conversely, $s_8 = 0$ implies $\rank E_n(\Q) = 0$ (by Kummer) and finiteness of the $2^\infty$-Selmer group (any divisible summand $(\Q_2/\Z_2)$ in $\Sha[2^\infty]$ would contribute its nonzero $2$-torsion to $4\Sha[8]$, hence to $s_8$). By the rank-zero $2$-converse for CM elliptic curves of Burungale--Tian~\cite[Thm.~1.1]{burungaletian2025}, $L(E_n,1) \ne 0$, whence $T(n) \ne 0$, and~\eqref{eq:tunnell-valuation-depth} gives $v_2(T(n)) = 1 + 3 + \tfrac12(2 + 2) = 6$.
+\end{proof}

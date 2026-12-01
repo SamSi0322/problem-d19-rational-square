@@ -1,0 +1,102 @@
+name: Verify
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  lean4:
+    name: Lean 4 (27 modules)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4 toolchain
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Lean 4 modules
+        working-directory: lean
+        run: lake build
+
+      - name: Check axioms
+        working-directory: lean
+        run: |
+          lake env lean FourCornerV2/Audit.lean > /tmp/lean_audit.out 2>&1
+          tail -n 20 /tmp/lean_audit.out
+          PRINTED=$(grep -cE "depends on axioms:|does not depend on any axioms" /tmp/lean_audit.out)
+          EXPECTED=$(grep -c '^#print axioms' FourCornerV2/Audit.lean)
+          SORRY=$(grep -c 'sorryAx' /tmp/lean_audit.out || true)
+          NATIVE=$(grep -c 'ofReduceBool' /tmp/lean_audit.out || true)
+          ERRS=$(grep -icE 'error:|warning:' /tmp/lean_audit.out || true)
+          echo "PRINTED=$PRINTED EXPECTED=$EXPECTED SORRY=$SORRY NATIVE=$NATIVE ERRS=$ERRS"
+          test "$PRINTED" -eq "$EXPECTED"
+          test "$PRINTED" -eq 235
+          test "$SORRY" -eq 0
+          test "$NATIVE" -eq 0
+          test "$ERRS" -eq 0
+
+  scripts:
+    name: Python, PARI/GP & C++17 Scripts
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install PARI/GP, g++, and SymPy
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pari-gp g++ python3-sympy
+          gp --version
+          python3 -c "import sympy; print('SymPy', sympy.__version__)"
+
+      - name: Verify Paper 1 scripts
+        working-directory: submissions/paper1_counting_fixed_support/certificates
+        run: |
+          set -euo pipefail
+          python3 check_p1a.py
+          python3 check_cubic_support.py
+          python3 check_smooth_cubic.py
+          python3 localscan.py
+          gp -q -f < edge_midline.gp
+          gp -q -f < pairs.gp
+          gp -fq -s 2G analytic.gp
+
+      - name: Verify Paper 2 scripts
+        working-directory: submissions/paper2_complex_geometry_hyperbolicity_topology/certificates
+        run: |
+          set -euo pipefail
+          python3 arrangement.py
+          python3 check_geometry.py
+          python3 check_sym.py
+          python3 checks.py
+          python3 projective_fiber.py
+          python3 quartic_resultant.py | gp -q -f
+          python3 check_sextic_charts.py --quadratic | gp -q -f
+          python3 check_sextic_charts.py quartics_integer.txt | gp -q -f
+          python3 check_sextic_charts.py sections_integer.txt | gp -q -f
+          g++ -O3 -std=c++17 sym2_full.cpp -o /tmp/sym2_full
+          /tmp/sym2_full | diff -u sym2_ranks.txt -
+          g++ -O2 -std=c++17 projective_fiber.cpp -o /tmp/projective_fiber
+
+      - name: Verify Paper 3 scripts
+        working-directory: submissions/paper3_mod256_tunnell_double_8rank/certificates
+        run: |
+          set -euo pipefail
+          python3 sturm_check.py
+          python3 mod512.py
+          python3 escape.py
+          python3 verify_points.py
+          python3 verify_binary.py
+          python3 verify_matrix.py
+          python3 verify_semiprime.py
+          python3 verify_triples.py
+          python3 check_density.py
+          python3 selmer_census.py
+          python3 verify_redei.py
+          g++ -O2 -std=c++17 escape_fast.cpp -o /tmp/escape_fast

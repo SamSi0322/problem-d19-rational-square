@@ -1,0 +1,97 @@
+\section{Whole-Plane Fixed-Support Subspace Bounds}\label{sec:fixed-support}
+
+Write a rational four-distance point as $(x,y)=(a/q,b/q)$ with $q>0$, $\gcd(a,b,q)=1$, $H=\max(q,|a|,|b|)$, $R_j=qr_j\in\Z$ (allowing arbitrary signs on $r_j$), and $g=\gcd(q,R_0,R_1,R_2,R_3)$. Fix a finite set~$S$ of rational primes. We first record the baseline $\Q$-filtration bound and then establish our sharpening via the Gaussian bidegree-$(N,N)$ space $\mathcal V_N$, an $8N$ row-dimension cap on weighted jets, and Theorem~\ref{thm:curvewise-S-integral}.
+
+\subsection{Baseline degree-\texorpdfstring{$7$}{7} rational filtration}\label{subsec:subspace-baseline}
+
+\begin{proposition}[Degree-$7$ rational-filtration $S$-adic Subspace bound]\label{prop:subspace-1-56}
+Fix any finite set $S$ of rational primes and any $\delta<127/5070$ (in particular $\delta<1/56$). Only finitely many four-distance points in the entire affine plane satisfy $\operatorname{supp}(q)\subseteq S$ and $g\le H^\delta$. Consequently, there are only finitely many points with $\operatorname{supp}(q)\subseteq S$ and bounded~$g$, and unconditionally only finitely many points (with no hypothesis on~$g$) whenever every odd prime in~$S$ satisfies $p\equiv 3\pmod 4$.
+\end{proposition}
+
+\begin{proof}
+The space of degree-$\le n$ functions on the affine signed surface has basis $x^iy^j\prod_{l\in I}r_l$ ($i+j+|I|\le n$); at $n=7$, its dimension is $h=\sum_{d=0}^4\binom4d\binom{9-d}{2}=344$. Translating to the corner maximizing $R_w=|r_0|_w$ ($R_p=H_p/D_p$ with $D_p=p^{v_p(g)}$, $H_p=p^{v_p(q)}$, $D_p^2\le H_p$, and $H_\infty=\max(1,|x|,|y|)$, $D_\infty=1$), expanding $T^nf$ in $T=1/r_0$ on $u^2+v^2=1$ ($u=x/r_0$, $v=y/r_0$) gives $T^j$-coefficients of degree $\le n+j-1$ ($j\ge 1$), imposing at most $2nk+k^2-2(k-1)$ linear conditions to vanish to order~$k$. A filtration-adapted rational basis truncated at $k=14$ therefore has total vanishing weight \emph{at least}
+\[
+W \;=\; \sum_{k=1}^{14}\max\bigl(0,\,344-(14k+k^2-2(k-1))\bigr) \;=\; 2535,
+\]
+with surplus $W-7h=127$ (and $1/56<127/5070$). Scaling $u=\lambda u'$, $v=\lambda v'$, $T=T'/\lambda$ with $|\lambda|_p=D_p$ gives $|u'|_p,|v'|_p\le 1$, $|T'|_p=D_p^2/H_p$, and nonpositive powers of~$\lambda$ in $\lambda^{-n}T^nf$. At odd primes $p\in S$ the binomial expansions converge with $p$-integral coefficients whenever $D_p^2<H_p$; at $p=2$ (where $D_2=1$) and $\infty$, the series converge for $H_2>4$ and $H_\infty$ above an absolute constant, while the complementary bounded local ranges are absorbed into the implicit constant. Dividing by the local sup-norms of the coordinate vector $\mathbf F(P)$ gives $|L_{w,j}(\mathbf F(P))|_w/\|\mathbf F(P)\|_w\ll_S (H_w^7/\|\mathbf F(P)\|_w)(D_w^2/H_w)^k$ for $w\in S':=S\cup\{\infty\}$, while $\|\mathbf F(P)\|_v=1$ outside~$S'$ (since $1$ lies in the basis) and $H_{\mathrm{proj}}(\mathbf F(P))\ll H^7$. Multiplying over $j=1,\dots,h$ and $w\in S'$ yields
+\[
+\prod_{w\in S'}\prod_{j=1}^h\frac{|L_{w,j}(\mathbf F(P))|_w}{\|\mathbf F(P)\|_w}
+\;\ll_S\; H^{-127}g^{5070} \;\le\; H^{-\eta}
+\]
+for $g\le H^\delta$ ($\delta<127/5070$). By the projective $S$-adic Subspace Theorem~\cite[Theorem~2.2]{corvaja2004}, all solutions outside a finite set lie on finitely many proper curves in~$X$, each of which contains only finitely many $S$-denominator points by Theorem~\ref{thm:curvewise-S-integral}. Finally, if every odd prime in~$S$ satisfies $p\equiv 3\pmod 4$, then $g=1$ automatically by Theorem~\ref{thm:three-prime-denom}(3).
+\end{proof}
+
+\subsection{Gaussian bidegree-\texorpdfstring{$(N,N)$}{(N,N)} dual-flag Subspace bounds and weighted row cap}\label{subsec:fixed-support-2-7}
+
+Working over $K=\Q(i)$ in the Gaussian coordinates $z=x+iy$, $w=x-iy$ ($c_j\in\{0,1,i,1+i\}$, $r_j^2=(z-c_j)(w-\bar c_j)$), consider for each integer $N\ge 2$ the $K$-vector space $\mathcal V_N$ spanned by
+\[
+\mathcal B_N \;=\; \bigl\{z^aw^br_I : 0\le a,b\le N-e,\; I\subseteq\{0,1,2,3\},\; |I|=2e\bigr\},
+\]
+where $r_I:=\prod_{j\in I}r_j$, of dimension $h=(N+1)^2+6N^2+(N-1)^2=8N^2+2$. Setting $Z=1/z$, $W=1/w$, for each sign tuple $\varepsilon\in\{\pm 1\}^4$ the normalized basis functions expand in $K[[Z,W]]$ as
+\begin{equation}\label{eq:gaussian-ZW-expansion}
+Z^NW^Nz^aw^br_I \;=\; Z^{N-a-e}W^{N-b-e}\prod_{j\in I}\varepsilon_j(1-c_jZ)^{1/2}(1-\bar c_jW)^{1/2}.
+\end{equation}
+
+\begin{lemma}[Row-dimension cap for weighted Gaussian jets]\label{lem:gaussian-weighted-rows}
+Let $a>b>0$ be fixed integers and set $\lambda:=b/a$. If $0<\lambda\le 1/4$, then the sum of the $(a,b)$-weighted $(Z,W)$-orders of a basis of $\mathcal V_N$ adapted to the weighted jet filtration is at least
+\begin{equation}\label{eq:weighted-row-bound}
+aNh\left(\frac12+4\lambda-\frac83\lambda^2\right)+O_{a,b}(N^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Normalize the functions in $\mathcal V_N$ by $Z^NW^N$. By~\eqref{eq:gaussian-ZW-expansion}, the coefficient of any fixed power $Z^u$ ($u\ge 0$) belongs to the single $W$-series space
+\[
+\sum_{|I|=2e}\prod_{j\in I}(1-\bar c_jW)^{1/2}\,K[W]_{\le N-e},
+\]
+whose dimension is at most $\sum_{e=0}^2\binom{4}{2e}(N-e+1)=8N$. Consequently, imposing $(au+bv)$-order at least~$k$ places at most
+\[
+R_N(k) \;=\; \sum_{u\ge 0}\min\Bigl(8N,\,\max\bigl(0,\,\lceil(k-au)/b\rceil\bigr)\Bigr)
+\]
+linear conditions on $\mathcal V_N$ (this is a rank upper bound, so any algebraic dependences between rows only reduce the codimension). Geometrically, $R_N(k)$ counts integer lattice points $(u,v)$ with $u\ge 0$, $0\le v<8N$, and $au+bv<k$. Put $T=1+4\lambda$ and $K_N=\lfloor aNT\rfloor$. The weighted order sum of an adapted basis is at least $\sum_{k=1}^{K_N}(h-R_N(k))$. Replacing lattice sums on this bounded scaled polygon by integrals incurs an error $O_{a,b}(N^2)$, since the summands are piecewise linear and the boundary meets $O_{a,b}(N)$ unit squares. Because $\lambda\le 1/4$ implies $T-8\lambda = 1-4\lambda\ge 0$, the region $0\le y\le 8$, $0\le x\le T-\lambda y$ has area~$8$; since $h=8N^2+2$, the leading term divided by $aN^3$ equals
+\[
+\int_0^8\int_0^{T-\lambda y}(x+\lambda y)\,dx\,dy
+\;=\; 4T^2-\frac{256}{3}\lambda^2
+\;=\; 8\left(\frac12+4\lambda-\frac83\lambda^2\right),
+\]
+proving~\eqref{eq:weighted-row-bound}.
+\end{proof}
+
+\begin{theorem}[Fixed-denominator-support finiteness on the whole affine plane]\label{thm:fixed-S-whole-plane}
+Fix any finite set $S$ of rational primes. Each of the following sets of rational four-distance points $(x,y)=(a/q,b/q)\in\Q^2$ in the entire affine plane with $\operatorname{supp}(q)\subseteq S$ is finite:
+\begin{enumerate}
+\item all points satisfying $g\le H^\delta$, for any fixed $\delta<\frac{2}{7}$;
+\item all points satisfying $v_p(g)\le\kappa\,v_p(q)$ for every $p\mid q$, for any fixed $\kappa<\frac{7+\sqrt{33}}{32}\approx 0.39827$ (in particular, $g^3\mid q$ suffices unconditionally).
+\end{enumerate}
+By contrast, local solubility alone attains the sharp local feasibility endpoint $v_p(g)/v_p(q)=1/2$ (for instance at $p=37$ with $i\equiv 6\pmod{37}$, $z=37^{-2m}$, $w=4$ for every $m\ge 1$).
+\end{theorem}
+
+\begin{proof}
+Extend the absolute values of~$\Q$ to~$K=\Q(i)$ with product-formula weights $d_v=[K_v:\Q_v]/2$ ($d_\infty=1$, $d_v=1$ for $v\mid 2$ or inert~$p$, $d_v=1/2$ for split $v\mid p$). For finite $v\mid p$ put $M_v=p^{v_p(q)}$, $D_v=p^{v_p(g)}$, $L_v=M_v/D_v^2$; at $\infty$ put $M_\infty=\max(1,|x|,|y|)$, $D_\infty=1$, $L_\infty=M_\infty$. Then $1\le L_v\le M_v$, $\prod_v M_v^{d_v}=H$, and $\prod_v D_v^{d_v}=g$. At a split prime $p\mid q$, exchanging $z\leftrightarrow w$ if needed gives $|z|_v=M_v=|z-c_j|_v$, so $(M_v/D_v)^2=\max_j|r_j|_v^2=M_v\max(1,|w|_v)$ and hence $L_v=\max(1,|w|_v)$ (confirming $\min_j v_p(R_j)\le\frac12 v_p(q)$ and $v_p(g)=\min_j v_p(R_j)$). At inert primes and $p=2$ (by Lemma~\ref{lem:dyadic-mod3-normalization}(1)), $|z|_v=|w|_v=M_v$ and $D_v=1$; at $\infty$, $|z|_\infty=|w|_\infty=\sqrt{x^2+y^2}\asymp M_\infty$ with fixed constants absorbed for fixed~$N$. The binomial series in~\eqref{eq:gaussian-ZW-expansion} converge with $v$-integral coefficients for $|Z|_v,|W|_v<1$ at odd places, converge for $|Z|_2,|W|_2<1/4$ at $p=2$ (their $2$-adic coefficients grow at most as $4^m$), and converge for large $M_\infty$ at~$\infty$; smaller bounded scales at $2,\infty$ are absorbed into fixed constants.
+
+(1) Equip $\mathcal V_N$ with two filtrations: the total $(Z,W)$-order truncated at $4N-1$, which imposes at most $k(k+1)/2$ conditions at order~$k$ and hence has adapted weight sum \emph{at least}
+\begin{align*}
+W_N &\;=\; \sum_{k=1}^{4N-1}\Bigl(h-\frac{k(k+1)}{2}\Bigr) \;=\; \frac{2(4N-1)(8N^2-N+3)}{3},\\
+B_N &\;:=\; W_N-2Nh \;=\; \frac{2(N-1)(8N^2-4N+3)}{3},
+\end{align*}
+and the degree flag $A(f):=\max(a+e)$, whose adapted basis has exact weight sum
+\[
+A_N \;=\; \sum_{e=0}^2\binom{4}{2e}(N-e+1)^2\,\frac{N+e}{2} \;=\; 4N^3+4N^2-N+1.
+\]
+Any two filtrations on a finite-dimensional vector space admit a common adapted basis $\{f_{v,1},\dots,f_{v,h}\}$ (chosen from a finite list indexed by signs and $z\leftrightarrow w$ orientation). For each basis function $f$ at a split place with $L_v>1$, every term $Z^uW^{v'}$ satisfies $u+v'\ge k(f)$ and $u\ge N-A(f)$, so $|Z|_v^u|W|_v^{v'}\le L_v^{-k(f)}(L_v/M_v)^{N-A(f)}$ and hence $|f(P)|_v\ll_{N,v}L_v^{2N-k(f)}(M_v/L_v)^{A(f)}$; when $L_v=1<M_v$, the raw basis expression directly gives $|f(P)|_v\ll M_v^{A(f)}$, matching the same formula. Since $1\in\mathcal B_N$, the coordinate vector $\mathbf F(P)$ has $\|\mathbf F(P)\|_v=1$ outside $S':=S_K\cup\{\infty\}$ and projective height $H(\mathbf F(P))=\prod_{v\in S'}\|\mathbf F(P)\|_v^{d_v}\ll_N H^{2N}$. Multiplying $|f_{v,j}(P)|_v^{d_v}/\|\mathbf F(P)\|_v^{d_v}$ over $j=1,\dots,h$ and $v\in S'$ yields
+\begin{gather*}
+\prod_{v\in S'}\prod_{j=1}^h\frac{|f_{v,j}(P)|_v^{d_v}}{\|\mathbf F(P)\|_v^{d_v}}
+\;\ll_{N,S}\; \frac{H^{-B_N}\,g^{2(B_N+A_N)}}{H(\mathbf F(P))^h}\cdot H(\mathbf F(P))^h
+\;=\; H^{-B_N}\,g^{2(B_N+A_N)},\\
+\lim_{N\to\infty}\frac{B_N}{2(B_N+A_N)} \;=\; \frac{2}{7}.
+\end{gather*}
+(Note that normalizing by the raw product $\prod_{v\in S'} M_v^{2N d_v}=H^{2N}\ge c_N H(\mathbf F(P))$ in the Subspace Theorem~\cite[p.~721]{corvajazannier2004} directly yields the strict saving $H(\mathbf F(P))^{-\eta'}$ whenever $\delta<2/7$ and $N$ is sufficiently large.) Hence all solutions lie on finitely many proper curves in~$X$, each of which contains only finitely many $S$-denominator points by Theorem~\ref{thm:curvewise-S-integral}.
+
+(2) Given $0\le\kappa<(7+\sqrt{33})/32$, choose a rational $\lambda=b/a$ strictly between $(9-\sqrt{33})/16\approx 0.20346$ and $\min(1/4,\,1-2\kappa)$. Since $\frac12+4\lambda-\frac83\lambda^2 > 1+\lambda$ on $((9-\sqrt{33})/16, 1/4]$, Lemma~\ref{lem:gaussian-weighted-rows} yields a strict surplus over the normalization cost $(a+b)Nh = aNh(1+\lambda)$ for large~$N$. (For $g^3\mid q$, the simpler uncapped $(3,1)$-weighted triangle already gives surplus $+3$ at $N=3$; at $\lambda=2035/10000$, where the uncapped triangle fails, Lemma~\ref{lem:gaussian-weighted-rows} gives integer surplus $572{,}678{,}639{,}200$ at $N=10{,}000$, verified in \texttt{check\_p1a.py}.) Because the ordinary $(1,1)$-order flag also has a strict surplus $B_N>0$ over $2Nh$, and at every place $v\in S'$ with $M_v>1$ the condition $v_p(g)\le\kappa v_p(q)$ implies $L_v\ge M_v^{1-2\kappa}\ge M_v^{b/a}>1$, the vector $(\log M_v,\log L_v)=\alpha(1,1)+\beta(a,b)$ lies in the closed cone $\alpha,\beta\ge 0$. Taking a common adapted basis for the ordinary $(1,1)$ and weighted $(a,b)$ jet flags produces a local product saving $\ll_{N,v}\exp(-c_0\log M_v)$ ($c_0>0$), giving total product $\ll_{N,S} H^{-c_0}$, so Corvaja--Zannier's Subspace Theorem~\cite[p.~721]{corvajazannier2004} and Theorem~\ref{thm:curvewise-S-integral} prove finiteness.
+
+Finally, at $p=37$ with $i\equiv 6\pmod{37}$, $z=37^{-2m}$, and $w=4$, the units $37^{2m}r_j^2$ reduce modulo~$37$ to $\{4,3,10,9\}\equiv\{2^2,15^2,11^2,3^2\}$, lifting by Hensel's lemma to four local distances in $\Q_{37}$ with $v_{37}(q)=2m$ and $v_{37}(g)=m$.
+\end{proof}
+
+\begin{remark}[Rectangular bidegrees]\label{rem:rectangular-bidegrees}
+Replacing $\mathcal V_N$ by rectangular bidegrees $(N_1,N_2)$ of fixed positive ratio does not improve the uncapped endpoint exponents $\delta<2/7$ or the uncapped triangular-jet ratio: the two conjugate split places interchange $z$ and $w$, so their averaged normalization cost scales linearly in $N_1+N_2$ while $h\sim 8N_1N_2$, whose ratio is maximized at $N_1=N_2$ by the arithmetic--geometric mean inequality. The row cap of Lemma~\ref{lem:gaussian-weighted-rows} improves $\kappa$ from $(4\sqrt 7-7)/9\approx 0.39811$ to $(7+\sqrt{33})/32\approx 0.39827$ by truncating the tips of eccentric weighted jet triangles, while leaving $\delta<2/7$ unchanged.
+\end{remark}

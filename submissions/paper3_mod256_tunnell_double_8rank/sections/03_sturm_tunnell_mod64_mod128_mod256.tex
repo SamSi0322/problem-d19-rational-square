@@ -1,0 +1,214 @@
+\section{Weight-\texorpdfstring{$3/2$}{3/2} Sturm--Tunnell Congruences Modulo \texorpdfstring{$64$}{64}, \texorpdfstring{$128$}{128}, and \texorpdfstring{$256$}{256}}\label{sec:sturm-tunnell}
+
+We now lift Theorem~\ref{thm:jacobi-tunnell} into a three-tier hierarchy of exact modular congruences for $2T(n)$ modulo $64$, $128$, and $256$, proved via Shimura's transformation law~\cite{shimura1973} and Sturm's theorem~\cite{sturm1987} on integral weight-$2$ holomorphic modular forms for $\Gamma_H(N)$ ($H = \ker(\chi_8)$).
+
+Throughout this section, let $q = e^{2\pi i\tau}$ ($\operatorname{Im}\tau > 0$) and define the unary theta series
+\begin{align*}
+\theta(q) &= \theta_1(q) := \sum_{k\in\Z} q^{k^2}, &
+\theta_d(q) &:= \theta(q^d), &
+\theta_{d,\mathrm{odd}}(q) &:= \theta_d(q) - \theta_{4d}(q) = \sum_{k\text{ odd}} q^{dk^2}, \\
+\theta_{d,\chi_8}(q) &:= \sum_{k\text{ odd}} \chi_8(k)\, q^{dk^2}, &
+\theta_{d,(1,7)}(q) &:= \sum_{k\equiv\pm 1\,(8)} q^{dk^2}, &
+\theta_{d,(3,5)}(q) &:= \sum_{k\equiv\pm 3\,(8)} q^{dk^2},
+\end{align*}
+where $\chi_8(k) = \leg{8}{k}$ is the primitive even Dirichlet character of conductor~$8$ (so $\theta_{d,(1,7)} = \tfrac12(\theta_{d,\mathrm{odd}} + \theta_{d,\chi_8})$ and $\theta_{d,(3,5)} = \tfrac12(\theta_{d,\mathrm{odd}} - \theta_{d,\chi_8})$). Set $U := \theta_{1,\mathrm{odd}} = \theta_1 - \theta_4$,
+\begin{equation}\label{eq:weight32-triple-thetas}
+S_T(q) := \theta_1\theta_2(2\theta_{32}-\theta_8), \qquad
+S_{4h_4}(q) := \theta_1\theta_8^2, \qquad
+S_{2h_8}(q) := \theta_1\theta_8\theta_{16},
+\end{equation}
+and define the two Shimura unary weight-$3/2$ theta series
+\begin{equation}\label{eq:shimura-psi1-psi2}
+\Psi_1(q) \;:=\; \sum_{\substack{m\ge 1\\ m\text{ odd}}} \chi_{-4}(m)\, m\, q^{m^2},
+\qquad
+\Psi_2(q) \;:=\; \sum_{\substack{m\ge 1\\ m\text{ odd}}} \chi_{-8}(m)\, m\, q^{m^2}.
+\end{equation}
+Define the weight-$3/2$ difference series supported on exponents $\equiv 1 \pmod 8$,
+\begin{equation}\label{eq:H1-def}
+H_1(q) \;:=\; U(q)\bigl(4\theta_8(q)\theta_{32}(q) - 3\theta_8(q)^2 - 4\theta_8(q)\theta_{16}(q)\bigr) - 2\Psi_1(q) + 8\Psi_2(q),
+\end{equation}
+the binary theta sum
+\begin{equation}\label{eq:Bpure-def}
+B_{\mathrm{pure}}(q) \;:=\; 16\Bigl(\theta_{1,\mathrm{odd}}\bigl(\theta_{8,\mathrm{odd}} + \theta_{16,\mathrm{odd}} + \theta_{32,\mathrm{odd}}\bigr)
++ \theta_{1,(3,5)}\bigl(\theta_{8,\mathrm{odd}} + \theta_{32,\mathrm{odd}} + \theta_{64} + \theta_{128}\bigr)\Bigr),
+\end{equation}
+and the five-term higher binary theta sum
+\begin{equation}\label{eq:B256-def}
+B_{256}(q) \;:=\; 32\Bigl(\theta_{1,\mathrm{odd}}\,\theta_{8,(1,7)} + \theta_{1,(1,7)}\bigl(\theta_{16,\mathrm{odd}} + \theta_{128} + \theta_{256}\bigr) + \theta_{1,(3,5)}\,\theta_{64,\mathrm{odd}}\Bigr).
+\end{equation}
+For any power of two $N \ge 256$, let
+\[
+\Gamma_H(N) \;:=\; \bigl\{\gamma \in \Gamma_0(N) : d(\gamma) \equiv \pm 1 \pmod 8\bigr\} \;=\; \ker\bigl(\chi_8|_{\Gamma_0(N)}\bigr),
+\]
+which has index~$2$ in $\Gamma_0(N)$, contains $-I$, and therefore has index $[\mathrm{SL}_2(\Z):\Gamma_H(N)] = 3N$ in $\mathrm{SL}_2(\Z)$.
+
+\subsection{Levels, characters, coefficient normalization, and Sturm proof}\label{subsec:levels-sturm}
+
+\begin{lemma}[Levels, characters, and coefficient normalization]\label{lem:levels-sturm}
+Define the three integral weight-$2$ series
+\begin{align}
+F_{64}(q) &\;:=\; \theta_1(q)\,H_1(q), \label{eq:F64-def}\\
+F_{128}(q) &\;:=\; F_{64}(q) - \theta_1(q)^2\,B_{\mathrm{pure}}(q), \label{eq:F128-def}\\
+F_{256}(q) &\;:=\; \theta_1(q)\Bigl(H_1(q) - \theta_{16}(q)\bigl(B_{\mathrm{pure}}(q) + B_{256}(q)\bigr) + 64\bigl(\Psi_1(q) + \Psi_2(q)\bigr)\Bigr). \label{eq:F256-def}
+\end{align}
+\begin{enumerate}
+\item For every integer $n \equiv 1 \pmod 8$ ($n > 0$), the $n$-th Fourier coefficients of $S_T$, $S_{4h_4}$, and $S_{2h_8}$ are $T(n)$, $4H(4n)$, and $2H(8n)$ respectively (where $H(D)$ is the Hurwitz class number, equal to the ordinary class number $h(-D)$ for squarefree $n > 1$), and $H_1(q)$ equals the $1 \pmod 8$ subseries of $2S_T - S_{4h_4} - 4S_{2h_8} - 2\Psi_1 + 8\Psi_2$.
+\item The forms $F_{64}, F_{128}, F_{256}$ have integral Fourier coefficients and lie in $M_2(\Gamma_H(N))$ for $N = 256, 512, 2048$, with Sturm bounds $B_{\mathrm{Sturm}}(M_2(\Gamma_H(N))) = N/2 \in \{128, 256, 1024\}$ respectively.
+\item One has $F_{64} \equiv 0 \pmod{64}$, $F_{128} \equiv 0 \pmod{128}$, and $F_{256} \equiv 0 \pmod{256}$ identically in $\Z[[q]]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) In $S_T = \theta_1\theta_2(2\theta_{32}-\theta_8)$, an exponent $y^2 + 2x^2 + 8z^2$ is $\equiv 1 \pmod 8$ precisely when $y$ is odd and $x$ is even (replacing $\theta_1\theta_2$ by $U\theta_8$), giving $2U\theta_8(2\theta_{32}-\theta_8) = U(4\theta_8\theta_{32} - 2\theta_8^2)$. In $S_{4h_4} = \theta_1\theta_8^2$ and $S_{2h_8} = \theta_1\theta_8\theta_{16}$, the exponent is $\equiv 1 \pmod 8$ precisely when the first coordinate is odd, giving $U\theta_8^2$ and $U\theta_8\theta_{16}$. Since $\Psi_1,\Psi_2$ are already supported on odd squares ($\equiv 1 \pmod 8$), subtracting yields~\eqref{eq:H1-def}. For $n \equiv 1 \pmod 8$, Gauss's three-square formula gives $r_3(n) = 12H(4n)$ and $r_3(2n) = 12H(8n)$. In a representation $n = x_1^2 + x_2^2 + x_3^2$, exactly one coordinate is odd; choosing its position ($3$ ways) and writing the halved even coordinates as $(u+v, u-v)$ bijects with $n = y^2 + 8u^2 + 8v^2$, giving $[q^n]S_{4h_4} = r_3(n)/3 = 4H(4n)$. For $2n = a^2 + b^2 + c^2$, two coordinates $a,b$ are odd and the third is $4z$; $(a+b)/2$ and $(a-b)/2$ have opposite parity, and the even one is divisible by~$4$ since $n \equiv 1 \pmod 8$, so choosing the position of~$4z$ ($3$ ways) and which half-sum is odd ($2$ ways) gives $[q^n]S_{2h_8} = r_3(2n)/6 = 2H(8n)$.
+
+(2) By Shimura~\cite[Prop.~2.1]{shimura1973}, for $d = 2^j$, $\theta_d$ has weight~$1/2$, level $4d$, and character $\chi_d$ (trivial for $j$ even, $\chi_8$ for $j$ odd); $\theta_{d,\mathrm{odd}} = \theta_d - \theta_{4d}$ has level $16d$ and character $\chi_d$, while $\theta_{d,\chi_8}$ has level $4\cdot 8^2\cdot d = 256d$ and character $\chi_8\chi_d$, so $\theta_{d,(1,7)}$ and $\theta_{d,(3,5)}$ are $\tfrac12$-combinations of these two forms. Shimura's unary weight-$3/2$ series $2\Psi_1, 2\Psi_2$ have levels $64, 256$ and characters $\mathbf 1, \chi_8$ respectively (their odd characters are multiplied by $\chi_{-4}$ in weight~$3/2$). All half-factors in $\theta_{d,(1,7)},\theta_{d,(3,5)}$ and $\Psi_1,\Psi_2$ have integral $q$-expansions because summing over $\pm k$ introduces a factor of~$2$. Multiplying four weight-$1/2$ theta series (or one weight-$1/2$ by one weight-$3/2$) cancels the theta multiplier identically, leaving holomorphic weight-$2$ forms with characters in $\{\mathbf 1, \chi_8\}$. In $F_{64}$, the trivial-character terms have level dividing~$128$ and the $\chi_8$-terms divide~$256$; in $F_{128}$, the new terms have level dividing~$512$ (from $\theta_{128}$); in $F_{256}$, the maximum level is $2048$ (from $\theta_{8,\chi_8}$ in $\theta_{8,(1,7)}$, and $4\cdot 256 = 1024$ from $\theta_{256}$). Every term is therefore invariant under $\Gamma_H(N)$ for $N = 256, 512, 2048$ respectively. Since $[\mathrm{SL}_2(\Z):\Gamma_H(N)] = 3N$ and $-I \in \Gamma_H(N)$, Sturm's bound~\cite{sturm1987} in weight~$2$ is $\frac{2}{12}\cdot 3N = N/2$.
+
+(3) Direct integer $q$-expansion through $q^{2048}$ verifies $a_m(F_{64}) \equiv 0 \pmod{64}$, $a_m(F_{128}) \equiv 0 \pmod{128}$, and $a_m(F_{256}) \equiv 0 \pmod{256}$ for all $0 \le m \le 2048$ (including the constant term $m = 0$). Applying Sturm's theorem~\cite{sturm1987} modulo~$2$, dividing the integral expansion by~$2$, and iterating $6, 7$, or $8$ times proves all three congruences identically in $\Z[[q]]$.
+\end{proof}
+
+\subsection{Mod-\texorpdfstring{$64$}{64} and Mod-\texorpdfstring{$128$}{128} congruences and \texorpdfstring{$B_{\mathrm{pure}}(n)\bmod 128$}{B\_pure(n) mod 128}}\label{subsec:sturm-mod64-mod128}
+
+\begin{theorem}[Weight-$3/2$ Sturm--Tunnell congruences modulo $64$ and $128$]\label{thm:sturm-tunnell-mod64-mod128}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Mod-$64$ congruence, zero binary terms.)} For every non-square integer $n \equiv 1 \pmod 8$,
+\begin{equation}\label{eq:tunnell-mod32-master}
+T(n) \;\equiv\; 2H(4n) + 4H(8n) \pmod{32}.
+\end{equation}
+In particular, for every prime $p = a^2 + 64b^2 \equiv 1 \pmod{16}$, one has $8 \mid h(-8p)$, so
+\[
+h(-4p) \equiv 8 \pmod{16} \;\Rightarrow\; T(p) \equiv 16 \pmod{32} \;\Rightarrow\; L(E_p,1) \ne 0 \;\Rightarrow\; \rank E_p(\Q) = 0.
+\]
+Consequently, writing $p = a^2 + c_0^4 \equiv 1 \pmod{16}$ with $4 \mid c_0$, this criterion unconditionally proves $\rank E_p(\Q) = 0$ on a subfamily of relative density~$1/2$ inside the Friedlander--Iwaniec prime family $p = a^2 + 256c^4 \equiv 1 \pmod{16}$ (where pure $2$- and $4$-descent have $s_2 = s_4 = 2$ and cannot certify rank~$0$).
+
+\item \emph{(Mod-$128$ congruence.)} For every squarefree integer $n > 1$ with $n \equiv 1 \pmod 8$,
+\begin{equation}\label{eq:tunnell-mod128-general}
+2\,T(n) \;\equiv\; 4\,h(-4n) + 8\,h(-8n) + B_{\mathrm{pure}}(n) \pmod{128}.
+\end{equation}
+
+\item \emph{(Universal $S_7(n) \ne \emptyset$ vanishing.)} For every squarefree $n > 1$ with $n \equiv 1 \pmod 8$ divisible by at least one prime $p \equiv 7 \pmod 8$, one has $B_{\mathrm{pure}}(n) = 0$ identically as an integer, whence
+\begin{equation}\label{eq:tunnell-mod64-S7}
+T(n) \;\equiv\; 2h(-4n) + 4h(-8n) \pmod{64}.
+\end{equation}
+
+\item \emph{(Universal UFD Mod-$128$ formula on $(1,1)$ semiprimes.)} For every semiprime $n = pq$ with distinct primes $p,q \equiv 1 \pmod 8$,
+\begin{equation}\label{eq:Bpure-11-UFD}
+B_{\mathrm{pure}}(pq) \;\equiv\; 64\,\mathbf 1_{\varepsilon_2(p) = \varepsilon_2(q) = -1} \pmod{128},
+\end{equation}
+whence
+\begin{equation}\label{eq:tunnell-mod64-11}
+T(pq) \;\equiv\; 2h(-4pq) + 4h(-8pq) + 32\,\mathbf 1_{\varepsilon_2(p) = \varepsilon_2(q) = -1} \pmod{64}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) Since $\theta_1(q) = 1 + 2\sum_{k\ge 1} q^{k^2} \in 1 + 2q\Z[[q]]$ is a unit of $\Z[[q]]$, dividing Lemma~\ref{lem:levels-sturm}(3) by $\theta_1$ gives $H_1(q) \equiv 0 \pmod{64}$ and $H_1(q) - \theta_1(q) B_{\mathrm{pure}}(q) \equiv 0 \pmod{128}$. Extracting the $n$-th coefficient for non-square $n \equiv 1 \pmod 8$ (where $\Psi_1(n) = \Psi_2(n) = 0$) gives $2T(n) \equiv 4H(4n) + 8H(8n) \pmod{64}$, hence~\eqref{eq:tunnell-mod32-master} upon dividing by~$2$. For the thin prime family $p = a^2 + c_0^4 \equiv 1 \pmod{16}$ with $4 \mid c_0$, one has $a \equiv \pm 1, \pm 7 \pmod{16}$. By Milovi\'c~\cite[Thm.~1.2]{milovic2017}, $h(-4p) \equiv 8 \pmod{16}$ for $a \equiv \pm 7 \pmod{16}$ and $h(-4p) \equiv 0 \pmod{16}$ for $a \equiv \pm 1 \pmod{16}$; his Proposition~1.3 gives equal asymptotic weight to all four residue classes with $c_0 \equiv 0 \pmod 4$. Since unique factorization in $\Z[i]$ determines $(|a|, |c_0|)$ uniquely, each represented prime has the same multiplicity in this signed count, proving rank~$0$ on a subfamily of relative density~$1/2$.
+
+For~\eqref{eq:tunnell-mod128-general}, observe that for every non-square $m \equiv 1 \pmod 8$, every representation $m = y^2 + 2^k a^2$ ($y, a \ne 0$) occurs in four sign pairs $(\pm y, \pm a)$, so $64 \mid B_{\mathrm{pure}}(m)$; at an odd square $m = r^2$, $y = 0$ is excluded by odd~$y$, and $a = 0$ contributes only when $r \equiv \pm 3 \pmod 8$, where $\theta_{64} + \theta_{128}$ at $a = 0$ yields $16 \cdot 2 \cdot (1+1) = 64$. Thus $64 \mid B_{\mathrm{pure}}(m)$ for \emph{every} $m \ge 1$, so the cross-term $2\sum_{k\ge 1} B_{\mathrm{pure}}(n - k^2)$ vanishes modulo~$128$, yielding~\eqref{eq:tunnell-mod128-general}.
+
+(3) If $q \equiv 7 \pmod 8$ divides~$n$, then $\leg{-1}{q} = \leg{-2}{q} = -1$, forbidding all representations $n = y^2 + 2^k a^2$ ($k \in \{3,4,5,6,7\}$); hence $B_{\mathrm{pure}}(n) = 0$ in~$\Z$, and dividing~\eqref{eq:tunnell-mod128-general} by~$2$ gives~\eqref{eq:tunnell-mod64-S7}.
+
+(4) Write the unique positive primitive representations in the UFDs $\Z[\sqrt{-2}]$ and $\Z[i]$ as $p = a_p^2 + 2b_p^2 = r_p^2 + s_p^2$ and $q = a_q^2 + 2b_q^2 = r_q^2 + s_q^2$ ($a_p,a_q,r_p,r_q$ odd; $2 \mid b_p,b_q$; $4 \mid s_p,s_q$). Working with \emph{signed} coordinates before taking absolute values, the two positive representations $pq = y^2 + 2z^2$ ($y,z > 0$) come from $\tilde y_\pm = a_p a_q \mp 2b_p b_q$, $\tilde z_\pm = a_p b_q \pm b_p a_q$, and those of $pq = y'^2 + w'^2$ come from $\tilde y'_\pm = r_p r_q \mp s_p s_q$, $\tilde w'_\pm = r_p s_q \pm s_p r_q$. Because $4 \mid s_p, s_q$, we have $\tilde w'_+ - \tilde w'_- = 2s_p r_q \equiv 0 \pmod 8$ and $\tilde y'_+ - \tilde y'_- = -2s_p s_q \equiv 0 \pmod{32}$, so $v_2(|\tilde w'_+|) = v_2(|\tilde w'_-|)$ up to $\ge 3$ and $|\tilde y'_+|, |\tilde y'_-|$ share membership in $\{\pm 3 \pmod 8\}$ (invariant under sign). Thus both $\Z[i]$-counts $b_{16,\mathrm{odd}}(pq)$ and $c_{64,(3,5)}(pq)$ lie in $\{0,2\}$ (even). In $\Z[\sqrt{-2}]$, $\tilde y_+ - \tilde y_- = -4b_p b_q \equiv 0 \pmod{16}$, so $|\tilde y_+|$ and $|\tilde y_-|$ share membership in $\{\pm 3 \pmod 8\}$. By~\eqref{eq:eps2-barrucand-cohn}, $2 \parallel b_p \iff \varepsilon_2(p) = -1$ and $4 \mid b_p \iff \varepsilon_2(p) = +1$:
+\begin{itemize}
+\item If $\varepsilon_2(p) = \varepsilon_2(q) = -1$, then $4 \mid \tilde z_\pm$ and $\tilde z_+ + \tilde z_- = 2a_p b_q \equiv 4 \pmod 8$, so \emph{exactly one} of $|\tilde z_+|, |\tilde z_-|$ satisfies $v_2 = 2$ ($32\cdot\mathrm{odd}^2$) while the other has $v_2 \ge 3$ ($128\cdot\square$). Hence $b_{32,\mathrm{odd}}(pq) = 1$ and $c_{32,(3,5)}(pq) = c_{128,(3,5)}(pq)$, yielding $B_{\mathrm{pure}}(pq)/64 \equiv 1 \pmod 2$.
+\item If $\varepsilon_2(p) = \varepsilon_2(q) = +1$, then $4 \mid \tilde z_\pm$ and $\tilde z_+ + \tilde z_- \equiv 0 \pmod 8$, so $b_{32,\mathrm{odd}}, c_{32,(3,5)}, c_{128,(3,5)} \in \{0,2\}$ are all even.
+\item If $\varepsilon_2(p) = -\varepsilon_2(q)$, then $\tilde z_+ \equiv \tilde z_- \equiv 2 \pmod 4$, so $b_{8,\mathrm{odd}} = 2$, $c_{8,(3,5)} \in \{0,2\}$, and $b_{32,\mathrm{odd}} = c_{32,(3,5)} = c_{128,(3,5)} = 0$.
+\end{itemize}
+This proves~\eqref{eq:Bpure-11-UFD} and~\eqref{eq:tunnell-mod64-11}.
+\end{proof}
+
+\begin{theorem}[Prime Mod-$128$ collapse and arbitrary-$\omega(n)$ classification of $B_{\mathrm{pure}}(n)\bmod 128$]\label{thm:s8-wall-and-arbitrary-omega}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Prime Mod-$128$ collapse and $\Sha[2^\infty] \cong (\Z/8\Z)^2$ primes.)}
+Let $p = a^2 + 64b^2 = c^2 + 32d^2 \equiv 1 \pmod{16}$ ($a,c > 0$ odd, $b,d > 0$) be any prime with $\Lambda_p \equiv 1$. Then $B_{\mathrm{pure}}(p) \equiv 64\,\mathbf 1_{2\nmid d} \pmod{128}$, and by Theorem~\ref{thm:sturm-tunnell-mod64-mod128}(2),
+\begin{equation}\label{eq:prime-mod64-tunnell}
+T(p) \;\equiv\; 2h(-4p) + 4h(-8p) + 32\,\mathbf 1_{p = c^2 + 32\cdot\mathrm{odd}^2} \pmod{64}.
+\end{equation}
+Whenever $16 \mid h(-4p)$ and the right-hand side of~\eqref{eq:prime-mod64-tunnell} is $32 \pmod{64}$, one has $v_2(T(p)) = 5$, whence $\rank E_p(\Q) = 0$ and $\Sha(E_p/\Q)[2^\infty] \cong (\Z/8\Z)^2$ ($s_8(E_p/\Q) = 2$, $s_{16}(E_p/\Q) = 0$) by Corollary~\ref{cor:exact-sha-s2}. For example, this holds on the five smallest $16 \mid h(-4p)$ primes in $\mathcal A_{1,80}$ detected by~\eqref{eq:prime-mod64-tunnell},
+\[
+p \;\in\; \{4289,\; 6449,\; 7841,\; 8081,\; 8369\}.
+\]
+
+\item \emph{(Universal arbitrary-$\omega(n)$ classification of $B_{\mathrm{pure}}(n) \bmod 128$ on $\mathcal A_1$.)}
+For every $n \in \mathcal A_1$:
+\begin{itemize}
+\item if $\omega(n) = 1$, writing $p = a^2 + 16b^2 = c^2 + 8d^2 \equiv 1 \pmod 8$ ($a,c > 0$ odd, $b,d > 0$),
+\begin{equation}\label{eq:Bpure-prime-general}
+\frac{B_{\mathrm{pure}}(p)}{64} \;\equiv\; b + (1-b)\,\mathbf 1_{a\equiv\pm 3\,(8)} + \mathbf 1_{4\nmid d} + \mathbf 1_{c\equiv\pm 3\,(8)} \pmod 2;
+\end{equation}
+\item if $\omega(n) = 2$ ($n = pq$), then $B_{\mathrm{pure}}(pq) \equiv 64\,\mathbf 1_{p,q\equiv 1\,(8)\,\land\,\varepsilon_2(p)=\varepsilon_2(q)=-1} \pmod{128}$;
+\item if $\omega(n) \ge 3$, then identically
+\begin{equation}\label{eq:Bpure-omega-ge-3-vanishing}
+B_{\mathrm{pure}}(n) \;\equiv\; 0 \pmod{128},
+\qquad\text{whence}\qquad
+T(n) \;\equiv\; 2h(-4n) + 4h(-8n) \pmod{64}.
+\end{equation}
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $a^2 \equiv c^2 \equiv 1 \pmod{16}$, both $a,c \equiv \pm 1 \pmod 8$, eliminating $\mathbf 1_{a\equiv\pm 3\,(8)}$ and $\mathbf 1_{c\equiv\pm 3\,(8)}$; also $b_{8,\mathrm{odd}} = b_{16,\mathrm{odd}} = 0$ and $b_{32,\mathrm{odd}} = \mathbf 1_{2\nmid d}$, giving~\eqref{eq:prime-mod64-tunnell}. If $16 \mid h(-4p)$ and~\eqref{eq:prime-mod64-tunnell} is $32 \pmod{64}$, then $v_2(T(p)) = 5$, so Corollary~\ref{cor:exact-sha-s2} with $t = 1$ gives $e = 5 - 1 - 1 = 3$ and $\Sha(E_p/\Q)[2^\infty] \cong (\Z/8\Z)^2$.
+
+(2) The $\omega(n) = 1$ formula~\eqref{eq:Bpure-prime-general} directly enumerates the unique positive primitive representations in $\Z[i]$ and $\Z[\sqrt{-2}]$, and $\omega(n) = 2$ combines Theorem~\ref{thm:sturm-tunnell-mod64-mod128}(3)--(4). For $k = \omega(n) \ge 3$: if $S_7(n) \ne \emptyset$, then $B_{\mathrm{pure}}(n) = 0$ already. Otherwise $n = p_1\cdots p_k$ with all $p_j \equiv 1 \pmod 8$. By unique factorization in $\Z[\sqrt{-2}]$, the $2^{k-1}$ positive representations $n = y^2 + 2z^2$ come from $\prod_{j=1}^k (a_j + \sigma_j b_j\sqrt{-2})$ with $\sigma_1 = +1$ and $(\sigma_2,\dots,\sigma_k) \in \{\pm 1\}^{k-1}$ ($a_j$ odd, $2 \mid b_j$). Fix $(\sigma_3,\dots,\sigma_k)$, set $A + B\sqrt{-2} := (a_1 + b_1\sqrt{-2})\prod_{j=3}^k (a_j + \sigma_j b_j\sqrt{-2})$ ($A$ odd, $2 \mid B$), and pair $\sigma_2 = \pm 1$ using the signed coordinates
+\[
+\tilde y_\pm \;=\; A a_2 \mp 2B b_2, \qquad \tilde z_\pm \;=\; A b_2 \pm B a_2.
+\]
+As in Theorem~\ref{thm:sturm-tunnell-mod64-mod128}(4), $\tilde y_+ - \tilde y_- \equiv 0 \pmod{16}$ (so $|\tilde y_+|$ and $|\tilde y_-|$ share membership in $\{\pm 3 \pmod 8\}$) and $\tilde z_+ \equiv \tilde z_- \pmod 4$, so the pair contributes $1 \pmod 2$ to $B_{\mathrm{pure}}(n)/64$ if and only if $B \equiv b_2 \equiv 2 \pmod 4$, and $0 \pmod 2$ otherwise. Since $B \equiv 2\sum_{j\ne 2} (b_j/2) \pmod 4$ is independent of $(\sigma_3,\dots,\sigma_k)$, summing over all $2^{k-2}$ choices multiplies this constant bit by $2^{k-2} \equiv 0 \pmod 2$ for $k \ge 3$. In $\Z[i]$, pairing $\sigma_2 = \pm 1$ gives $\tilde w_+ - \tilde w_- \equiv 0 \pmod 8$ and $\tilde y'_+ - \tilde y'_- \equiv 0 \pmod{32}$, so every pair contributes $0 \pmod 2$. Hence $B_{\mathrm{pure}}(n) \equiv 0 \pmod{128}$ identically for all $n \in \mathcal A_1$ with $\omega(n) \ge 3$.
+\end{proof}
+
+\subsection{Exact Mod-\texorpdfstring{$256$}{256} Sturm--Tunnell congruence}\label{subsec:sturm-mod256}
+
+\begin{theorem}[Mod-$256$ Sturm--Tunnell congruence]\label{thm:mod256-sturm-tunnell}
+For every squarefree integer $n > 1$ with $n \equiv 1 \pmod 8$,
+\begin{equation}\label{eq:mod256-tunnell-master}
+2\,T(n) \;\equiv\; 4\,h(-4n) + 8\,h(-8n) + B_{\mathrm{pure}}(n) + 2\!\sum_{\substack{k\ge 4\\ 4\mid k,\, k^2<n}}\! B_{\mathrm{pure}}(n-k^2) + B_{256}(n) \pmod{256}.
+\end{equation}
+Whenever the right-hand side of~\eqref{eq:mod256-tunnell-master} is nonzero modulo~$256$, one has $T(n) \ne 0$, whence $L(E_n,1) \ne 0$ and $\rank E_n(\Q) = 0$ unconditionally.
+\end{theorem}
+
+\begin{proof}
+Multiplying $F_{256} \equiv 0 \pmod{256}$ (Lemma~\ref{lem:levels-sturm}(3)) by $\theta_1^{-1} \in \Z[[q]]$ yields
+\[
+H_1(q) \;\equiv\; \theta_{16}(q)\bigl(B_{\mathrm{pure}}(q) + B_{256}(q)\bigr) - 64\bigl(\Psi_1(q) + \Psi_2(q)\bigr) \pmod{256}.
+\]
+Every factor $\theta_{1,\mathrm{odd}}$, $\theta_{1,(1,7)}$, $\theta_{1,(3,5)}$, $\theta_{d,\mathrm{odd}}$, $\theta_{8,(1,7)}$ is divisible by~$2$ in $\Z[[q]]$, and $\theta_{128} + \theta_{256} \equiv 0 \pmod 2$ identically (its constant terms $1+1$ sum to~$2$), so $B_{256}(m) \equiv 0 \pmod{128}$ for every $m \ge 0$. Because every non-constant coefficient of $\theta_{16}(q) = 1 + 2\sum_{r\ge 1} q^{16r^2}$ is~$2$, we have $2B_{256}(m) \equiv 0 \pmod{256}$, whence $\theta_{16} B_{256} \equiv B_{256} \pmod{256}$. (At odd squares $(8r\pm 1)^2$, the terms $64(\Psi_1 + \Psi_2)$ match the $128$ contribution from $32\,\theta_{1,(1,7)}(\theta_{128}+\theta_{256})$ when the second variable is~$0$, since $64(\chi_{-4}(m)+\chi_{-8}(m))m \equiv 128\,\mathbf 1_{m\equiv\pm 1\,(8)} \pmod{256}$.) Extracting the $n$-th coefficient for squarefree $n > 1$ with $n \equiv 1 \pmod 8$—where $\Psi_1(n) = \Psi_2(n) = 0$ and $H_1(n) = 2T(n) - 4h(-4n) - 8h(-8n)$—gives~\eqref{eq:mod256-tunnell-master}. (Note that the hypothesis $n > 1$ is essential: at $n = 1$, the two sides of~\eqref{eq:mod256-tunnell-master} evaluate to $4$ and $140$ modulo~$256$.)
+\end{proof}
+
+\begin{remark}[Failure of naive Mod-$512$ lifting]\label{rem:mod512-failure}
+Direct integer expansion verifies that $F_{256}$ does \emph{not} vanish modulo~$512$ (it already fails modulo~$512$ at $q^9$). By contrast, the exact divisor-sum formula of Corollary~\ref{cor:divisor-sum-mod2k} evaluates $2T(n)$ modulo any power of~$2$—including modulo~$512$, where it detects the least Mod-$256$ rank-zero escape $n = 149249$ (Section~\ref{subsec:completeness-100k}).
+\end{remark}
+
+\begin{proposition}[Calibration on primes in $\mathcal A_{1,80}(50{,}000)$ and the four {$\Sha[2^\infty]\cong(\Z/16\Z)^2$} primes]\label{prop:A180-rank0-calibration}
+Among all $148$ primes $p = a^2 + 64b^2 \equiv 1 \pmod{16}$ in $\mathcal A_{1,80}(50{,}000)$:
+\begin{enumerate}
+\item For $p \le 25{,}000$ ($72$ primes), congruences~\eqref{eq:tunnell-mod32-master} ($38$ primes) and~\eqref{eq:prime-mod64-tunnell} ($12$ primes) detect all $50/50$ rank-zero primes; all $22$ remaining primes have certified Mordell--Weil rank $\ge 2$ via explicit Kummer-independent pairs of rational points.
+\item For $p \le 50{,}000$ ($148$ primes), congruences~\eqref{eq:tunnell-mod32-master} ($75$ primes) and~\eqref{eq:prime-mod64-tunnell} ($26$ primes) detect $101/105$ rank-zero primes; all $43$ primes with $T(p) = 0$ have certified positive rank $\ge 1$ via explicit nontorsion points, and the sole four rank-zero primes escaping modulo~$64$ are
+\[
+p \;\in\; \{27329,\; 29761,\; 39521,\; 49201\},
+\]
+with exact signed values $T(p) = +64, +64, +64, -64$ respectively (Table~\ref{tab:s16-frontier}). All four satisfy $2T(p) \equiv 128 \pmod{256}$ (hence are detected by Theorem~\ref{thm:mod256-sturm-tunnell}) and $\Sha(E_p/\Q)[2^\infty] \cong (\Z/16\Z)^2$ ($s_{16}(E_p/\Q) = 2$, $s_{32}(E_p/\Q) = 0$) by Corollary~\ref{cor:exact-sha-s2}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Direct evaluation of $T(p)$ separates the $105$ primes with $T(p) \ne 0$ from the $43$ primes with $T(p) = 0$ (each of which is certified to have positive rank by an explicit rational point $(x,y)$ with $y \ne 0$, nontorsion by the torsion determination in the proof of Theorem~\ref{thm:mod256-completeness-100k}). For the four primes in Table~\ref{tab:s16-frontier}, $v_2(T(p)) = 6$ and $s_2(E_p/\Q) = 2$, so Corollary~\ref{cor:exact-sha-s2} with $t = 1$ gives $e = 6 - 1 - 1 = 4$ and $\Sha(E_p/\Q)[2^\infty] \cong (\Z/16\Z)^2$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{The sole four rank-$0$ primes in $\mathcal A_{1,80}(50{,}000)$ escaping Mod-$128$, all having $\Sha(E_p/\Q)[2^\infty] \cong (\Z/16\Z)^2$ and detected by Theorem~\ref{thm:mod256-sturm-tunnell} (Mod-$256$).}\label{tab:s16-frontier}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Prime $p$ & $h(-4p)$ & $h(-8p)$ & $\mathbf 1_{p=c^2+32\cdot\mathrm{odd}^2}$ & $2h(-4p)+4h(-8p)+32\mathbf 1_{2\nmid d}\pmod{64}$ & $T(p)$ \\
+\midrule
+$27329$ & $144$ & $104$ & $0$ & $704 \equiv 0$ & $+64$ \\
+$29761$ & $112$ & $152$ & $0$ & $832 \equiv 0$ & $+64$ \\
+$39521$ & $304$ & $152$ & $0$ & $1216 \equiv 0$ & $+64$ \\
+$49201$ & $160$ & $296$ & $1$ & $1536 \equiv 0$ & $-64$ \\
+\bottomrule
+\end{tabular}
+\end{table}

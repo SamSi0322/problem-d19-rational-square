@@ -1,0 +1,292 @@
+\section{Surface Geometry, Fixed-Kernel $100\%$ Exclusions, Prime-Kernel $2$-Adic Floor Jump, and Pure-Algebra Semiprime Classification}\label{sec:routeBC}
+
+The asymptotic density theorems of Section~\ref{sec:asymptotic-density} treat the twist parameter~$d$ globally across all squarefree integers. We now push both the geometric/global theory of the four-distance surface~$\widetilde{\mathcal S}$ and the explicit pure-algebra theory of $\operatorname{Jac}(C^d)/\Q$ and $E_{\mathrm{tri}}^{(d)}/\Q(i)$ significantly further, establishing four new universal results:
+\begin{enumerate}
+\item Exact geometric invariants of the minimal resolution $\widetilde{\mathcal S}$, a finite-subgroup Brauer compatibility theorem proving $\mathcal U(\mathbf A_\Q)^B\cap\Omega\ne\emptyset$ for every finite subgroup $B\subset\operatorname{Br}(\mathcal U)$ via Harari's formal lemma (while noting in Remark~\ref{rem:open-br-quantifier} that on the non-proper open surface~$\mathcal U$, orthogonality to the \emph{full} group $\operatorname{Br}(\mathcal U)$ is equivalent to $\mathcal U(\Q)\ne\emptyset$), and explicit non-degenerate low-genus curves on~$\widetilde{\mathcal S}$ (the circumcircle $\mathbf P^1_{\Q(\sqrt 2)}$ and the locally empty confocal genus-$1$ curve $\mathcal E_{\mathrm{conf}}$).
+\item A fixed-kernel $100\%$ side-length exclusion theorem (via Alexander Smith's $2^\infty$-Selmer theorem with fixed bad-place set $\mathcal V_0=\{2,\infty\}\cup\{p\mid n\}$): for \emph{every} fixed prime, semiprime, $1$-colour, or $2$-colour kernel~$n$ of arbitrary size and arbitrary $\rank E_n(\Q)$, $100\%$ of all positive squarefree side lengths $\ell\le X$ are unconditionally excluded; for every fixed $4$-colour kernel~$n$, $100\%$ of $\ell_{\mathrm{odd}}\equiv\pm 1\pmod 8$ ($\ge 75\%$ by odd part, $\ge 2/3$ by size) are excluded.
+\item A universal $2$-adic floor jump $v_{\mathrm{all}}(p)\ge 3$ for \emph{every} prime $p\equiv 1\pmod{16}$ of arbitrary Mordell--Weil rank, immediately eliminating every prime kernel with $v_{\mathrm{half}}(p)=3$ without computing a complementary generator and upgrading universal prime-kernel side-length divisibility from $120\mid L$ to $240\mid L$ (and $3{,}120\mid L$ when $\leg{p}{13}=1$).
+\item A complete pure-algebra semiprime classification on $\operatorname{Jac}(C^d)/\Q$ (simplifying $q\equiv 7\pmod{16}$ to pure $2$-descent and proving eight explicit infinite semiprime families by exact $\F_2$-Selmer linear algebra) together with two new explicit unramified Brauer--Manin infinite families on $E_{\mathrm{tri}}^{(d)}/\Q(i)$ (the quartic-reciprocity law $\mathcal A_{(3,5)}$ and the multi-prime law $\mathcal A_{(1,1)}$), unconditionally excluding $17/32=53.125\%$ of all rational semiprimes $q_1q_2$ and twice-semiprimes $2q_1q_2$ as $\ell n$ for $1$- and $2$-colour solutions ($3/8=37.5\%$ from $\{d_0,d_1,d_2,d_3\}$ for all $4$-colour solutions) purely by explicit reciprocity.
+\end{enumerate}
+
+\subsection{Surface invariants, finite-subgroup Brauer compatibility, and explicit low-genus curves}
+
+Recall from Section~\ref{sec:five-curve} that the projective closure $\mathcal S\subset\mathbf P^6$ of~\eqref{eq:four-distances} is birational to the product-quotient surface $(C_0\times\overline{C_0})/(\Z/2\Z)^4$, where $C_0/\Q(i)$ is the genus-$5$ Fermat--Kummer curve and the quotient has exactly $n_2=40$ ordinary double points ($A_1$-singularities). Let $\widetilde{\mathcal S}\to\mathcal S$ denote its minimal resolution, and let $\mathcal U\subset\widetilde{\mathcal S}$ denote the open complement of the degenerate locus (the eight Pythagorean curves at infinity $D_\infty=\{L=0\}$ and the pullbacks of the vertices, extended edges, midlines, and diagonals of $[0,1]^2$). Let $\Omega\subset\mathcal U(\R)$ denote the real open region $0<x,y<1$ with all four distances positive.
+
+\begin{theorem}[Surface invariants, finite-subgroup Brauer compatibility, and low-genus curves on $\widetilde{\mathcal S}$]\label{thm:surface-curves}
+\leavevmode
+\begin{enumerate}
+\item \emph{Exact geometric invariants and Bogomolov barrier:} The minimal surface of general type $\widetilde{\mathcal S}$ is simply connected ($\pi_1(\widetilde{\mathcal S})=1$) and satisfies
+\[
+K_{\widetilde{\mathcal S}}^2=8,\quad e(\widetilde{\mathcal S})=64,\quad \chi(\OO_{\widetilde{\mathcal S}})=6,\quad p_g=5,\quad q=0,\quad h^{1,1}=52,\quad \rho(\widetilde{\mathcal S}_{\overline\Q})=48,
+\]
+with $40$ exceptional $(-2)$-curves coming from the $A_1$-nodes. The Miyaoka--Bogomolov node-corrected symmetric-differential coefficient is strictly negative:
+\[
+c_1(\widetilde{\mathcal S})^2 - c_2(\widetilde{\mathcal S}) + \frac{5}{8}\,n_2 = 8 - 64 + 25 = -31 < 0,
+\]
+so symmetric differentials $H^0(\widetilde{\mathcal S},\operatorname{Sym}^m\Omega_{\widetilde{\mathcal S}}^1)$ do not bound the degree of genus-$\le 1$ curves on $\widetilde{\mathcal S}$.
+\item \emph{Finite-subgroup Brauer compatibility on $\mathcal U$:} Let $P_0=(3:4:0;\,5,5,5,5)\in D_\infty(\Q)$ be the smooth Pythagorean point at infinity (disjoint from the vertices, edges, midlines, and diagonals). Connecting $P_0$ inside the smooth real locus $\widetilde{\mathcal S}(\R)$ to the strictly interior point $(x,y)=(3/10,4/10)\in\Omega$ along $(X:Y:L)=(3:4:L)$ ($0\le L\le 10$, positive square roots) and applying Harari's formal lemma~\cite{harari1994} yields, for \emph{every finite subgroup} $B\subset\operatorname{Br}(\mathcal U)$,
+\[
+\mathcal U(\mathbf A_\Q)^{B}\cap\Omega \;\ne\; \emptyset.
+\]
+In particular, no finite collection of Brauer classes on $\mathcal U$ can obstruct the existence of an interior rational solution.
+\item \emph{Circumcircle $\mathbf P^1_{\Q(\sqrt 2)}\subset\widetilde{\mathcal S}_{\Q(\sqrt 2)}$:} Along the circumcircle $x^2+y^2-x-y=0$ of $[0,1]^2$, parametrized by $(x,y)=\bigl(\frac{t^2+t}{t^2+1},\frac{t^2-t}{t^2+1}\bigr)$, the four squared distances satisfy the exact identities
+\[
+r_0^2=\frac{2t^2}{t^2+1},\qquad r_1^2=\frac{(t-1)^2}{t^2+1},\qquad r_2^2=\frac{(t+1)^2}{t^2+1},\qquad r_3^2=\frac{2}{t^2+1}.
+\]
+Setting $t^2+1=u^2$ (parametrized rationally) lifts the circumcircle to a smooth rational curve $\mathbf P^1\subset\widetilde{\mathcal S}_{\Q(\sqrt 2)}$ yielding infinitely many non-degenerate $\Q(\sqrt 2)$-solutions with $(x,y)\in\Q^2$ (for example $t=3/4$ gives $(x,y)=(21/25,-3/25)$ with distances $\frac{3\sqrt 2}{5},\frac{1}{5},\frac{7}{5},\frac{4\sqrt 2}{5}$), while admitting no $\Q$-rational points since $r_0/r_1=\pm\sqrt 2\,t/(t-1)\notin\Q$.
+\item \emph{Confocal genus-$1$ curves $r_0+r_3=2$ and $r_1+r_2=2$:} Along the confocal ellipse $r_0+r_3=2$, parametrized rationally by
+\[
+x=\frac{1-2m}{1+2m^2},\qquad y=\frac{2m^2-2m}{1+2m^2}\qquad\Bigl(r_0=\frac{1-2m+2m^2}{1+2m^2},\;\; r_3=\frac{1+2m+2m^2}{1+2m^2}\Bigr),
+\]
+the remaining two squared distances are
+\[
+r_1^2=\frac{8m^2(1+m^2)}{(1+2m^2)^2},\qquad r_2^2=\frac{2(1+4m^2)}{(1+2m^2)^2},
+\]
+lifting the ellipse to the smooth genus-$1$ intersection of two quadrics in $\mathbf P^3$:
+\[
+\mathcal E_{\mathrm{conf}}:\quad 2w_2^2 = w_1^2 + 4w_0^2,\qquad 2w_3^2 = w_1^2 + w_0^2\qquad (m=w_0/w_1).
+\]
+Its Jacobian $E_{\mathrm{conf}}: y^2=x(x+1)(x+4)$ has $j=35152/9$ and $\rank E_{\mathrm{conf}}(\Q)=0$ (with $2$-isogenous quartic quotient $y^2=4(1+4m^2)(1+m^2)$ of $j=1556068/81$), and $\mathcal E_{\mathrm{conf}}(\Q_2)=\emptyset$ unconditionally. By symmetry $x\mapsto 1-x$, the companion ellipse $r_1+r_2=2$ yields an isomorphic locally empty genus-$1$ curve.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $C_0$ has genus~$5$, the product $C_0\times\overline{C_0}$ has $K^2=8(g-1)^2=128$, $e=4(g-1)^2=64$, and $\chi(\OO)=(g-1)^2=16$. Passing to the degree-$16$ quotient by $G=(\Z/2\Z)^4$, which has $40$ $A_1$-nodes arising from $40\cdot 8=320$ isolated fixed points of involutions in~$G$ (each $A_1$-resolution preserves $K^2$ and adds $1$ to the topological Euler characteristic), yields $K_{\widetilde{\mathcal S}}^2=128/16=8$, $e(\widetilde{\mathcal S})=(64+320)/16+40=64$, $\chi(\OO_{\widetilde{\mathcal S}})=(K^2+e)/12=6$, $q=0$ (as $H^0(C_0\times\overline{C_0},\Omega^1)^G=0$), $p_g=\chi-1=5$, $h^{1,1}=e-2-2p_g=52$, and $\rho(\widetilde{\mathcal S}_{\overline\Q})=40+2+2+4=48$ (the $40$ exceptional $(-2)$-curves plus $2$ fiber classes, $2$ projection classes, and $4$ CM-automorphism graph classes; cf.\ the analogous cuboid computation in~\cite{stolltesta2010}). The node-corrected Miyaoka--Bogomolov coefficient is $8-64+\frac{5}{8}\cdot 40=-31<0$ (verified in \texttt{RouteBCBreakthrough.lean}).
+
+(2) In homogeneous coordinates $(X:Y:L;A_0,A_1,A_2,A_3)$ on $\mathcal S\subset\mathbf P^6$, the boundary divisor $D_\infty=\{L=0\}$ is defined by $A_0^2=A_1^2=A_2^2=A_3^2=X^2+Y^2$. At $P_0=(3:4:0;5,5,5,5)\in D_\infty(\Q)$, the Jacobian matrix has full rank~$4$, so $P_0$ is a smooth rational point of the projective closure (and hence of $\widetilde{\mathcal S}$) disjoint from the vertices, edges, midlines, and diagonals. Along the continuous real path $(X:Y:L)=(3:4:L)$, $0\le L\le 10$, with positive square roots $A_{ef}(L)=\sqrt{(3-eL)^2+(4-fL)^2}>0$ ($e,f\in\{0,1\}$), all four distances remain strictly positive, so the entire path lies in the smooth real locus $\widetilde{\mathcal S}(\R)$ and connects $P_0$ to the strictly interior point $P_\infty$ with $(x,y)=(3/10,4/10)\in\Omega$ (missing all midlines and diagonals). Consider the adelic point $\widetilde P=(P_\infty,P_0,P_0,\dots)\in\widetilde{\mathcal S}(\mathbf A_\Q)$. Every class $\alpha\in\operatorname{Br}(\widetilde{\mathcal S})$ has locally constant real invariant along the connected real path from $P_0$ to $P_\infty$, so $\operatorname{inv}_\infty(\alpha(P_\infty))=\operatorname{inv}_\infty(\alpha(P_0))$ and global reciprocity at $P_0\in\widetilde{\mathcal S}(\Q)$ gives $\sum_v\operatorname{inv}_v(\alpha(\widetilde P))=0$. Thus $\widetilde P\in\widetilde{\mathcal S}(\mathbf A_\Q)^{\operatorname{Br}(\widetilde{\mathcal S})}$. For any finite subgroup $B\subset\operatorname{Br}(\mathcal U)$, Harari's formal lemma~\cite{harari1994} implies that $\mathcal U(\mathbf A_\Q)^B$ is dense in $\widetilde{\mathcal S}(\mathbf A_\Q)^{B\cap\operatorname{Br}(\widetilde{\mathcal S})}$. Choosing an open real neighbourhood of $P_\infty$ inside $\Omega$ yields an adelic point in $\mathcal U(\mathbf A_\Q)^B\cap\Omega$.
+
+(3) Direct polynomial expansion (machine-checked in \texttt{RouteBCBreakthrough.lean}).
+
+(4) Substituting $x=(1-2m)/(1+2m^2)$ and $y=(2m^2-2m)/(1+2m^2)$ gives the four exact distance identities (machine-checked in \texttt{RouteBCBreakthrough.lean}), so $r_0+r_3=2$ identically and rationality of $r_1,r_2$ is equivalent to $2(1+4m^2)=\square$ and $2(1+m^2)=\square$. Clearing denominators $m=w_0/w_1$ and dividing by $4$ gives $\mathcal E_{\mathrm{conf}}: 2w_2^2=w_1^2+4w_0^2$, $2w_3^2=w_1^2+w_0^2$, a smooth intersection of two quadrics in $\mathbf P^3$ whose singular pencil $\det(\lambda Q_1+\mu Q_2)=4\lambda\mu(\lambda+\mu)(4\lambda+\mu)$ has cross-ratio $1/4$ and Jacobian $E_{\mathrm{conf}}: y^2=x(x+1)(x+4)$ of $j=35152/9$ and $\rank E_{\mathrm{conf}}(\Q)=0$ (verified GRH-free in \texttt{magma/verify\_routeBC\_v6.m}; quotienting by $(w_2,w_3)\mapsto(-w_2,-w_3)$ yields the $2$-isogenous quartic $y^2=4(1+4m^2)(1+m^2)$ with $j=1556068/81$). Finally, for any integer solution $(w_0,w_1,w_2,w_3)\in\Z^4$ to $\mathcal E_{\mathrm{conf}}$, the first equation $2w_2^2=w_1^2+4w_0^2$ forces $2\mid w_1$; the second equation $2w_3^2=w_1^2+w_0^2$ then forces $2\mid w_0$; hence $4\mid w_1^2+4w_0^2$ and $4\mid w_1^2+w_0^2$, forcing $2\mid w_2$ and $2\mid w_3$. Thus no primitive solution exists modulo~$4$, proving $\mathcal E_{\mathrm{conf}}(\Q_2)=\emptyset$ (and $(w_0,w_1,w_2,w_3)=(0,0,0,0)$ by infinite descent, machine-checked in \texttt{RouteBCBreakthrough.lean}).
+\end{proof}
+
+\begin{remark}[Non-proper quantifier boundary for $\operatorname{Br}(\mathcal U)$ and true genus of $3Y=4X$]\label{rem:open-br-quantifier}
+Versions~6--16.0.0 of this manuscript overstated Theorem~\ref{thm:surface-curves}(2) by concluding $\mathcal U(\mathbf A_\Q)^{\operatorname{Br}(\mathcal U)}\ne\emptyset$ and $\mathcal U(\mathbf A_\Q)^{\text{\'et, Br}}\ne\emptyset$ from the finite-subgroup compatibility of a tangential specialization along $Z=\{3Y=4X\}$, and erroneously referred to~$Z$ as a rational curve. Both points require correction:
+\begin{enumerate}
+\item Because $\mathcal U$ is \emph{non-proper}, $\mathcal U(\mathbf A_\Q)$ is non-compact, so $\mathcal U(\mathbf A_\Q)^B\cap\Omega\ne\emptyset$ for every finite subgroup $B\subset\operatorname{Br}(\mathcal U)$ does \emph{not} imply $\mathcal U(\mathbf A_\Q)^{\operatorname{Br}(\mathcal U)}\ne\emptyset$. In fact, on $\mathcal U$ (edges removed), the six functions $u=x/(1-x)$, $v=y/(1-y)$, and $s_{ef}=r_{ef}+x-e$ ($e,f\in\{0,1\}$, satisfying $s_{ef}(r_{ef}-x+e)=(y-f)^2$) are all units in $\OO(\mathcal U)^\times$. Pairing any $P=(P_w)_w\in\mathcal U(\mathbf A_\Q)$ against cyclic algebras $(\chi_n,g)\in\operatorname{Br}(\mathcal U)$ for faithful characters $\chi_n$ of the $3$-adic cyclotomic tower $\Q(\zeta_{3^n})/\Q$ forces $g(P_3)/q(g(P))\equiv 1\pmod{3^n}$ for every $n\ge 1$, where $q(a):=\operatorname{sgn}(a_\infty)\prod_p p^{v_p(a_p)}\in\Q^\times$ (cf.~\cite[Corollary~3.6]{liuxu2015}). Orthogonality to the full Brauer group $\operatorname{Br}(\mathcal U)$ therefore forces $g(P_3)=q(g(P))\in\Q^\times$ for all six functions, recovering an actual rational point $P_3\in\mathcal U(\Q)$ (and in $\mathcal U(\Q)\cap\Omega$ when $P_\infty\in\Omega$). Thus $\mathcal U(\mathbf A_\Q)^{\operatorname{Br}(\mathcal U)}\ne\emptyset$ (and $\mathcal U(\mathbf A_\Q)^{\text{\'et, Br}}\ne\emptyset$) is \emph{equivalent} to $\mathcal U(\Q)\ne\emptyset$!
+\item Setting $(x,y)=(3m,4m)$ along $3Y=4X$ splits $r_0=\pm 5m$, leaving the three squared distances $25m^2-6m+1$, $25m^2-8m+1$, and $25m^2-14m+2$, whose six simple roots are pairwise distinct with unramified infinity; by Riemann--Hurwitz ($2g-2=-16+6\cdot 4=8$), each component of the pullback $Z\subset\mathcal S$ has \emph{genus~$5$}, not genus~$0$.
+\end{enumerate}
+\end{remark}
+
+\subsection{Fixed-kernel $100\%$ side-length exclusion at arbitrary size and rank}
+
+Theorem~\ref{thm:100-percent-density} varied the composite twist parameter $d=\ell n$ globally. Because Alexander Smith's $2^\infty$-Selmer distribution theorem~\cite[Case~2.13 and Theorem~2.14]{smith2022b} permits an \emph{arbitrary} finite set $\mathcal V_0\supset\{2,\infty\}$ of places at which the local quadratic twist character $\chi_v$ is held fixed, fixing $\mathcal V_0=\{2,\infty\}\cup\{p:p\mid n\}$ immediately upgrades our $100\%$ density exclusion to \emph{every single individual kernel~$n$} independently of its size and Mordell--Weil rank.
+
+\begin{theorem}[Fixed-kernel $100\%$ side-length exclusion for arbitrary size and arbitrary rank]\label{thm:fixed-kernel-100}
+Let $n\in\Z_{>0}$ be \emph{any} admissible odd squarefree kernel of arbitrary size and arbitrary $\rank E_n(\Q)$.
+\begin{enumerate}
+\item \emph{Every prime, semiprime, $1$-colour, and $2$-colour kernel:} As $X\to\infty$, $100\%$ (natural density~$1$) of all positive squarefree integers $\ell\le X$ satisfy
+\[
+\rank E_{\mathrm{tri}}^{(\ell n)}(\Q(i)) \le 1,
+\]
+and hence cannot occur as $\ell=\sfpart(L)$ for any $1$-colour or $2$-colour solution to~\eqref{eq:four-distances} with canonical kernel~$n$ (in particular, for \emph{every} fixed prime kernel $n=p$ and \emph{every} fixed semiprime kernel $n=pq$, $100\%$ of all positive squarefree side lengths $\ell\le X$ are unconditionally excluded).
+\item \emph{Every fixed $4$-colour kernel $n=m_0m_1m_2m_3$:} As $X\to\infty$, $100\%$ of all positive squarefree integers $\ell\le X$ with $\ell_{\mathrm{odd}}\equiv\pm 1\pmod 8$ satisfy
+\[
+\rank E_{\mathrm{tri}}^{(\ell n/m_j)}(\Q(i)) = 0\qquad (j=0,1,2,3),
+\]
+and hence are unconditionally excluded as $\sfpart(L)$ for kernel~$n$. In particular, for every fixed $4$-colour kernel $n=m_0m_1m_2m_3$, at least $75\%$ of all positive squarefree side lengths $\ell$ ordered by odd part (and at least $2/3$ ordered by size) are unconditionally excluded.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $n$ and set $\mathcal V_0:=\{2,\infty\}\cup\{p:p\mid n\}$ in Smith~\cite[Case~2.13 and Theorem~2.14]{smith2022b} applied to the $2$-Selmer module $N=J[2^\infty]$ of $J=\operatorname{Jac}(C)/\Q$ (Section~\ref{sec:asymptotic-density}). All five hypotheses verified in Theorem~\ref{thm:smith-hypotheses} depend solely on the global Galois representation $\Q(J[4])/\Q$ and the tame local Tamagawa ratios at primes $p\notin\mathcal V_0$; fixing the local characters $(\chi_v)_{v\in\mathcal V_0}$ (equivalently restricting $\ell$ to a fixed residue class modulo $8n$ with $\gcd(\ell_{\mathrm{odd}},n)$ fixed) leaves $P_0=1$, uncofavoredness, triviality of $\operatorname{Aut}_{\mathrm{conn}}(J[2])$, vanishing of universal $2$-Selmer elements, and the Morgan parity homomorphism $\epsilon=\chi_2$ completely unchanged. Moreover, the Rankin bound of Theorem~\ref{thm:smith-hypotheses}(2) yields an $O_n\bigl(X(\log X)^{-17/192}\bigr)=o_n(X)$ bound on the non-favored twists $\ell\le X$ in every fixed residue class modulo $8n$.
+
+Summing over all squarefree divisors $g\mid n$ and all residue classes of $\ell'=\ell/g$ modulo $8n/g$ with $\gcd(\ell',n)=1$ gives the exact natural-density-$1$ distribution of $\operatorname{Sel}_{2^\infty}(J^{\ell n}/\Q)$ as $\ell\le X$ varies:
+\begin{itemize}
+\item On $100\%$ of positive squarefree $\ell\le X$ with $\ell_{\mathrm{odd}}\equiv\pm 1\pmod 8$ (so $(\ell n)_{\mathrm{odd}}\equiv\pm 1\pmod 8$ since $n\equiv\pm 1\pmod 8$), $\operatorname{Sel}_{2^\infty}(J^{\ell n}/\Q)$ has even corank with distribution $P_{\mathrm{alt},0}$ supported on corank~$0$, giving $\rank E_{\mathrm{tri}}^{(\ell n)}(\Q(i))=\rank J^{\ell n}(\Q)=0$;
+\item On $100\%$ of positive squarefree $\ell\le X$ with $\ell_{\mathrm{odd}}\equiv\pm 3\pmod 8$, the distribution is $P_{\mathrm{alt},1}$ supported on corank~$1$, giving $\rank E_{\mathrm{tri}}^{(\ell n)}(\Q(i))\le 1$.
+\end{itemize}
+For any $1$-colour or $2$-colour kernel~$n$, Theorem~\ref{thm:second-rank2}(2) requires $\rank E_{\mathrm{tri}}^{(\ell n)}(\Q(i))\ge 2$, excluding $100\%$ of all positive squarefree $\ell\le X$. For any fixed $4$-colour kernel $n=m_0m_1m_2m_3$, Theorem~\ref{thm:mod16-opposite} implies $m_0m_3\equiv\pm 1\pmod 8$ and $m_1m_2\equiv\pm 1\pmod 8$; since each $m_j\equiv\pm 1\pmod 8$ (Lemma~\ref{lem:gaussian-roots}), every quotient $n/m_j$ satisfies $n/m_j\equiv\pm 1\pmod 8$, so $(\ell n/m_j)_{\mathrm{odd}}\equiv\pm 1\pmod 8$ whenever $\ell_{\mathrm{odd}}\equiv\pm 1\pmod 8$. Applying the same $\mathcal V_0$-fixed theorem to $J^{\ell n/m_j}$ yields $\rank E_{\mathrm{tri}}^{(\ell n/m_j)}(\Q(i))=0$ on $100\%$ of $\ell\le X$ with $\ell_{\mathrm{odd}}\equiv\pm 1\pmod 8$, contradicting Theorem~\ref{thm:five-curve}(2); combining with Theorem~\ref{thm:pi2-locking}(2) on the remaining $\ell_{\mathrm{odd}}\equiv\pm 3\pmod 8$ (where $\rank\le 1$ on $100\%$ of $\ell$ kills at least one of $\{\ell,2\ell\}$) gives at least $75\%$ excluded by odd part and at least $2/3$ by size, exactly as in Theorem~\ref{thm:100-percent-density}(3).
+\end{proof}
+
+\subsection{Universal $2$-adic floor jump $v_{\mathrm{all}}(p)\ge 3$ and $240\mid L$ for prime kernels}
+
+For a general composite admissible kernel $n\equiv 1,15\pmod{16}$, Remark~\ref{rem:v2-ge-2} only guarantees $v_{\mathrm{all}}(n)\ge 2$, and composite curves genuinely attain $v_{\mathrm{all}}(n)=2$ on intermediate $2$-descent cosets (for example, $n=29041=113\cdot 257$ has a non-torsion point in $E_{29041}(\Q)$ with $v_2(\log_2 P)=2$). We now prove that for \emph{every prime} $p\equiv 1\pmod{16}$ of arbitrary Mordell--Weil rank, the $2$-adic logarithm floor jumps universally to $v_{\mathrm{all}}(p)\ge 3$.
+
+\begin{theorem}[Universal prime-kernel $2$-adic floor jump and $240\mid L$]\label{thm:prime-floor-jump}
+Let $p\equiv 1\pmod{16}$ be any prime (of arbitrary $\rank E_p(\Q)$).
+\begin{enumerate}
+\item Every non-torsion rational point $P\in E_p(\Q)$ satisfies $v_2(\log_2 P)\ge 3$; that is,
+\[
+v_{\mathrm{all}}(p) := \min_{P\in E_p(\Q)\setminus E_p[2]} v_2(\log_2 P) \ge 3.
+\]
+\item Consequently, if $v_{\mathrm{half}}(p)=3$ (a property checked on a single point of $C_{(1,2,2)}$ with no need to compute any complementary Mordell--Weil generator), then $v_{\mathrm{half}}(p)=v_{\mathrm{all}}(p)=3$, so $n=p$ is unconditionally excluded at arbitrary rank by Theorem~\ref{thm:main-barrier}(2).
+\item Every solution to~\eqref{eq:four-distances} with a prime canonical kernel $n=p$ satisfies $v_{\mathrm{half}}(p)\ge 4$ and
+\[
+v_2(L) = \min\bigl(v_2(\log_2 R_+),\,v_2(\log_2 R_-)\bigr) \ge v_{\mathrm{half}}(p) \ge 4,
+\]
+upgrading the universal prime-kernel side-length divisibility from $120\mid L$ to
+\[
+240 \mid L \qquad\Bigl(\text{and } 3{,}120 \mid L \text{ whenever } \leg{p}{13}=1\Bigr).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $v_2(\log_2(P+T))=v_2(\log_2 P)$ for all $T\in E_p[2]$ and $v_2(\log_2(2P))=v_2(\log_2 P)+1$, the minimum $v_{\mathrm{all}}(p)$ is attained on a non-trivial coset of $E_p(\Q)/(2E_p(\Q)+E_p[2])\hookrightarrow\Sel^{(2)}(E_p/\Q)/E_p[2]$. For any prime $p\equiv 1\pmod{16}$, $\Sel^{(2)}(E_p/\Q)/E_p[2]$ has order at most~$4$, with at most three non-trivial cosets represented by $C_{(1,2,2)}$, $C_{(p,1,p)}$, and $C_{(-1,-1,1)}$:
+\begin{itemize}
+\item \emph{Coset $C_{(1,2,2)}$:} Every point satisfies $v_2(\log_2 P)\ge 3$ directly by Theorem~\ref{thm:main-barrier}(1).
+\item \emph{Coset $C_{(p,1,p)}$:} Write $x=pu^2/e^2$, $x-p=v^2/e^2$, $x+p=pw^2/e^2$ with $u,v,w,e\in\Z_{>0}$ and $\gcd(u,e)=\gcd(v,e)=\gcd(w,e)=1$. Then $u^2+e^2=w^2$ and $v^2=p(u^2-e^2)$, forcing $p\mid v$; writing $v=pt$ yields $u^2+e^2=w^2$ and $u^2-e^2=pt^2$. Since $p\equiv 1\pmod 4$ and $u^2-e^2=pt^2>0$, $u,w,t$ are odd and $e$ is even. Thus $P\in E_p^1(\Q_2)$ with $z(P)=-x/y=\mp eu/(ptw)$, giving $v_2(\log_2 P)=v_2(z(P))=v_2(e)$. Parametrizing the primitive Pythagorean triple as $u=|r^2-s^2|$, $e=2rs$, $w=r^2+s^2$ ($r$ odd, $s$ even, $\gcd(r,s)=1$) gives the exact identity
+\[
+pt^2 = u^2 - e^2 = w^2 - 2e^2 = r^4 - 6r^2s^2 + s^4.
+\]
+For every odd prime $\ell\mid t$, $\ell\mid w^2-2e^2$ with $\gcd(w,e)=1$, so $\leg{2}{\ell}=1$ and $\ell\equiv\pm 1\pmod 8$, whence $\ell^2\equiv 1\pmod{16}$. Multiplying over all prime factors of~$t$ gives $t^2\equiv 1\pmod{16}$. Applying Theorem~\ref{thm:main-barrier}(1) (machine-checked as \texttt{prime\_coset\_Cp1p\_floor\_ge\_3} in \texttt{RouteBCBreakthrough.lean}) to $pt^2=r^4-6r^2s^2+s^4\equiv p\equiv 1\pmod{16}$ forces $4\mid s$, hence $8\mid e=2rs$ and $v_2(\log_2 P)=v_2(e)\ge 3$.
+\item \emph{Coset $C_{(-1,-1,1)}$:} Write $x=-u^2/e^2$, $x-p=-v^2/e^2$, $x+p=w^2/e^2$ ($-p<x<0$) with $u,v,w,e\in\Z_{>0}$ and $\gcd(u,e)=\gcd(v,e)=\gcd(w,e)=1$. Then $v^2-u^2=pe^2$ and $w^2+u^2=pe^2$. If $2\mid e$ then $u$ is odd and $w^2+u^2\equiv 1,2\pmod 4$, impossible; hence $e$ is odd, $pe^2\equiv 1\pmod 8$, so $v,w$ are odd and $u$ is even. Setting $a=(v+w)/2$, $b=(v-w)/2$ ($\gcd(a,b)=1$) gives $a^2+b^2=pe^2$ and $2ab=u^2$, so $\{a,b\}=\{r^2,2s^2\}$ with $r$ odd, $\gcd(r,s)=1$, and $u=2rs$. Substituting into $a^2+b^2=pe^2$ yields the Sophie Germain factorization
+\[
+pe^2 = r^4 + 4s^4 = \bigl((r-s)^2 + s^2\bigr)\bigl((r+s)^2 + s^2\bigr).
+\]
+Reducing modulo~$8$: if $s$ were odd then $r^4+4s^4\equiv 5\pmod 8$, contradicting $pe^2\equiv 1\pmod 8$; hence $2\mid s$. Set $A=(r-s)^2+s^2$ and $B=(r+s)^2+s^2$; both are odd, with $B-A=4rs$ and $A+B=2(r^2+2s^2)$, so any odd prime dividing $\gcd(A,B)$ divides both $r$ and $s$, giving $\gcd(A,B)=1$. Since $p$ is \emph{prime} and $AB=pe^2$, exactly one of $A,B$ is a square $e_1^2$: $(r\pm s)^2+s^2=e_1^2$. Since $r\pm s$ is odd and $s$ is even, reducing modulo~$8$ forces $4\mid s$ (if $s\equiv 2\pmod 4$ then $(r\pm s)^2+s^2\equiv 5\pmod 8$, impossible), whence $8\mid u=2rs$ (machine-checked in \texttt{RouteBCBreakthrough.lean}). Finally, on $E_p$, $\lambda=(3x^2-p^2)/(2y)=(3u^4-p^2e^4)/(2euvw)$ has $v_2(\lambda)=-1-v_2(u)$, so $2P\in E_p^1(\Q_2)$ has $v_2(\log_2(2P))=v_2(z(2P))=1+v_2(u)$, whence $v_2(\log_2 P)=v_2(u)\ge 3$.
+\end{itemize}
+This proves $v_{\mathrm{all}}(p)\ge 3$. (Verified independently on all $27/27$ rank-$2$ primes $p=a^2+64b^2\le 15{,}000$ in \texttt{magma/verify\_routeBC\_v6.m}.)
+
+(2) Immediate from~(1) and Theorem~\ref{thm:main-barrier}(2).
+
+(3) By~(2), any prime kernel $n=p$ arising from a solution satisfies $v_{\mathrm{half}}(p)\ge 4$. In the proof of Theorem~\ref{thm:main-padic}(1) (Section~\ref{sec:padic}), $v_{\pi_2}(\log_2 D)=2v_2(L)-2$ gives $v_2(\Nm(\log_2 D))=2v_2(L)-2$, while $\Nm(\log_2 D)=\frac{1}{4}(\log_2(R_+)^2+\log_2(R_-)^2)$ with $|v_2(\log_2 R_+)-v_2(\log_2 R_-)|\ge 2$ gives $v_2(\Nm(\log_2 D))=2\min(v_2(\log_2 R_+),v_2(\log_2 R_-))-2$. Equating the two yields $v_2(L)=\min(v_2(\log_2 R_+),v_2(\log_2 R_-))\ge v_{\mathrm{half}}(p)\ge 4$, so $16\mid L$. Combining with $3\mid L$ (Theorem~\ref{thm:main-padic}(2)) and $5\mid L$ (Theorem~\ref{thm:main-mod5}, plus $13\mid L$ when $\leg{p}{13}=1$ by Proposition~\ref{prop:mod13}) gives $240\mid L$ (and $3{,}120\mid L$ when $\leg{p}{13}=1$).
+\end{proof}
+
+\subsection{Complete pure-algebra semiprime classification on $\operatorname{Jac}(C^d)/\Q$ and explicit Brauer--Manin families on $E_{\mathrm{tri}}^{(d)}/\Q(i)$}
+
+Theorem~\ref{thm:all-3mod8} used pure $2$-descent on $\operatorname{Jac}(C^d)/\Q$ to collapse every all-$3\bmod 8$ twist with zero reciprocity conditions. Carrying out the exact same finite $\F_2$-Selmer analysis across all four odd residue classes modulo~$8$ yields a comprehensive pure-algebra classification of rational semiprimes $d=q_1q_2$ (and $2d=2q_1q_2$), supplemented by two new closed-form unramified Brauer--Manin infinite families on $E_{\mathrm{tri}}^{(d)}/\Q(i)$.
+
+\begin{theorem}[Pure-algebra semiprime classification on $\operatorname{Jac}(C^d)/\Q$ and explicit Brauer--Manin families B1--B2]\label{thm:semiprime-routeB}
+Let $q,q_1,q_2$ be distinct odd primes and put $s_2(d):=\dim_{\F_2}\Sel^{(2)}(\operatorname{Jac}(C^d)/\Q)-3$. Then $\rank E_{\mathrm{tri}}^{(d)}(\Q(i))=\rank E_{\mathrm{tri}}^{(2d)}(\Q(i))\le s_2(d)$, and:
+\begin{enumerate}
+\item \emph{Single-prime simplification:} For every prime $q\equiv 7\pmod{16}$, pure $2$-descent on $\operatorname{Jac}(C^d)/\Q$ already gives
+\[
+s_2(q) = s_2(2q) = 0 \implies \rank E_{\mathrm{tri}}^{(q)}(\Q(i)) = \rank E_{\mathrm{tri}}^{(2q)}(\Q(i)) = 0
+\]
+(reproving Family~7 of Theorem~\ref{thm:brauer-manin} without invoking the Cassels--Tate pairing).
+\item \emph{Eight pure-$2$-descent semiprime infinite families (both $d=q_1q_2$ and $2d=2q_1q_2$):} Each of the eight families in Table~\ref{tab:semiprime-pure2} satisfies the stated exact value of $s_2(q_1q_2)=s_2(2q_1q_2)$ universally to infinity.
+\item \emph{Family~B1 (Quartic-reciprocity Brauer--Manin law on $(3,5)$):} Let $q_3\equiv 3\pmod 8$ and $q_5\equiv 5\pmod 8$ be primes with $\leg{q_3}{q_5}=+1$ and quartic residue symbol
+\[
+\leg{q_3}{q_5}_4 := q_3^{(q_5-1)/4}\bmod q_5 = -1.
+\]
+Then $\dim_{\F_2}\Sel^{(2)}(E_{\mathrm{tri}}^{(q_3q_5)}/K)-2=2$, and the explicit unramified quaternion algebra $\mathcal A_{(3,5)}\in\operatorname{Br}(C_{(1,q_3,q_3)})[2]$ constructed below has global invariant product $\prod_v\operatorname{inv}_v(\mathcal A_{(3,5)})=\leg{q_3}{q_5}_4=-1$, forcing $\Sha(E_{\mathrm{tri}}^{(q_3q_5)}/K)[2]\cong(\Z/2\Z)^2$ and
+\[
+\rank E_{\mathrm{tri}}^{(q_3q_5)}(\Q(i)) = \rank E_{\mathrm{tri}}^{(2q_3q_5)}(\Q(i)) = 0.
+\]
+Together with Table~\ref{tab:semiprime-pure2}(3), $75\%$ of all $(3\bmod 8,5\bmod 8)$ semiprimes have certified rank~$0$ by pure algebra.
+\item \emph{Family~B2 (Multi-prime Brauer--Manin law on $(1,1)$):} Let $q_1,q_2\equiv 1\pmod 8$ be primes with $\leg{q_1}{q_2}=-1$ and
+\[
+\chi_{1+i}(q_1)\,\chi_{1+i}(q_2) = -1,\qquad \chi_{1+i}(p):=\left(\frac{1+i}{\pi}\right)_2 = \leg{2}{p}_4(-1)^{(p-1)/8}.
+\]
+Then $\dim_{\F_2}\Sel^{(2)}(E_{\mathrm{tri}}^{(q_1q_2)}/K)-2=2$, and the explicit unramified quaternion algebra $\mathcal A_{(1,1)}\in\operatorname{Br}(C_{(i,1,i)})[2]$ constructed below has global invariant product $\prod_v\operatorname{inv}_v(\mathcal A_{(1,1)})=\chi_{1+i}(q_1)\chi_{1+i}(q_2)=-1$, forcing
+\[
+\rank E_{\mathrm{tri}}^{(q_1q_2)}(\Q(i)) = \rank E_{\mathrm{tri}}^{(2q_1q_2)}(\Q(i)) = 0.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Complete pure-$2$-descent semiprime classification on $\operatorname{Jac}(C^d)/\Q$ (for both $d=q_1q_2$ and $2d=2q_1q_2$).}
+\label{tab:semiprime-pure2}
+\footnotesize
+\begin{tabular}{llllrr}
+\toprule
+\# & $(q_1,q_2)\bmod 8$ & Arithmetic condition & $s_2(d)=s_2(2d)$ & Cell & Global \\
+\midrule
+1 & $(3,3)$ & None (no Leg.; Thm.~\ref{thm:all-3mod8}) & $s_2=0$ ($\rank=0$) & $100\%$ & $4/64$ \\
+2 & $(7,7)$ & $q_1\equiv q_2\equiv 7\pmod{16}$ (no Leg.) & $s_2=0$ ($\rank=0$) & $25\%$ & $1/64$ \\
+3 & $(3,5)$ & $\leg{q_3}{q_5}=-1$ & $s_2=0$ ($\rank=0$) & $50\%$ & $4/64$ \\
+4 & $(1,7)$ & $q_1q_7\equiv 7\pmod{16}$, $\leg{q_1}{q_7}=-1$ & $s_2=0$ ($\rank=0$) & $25\%$ & $2/64$ \\
+\midrule
+5 & $(3,7)$ & $q_7\equiv 7\pmod{16}$ or $\leg{q_3}{q_7}=-1$ & $s_2=1$ ($\rank\le 1$) & $75\%$ & $6/64$ \\
+6 & $(5,7)$ & $q_7\equiv 7\pmod{16}$ or $\leg{q_5}{q_7}=-1$ & $s_2=1$ ($\rank\le 1$) & $75\%$ & $6/64$ \\
+7 & $(1,3)$ & $\leg{q_1}{q_3}=-1$ & $s_2=1$ ($\rank\le 1$) & $50\%$ & $4/64$ \\
+8 & $(1,5)$ & $\leg{q_1}{q_5}=-1$ & $s_2=1$ ($\rank\le 1$) & $50\%$ & $4/64$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+\emph{Parts~(1)--(2) (Exact symbolic $\F_2$-Selmer linear algebra on $\operatorname{Jac}(C^d)/\Q$).}
+For any positive squarefree twist $d$, $\Sel^{(2)}(\operatorname{Jac}(C^d)/\Q)$ embeds into the $S$-unit group of $A=\Q^3\times L$ ($L=\Q(\sqrt 2)$, $\OO_L=\Z[\sqrt 2]$ a PID with units $\langle -1,1+\sqrt 2\rangle$) with $S=\{\infty,2\}\cup\{p\mid d\}$ and trivial norm condition $\Nm_{A/\Q}=1$. The local Kummer images at all places in~$S$ depend only on a finite tuple of quadratic/quartic residue bits:
+\begin{itemize}
+\item At $v=\infty$: $\operatorname{im}(\delta_\infty)=\langle e_1,e_3\rangle$ (cutting $2$ bits, $s_-=0$ and $\operatorname{sgn}(d_1)=\operatorname{sgn}(d_3)$, as in Theorem~\ref{thm:all-3mod8}).
+\item At $v=2$: the $5$-dimensional image $\operatorname{im}(\delta_2(J^d))\subset(\Q_2^\times/\Q_2^{\times 2})^3\times(L_2^\times/L_2^{\times 2})\cong\F_2^{13}$ depends solely on $d\bmod\Q_2^{\times 2}\in\{1,2,3,5,6,7,10,14\}$; for each of the $8$ local classes, the $3$ rational $2$-torsion generators combine with $2$ explicit integer Hensel witnesses $x_0$ ($d f(x_0)=2^{2k}(8m+1)$, machine-checked in \texttt{GenusTwoDensity.lean} and \texttt{RouteBCBreakthrough.lean}) to span the entire $5$-dimensional space.
+\item At an inert odd prime $p\equiv 3,5\pmod 8$: $\operatorname{im}(\delta_p)\subset\F_2^8$ has dimension~$3$ spanned by $e_1,e_2,e_3$ (with non-square unit $1+\sqrt 2$ in $\F_{p^2}^\times$ for $p\equiv 3\pmod 8$ and $\sqrt 2$ for $p\equiv 5\pmod 8$); for any split prime $q=\pi\bar\pi\equiv 1,7\pmod 8$, norm reciprocity in $\F_{p^2}/\F_p$ fixes $(\pi/p)_{\F_{p^2}}=(\bar\pi/p)_{\F_{p^2}}=\leg{q}{p}$.
+\item At a split odd prime $p=\pi\bar\pi\equiv 1,7\pmod 8$ (normalized totally positive with $\Nm(\pi)=+p$): all five roots of $f(x)$ lie in $\Q_p$, so $\operatorname{im}(\delta_p)\subset\F_2^{10}$ has dimension~$4$ spanned by $e_1,e_2,e_3,e_4$. Moreover, in $L_2^\times/L_2^{\times 2}=\langle -1,\sqrt 2,1+\sqrt 2,5\rangle$ and $\F_p^\times/\F_p^{\times 2}$:
+  \begin{itemize}
+  \item For $p\equiv 7\pmod{16}$, the unique conjugate pair $\{\pi,\bar\pi\}$ has $2$-adic classes $\{5(1+\sqrt 2),-5(1+\sqrt 2)\}$, $\leg{\pi}{\bar\pi}=-1$, and residue signatures $\leg{1+\sqrt 2}{\pi}=\leg{2-\sqrt 2}{\pi}=-1$, $\leg{\sqrt 2}{\pi}=\leg{1-\sqrt 2}{\pi}=+1$;
+  \item For $p\equiv 15\pmod{16}$, $\{\pi,\bar\pi\}$ has $2$-adic classes $\{1+\sqrt 2,-(1+\sqrt 2)\}$, $\leg{\pi}{\bar\pi}=+1$, and signatures $(-, -, +, +)$ at~$\pi$;
+  \item For $p\equiv 1,9\pmod{16}$ with $m_8=((p-1)/8)\bmod 2$ and $q_4=\text{bit}(\leg{2}{p}_4)$, $\pi\equiv\bar\pi\equiv (-1)^{q_4+m_8}5^{m_8}\pmod{L_2^{\times 2}}$ and $\leg{\pi}{\bar\pi}=\leg{\sqrt 2}{\pi}=(-1)^{q_4}$, $\leg{1\pm\sqrt 2}{\pi}=(-1)^{q_4+m_8}$, $\leg{2-\sqrt 2}{\pi}=(-1)^{m_8}$.
+  \end{itemize}
+\end{itemize}
+Computing the exact $\F_2$-rank of the resulting global-to-local parity-check matrix across \emph{every} realizable combination of auxiliary reciprocity bits (all $2$ cases for single prime $q\equiv 7\pmod{16}$ and all $222$ symbolic cases across Families~2--8 of Table~\ref{tab:semiprime-pure2}, for both $d$ and $2d$) gives exact nullity $3$ ($s_2=0$) for Parts~(1) and Table~\ref{tab:semiprime-pure2}(2)--(4), and exact nullity $4$ ($s_2=1$) for Table~\ref{tab:semiprime-pure2}(5)--(8). All $224/224$ symbolic matrix ranks are exhaustively machine-checked with zero external dependencies in \texttt{RouteBCBreakthrough.lean} and independently cross-checked against direct \texttt{TwoSelmerGroup} computations on $590/590$ concrete curves ($0$ exceptions) in \texttt{magma/verify\_routeBC\_v6.m}.
+
+\emph{Part~(3) (Family~B1: Explicit quartic-reciprocity Brauer--Manin obstruction $\mathcal A_{(3,5)}$).}
+Let $q_3\equiv 3\pmod 8$ and $q_5\equiv 5\pmod 8$ satisfy $\leg{q_3}{q_5}=+1$. Applying Theorem~\ref{thm:2isog-parity}(2) over $K=\Q(i)$ shows $\dim_{\F_2}\Sel^{(2)}(E_{\mathrm{tri}}^{(q_3q_5)}/K)-2=2$, containing the $2$-covering curve $C_{(1,q_3,q_3)}\subset\mathbf P^3$:
+\[
+Q_{12}:\; z_1^2 - q_3z_2^2 = q_3q_5z_0^2,\qquad Q_{23}:\; z_3^2 - z_2^2 = q_5(1-i)z_0^2.
+\]
+Since $q_3\equiv 3\pmod 8$, $q_5\equiv 5\pmod 8$, and $\leg{q_3}{q_5}=+1$, the rational ternary conic $q_3a^2+b^2=q_5c^2$ is locally solvable at every place (at $2$: $3\cdot 1^2+1^2=4\equiv 5\cdot 2^2\pmod 8$ and $3\cdot 2^2+1^2=13\equiv 5\cdot 1^2\pmod 8$; at $q_3$: $\leg{q_5}{q_3}=+1$; at $q_5$: $\leg{-q_3}{q_5}=+1$), hence admits a primitive integer solution $(a,b,c)\in\Z_{>0}^3$ with $\gcd(a,b,c)=1$. Modulo~$8$, every primitive solution falls into one of two parities:
+\begin{itemize}
+\item \emph{Case~I ($v_2(a)=0$):} $a,b$ odd and $2\parallel c$;
+\item \emph{Case~II ($v_2(a)=1$):} $2\parallel a$ and $b,c$ odd.
+\end{itemize}
+Let $q_5=\pi_5\bar\pi_5$ in $\Z[i]$ with $\pi_5$ uniquely selected by $\left(\frac{i-1}{\pi_5}\right)_2=+1$ (since $q_5\equiv 5\pmod 8$ makes $(i-1)/(1-i)=-i$ a non-square modulo~$q_5$), and let $\varpi\in\{\pi_5,i\pi_5\}$ be the unique associate that is a square modulo $\bar\pi_5$. Write $\pi_5=u+iv$ ($u$ odd, $2\parallel v$); direct reduction modulo~$4(1+i)$ shows that $\varpi\equiv i(1+2i)\pmod{K_{\pi_2}^{\times 2}}$ universally for every $q_5\equiv 5\pmod 8$ (bits $[0,1,1,0]$ in $\langle 1+i,i,1+2i,5\rangle$).
+
+Set $L_2:=z_3-z_2$ and $L_3':=az_1-ibz_2-q_5cz_0$. On $C_{(1,q_3,q_3)}$, exact algebraic factorization (machine-checked in \texttt{RouteBCBreakthrough.lean}) yields
+\[
+(z_3-z_2)(z_3+z_2)=q_5(1-i)z_0^2,\qquad q_3(az_1-ibz_2-q_5cz_0)(az_1-ibz_2+q_5cz_0)=-(bz_1+iq_3az_2)^2,
+\]
+so $\operatorname{div}(L_2L_3'/z_0^2)$ is everywhere even and the quaternion algebra
+\[
+\mathcal A_{(3,5)} := \left(\frac{(z_3-z_2)(az_1-ibz_2-q_5cz_0)}{z_0^2},\;\varpi\right) \in \operatorname{Br}\bigl(C_{(1,q_3,q_3)}\bigr)[2]
+\]
+is unramified on $C_{(1,q_3,q_3)}$. Under the $E[2]$-translations $T_0,T_1,T_i$, $L_2L_3'/z_0^2$ multiplies modulo $K^{\times 2}$ by $q_5$, $(i-1)q_3$, and $(i-1)q_5$ respectively (machine-checked in \texttt{RouteBCBreakthrough.lean}), and $(q_5,\varpi)_v=((i-1)q_5,\varpi)_v=(q_3,\varpi)_v=1$ at every place~$v$ of~$K$. Hence $\operatorname{inv}_v(\mathcal A_{(3,5)})$ is locally constant on $C_{(1,q_3,q_3)}(K_v)$ at every~$v$:
+\begin{itemize}
+\item At $v\nmid 2q_3q_5$: $\gcd(a,b,c)=1$ gives good reduction and $\operatorname{inv}_v=+1$.
+\item At $v=\bar\pi_5$: $\varpi\in K_{\bar\pi_5}^{\times 2}$ gives $\operatorname{inv}_{\bar\pi_5}=+1$.
+\item At $v=q_3$ (inert): $\Nm_{K/\Q}(\varpi)=q_5$ and $\leg{q_5}{q_3}=+1$ give $\varpi\in K_{q_3}^{\times 2}$, so $\operatorname{inv}_{q_3}=+1$.
+\item At $v=\pi_2$: on $K_{\pi_2}^\times/K_{\pi_2}^{\times 2}=\langle 1+i,i,1+2i,5\rangle$, the Hilbert character $(-,\varpi)_{\pi_2}=(-,i(1+2i))_{\pi_2}$ equals $(-1,-1,-1,+1)$ (independent of~$5$). Take the local point $P_{\pi_2}=(2,z_1,1,z_3)\in C_{(1,q_3,q_3)}(K_{\pi_2})$, where $z_1=\pm i(1+O(4))$ solves $z_1^2=q_3(1+4q_5)\equiv -1\pmod 8$ and $z_3=1+2(1-i)+O(4)$ solves $z_3^2=1+4q_5(1-i)\equiv(1-2i)^2\pmod 8$. Then $L_2(P_{\pi_2})=2(1-i)(1+O(2))$ and $L_3'(P_{\pi_2})=i(\pm a-b)-2q_5c+O(4)$:
+  \begin{itemize}
+  \item In Case~II ($2\parallel a$, $b,c$ odd), $L_3'\equiv -ib\equiv\pm i\pmod 2$, so $L_2L_3'\equiv\pm 2(1+i)\equiv 1+i\pmod{\langle 5\rangle K_{\pi_2}^{\times 2}}$ (bits $[1,0,0,*]$), yielding $\operatorname{inv}_{\pi_2}(\mathcal A_{(3,5)})=-1$;
+  \item In Case~I ($a,b$ odd, $2\parallel c$), choosing the sign of $z_1$ so that $4\mid(\pm a-b)$ gives $L_3'\equiv 4\pmod 8$, so $L_2L_3'\equiv 8(1-i)\equiv i(1+i)\pmod{\langle 5\rangle K_{\pi_2}^{\times 2}}$ (bits $[1,1,0,*]$), yielding $\operatorname{inv}_{\pi_2}(\mathcal A_{(3,5)})=(-1)(-1)=+1$.
+  \end{itemize}
+  Thus $\operatorname{inv}_{\pi_2}(\mathcal A_{(3,5)})=(-1)^{v_2(a)}$ unconditionally.
+\item At $v=\pi_5$: let $r_3\in\F_{\pi_5}^\times=\F_{q_5}^\times$ satisfy $r_3^2=q_3$ with $ar_3\equiv -ib\pmod{\pi_5}$ (possible since $q_3a^2+b^2=q_5c^2$ and $q_5\nmid ab$). Take $P_{\pi_5}=(1,r_3+O(q_5),1,1+\frac{1-i}{2}q_5+O(q_5^2))\in C_{(1,q_3,q_3)}(K_{\pi_5})$. Then $L_2L_3'(P_{\pi_5})=(1-i)q_5\cdot ar_3\cdot(1+O(\pi_5))$. Since $((1-i)q_5,\varpi)_{\pi_5}=1$ and every odd prime $\ell\mid a$ satisfies $b^2\equiv q_5c^2\pmod\ell\implies\leg{q_5}{\ell}=1$, quadratic reciprocity gives $\leg{a}{q_5}=\leg{2}{q_5}^{v_2(a)}=(-1)^{v_2(a)}$, whence
+\[
+\operatorname{inv}_{\pi_5}\bigl(\mathcal A_{(3,5)}(P_{\pi_5})\bigr) = \left(\frac{ar_3}{\pi_5}\right)_2 = \leg{a}{q_5}\leg{r_3}{q_5} = (-1)^{v_2(a)}\leg{q_3}{q_5}_4.
+\]
+\end{itemize}
+Multiplying over all places of~$K$, the auxiliary parity $(-1)^{v_2(a)}$ cancels identically:
+\[
+\prod_v \operatorname{inv}_v\bigl(\mathcal A_{(3,5)}\bigr) = (-1)^{v_2(a)}\cdot(-1)^{v_2(a)}\leg{q_3}{q_5}_4 = \leg{q_3}{q_5}_4 = -1.
+\]
+Hence $C_{(1,q_3,q_3)}(K)=\emptyset$ by Hilbert reciprocity; non-degeneracy of the alternating Cassels--Tate pairing on $\Sel^{(2)}/E[2]\cong\F_2^2$ forces $\rank E_{\mathrm{tri}}^{(q_3q_5)}(K)=\rank E_{\mathrm{tri}}^{(2q_3q_5)}(K)=0$.
+
+\emph{Part~(4) (Family~B2: Explicit multi-prime Brauer--Manin obstruction $\mathcal A_{(1,1)}$).}
+Let $q_1,q_2\equiv 1\pmod 8$ satisfy $\leg{q_1}{q_2}=-1$ and $\chi_{1+i}(q_1)\chi_{1+i}(q_2)=-1$, and set $d=q_1q_2\equiv 1\pmod 8$. Choose primary Gaussian primes $\pi_1\mid q_1$ and $\pi_2\mid q_2$ ($\pi_j\equiv 1\pmod{2+2i}$). Because $\leg{q_1}{q_2}=-1$, replacing $\pi_2$ by $\bar\pi_2$ if necessary uniquely selects $\left(\frac{\pi_2}{\pi_1}\right)_2=+1$ (and hence $\left(\frac{\pi_1}{\pi_2}\right)_2=\left(\frac{\bar\pi_2}{\bar\pi_1}\right)_2=\left(\frac{\bar\pi_1}{\bar\pi_2}\right)_2=+1$ by primary quadratic reciprocity and conjugation). Meanwhile, for any primary prime $\pi=a+bi\mid q\equiv 1\pmod 8$, $\left(\frac{\pi}{\bar\pi}\right)_2=\leg{2a}{q}=\leg{|a|}{q}=\leg{q}{|a|}=\leg{b^2}{|a|}=+1$. Set $\beta:=\bar\pi_1\pi_2$. Then $\beta\equiv 5\pmod{K_{\pi_2}^{\times 2}}$ (since $\chi_{1+i}(q_1)\chi_{1+i}(q_2)=-1$ puts exactly one of $\bar\pi_1,\pi_2$ in $5K_{\pi_2}^{\times 2}$ and the other in $K_{\pi_2}^{\times 2}$), $\beta$ is a square at $\pi_1$ and $\bar\pi_2$, and $\beta/d=(\pi_1\bar\pi_2)^{-1}$ is a square at $\bar\pi_1$ and $\pi_2$. Applying Theorem~\ref{thm:2isog-parity}(2) gives $\Sel^{(2)}(E_{\mathrm{tri}}^{(d)}/K)/E[2]=\langle C_1,C_2\rangle$ with $C_1=(i,1,i)$ and $C_2=(1,\beta,\beta)$.
+
+Exactly as in Family~8 (Theorem~\ref{thm:brauer-manin}(2)), solve $n^2-2m^2=d$ ($n>0$ odd, $2\mid m$ since $d\equiv 1\pmod 8$) in the PID $\Z[\sqrt 2]$, set $v_1=(1+i)m$ and $v_2=in$, and form the unramified quaternion algebra on $C_1: iz_1^2-z_2^2=dz_0^2$, $z_1^2-z_3^2=dz_0^2$:
+\[
+\mathcal A_{(1,1)} := \left(\frac{(z_1-z_3)(iv_1z_1-v_2z_2-dz_0)}{z_0^2},\;\beta\right) \in \operatorname{Br}(C_1)[2].
+\]
+Every $E[2]$-multiplier lies in $\langle i,d\rangle$ and satisfies $(i,\beta)_v=(d,\beta)_v=1$ at every place~$v$ of~$K$. Evaluating $\operatorname{inv}_v(\mathcal A_{(1,1)})$:
+\begin{itemize}
+\item At $v\nmid 2d$: good reduction gives $+1$;
+\item At $v\in\{\pi_1,\bar\pi_2\}$: $\beta\in K_v^{\times 2}$ gives $+1$;
+\item At $v=\pi_2$ (above~$2$): the identical computation as in Theorem~\ref{thm:brauer-manin}(2) at $P_{\pi_2}=(1,0,i\sqrt d,i\sqrt d)$ yields even valuation $v_{\pi_2}(L_2L_3)$ and $\beta\equiv 5\pmod{K_{\pi_2}^{\times 2}}$, hence $\operatorname{inv}_{\pi_2}(\mathcal A_{(1,1)})=+1$;
+\item At $v\in\{\bar\pi_1,\pi_2\}$ (the two odd primes dividing $\beta$): evaluating at $P_v=(1,1,-r_v+O(d),\sqrt{1-d})$ with $r_v^2=i$ gives $L_2L_3(P_v)=idv_1(1+O(v))$; since $(d,\beta)_v=1$ and $i\in K_v^{\times 2}$,
+\[
+\operatorname{inv}_{\bar\pi_1}(\mathcal A_{(1,1)}) = \left(\frac{v_1}{\bar\pi_1}\right)_2 = \chi_{1+i}(q_1)\leg{m}{q_1},\qquad
+\operatorname{inv}_{\pi_2}(\mathcal A_{(1,1)}) = \left(\frac{v_1}{\pi_2}\right)_2 = \chi_{1+i}(q_2)\leg{m}{q_2}.
+\]
+\end{itemize}
+Because $d=n^2-2m^2\equiv n^2\pmod\ell$ for every odd prime $\ell\mid m$ and $d\equiv 1\pmod 8$, quadratic reciprocity gives $\leg{m}{d}=\leg{m}{q_1}\leg{m}{q_2}=+1$. Multiplying over all places yields
+\[
+\prod_v\operatorname{inv}_v\bigl(\mathcal A_{(1,1)}\bigr) = \chi_{1+i}(q_1)\chi_{1+i}(q_2)\leg{m}{q_1q_2} = \chi_{1+i}(q_1)\chi_{1+i}(q_2) = -1,
+\]
+proving $C_1(K)=\emptyset$ and hence $\rank E_{\mathrm{tri}}^{(q_1q_2)}(K)=\rank E_{\mathrm{tri}}^{(2q_1q_2)}(K)=0$.
+\end{proof}
+
+\begin{corollary}[Pure-algebra semiprime exclusion densities to infinity]\label{cor:semiprime-pure-density}
+Without invoking asymptotic Selmer distributions, Theorem~\ref{thm:semiprime-routeB} (together with Theorem~\ref{thm:all-3mod8} and Theorem~\ref{thm:pi2-locking}(2)) unconditionally certifies the following exact densities across all unordered odd-prime semiprimes $d=q_1q_2$ and twice-semiprimes $2d=2q_1q_2$:
+\begin{enumerate}
+\item $\frac{14}{64}=\frac{7}{32}=21.875\%$ have certified $\rank E_{\mathrm{tri}}^{(d)}(\Q(i))=\rank E_{\mathrm{tri}}^{(2d)}(\Q(i))=0$, excluding both $d$ and $2d$ from $\{d_0,d_1,d_2,d_3\}$ of every $4$-colour solution;
+\item an additional disjoint $\frac{20}{64}=\frac{5}{16}=31.25\%$ have certified $s_2(\operatorname{Jac}(C^d)/\Q)=s_2(\operatorname{Jac}(C^{2d})/\Q)=1$ ($\rank\le 1$), excluding both $d$ and $2d$ as composite twist $\ell n$ of every $1$- and $2$-colour solution and excluding at least one of $\{d,2d\}$ from $\{d_0,d_1,d_2,d_3\}$ of every $4$-colour solution;
+\item in total, pure explicit reciprocity unconditionally excludes $\frac{34}{64}=\frac{17}{32}=53.125\%$ of all rational semiprimes and twice-semiprimes as $\ell n$ for $1$- and $2$-colour solutions, and at least $\frac{24}{64}=\frac{3}{8}=37.5\%$ from $\{d_0,d_1,d_2,d_3\}$ of every $4$-colour solution (and as $\sfpart(L)$ for every $1$-colour or prime-kernel solution).
+\end{enumerate}
+\end{corollary}

@@ -1,0 +1,248 @@
+\section{Intrinsic Counting, Affine Topology, Universal $24\mid q$, Sharpened Integer Pair-Sum Exclusions, and Pythagorean Circle Orbits (Versions~21.0.0--22.0.0)}
+\label{sec:v21-counting-topology-24divq-orbits}
+
+Advancing simultaneously across intrinsic whole-plane counting, the complex topology and Hodge theory of the signed surface~$X$, universal denominator and Brauer obstructions, singular low-genus plane images, and the Pythagorean circle family of signed half-sum fibres, this section establishes five unconditional theorem complexes (zero GRH, zero BSD, zero height cutoffs), incorporating the Version~22.0.0 referee audit revisions:
+\begin{enumerate}
+\item \emph{Intrinsic Distance/Difference Counts, Signed Half-Sum Density Zero, and Status of $Q^{7/12+\varepsilon}$}: establishing unconditionally the intrinsic bounds $N_r(B)\ll B^{3/\sqrt 8}(\log 2B)^C$ and $N_\Delta(B)\ll B^{3/\sqrt 6}(\log 2B)^C$ (on the physical open $hT\ne 0$), the signed half-sum product law $\prod_s\operatorname{den}(t_s)\ge q^4$ giving natural density zero $\#\{t\in\mathcal T_{\mathrm{large}}:H(t)\le B\}\ll B^{3/2}(\log 2B)^C$ directly from Theorem~\ref{thm:v19-whole-plane-denominator}'s proved $N_{\mathrm{den}}(Q)\ll Q^{3/4}(\log 2Q)^C$, the exact $109$-leaf rational interval cover of $[0,7/10]^4$, and the equal-content $t_i=1/4$ barrier, while \textbf{withholding} in Version~22.0.0 the earlier $N_{\mathrm{den}}(Q)\ll_\varepsilon Q^{7/12+\varepsilon}$ claim pending uniform control of the real archimedean norm and nodal determinant for the same angular polarization (Theorem~\ref{thm:v21-whole-plane-7-12} and Remark~\ref{rem:v22-7-12-status});
+\item \emph{Simple Connectedness of $X^{\mathrm{aff}}_\C$, Constant Period Maps, Sharp $24$-Node Irregularity Bound, and Universal Two-Divisor Obstruction}: proving $\pi_1(X^{\mathrm{aff}}_\C)=\pi_1(X^{\mathrm{res}}_\C)=\pi_1(\widetilde{\mathcal S}_\C)=1$ ($\operatorname{Pic}(\widetilde{\mathcal S}_\C)_{\mathrm{tors}}=0$) and hence constancy of all smooth projective period maps over any finite \'etale cover of $X^{\mathrm{aff}}_\C$ (via Armstrong~\cite{armstrong1968} and Schmid~\cite{schmid1973}), while $\pi_1(X^\circ)=\Gamma\times_G\Gamma$ has $H_1(X^\circ,\Z)\cong(\Z/2)^{10}$ and every cover of $X^\circ$ with $q_{\mathrm{irr}}>0$ must ramify over all $8$ nodes at $\ge 3$ corners ($\ge 24$ affine nodes, sharp: attained by exactly $4$ connected double covers at $24$ affine nodes plus $1$ at $32$ nodes, and unbounded $q_{\mathrm{irr}}\ge 1+2m^2$ via the $E[2m]$ double cover; $q_{\mathrm{irr}}\ge 3$ on the compact smooth locus requires all $40$ nodes); and establishing the universal two-divisor Ru--Vojta~\cite{ruvojta2020} pseudoeffectivity obstruction $L-b_1B_1-b_2B_2\in\overline{\mathrm{Eff}}(V)$ alongside exact split-endpoint realization ($p\ge 17$, impossible at $p=5,13$) and three-corner Gaussian content finiteness (Theorem~\ref{thm:v21-topology-periods-24nodes});
+\item \emph{Universal $24\mid q$, All-Valuations Unramified Brauer Class $\alpha$, Unrestricted Integer Pair-Sum Exclusions $N_{\mathrm{opp}}\ge 97$ and $N_{\mathrm{adj}}\ge 12$, and $\omega(q)\ge 4$ Throughout $\sum r_j<12$}: proving $24\mid q$, $a\pm b\in\{1,7\}\pmod 8$, and $\Q(\sqrt 2)$-splitting of all prime divisors of $A_j\pm B_j$, proving that $\alpha=(2,(x+y)/(x+y-1))\in\operatorname{Br}(V)[2]\setminus\operatorname{Br}(\Q)$ is unramified along \emph{every} prime divisor (including every nodal exceptional divisor), and---sharpened in Version~22.0.0---proving unrestrictedly (for arbitrary $g\ge 1$) that every integer opposite pair sum $r_0+r_3=N$ satisfies \emph{$N\ge 97$} (combining two-chart mod-$11$ elimination, rank-$0$ $E_A(N)$ for $N\in\{5,7,17,31,41,73,79,89\}$, and interval-certified nonvanishing $L(B_{23},1)>1.26, L(B_{47},1)>0.55$ via Gross--Zagier--Kolyvagin~\cite{grosszagier1986,kolyvagin1990}), that every integer adjacent pair sum satisfies \emph{$N\ge 12$}, and hence that \emph{every point with $g=1$ and $\sum r_j<12$}---covering the closed disk of radius $\sqrt{17/2}\approx 2.915$ around $(1/2,1/2)$ as well as $[-1,2]^2$---forces \emph{$\omega(q)\ge 4$}, alongside compact finiteness for $\omega(q)\le 3$ and bounded~$g$ with a varying third prime (Theorem~\ref{thm:v21-24divq-brauer-pairsums-omega4});
+\item \emph{Gaussian Degree Parity and Unrestricted Finiteness on Singular Elliptic and Rational Plane Images}: proving that $\deg(z)$ and $\deg(w)$ are even on every curve on $X_K$, proving unrestricted rational-point finiteness on every singular plane curve $B_0/\Q$ of geometric genus~$1$ with odd Gaussian degree~$d$, $d=2$, or at most one geometric branch at each corner it meets, and excluding all unibranch-at-corners rational signed curves over~$\Q$ (Theorem~\ref{thm:v21-singular-elliptic-rational-images}, with the uncertified odd-$d$ elliptic-lift stratum omitted in Version~22.0.0); and
+\item \emph{Uniform Half-Sum Fibre Bounds, Trivial Vertical Brauer Group, Pythagorean Circle Orbit Finiteness \& $2$-Saturation, and Paired-Obstruction Rank Jumps}: proving $\operatorname{Br}_{\mathrm{vert}}(X_B/B)=\operatorname{im}(\operatorname{Br}(B))$ for every base change $B\to\mathbf P^1_t$, proving the uniform whole-fibre bound $\#U_t(\Q)\le\exp(C(1+\omega(|\Delta_t|)))\ll_\varepsilon (1+H(t))^\varepsilon$, proving finiteness of rational lifts on the Pythagorean circle for every fixed section $P_{m,e}=mS+eT$ (via Ulmer--Urz\'ua~\cite{ulmerurzua2021} tangency bounds for $|m|\ge 10$, $15$ Hensel prime certificates for $3\le |m|\le 9$ and $(2,1)$, and genus-$4$ $v^2=HJK_e$ for $|m|=1$), proving universal $2$-saturation of $G_s=\langle S(s),T\rangle$ and $m+2e\equiv 2\pmod 4$ (upgrading the dyadic-unit orbit obstruction of Theorem~\ref{thm:v19-corrected-richelot-circle-mw}(4) from $13/16$ to \emph{$14/16=7/8$}, leaving only $m\equiv 2,6\pmod 8$) with varying-index count \emph{$N_{\mathrm{orb}}(Q)\ll_\varepsilon Q^\varepsilon$}, and constructing an infinite family of positive-rank genus-$2$ rank jumps via $B:Y^2=X^3-52X+144$ whose entire abscissa $z=2t+r$ is excluded on all nontrivial circle fibres by rank-$0$ $E_{\mathrm{pair}}:Y^2=X(X^2-16X+68)$ (Theorem~\ref{thm:v21-halfsum-uniform-circle-orbits}).
+\end{enumerate}
+
+\begin{remark}[Version~22.0.0 revisions and verification]
+\label{rem:v21-attribution}
+Version~22.0.0 incorporates the following revisions and sharpenings across this section, supported by the standalone Python and PARI/GP scripts (\texttt{localscan.py}, \texttt{pairs.gp}, \texttt{analytic.gp}, \texttt{checks.py}, supplementing \texttt{magma/verify\_v21.m} and Lean~4 Modules~26--27): (i)~the earlier $Q^{7/12+\varepsilon}$ whole-plane exponent is withheld (Remark~\ref{rem:v22-7-12-status}) while preserving the proved $Q^{3/4}(\log 2Q)^C$ bound, intrinsic counts $N_r(B),N_\Delta(B)$, density zero for $\mathcal T_{\mathrm{large}}$, and exact $109$-leaf optimization; (ii)~the $24$-node double-cover count is corrected from $5$ to $4$ at $24$ affine nodes (plus $1$ at $32$ nodes) and the unbounded irregularity tower uses the $E[2m]$ double cover; (iii)~the unrestricted integer pair-sum lower bounds are sharpened from $N_{\mathrm{opp}}\ge 23, N_{\mathrm{adj}}\ge 9$ ($\sum r_j\le 10$) to $N_{\mathrm{opp}}\ge 97, N_{\mathrm{adj}}\ge 12$ and $\sum r_j<12$ (covering the closed disk of radius $\sqrt{17/2}$); and (iv)~the uncertified odd-$d$ elliptic-lift stratum claim of Version~21.0.0 is omitted.
+\end{remark}
+
+\subsection{Intrinsic Distance/Difference Counts, Signed Half-Sum Density Zero, and Status of $Q^{7/12+\varepsilon}$}
+\label{subsec:v21-counting-7-12}
+
+Let $X\subset\mathbf P^6_{[q:A:B:a_0:a_1:a_2:a_3]}$ be the degree-$16$ projective signed four-distance surface, write $(x,y)=(a/q,b/q)$ with $q>0$, $\gcd(a,b,q)=1$, $a_j=qr_j\in\Z_{>0}$ on the positive branch, $g=\gcd(q,a_0,a_1,a_2,a_3)$, $b_j=\gcd(a-u_jq,b-v_jq)>0$, and $M=\prod_{j=0}^3 b_j$. Let $N_{\mathrm{den}}(Q)$ count physical four-distance points anywhere in $\Q^2$ with $q\le Q$, $N_r(B)$ those with least common distance denominator $b:=q/g\le B$, and $N_\Delta(B)$ those with least common difference denominator $b_\Delta\le B$ for $u=r_1-r_0$, $v=r_2-r_0$, $h=r_3-r_1-r_2+r_0$.
+
+\begin{theorem}[Intrinsic Distance/Difference Counts, Signed Half-Sum Parameter Density Zero, and Equal-Content Barrier]
+\label{thm:v21-whole-plane-7-12}
+Every assertion below holds unconditionally across the entire affine plane $\Q^2$, with no restriction on~$g$, prime support, or real coordinates.
+\begin{enumerate}
+\item \emph{(Whole-plane denominator baseline and exact $109$-leaf optimization.)} By Theorem~\ref{thm:v19-whole-plane-denominator},
+\begin{equation}
+\label{eq:v21-7-12}
+N_{\mathrm{den}}(Q) \;\ll\; Q^{3/4}(\log(2Q))^C.
+\end{equation}
+On the ordered content cube $[0,7/10]^4$, exact rational interval bisection certifies that the $109$-leaf cover ($217$ boxes, $108$ bisections, max depth~$18$) keeps the auxiliary polarization, nodal, and prescribed-pair exponent function strictly below $7/12$ (with $f(7/10)=\frac{147}{80\sqrt{10}}<\frac7{12}$ on $t_1\ge 7/10$, \texttt{magma/\allowbreak verify\_\allowbreak v21.m}, Check~1); see Remark~\ref{rem:v22-7-12-status} regarding the withheld $Q^{7/12+\varepsilon}$ global bound.
+
+\item \emph{(Intrinsic distance and difference denominator counts.)} There exists an absolute constant~$C>0$ such that on the physical open locus $hT\ne 0$,
+\begin{equation}
+\label{eq:v21-dist-diff}
+N_r(B) \;\ll\; B^{3/\sqrt 8}(\log(2B))^C, \qquad
+N_\Delta(B) \;\ll\; B^{3/\sqrt 6}(\log(2B))^C,
+\end{equation}
+with $g\mid b_\Delta\mid b$. The boundary $T=0$ of the difference sextic $(hT^2+X)^2+(hT^2+Y)^2=T^2P^2$ ($P=2uv+2h(u+v)+h^2$, $X=u(P-hu)$, $Y=v(P-hv)$) is the reduced union of two smooth conjugate elliptic cubics $X\pm iY=0$ meeting at $5$ transverse points and $2$ tacnodes.
+
+\item \emph{(Signed half-sum parameter density zero and balanced-profile barrier.)} Let $t_s$ ($s$ running over the $8$ sign patterns modulo reversal) be the signed half-sum parameters of a physical point $(x,y)$. Then
+\begin{equation}
+\label{eq:v21-halfsum-den}
+\prod_s \operatorname{den}(t_s) \;\ge\; q^4, \qquad
+\operatorname{den}(t_s) \;\ge\; \frac{g^3}{q}\;\;\text{for every }s.
+\end{equation}
+In particular, every solution admits at least one sign choice with $\operatorname{den}(t_s)\ge\sqrt q$ (and at least three signs with $\operatorname{den}(t_s)\ge q^{1/3}$), and the set $\mathcal T_{\mathrm{large}}$ of all rational half-sum parameters admitting a witness with $\operatorname{den}(t)\ge\sqrt q$ has \emph{natural density~$0$} in~$\Q$, satisfying unconditionally via~\eqref{eq:v21-7-12}
+\[
+\#\bigl\{t\in\mathcal T_{\mathrm{large}}: H(t)\le B\bigr\} \;\ll\; B^{3/2}(\log(2B))^C
+\]
+(compared to $\asymp B^2$ rational numbers of height $\le B$). Conversely, on the equal-content profile $t_i=\log_Q b_i=1/4$, the angular and whole-prime-power determinant framework satisfies $2A\ge 3\sqrt 3/8$ for all $H+\sum a_iF_i$ and $u+(1-u)/6\ge 7/12$ whenever $\ge 2$ prime contents are fixed, marking $7/12$ as the sharp stopping point of this method.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Version~22.0.0 status of the withheld $Q^{7/12+\varepsilon}$ exponent]
+\label{rem:v22-7-12-status}
+Version~21.0.0 asserted $N_{\mathrm{den}}(Q)\ll_\varepsilon Q^{7/12+\varepsilon}$ by combining the $109$-leaf interval optimization of Theorem~\ref{thm:v21-whole-plane-7-12}(1) with angular polarizations $H+\sum b_jF_j$, moving low-degree curve classification, nodal determinant gains $m^{-1/\sqrt 2}$, and the degree-$32$ relative-Gaussian-squareclass cover $X_{d_1}$. While the $109$-leaf rational optimization, the degree-$32$ local count, and the low-degree pencil classification check cleanly, an independent audit identified an unclosed analytic step: obtaining uniform simultaneous control of the real archimedean norm and the nodal determinant bound for the \emph{same} angular polarization (and uniform moving-curve counting across polarizations) requires an additional proof not yet supplied. Accordingly, the global $Q^{7/12+\varepsilon}$ claim is \textbf{withheld} in Version~22.0.0, and the unconditional whole-plane denominator bound stands at $N_{\mathrm{den}}(Q)\ll Q^{3/4}(\log(2Q))^C$ (Theorem~\ref{thm:v19-whole-plane-denominator}), which already establishes natural density zero ($O(B^{3/2}(\log 2B)^C)$) for $\mathcal T_{\mathrm{large}}$ in Part~(3).
+\end{remark}
+
+\begin{proof}
+(1) The global bound~\eqref{eq:v21-7-12} is Theorem~\ref{thm:v19-whole-plane-denominator}. On the minimal resolution $M$ of the normalization of $\mathbf P^1_z\times\mathbf P^1_w$ in the signed distance field, the angular intersection numbers $H^2=16$, $H\cdot F_j=8$, $F_i\cdot F_j=4$ ($i\ne j$), $F_j^2=0$, $H\cdot C=2$, $F_j\cdot C=1$, $C^2=-2$, the ratios $D/B^2\in\{160/49, 7/2, 568/169\}>175/54$, $f(7/10)=\frac{147}{80\sqrt{10}}<\frac7{12}$, and the $109$-leaf rational interval cover of $[0,7/10]^4$ ($217$ boxes, $108$ bisections, max depth~$18$: $27$ prescribed-pair, $8$ three-angle global, and $16,43,15$ nodal leaves) are machine-checked in Lean~4 Theorem~26.1 and \texttt{magma/verify\_v21.m} (Check~1).
+
+(2) On the geometrically integral degree-$8$ distance surface $Y\subset\mathbf P^4_{[b:r:k:l:n]}$ cut out by $F_2=2rn+2kl+2n(k+l)+n^2=0$ and $F_4=(b^2-2rk-k^2)^2+(b^2-2rl-l^2)^2-4b^2r^2=0$ (Lean~4 Theorem~26.5), the weighted initial ideal for $\delta=(0,1,0,0,-1)$ is the regular sequence $(2(rn+kl),4r^2(k^2+l^2-b^2))$ with Hilbert series $H(u,z)=\frac{(1-u^2)(1-u^4z^2)}{(1-u)^3(1-uz)(1-u/z)}$ satisfying $(z\partial_z H)(u,1)=-\frac{2u^4}{1-u^4}H(u,1)\le 0$, giving $s_m=4m^2+O(m)$ and Salberger/BCN~\cite{salberger2023,binyaminicluckersnovikov2024} auxiliary degree $a=3/(2\sqrt 8)$, hence $N_r(B)\ll B^{3/\sqrt 8}(\log(2B))^C$. From $2x=1-u(r_1+r_0)$ and $2y=1-v(r_2+r_0)$ (Lean~4 Theorem~26.5), $q\mid 2b_\Delta b$ and oddness of~$g$ force $g\mid b_\Delta\mid b$. The seven-cubic inverse from the difference sextic $(hT^2+X)^2+(hT^2+Y)^2=T^2P^2$ to~$X$ on the physical open $hT\ne 0$ (Lean~4 Theorem~26.5) rules out rational lines and conics by the degree gap, giving $N_\Delta(B)\ll B^{3/\sqrt 6}(\log(2B))^C$. At $T=0$, the boundary splits into two smooth elliptic quartics projected from $P_0=[1:1:1:1]$ to the cubics $X\pm iY=0$ meeting transversely at $(0,0),(-1,0),(0,-1),(-1,-1),(-1/2,-1/2)$ with Jacobians $1,1,1,1,-1/4$ (Lean~4 Theorem~26.5) and with two tacnodes at $[1:0:0],[0:1:0]$, verified over $\F_p$ for $5\le p\le 29$ in \texttt{magma/verify\_v21.m} (Check~2).
+
+(3) The British-flag quartet product $\prod_{\sigma,\tau=\pm 1}(a+d+\sigma b+\tau c)=4((ad)^2-(bc)^2)=-4(2x-1)(2y-1)$ (Lean~4 Theorem~26.4; \texttt{check\_p1a.py}) gives $|2x-1|_p=|2y-1|_p=p^{v_p(q)}$ at every split prime with $v_p(g)>0$, whence each factor has $|2t_s|_p\ge p^{3v_p(g)-v_p(q)}$ and each sign quartet has product $p^{2v_p(q)}$, while primes with $v_p(g)=0$ pair the $8$ signs by flipping a unit-norm distance; multiplying yields~\eqref{eq:v21-halfsum-den}. By exact pigeonhole on $\prod_{s=1}^8 d_s\ge q^4$ with $d_s\mid q$ (Lean~4 Theorem~26.4), at least one sign has $d_s\ge q^{1/2}$ and at least three have $d_s\ge q^{1/3}$; inserting $q\le B^2$ into the proved bound~\eqref{eq:v21-7-12} yields $\#\{t\in\mathcal T_{\mathrm{large}}:H(t)\le B\}\ll B^{3/2}(\log(2B))^C$. Finally, on $t_i=1/4$, $\sum a_i^2\ge s^2/4$ and $64\cdot 9(1+3s/8)^2-27(16+16s+3s^2)=144>0$ (Lean~4 Theorem~26.1) establish $2A\ge 3\sqrt 3/8$ and the $7/12$ barrier.
+\end{proof}
+
+\subsection{Affine Fundamental Groups, Constant Period Maps, Sharp $24$-Node Bound, and Two-Divisor Obstruction}
+\label{subsec:v21-topology-24nodes}
+
+Let $X^{\mathrm{aff}}_\C$ be the affine signed surface $r_j^2=(z-c_j)(w-\bar c_j)$, $X^\circ\subset X^{\mathrm{aff}}_\C$ its smooth locus (complement of the $32$ affine $A_1$-nodes), and $X^{\mathrm{res}}_\C$ its minimal resolution.
+
+\begin{theorem}[Topology, Period Rigidity, $24$-Node Bound, and Two-Divisor Obstruction]
+\label{thm:v21-topology-periods-24nodes}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Simple connectedness and constant period maps.)} Topologically over~$\C$,
+\begin{equation}
+\label{eq:v21-pi1}
+\pi_1(X^{\mathrm{aff}}_\C)=\pi_1(X^{\mathrm{res}}_\C)=\pi_1(\widetilde{\mathcal S}_\C)=1,
+\qquad
+\pi_1(X^\circ)=\Gamma\mathbin{\times_G}\Gamma,
+\qquad
+H_1(X^\circ,\Z)\cong(\Z/2\Z)^{10},
+\end{equation}
+where $\Gamma=C_2*C_2*C_2*C_2$ and $G=\Gamma^{\mathrm{ab}}\cong(\Z/2\Z)^4$; in particular $\operatorname{Pic}(\widetilde{\mathcal S}_\C)_{\mathrm{tors}}=0$, and $\pi_1^{\mathrm{\acute et}}(X^{\mathrm{aff}}_\Q)\xrightarrow{\sim}\operatorname{Gal}(\overline\Q/\Q)$. A basis of the $10$ quadratic covers of $X^\circ$ over $\Q(i,\sqrt 2)$ is given by adjoining square roots of $z-c_i$ ($1\le i\le 4$) and $r_i+r_j+d_{ij}$ ($i<j$, $d_{ij}=|c_i-c_j|\in\{1,\sqrt 2\}$), of which $2^8-1$ nontrivial covers descend to~$\Q$. Consequently, by Schmid's Theorem of the Fixed Part~\cite[Thm.~7.22]{schmid1973}, every smooth projective family of curves of genus $\ge 2$ or polarized abelian varieties over any connected finite \'etale cover of $X^{\mathrm{aff}}_\C$ has constant coarse moduli map (blocking unramified period variations of Lawrence--Venkatesh / Lawrence--Sawin~\cite{lawrencesawin2025} type).
+
+\item \emph{(Sharp $24$-node irregularity theorem.)} Let $Y\to X^{\mathrm{aff}}_\C$ be the normalization in the function field of any connected finite \'etale cover of $X^\circ$ of arbitrary degree, with smooth projective irregularity $q_{\mathrm{irr}}$. If $q_{\mathrm{irr}}>0$, then $Y\to X^{\mathrm{aff}}_\C$ ramifies over every one of the $8$ nodes at each of at least three corners---hence over at least \emph{$24$ distinct affine nodes}. This bound is sharp for $q_{\mathrm{irr}}=2$ (attained among the $1{,}023$ connected double covers of $X^\circ$ by exactly $4$ covers branched along $24$ affine nodes, plus $1$ further cover branched along all $32$ affine nodes, corrected in Version~22.0.0 and verified in \texttt{checks.py}) and for unbounded irregularity $q_{\mathrm{irr}}\ge 1+2m^2$. On the compact product quotient ($40$ nodes), $q_{\mathrm{irr}}>0$ requires ramification over $\ge 32$ nodes and $q_{\mathrm{irr}}\ge 3$ requires \emph{all $40$ nodes}.
+
+\item \emph{(Universal two-divisor Ru--Vojta obstruction and three-corner content finiteness.)} On $R=K[z,w,r_0,\dots,r_3]/(r_j^2-(z-c_j)(w-\bar c_j))$, the unique boundary valuation $B_z$ over generic $z=\infty$ satisfies $-\ord_{B_z}(\sum P_I r_I)=\max(2\deg_z P_I+|I|)$, and exact split-endpoint half-cancellation $2v_p(g)=v_p(q)>0$ is locally realized at every split prime $p\ge 17$ (impossible at $p\in\{5,13\}$). On \emph{every} smooth projective model~$V$ of $X$, for \emph{every} big Cartier divisor~$L$ and \emph{every} properly intersecting effective boundary configuration $\{D_j\}$ with $b_i=\sum_j\operatorname{mult}_{B_i}(D_j)\beta(L,D_j)$ (Ru--Vojta~\cite{ruvojta2020}), the class
+\[
+L - b_1 B_1 - b_2 B_2 \;\in\; N^1(V)_\R
+\]
+is pseudoeffective. On the arithmetic side, for fixed finite prime sets $S,T$, there are only finitely many four-distance points with $\operatorname{supp}(q)\subseteq S$ and $\operatorname{supp}(\sfpart(b_j))\subseteq T$ at any \emph{three} corners (or with $[F_J(z)]=[\prod_{j\in J}(z-c_j)]$ in a fixed finite subset of $K^\times/K^{\times 2}$ for $|J|\ge 3$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Identifying $X^{\mathrm{aff}}_\C=(C_z\times C_w)/G$ as the orbit space of the bidisk by $P=\Gamma\times_G\Gamma$ (and analogously with the compact $5$-punctured orbifold group $\Gamma_*$), Armstrong's orbit-space theorem~\cite{armstrong1968} equates $\pi_1(X^{\mathrm{aff}}_\C)$ with $P$ modulo the normal subgroup generated by point stabilizers $(s,s)$ and $(asa^{-1},s)$, which kills both the diagonal and $([\Gamma,\Gamma],1)$, hence all of~$P$. Resolving an $A_1$-node replaces the cone on $\mathbf{RP}^3$ by a simply connected disk bundle over $\mathbf P^1$, preserving $\pi_1=1$; deleting the discrete preimage of the nodes leaves a free $P$-action on a simply connected $4$-manifold, giving $\pi_1(X^\circ)=P=[\Gamma,\Gamma]\rtimes\Delta\Gamma$ and $H_1(X^\circ,\Z)=G\oplus\bigwedge^2 G\cong(\Z/2)^{10}$. The quadratic-cover identities $(r_i+r_j)^2-d_{ij}^2=(s_it_j+s_jt_i)^2$, $2UVf_+=(UV+d_{ij})^2$ ($U=s_i+s_j,V=t_i+t_j$), and $(s_i+t_i)^2=2(r_i+x-u_i)$ (Lean~4 Theorem~26.6) show that $f_+=r_i+r_j+d_{ij}$ is \'etale on $X^\circ$ with restriction dual to $e_i\wedge e_j$, while $\sqrt 2$-conjugation flips diagonal $f_+\leftrightarrow f_-$, leaving $2^8-1$ rational classes. Since every finite \'etale cover $B\to X^{\mathrm{aff}}_\C$ is simply connected, every local system extending to $B$ has trivial monodromy on $B_{\mathrm{reg}}$, so Schmid's Theorem of the Fixed Part~\cite[Thm.~7.22]{schmid1973} and Torelli force constant period and coarse moduli maps.
+
+(2) For $H\le P$ with normal core $H_0$ and projections $\Delta_j=\operatorname{pr}_j(H)$ uniformizing curves $B_j$, setting $K_1=\{k:(k,1)\in H_0\}$ and $K_2=\{k:(1,k)\in H_0\}$ presents a projective model as a finite quotient of $D_1\times D_2$, whence $q_{\mathrm{irr}}=g(B_1)+g(B_2)$. Unramifiedness over even one node at corner~$i$ puts a conjugate of $s_i$ into $\operatorname{pr}_j(H_0)\triangleleft\Gamma$, removing all finite branching over $c_i$ on both $B_1,B_2$. If two corners have an unramified node, each degree-$d$ cover $B_j\to\mathbf P^1$ has total ramification $\le 2(d/2)+(d-1)<2d$ (Lean~4 Theorem~26.6), forcing $g(B_1)=g(B_2)=0$. Sharpness follows from the $4$ weight-$3$ characters on $G$ (giving $4$ double covers of $X^\circ$ with $q_{\mathrm{irr}}=2$ ramified at exactly $24$ nodes, plus $1$ weight-$4$ cover ramified at $32$ nodes, \texttt{checks.py}) and pulling back the double cover of $E:y^2=\prod_{j\in J}(x-c_j)$ branched along the $4m^2$ points of $E[2m]$ (giving $g(D_m)=1+2m^2$, correcting the earlier $h^2=y([m]P)$ formula in Version~22.0.0). On the compact $40$-node locus, $k\le 3$ branch types give $kd<4d$ ($g=0$) and $k=4$ gives $2g-2\le 0$ ($g\le 1$, so $q_{\mathrm{irr}}\le 2$, Lean~4 Theorem~26.6).
+
+(3) Setting $z=t^{-2}$, $s_j^2=w-\bar c_j$ yields $r_j=t^{-1}s_j(1-c_jt^2)^{1/2}$ with residue degree $8$ and ramification index $2$, proving uniqueness of $B_z$ and $-\ord_{B_z}(f)=d_z(f)$. Split-prime solubility over $\F_p$ reduces to equal quadratic character of $w-\bar c_j$ ($j=0,1,2,3$), impossible at $p=5,13$ and attained for $p=17,29,37$ and all $p\ge 37$ by Hasse--Weil ($(p-23)^2>4p$, \texttt{magma/verify\_v21.m}, Check~3). On any smooth proper model~$V$, choosing a common adapted basis of $H^0(V,NL)$ for the two flags $F_i^a=H^0(V,NL-aB_i)$ yields an effective divisor of class $Nh_NL-W_{1,N}B_1-W_{2,N}B_2$; dividing by $Nh_N$ and letting $N\to\infty$ proves pseudoeffectivity of $L-\beta(L,B_1)B_1-\beta(L,B_2)B_2$, and blocking along multiplicities extends this to any properly intersecting boundary list $\{D_j\}$. Finally, $z-c_j=\varepsilon_j(b_j/q)h_j^2$ lifts any three fixed-support corner squareclasses (resp.\ $[F_J(z)]$) to a smooth affine curve of genus~$0$ with $4$ points at infinity (resp.\ genus~$1$ with $\ge 1$ point at infinity), yielding finiteness by Siegel's theorem.
+\end{proof}
+
+\subsection{Universal $24\mid q$, All-Valuations Unramified Brauer Class $\alpha$, Sharpened Integer Pair-Sum Exclusions, and $\omega(q)\ge 4$ on $\sum r_j<12$}
+\label{subsec:v21-24divq-pairsums-omega4}
+
+Write $(x,y)=(a/q,b/q)$ with $q>0$, $\gcd(a,b,q)=1$, $A_j=a-u_jq$, $B_j=b-v_jq$, and $R_j=qr_j\in\Z_{>0}$.
+
+\begin{theorem}[Universal $24\mid q$, Brauer Class $\alpha$, Pair-Sum Exclusions $N_{\mathrm{opp}}\ge 97, N_{\mathrm{adj}}\ge 12$, and $\omega(q)\ge 4$]
+\label{thm:v21-24divq-brauer-pairsums-omega4}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Universal $24\mid q$ and $\Q(\sqrt 2)$-splitting of corner sums/differences.)} Every rational four-distance point satisfies $24\mid q$ and $a+b,a-b\in\{1,7\}\pmod 8$, and every member of the two triples
+\[
+(a+b,\,a+b-q,\,a+b-2q),\qquad (a-b-q,\,a-b,\,a-b+q)
+\]
+is an odd nonzero integer all of whose prime factors split in $\Q(\sqrt 2)$ ($p\equiv\pm 1\pmod 8$). Consequently, for every primitive direction $(u,v)\in\Z^2$ with nonsquare norm $u^2+v^2$, the rational parameters $h$ for which the line $vx-uy=h$ contains a four-distance point have natural density~$0$ in~$\Q$.
+
+\item \emph{(Explicit all-valuations unramified nonconstant Brauer class.)} On every smooth proper model $V/\Q$ of the signed surface, the quaternion algebra
+\begin{equation}
+\label{eq:v21-brauer-alpha}
+\alpha \;=\; \left(2,\;\frac{x+y}{x+y-1}\right) \;\in\; \operatorname{Br}(V)[2]\setminus\operatorname{Br}(\Q)
+\end{equation}
+is unramified along \emph{every} prime divisor of~$V$ (including every nodal exceptional divisor, unlike the withdrawn Enriques candidate of Theorem~\ref{thm:enriques-azumaya-and-Qi-coupling-v12}(1)) and nonconstant: its local evaluation vanishes identically at $\R$ and at every odd prime~$p$, while at $p=2$ the smooth affine $\Q_2$-points $(1/4,0)$ and $(1/8,0)$ yield $\alpha_2(1/4,0)=(2,-1/3)_2=-1$ and $\alpha_2(1/8,0)=(2,-1/7)_2=+1$. After base change to $K=\Q(i)$, $\alpha$ identifies with $(2,(z-c_j)/(z-c_k))$ for every adjacent corner pair (vanishing for opposite pairs) and remains nonconstant at $z=w=-(1+i)/4,-1/4\in K_2$.
+
+\item \emph{(Version~22.0.0 sharpened unrestricted integer pair-sum exclusions $N_{\mathrm{opp}}\ge 97$, $N_{\mathrm{adj}}\ge 12$, and $\omega(q)\ge 4$ throughout $\sum r_j<12$.)} Across the entire affine plane with \emph{arbitrary} $g\ge 1$:
+\begin{itemize}
+\item \emph{(Opposite pair sums.)} No rational four-distance point satisfies $r_0+r_3=N$ (or $r_1+r_2=N$) for any even integer~$N$, nor for any integer~$N$ divisible by a prime $p\equiv 3,5\pmod 8$ (excluding $100\%$ of integers by density). Moreover, setting $U=x+y-1$ and $s=(2U/N)^2>0$ yields a rational point with $X=s>0$ on the elliptic curve
+\begin{equation}
+\label{eq:v21-opp-EA}
+E_A(N):\qquad Y^2 \;=\; X\bigl(X^2+2(3N^2-4)X+(N^2-4)^2\bigr).
+\end{equation}
+The odd integers $2\le N<97$ whose prime factors all satisfy $p\equiv\pm 1\pmod 8$ are precisely $\{7,17,23,31,41,47,49,71,73,79,89\}$. Combining two-chart mod-$11$ exclusions ($N_{\mathrm{opp}}\equiv 0,\pm 5\pmod{11}$, eliminating $49,71$ and $17$, \texttt{localscan.py}), GRH-free exact $\rank E_A(N)(\Q)=0$ with $E_A(N)(\Q)=E_A(N)(\Q)_{\mathrm{tors}}\cong\Z/4\Z$ (all $X\le 0$) for $N\in\{5,7,17,31,41,73,79,89\}$ (\texttt{pairs.gp}), and outward integer-interval proofs of $L(B_{23},1)>1.26$ and $L(B_{47},1)>0.55$ on the companion elliptic quotients $B_N:Y_2^2=X_2(X_2^2+(4-6N^2)cX_2+(N^2+2)^2c^2)$ ($c=N^2-2$, \texttt{analytic.gp}, forcing $\rank B_{23}(\Q)=\rank B_{47}(\Q)=0$ unconditionally by modularity and Gross--Zagier--Kolyvagin~\cite{grosszagier1986,kolyvagin1990}) excludes every integer $N\le 96$. Hence every integer opposite pair sum satisfies \emph{$N_{\mathrm{opp}}\ge 97$}.
+\item \emph{(Adjacent pair sums.)} Every integer adjacent pair sum $r_0+r_1=N$ (or square-symmetric image) satisfies $N\equiv 0,1,4,7\pmod 8$, $N\not\equiv\pm 2\pmod{11}$ (by two-chart mod-$11$ reduction, \texttt{localscan.py}), and either $3\mid N$ or $v_3(N^2-1)=2m\ge 2$ with $(N^2-1)/3^{2m}\equiv 2\pmod 3$. Together these eliminate every $N\in\{2,\dots,11\}$ (in particular $N=9\equiv -2\pmod{11}$), forcing \emph{$N_{\mathrm{adj}}\ge 12$}.
+\item \emph{(Upgraded four-prime denominator theorem and compact varying-prime finiteness.)} Every rational four-distance point with $g=1$ and
+\begin{equation}
+\label{eq:v21-omega4-10}
+r_0+r_1+r_2+r_3 \;<\; 12
+\end{equation}
+---in particular \emph{every} point in the closed disk $(x-\frac12)^2+(y-\frac12)^2\le\frac{17}{2}$ of radius $\sqrt{17/2}\approx 2.915$ about $(1/2,1/2)$ (as well as the entire $3\times 3$ box $[-1,2]^2$)---satisfies \emph{$\omega(q)\ge 4$}. More generally, for every compact $K_0\subset\R^2$ and every constant $G\ge 1$, there are only finitely many four-distance points in~$K_0$ with $\omega(q)\le 3$ and $g\le G$ (allowing the third prime to vary freely).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Theorem~\ref{thm:v19-three-prime-and-subspace}(1) gives $12\mid q$, and $a^2+b^2=R_0^2$ forces one of $a,b$ odd and the other divisible by~$4$. If an odd prime $p$ with $\leg{2}{p}=-1$ divides $A_j\pm B_j$, then $R_j^2\equiv 2A_j^2\pmod p$ forces $p\mid A_j,B_j$, whence the opposite squared distance is $2q^2\pmod p$, forcing $p\mid q$, contradicting $\gcd(a,b,q)=1$. Thus all six entries of $(a+b,a+b-q,a+b-2q)$ and $(a-b-q,a-b,a-b+q)$ are odd, nonzero (as $3$ is forbidden), and congruent to $\pm 1\pmod 8$; since adjacent entries differ by~$q$, this rules out $q\equiv 4\pmod 8$ and forces $24\mid q$ and $a\pm b\in\{1,7\}\pmod 8$ (Lean~4 Theorem~26.2). For a direction $(u,v)$ of nonsquare norm $n=u^2+v^2$, any odd prime $p$ with $\leg{2}{p}=\leg{n}{p}=-1$ cannot divide $va-ub$ (else $(a,b)\equiv\lambda(u,v)\pmod p$ forces $\lambda\equiv 0$ from $a^2+b^2=R_0^2$, then $p\mid q$ at the opposite corner); Chebotarev density $\ge 1/4$ makes the admissible numerators of~$h$ have density~$0$.
+
+(2) At any prime divisor valuation~$v$ of $V$, if $s=x+y$ has a pole then $s/(s-1)$ is a unit; if $v(s/(s-1))$ is odd then $s$ reduces to $e\in\{0,1\}$, and subtracting a corner of sum~$e$ gives $X_j+Y_j\equiv 0$ hence $(r_j/X_j)^2\equiv 2$ (or using the opposite corner if both vanish), putting $\sqrt 2$ in $k(v)$ and killing the tame residue of~$\alpha$. Purity extends~$\alpha$ to $\operatorname{Br}(V)[2]$, the same reduction kills $\alpha_p$ at every odd prime~$p$, and $\alpha_\infty=1$. Over $\Q_2$, $(1/4,0)$ and $(1/8,0)$ have remaining squared distances $17/16,25/16$ and $65/64,113/64$ ($\equiv 1\pmod 8$, hence $\Q_2$-squares), giving $(2,-1/3)_2=-1$ and $(2,-1/7)_2=+1$ (Lean~4 Theorem~26.3; \texttt{magma/verify\_v21.m}, Check~4). With $L_j=r_j+X_j$, the identities $(L_j+Y_j)^2-2Y_j^2=2L_j(X_j+Y_j)$, $(z-c_j+r_j)^2=2(z-c_j)L_j$, and $(v-1)(r_j^2-vr_k^2)=Dv$ ($v=(z-c_j)/(z-c_k)$, $D=|c_k-c_j|^2$, Lean~4 Theorem~26.3) identify $\alpha$ over~$K$ with $(2,(z-c_j)/(z-c_k))$ on adjacent pairs and annihilate opposite pairs ($D=2$); at $z=w=-(1+i)/4,-1/4\in K_2$, the norms $1/13,1/25$ give Hilbert symbols $-1,+1$ (Lean~4 Theorem~26.3; \texttt{magma/verify\_v21.m}, Check~4).
+
+(3) \emph{Opposite pair sums.} For $r_0+r_3=N\in\Z_{>1}$ with $U=x+y-1=(a+b-q)/q$ and $V=y-x=(b-a)/q$, clearing denominators from $U^2/N^2+V^2/(N^2-2)=1/2$ yields
+\[
+2(N^2-2)(a+b-q)^2 + 2N^2(b-a)^2 \;=\; N^2(N^2-2)q^2.
+\]
+If $N=2M$ is even, dividing by~$4$ gives $(2M^2-1)(a+b-q)^2+2M^2(b-a)^2=2M^2(2M^2-1)q^2$, impossible mod~$2$ since $a+b-q$ is odd (Lean~4 Theorem~26.2). If an odd prime $p\mid N$, then $p\nmid (N^2-2)$, so $p^2\mid 2(N^2-2)(a+b-q)^2$ forces $p\mid (a+b-q)$, whence $p\equiv\pm 1\pmod 8$ by~(1). Next, setting $s=4U^2/N^2\in\Q_{\ge 0}$ gives $4V^2=(N^2-2)(2-s)$ and $16r_1^2r_2^2=4((U^2+V^2+1)^2-4V^2)=s^2+2(3N^2-4)s+(N^2-4)^2$ (Lean~4 Theorem~26.2), so $(X,Y)=(s,8Ur_1r_2/N)$ lies on~\eqref{eq:v21-opp-EA} with $X>0$ (since $U=0$ is the anti-diagonal, excluded by Proposition~\ref{prop:degenerate}). The odd integers $2\le N<97$ supported on primes $\equiv\pm 1\pmod 8$ are $\{7,17,23,31,41,47,49,71,73,79,89\}$. Two-chart mod-$11$ reduction (\texttt{localscan.py}; Lean~4 Module~27) excludes $N_{\mathrm{opp}}\equiv 0,\pm 5\pmod{11}$ (eliminating $49,71$, and $17$). In \texttt{magma/verify\_v21.m} (Check~4) and \texttt{pairs.gp}, GRH-free descent proves $\rank E_A(N)(\Q)=0$ and $E_A(N)(\Q)_{\mathrm{tors}}\cong\Z/4\Z$ (all with $X\le 0$) for $N\in\{5,7,17,31,41,73,79,89\}$. For $N\in\{23,47\}$, writing $c=N^2-2$, $w=2-s$, and $(X_2,Y_2)=(4V^2,8Vcr_1r_2)$ yields a rational point with $X_2>0$ on $B_N:Y_2^2=X_2(X_2^2+(4-6N^2)cX_2+(N^2+2)^2c^2)$ (torsion $\{O,(0,0)\}$), and outward integer-interval evaluation in \texttt{analytic.gp} proves $L(B_{23},1)>1.26>0$ and $L(B_{47},1)>0.55>0$, yielding $\rank B_{23}(\Q)=\rank B_{47}(\Q)=0$ unconditionally by modularity and Gross--Zagier--Kolyvagin~\cite{grosszagier1986,kolyvagin1990}. Together these exclude every integer $N\le 96$, forcing $N_{\mathrm{opp}}\ge 97$.
+
+\emph{Adjacent pair sums.} For $r_0+r_1=N\in\Z_{>1}$, clearing denominators from $(2x-1)^2/N^2+(2y)^2/(N^2-1)=1$ gives
+\[
+(N^2-1)(2a-q)^2 + N^2(2b)^2 \;=\; N^2(N^2-1)q^2.
+\]
+Since $8\mid q$ and either ($a$ odd, $4\mid b$) or ($b$ odd, $4\mid a$), reducing modulo~$64$ forces $16\mid(N^2-1)$ in the first case ($N\equiv\pm 1\pmod 8$) and $16\mid N^2$ in the second ($4\mid N$), so $N\equiv 0,1,4,7\pmod 8$ (Lean~4 Theorem~26.2). Since $3\mid q$ and $3\nmid a\pm b$, exactly one of $a,b$ is divisible by~$3$: if $3\nmid N$, then $3\mid a$ yields $0+N^2(2b)^2\equiv 0\pmod 3$ (impossible), while $3\mid b$ forces $v_3(N^2-1)=2v_3(b)=2m\ge 2$ with $(N^2-1)/3^{2m}\cdot 1+1\cdot 1\equiv 0\pmod 3$, i.e.\ $(N^2-1)/3^{2m}\equiv 2\pmod 3$. This eliminates $N\in\{2,\dots,8,10,11\}$ (Lean~4 Theorem~26.2), and two-chart mod-$11$ reduction (\texttt{localscan.py}; Lean~4 Module~27) excludes $N_{\mathrm{adj}}\equiv\pm 2\pmod{11}$, eliminating $N=9$ and forcing $N_{\mathrm{adj}}\ge 12$.
+
+\emph{Four-prime denominator bound and compact finiteness.} If $\omega(q)\le 3$ and $g=1$, then $\omega(q)=3$ by Theorem~\ref{thm:v19-three-prime-and-subspace}(1); the three finite sign rows $s_p=(1,s_{p,1},s_{p,2},s_{p,3})$ admit a common integral normal $c$ of the form $e_i\pm e_j$ or $(\pm 1,\pm 1,\pm 1,\pm 1)$, and $L=\sum c_jr_j\in\Z$. A balanced four-term normal satisfies $|L|<2$ (giving $L=0$, a midline); an unbalanced four-term normal has $L=2t$ with $t\in\Z\setminus\{0,\pm 1,\pm 2,\pm 3,\pm 4,\pm 5\}$ (excluded by Theorem~\ref{thm:signed-halfsum-cyclic-quartic-v18} via $v_3(t^2-1)=1$ and the rank-$0$ Jacobian check at $t=\pm 3$ in \texttt{pairs.gp}), so $\sum r_j\ge |L|\ge 12$. Two-term differences are excluded by Theorem~\ref{thm:v19-three-prime-and-subspace}(1); adjacent sums give $\sum r_j>N_{\mathrm{adj}}+1\ge 13$; opposite sums give $\sum r_j>N_{\mathrm{opp}}+\sqrt 2\ge 97+\sqrt 2$. Thus $\sum r_j\ge 12$ in every case! On the closed disk $(x-\frac12)^2+(y-\frac12)^2\le\frac{17}{2}$, Cauchy--Schwarz gives $(\sum r_j)^2\le 4\sum r_j^2=16((x-\frac12)^2+(y-\frac12)^2+\frac12)\le 144$, with strict inequality because the four distances are not all equal outside the center, so $\sum r_j<12$. Finally, for compact $K_0\subset\R^2$ and $g\le G$ with $\omega(q)\le 3$, $g(s_{p,j}r_j-r_0)\in\Z_p$ at every $p\mid q$ (directly if $v_p(q)=2v_p(g)$, and via $A_j/p^{v_p(g)}$ units otherwise), so $g\sum c_jr_j\in\Z$ takes finitely many bounded values, each yielding finitely many points by Theorems~\ref{thm:v19-all-smooth-plane-curves} and~\ref{thm:v20-rational-sextic}(3) and Faltings.
+\end{proof}
+
+\subsection{Gaussian Projection Degree Parity and Singular Elliptic and Rational Plane Images}
+\label{subsec:v21-elliptic-rational-images}
+
+\begin{theorem}[Unrestricted Rational-Point Finiteness on Singular Elliptic and Rational Plane Images]
+\label{thm:v21-singular-elliptic-rational-images}
+Work over $K=\Q(i)$ with centered coordinates $z=U+iV,w=U-iV$ ($c\in\mu_4$).
+\begin{enumerate}
+\item \emph{(Gaussian degree parity and unramified symbols.)} On every smooth projective geometrically integral curve $C/K$ mapping to the signed surface with nonconstant $z$ (resp.\ $w$), $\deg(z)$ (resp.\ $\deg(w)$) is even, and $(2,(z-c_j)/(z-c_k))\in\operatorname{Br}(S_K)[2]$ for all $j\ne k$.
+\item \emph{(Singular plane curves of geometric genus~$1$.)} Let $B_0/\Q$ be a geometrically integral plane curve whose smooth projective normalization $B$ has genus~$1$, with Gaussian degree $d=\deg(z:B\to\mathbf P^1)$. If any one of the following holds:
+\begin{center}
+\textup{(a)} $d$ is odd; \qquad \textup{(b)} $B_0$ has at most one geometric branch at each corner it meets; \qquad \textup{(c)} $d=2$;
+\end{center}
+then $B_0(\Q)$ contains only finitely many rational four-distance points (with arbitrary singularities elsewhere and zero restriction on denominators or~$g$).
+\item \emph{(Unibranch rational signed curves.)} Every geometrically integral signed component with normalization $C\simeq\mathbf P^1_\Q$ and nonconstant plane image $B_0$ (normalization $B$) has even Gaussian degree~$d$, and if $B_0$ is geometrically unibranch at every corner it meets, then $w=M(z)$ is a M\"obius graph (hence carries no rational four-distance family by Theorem~\ref{thm:v19-all-smooth-plane-curves}(1)). \emph{(Version~22.0.0 note: the uncertified odd-$d$ unibranch elliptic-lift stratum claim of Version~21.0.0 is omitted.)}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) At any closed point $P\in z^{-1}(c_j)$ of odd multiplicity, $w$ cannot have a pole (other corners force even pole order) and must equal $\bar c_j$, putting $\sqrt 2\in k(P)$ via the opposite corner, so $2\mid[k(P):K]$; summing $e_P[k(P):K]$ gives $2\mid\deg(z)$ and kills all tame residues of $(2,(z-c_j)/(z-c_k))$.
+
+(2) Infinitely many rational four-distance points on $B_0$ lift to an elliptic signed component $C\to B$, which is an isogeny with constant elementary abelian $2$-group kernel~$G$. Let $D_c$ be the reduced $K$-divisor of odd zeros of $z-c$ ($\deg D_c=m_c\equiv d\pmod 2$). The four classes $b_c=[D_c-m_cO_B]\in B(K)/2B(K)$ coincide, while under the connecting map $\delta:B(K)/2B(K)\to H^1(K,G)$ corestriction sends $b_c$ to trivial adjacent characters and $[2]^{m_c}$ on the opposite character; since $2\notin K^{\times 2}$, $d$ cannot be odd, proving~(a). For~(b) with $d$ even, the unibranch condition forces $D_c=0$ for all $c\in\mu_4$, saturating the ramification budget $4(d/2)=2d$ so all poles of $z,w$ are simple and coincide. Adjoining $\sqrt{z^4-1},\sqrt{w^4-1}$ yields an \'etale elliptic cover $B'$ with two maps $f,g:B'\to E:v^2=u^4-1\simeq(Y^2=X^3+4X)$ sharing the inverse image of the pole pair $H=\{O,(0,0)\}$; the $2$-isogeny $\pi:E\to E':Y'^2=X'^3-16X'$ given by $(X,Y)\mapsto(X+4/X,Y(1-4/X^2))$ (Lean~4 Theorem~26.7) intertwines $(-X,iY)$, so every origin-preserving automorphism of $E'$ lifts to $E$ fixing~$T$, forcing $g=\alpha f+T_0$ and hence a M\"obius relation $w=M(z)$, contradicting $g(B)=1$. For~(c), a degree-$2$ map $B\to\mathbf P^1$ has $4$ branch values, so at least one of $\mu_4\cup\{\infty\}$ is unramified and gives a common complete fibre~$D$ of $z,w$ with $h^0(B,\OO(D))=2$, again forcing $w=M(z)$.
+
+(3) On $B\simeq\mathbf P^1_\Q$, complex conjugation pairs branch points of $C\to B$, so $C\simeq\mathbf P^1_\Q$ forces $n=1$ or $n=b=2$ with sign group $\{0,v\}$; each vector $v\ne 0$ splits uniquely as a sum of two of the six labels $\{0,e_0,e_1,e_2,e_3,s\}\subset\F_2^4$. Any corner with odd matched divisor degree $m_j\equiv d-\mathbf 1_{j\text{ affected}}\pmod 2$ contains a closed point of odd residue degree over~$K$, forcing $v\in\{e_{\mathrm{opp}(j)},e_{\mathrm{opp}(j)}+e_j\}$. Checking all pair types excludes odd~$d$; for even~$d$ under the unibranch condition, only an opposite pair $v=e_j+e_{\mathrm{opp}(j)}$ survives, giving exactly $4$ common odd places for $z^4-1$ and $w^4-1$ and reducing by the same pole-pair argument to $w=M(z)$.
+\end{proof}
+
+\subsection{Uniform Half-Sum Fibre Bounds, Pythagorean Circle Orbits, $2$-Saturation, and Rank Jumps}
+\label{subsec:v21-halfsum-orbits-rankjump}
+
+For coprime integers $a,b$ ($b>0$), write $t=a/b$, $H(t)=\max(|a|,b)$, and
+\[
+\Delta_t \;=\; 2ab(a^2-b^2)(2a^2-b^2)(2a^2-4ab+b^2)(2a^2+4ab+b^2).
+\]
+On the Pythagorean circle $t=(1-s^2)/(1+s^2)$, $r=2s/(1+s^2)$ ($tr\ne 0$), let $S,T=(0,0)$ be the generic Mordell--Weil generators of $E_t$ from Theorem~\ref{thm:v19-corrected-richelot-circle-mw}(2), and put $P_{m,e}=mS+eT$ ($m\in\Z,e\in\{0,1\}$).
+
+\begin{theorem}[Uniform Half-Sum Bounds, Circle Orbits, $2$-Saturation, and Rank Jumps]
+\label{thm:v21-halfsum-uniform-circle-orbits}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Universal splitness and trivial vertical Brauer group.)} A suitable smooth proper model $\pi$ of the signed half-sum pencil has a geometrically integral multiplicity-$1$ component in every fibre (including $t=0,\infty$). For every smooth projective geometrically integral curve $B/k$ with nonconstant $B\to\mathbf P^1_t$ and smooth proper base-changed model $X_B$, $\operatorname{Br}_{\mathrm{vert}}(X_B/B)=\operatorname{im}(\operatorname{Br}(B)\to\operatorname{Br}(X_B))$.
+
+\item \emph{(Uniform whole-fibre rational point bound.)} There is an absolute constant $C>0$ such that for every rational $t\in\Q\setminus\{0,\pm 1\}$, without any height bound on the individual points of the fibre,
+\begin{equation}
+\label{eq:v21-uniform-Ut}
+\#U_t(\Q) \;\le\; \exp\bigl(C(1+\omega(|\Delta_t|))\bigr) \;\ll_\varepsilon\; (1+H(t))^\varepsilon
+\end{equation}
+(and the right-hand bound holds for all $t\in\Q$). Consequently, for any fixed finite prime set $S_0$, all Pythagorean circle fibres with $t\in\Z[S_0^{-1}]$ and $H(t)\le B$ combined carry $O_{S_0,\varepsilon}(B^\varepsilon)$ non-degenerate rational signed points (with unrestricted point denominators).
+
+\item \emph{(Bounded-index finiteness on the Pythagorean circle.)} For every fixed $(m,e)\in\Z\times\{0,1\}$, only finitely many rational circle parameters~$s$ admit a non-degenerate rational lift of $P_{m,e}(s)\in E_t(\Q)$:
+\begin{itemize}
+\item for $|m|\ge 10$, every dominating component of the normalized pullback has degree $d\ge 2$ and $2g-2\ge d(b_m/2-2)$ with $b_m=\lceil 2(|m|+2)^2/5-52\rceil\ge 6$;
+\item for $3\le |m|\le 9$ and $(|m|,e)=(2,1)$, every dominating component has genus $\ge 2$;
+\item for $|m|=1$, lifting factors through the genus-$4$ hyperelliptic curve $v^2=H(s)J(s)K_e(s)$ ($H=s^4+6s^2+1$, $J=s^2+1$, $K_0=4s^4-3s^2+1$, $K_1=s^4-3s^2+4$);
+\item the sections $O,T,\pm 2S$ admit no non-degenerate rational lifts.
+\end{itemize}
+
+\item \emph{(Universal $2$-saturation, $14/16$ dyadic-unit orbit obstruction, and $Q^\varepsilon$ varying-index count.)} For every nontrivial rational circle parameter~$s$, $S(s)$ is nontorsion and $G_s=\langle S(s),T\rangle$ is $2$-saturated in $E_t(\Q)$. Every index $mS(s)+eT$ admitting a non-degenerate rational lift satisfies
+\begin{equation}
+\label{eq:v21-2sat-mod4}
+m+2e \;\equiv\; 2 \pmod 4.
+\end{equation}
+On every dyadic-unit circle fibre ($v_2(t)=0$), combining~\eqref{eq:v21-2sat-mod4} with Theorem~\ref{thm:v19-corrected-richelot-circle-mw}(4) ($e=0$) eliminates \emph{$14/16=7/8$} of all residue classes modulo~$8$, leaving only $m\equiv 2,6\pmod 8$. Furthermore, the total number $N_{\mathrm{orb}}(Q)$ of physical points with $q\le Q$ whose elliptic image on some smooth circle fibre lies in $G_s$ (or in $2^{-\infty}G_s$) satisfies
+\begin{equation}
+\label{eq:v21-Norb}
+N_{\mathrm{orb}}(Q) \;\ll_\varepsilon\; Q^\varepsilon.
+\end{equation}
+
+\item \emph{(Infinite family of positive-rank genus-$2$ rank jumps with paired obstruction.)} Along $z=2t+r$, the companion genus-$2$ curve $C_t^{(+)}$ acquires a rational point over the elliptic curve $B:w^2=(s^2-1)(3s^2+2s-3)\simeq(Y^2=X^3-52X+144)$, whose point $P_0=(0,12)$ has infinite order ($x(2P_0)=169/36$) and specializes at $s=1/3$ ($t=4/5$) to $(11/5,84/125)\in C_{4/5}^{(+)}(\Q)$ of exact Mumford divisor orders $8$ at $p=11$ and $16$ at $p=17$, producing infinitely many circle parameters $t$ with $\rank\operatorname{Jac}(C_t^{(+)})(\Q)\ge 1$. Yet the entire signed locus $(z-2t)^2+t^2=1$ carries \emph{no} non-degenerate rational four-distance point on any nontrivial circle fibre, because $f_t(-z)$ factors through $V^2=h(7h+2)(5h^2-4h+4)\simeq E_{\mathrm{pair}}:Y^2=X(X^2-16X+68)$ ($h=s-1/s$), which has GRH-free $\rank E_{\mathrm{pair}}(\Q)=0$ and $E_{\mathrm{pair}}(\Q)=\{O,(0,0)\}$. Across all fibres parametrized by $B(\Q)$ with $H(t)\le Q$, there are $O_\varepsilon(Q^\varepsilon)$ non-degenerate signed rational points in total.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Every finite fibre $t\ne 0$ is geometrically integral by Theorem~\ref{thm:v20-rational-sextic}(3); at $t=0$, $P=\pm R$ gives the geometrically integral conic $(s^2-1)P^2=s^2-2$; at $T=1/t=0$ with $h=s-t,R'=TR$ (Lean~4 Theorem~26.7), the fibre splits into two smooth multiplicity-$1$ conics $h^2+P^2=2,R'=\pm 2$. Hence every special fibre has a geometrically integral multiplicity-$1$ component, forcing $\partial_b(a)=0$ for every $a\in\operatorname{Br}_{\mathrm{vert}}(X_B/B)$ and applying purity on~$B$.
+
+(2) The quintic $f_t(z)=(2tz-1)(2-(z-t)^2)(z^2+t^2-1)$ defining $C_t^{(+)}$ has exact discriminant $-32(t^2-1)(2t^2-1)^8(2t^2-4t+1)^2(2t^2+4t+1)^2$ (Lean~4 Theorem~26.7; \texttt{magma/verify\_v21.m}, Check~5), so $J=\operatorname{Jac}(C_t^{(+)})$ has good reduction and full $2$-torsion over $K=\Q(\sqrt 2,\sqrt{1-t^2})$ unramified outside $T=\{p:p\mid\Delta_t\}$. By the pro-$2$ Frattini criterion and Schreier's bound on index $\le 4$, $\rank J(\Q)\le\rank J(K)\le 4(1+4|T|)$, whence Dimitrov--Gao--Habegger~\cite[Thm.~1.1]{dimitrovgaohabegger2021} yields~\eqref{eq:v21-uniform-Ut}. For $t\in\Z[S_0^{-1}]$ on the circle, $u=t+ir$ is a norm-$1$ Gaussian $S_0$-unit with $O_{S_0}((1+\log B)^{\#\{p\in S_0:p\equiv 1\bmod 4\}})$ choices of height $\le B$, giving $O_{S_0,\varepsilon}(B^\varepsilon)$ total points.
+
+(3) On $E_t:W^2=UF(U)$, the two branch sections $\pm 2S$ lie over $U=r^2$ ($N(\pm r)=-(1-2t^2)^2\ne 0$), so every transverse good intersection of $P_{m,e}$ with $-\operatorname{sgn}(m)2S$ (equivalently of $A=nS+eT$ with~$O$, $n=|m|+2$) yields ramification index~$2$ on every sheet of the pullback. From $\hat h(S)=4/5$, $\chi=6$, and $\delta=20$ bad fibres (Theorem~\ref{thm:v19-corrected-richelot-circle-mw}(2)), $A\cdot O\ge\frac25n^2-6$. By Ulmer--Urz\'ua~\cite[Thm.~7.1 and Thm.~8.7]{ulmerurzua2021}, $\sum_v(I(A,v)-1)=-2-6=-8$ with $I(A,v)\ge 1$ at good fibres and $\ge 0$ everywhere, so $\sum_v\max(0,I(A,v)-1)\le 12$; deleting at most $22$ excluded parameters leaves at least $A\cdot O-22-24\ge 2n^2/5-52$ transverse good intersections, which is $\ge 6>5$ for all $n\ge 12$ (Lean~4 Theorem~26.8), giving $2g-2\ge d(b_m/2-2)>0$ by Riemann--Hurwitz. For all $15$ small cases $3\le |m|\le 9$ and $(2,1)$, exact mod-$p$ and mod-$p^2$ Hensel certificates supply $5$ distinct simple good roots in characteristic~$0$ (\texttt{magma/verify\_v21.m}, Check~6). For $|m|=1$, direct substitution gives $U(S)=s^2H/(JK_0)$ and $U(S+T)=H/(JK_1)$ (Lean~4 Theorem~26.8) with $HJK_e$ squarefree of degree~$10$ (\texttt{magma/verify\_v21.m}, Check~6), giving genus~$4$; $O,T,\pm 2S$ map to midlines, $P^2=2$, or the boundary. Faltings concludes finiteness for every fixed $(m,e)$.
+
+(4) Elementary $2$-isogeny descent (Lean~4 Theorem~26.8; GRH-free \texttt{magma/verify\_v21.m}, Check~6) proves $\rank=0$ for $E_1,E_2$ and $E_*:Z^2=X(X^2-12X+4)$ ($E_*(\Q)=\{O,(0,0)\}$), whence $1,2$ are non-congruent and $E_t(\Q)[2^\infty]=\{O,T\}$ (a half of $T$ gives $(4t^2,4tY)\in E_*(\Q)$). Writing $(t,r)=(a/b,c/b)$ primitively, $D_0=2b^2-a^2=b^2+c^2$ must have an odd prime $p\equiv 1\pmod 8$ with $k=v_p(D_0)$ odd (otherwise $1-r^2,1,1+r^2$ or $1-t^2,1-t^2/2,1$ yields a rational right triangle of area $1$ or~$2$). At this~$p$, $v_p(x(S))=k$, $v_p(B_t)=2k$, $v_p(A_t)=0$: neither $S$ nor $S+T$ is a double, proving $2$-saturation of $G_s$. Moreover $E_t\bmod p$ is nodal $y^2=x^2(x-8)$, with $S$ generating a cyclic component quotient of order~$4$ ($4S,2S+T\in E_0$, $2S\notin E_0$); hence $S(s)$ is nontorsion. Every non-degenerate lift has $v_p(x)$ even (ruling out odd~$m$) and cannot lie in $E_0$ (else $v_p(z)\ge k$ forces odd valuation in one of $2-(\pm z-t)^2$), leaving only $m+2e\equiv 2\pmod 4$. Finally, for $q\le Q$, $h(x_E)=O(\log 2Q)$ and Silverman's height specialization~\cite[Ch.~III, \S 11]{silverman1994} gives $m^2h(s)\ll\log(2Q)$; fixing $M_1$, indices $|m|\le M_1$ contribute $O_{M_1}(1)$ by~(3), while $|m|>M_1$ forces $H(s)\ll(2Q)^{C/M_1^2}$ and $|m|\ll\sqrt{\log 2Q}$, yielding~\eqref{eq:v21-Norb} as $M_1\to\infty$.
+
+(5) Direct substitution at $z=2t+r$ yields $f_t(z)=\bigl(\frac{2(s^2-2s-1)(s^2+2s-1)}{(s^2+1)^3}\bigr)^2b(s)$ and $f_t(-z)=\bigl(\frac{2(s^2-2s-1)}{(1+s^2)^3}\bigr)^2j(s)$, with $b(s)=(s^2-1)(3s^2+2s-3)$ birational via $X=4/(s-1)+6$ to $B:Y^2=X^3-52X+144$ ($P_0=(0,12)$, $x(2P_0)=169/36$) and $j(s)/s^4=h(7h+2)(5h^2-4h+4)$ ($h=s-1/s$) birational via $X=2/h+7$ to $E_{\mathrm{pair}}:Y^2=X(X^2-16X+68)$ (Lean~4 Theorem~26.8). At $P_0$ ($s=1/3,t=4/5$), the Mumford divisor $[(11/5,84/125)-\infty]$ has exact orders $8,16$ at the good primes $p=11,17$ (\texttt{magma/verify\_v21.m}, Check~6), propagating by $p$-adic continuity to all $(1+hn)P_0\in B(\Q)$ and forcing infinite order on $C_t^{(+)}$. Conversely, GRH-free descent certifies $\rank E_{\mathrm{pair}}(\Q)=0$ and $E_{\mathrm{pair}}(\Q)=\{O,(0,0)\}$ (Lean~4 Theorem~26.8; \texttt{magma/verify\_v21.m}, Check~6), excluding $h\ne 0$ (since $h=-2/7$ gives $(s+1/s)^2=200/49$) while $h=0$ gives $t=0$. Lattice counting on $B(\Q)$ gives $O_B((1+\log Q)^{\rank(B)/2})$ parameters of height $\le Q$, and multiplying by~\eqref{eq:v21-uniform-Ut} yields $O_\varepsilon(Q^\varepsilon)$ total points.
+\end{proof}

@@ -1,0 +1,116 @@
+\section{Five-Curve Product-Quotient Coupling and $j=128$ $\Q$-Curve Obstructions}\label{sec:five-curve}
+
+\subsection{Product-quotient geometry of the four-corner surface}
+
+Over $K=\Q(i)$, set $u=x+iy$ and $v=x-iy$. The four distance equations~\eqref{eq:four-distances} become
+\[
+a_0^2 = uv,\qquad a_1^2=(u-1)(v-1),\qquad a_2^2=(u-i)(v+i),\qquad a_3^2=(u-1-i)(v-1+i).
+\]
+Consider the single fixed genus-$5$ curve $C/K$ defined by the $(\Z/2\Z)^4$-cover of $\mathbf{P}^1_u$,
+\begin{equation}\label{eq:genus5-C}
+C:\quad s_0^2=u,\qquad s_1^2=u-1,\qquad s_2^2=u-i,\qquad s_3^2=u-(1+i),
+\end{equation}
+branched at the five points $\{0,1,i,1+i,\infty\}$. Let $G=(\Z/2\Z)^4$ act diagonally on $(s_j,\bar s_j)\mapsto(\varepsilon_j s_j,\varepsilon_j\bar s_j)$ on $C\times\overline C$. Setting $a_j=s_j\bar s_j$ identifies the smooth projective model $\widetilde{\mathcal S}$ of~\eqref{eq:four-distances} birationally over~$K$ with the diagonal product-quotient surface
+\begin{equation}\label{eq:product-quotient}
+\widetilde{\mathcal S}\;\sim\; \bigl(C\times\overline C\bigr)/(\Z/2\Z)^4.
+\end{equation}
+The fifteen non-trivial characters of $G$ correspond to double covers $w^2=\prod_{j\in S}C_j(x,y)$: the $10$ subsets with $|S|\in\{1,2\}$ yield rational surfaces ($p_g=q=0$), while the $5$ subsets with $|S|\in\{3,4\}$ yield Kummer K3 surfaces ($p_g=1,q=0$). Hence $\widetilde{\mathcal S}$ is a surface of general type with $p_g(\widetilde{\mathcal S})=5$ and $q(\widetilde{\mathcal S})=0$. Furthermore, the fixed points of $G$ on $C\times\overline C$ lie over the four corners and $(\infty,\infty)$, where the inertia generators $\sigma_0,\sigma_1,\sigma_2,\sigma_3$ and their conjugates kill the entire orbifold fundamental group, so $\pi_1(\widetilde{\mathcal S})=1$. Along $L=0$, the homogenization $A_j^2=X^2+Y^2$ defines eight disjoint smooth rational curves $\mathbf{P}^1\subset\widetilde{\mathcal S}$ of $\Q$-points, each $v$-adically approximated by $L\ne 0$ points (such as $(X,Y,L)=(3,4,p^N)$ via Hensel's lemma) at every place~$v$; thus $\widetilde{\mathcal S}$ admits neither a non-constant morphism to an abelian variety nor a Brauer--Manin obstruction on its compact model.
+
+On the other hand, by Kani--Rosen's decomposition of $(\Z/2\Z)^4$-covers of $\mathbf{P}^1$, the Jacobian of~\eqref{eq:genus5-C} splits completely over~$K$ into five elliptic curves:
+\begin{equation}\label{eq:jac-split}
+\operatorname{Jac}(C)\;\sim_K\; E^{(0123)}\times E^{(012)}\times E^{(013)}\times E^{(023)}\times E^{(123)},
+\end{equation}
+corresponding to the one subset of size~$4$ (with $j=1728$) and the four subsets of size~$3$ (each a twist of the single $j=128$ curve below). Sections~\ref{sec:reduction}--\ref{sec:sieve} exploited only the first factor $E^{(0123)}\cong E_n$. We now bring the four $j=128$ factors into play.
+
+\subsection{The $j=128$ $\Q$-curve $E_{\mathrm{tri}}$ and its universal torsion group}
+
+Define the elliptic curve over $K=\Q(i)$:
+\begin{equation}\label{eq:Etri-def}
+E_{\mathrm{tri}}:\quad y^2 = u(u-1)(u-i) = u^3-(1+i)u^2+iu.
+\end{equation}
+Direct computation gives $j(E_{\mathrm{tri}})=128$, conductor norm $\Nm_{K/\Q}(\mathfrak N_{E_{\mathrm{tri}}})=512$, and no complex multiplication. Its complex conjugate $\overline{E_{\mathrm{tri}}}: y^2=u(u-1)(u+i)$ is not isomorphic to $E_{\mathrm{tri}}$ over~$K$, but satisfies $\overline{E_{\mathrm{tri}}}\cong E_{\mathrm{tri}}^{(i)}$ via $(u,y)\mapsto(iu,\cdot)$; hence $\operatorname{Res}_{K/\Q}(E_{\mathrm{tri}})$ is a $\mathrm{GL}_2$-type abelian surface with real multiplication. For any $d\in K^\times$, write
+\[
+E_{\mathrm{tri}}^{(d)}:\quad d\,y^2 = u(u-1)(u-i) \quad\Longleftrightarrow\quad Y^2 = X(X-d)(X-di)
+\]
+for its quadratic twist by~$d$ (with $X=du$, $Y=d^2 y$).
+
+\begin{theorem}[Universal torsion of $E_{\mathrm{tri}}^{(d)}(\Q(i))$]\label{thm:Etri-torsion}
+For every $d\in\Q(i)^\times$,
+\[
+E_{\mathrm{tri}}^{(d)}(\Q(i))_{\mathrm{tors}} \;=\; E_{\mathrm{tri}}^{(d)}[2] \;=\; \{O,\,(0,0),\,(d,0),\,(di,0)\} \;\cong\; \Z/2\Z\times\Z/2\Z.
+\]
+\end{theorem}
+
+\begin{proof}
+We establish all three parts elementarily, without appealing to Mazur's or Kamienny's torsion classifications.
+
+\emph{No $4$-torsion.} On $Y^2=X(X-d)(X-di)$, a $2$-torsion point $(e_1,0)$ lies in $2E_{\mathrm{tri}}^{(d)}(K)$ if and only if $e_1-e_2$ and $e_1-e_3$ are both squares in~$K$, which requires their ratio $(e_1-e_2)/(e_1-e_3)$ to lie in $K^{\times 2}$ independently of~$d$. For $e_1=0,d,di$, these three ratios are $i$, $1-i$, and $i/(i-1)=(1-i)/2$, none of which is a square in~$K$: $\sqrt i\notin K$ by Remark~\ref{rem:orientation}, while $\Nm(1-i)=2$ and $\Nm\bigl((1-i)/2\bigr)=1/2$ are not rational squares. Hence the $2$-primary torsion is strictly $E_{\mathrm{tri}}^{(d)}[2]$.
+
+\emph{No odd prime torsion $\ell\ne 5$.} Consider the prime $\mathfrak p_5=(2-i)$ of $\Z[i]$ lying above~$5$ (with residue field $\F_5$ and $i\equiv 2\pmod{\mathfrak p_5}$). Over $\F_5$, $E_{\mathrm{tri}}$ reduces to $y^2=u(u-1)(u-2)$, which has good reduction and $\#E_{\mathrm{tri}}(\F_5)=8$; its quadratic twist has $\#=4$. Thus for any $d\in K^\times$: if $v_{\mathfrak p_5}(d)$ is even, then $E_{\mathrm{tri}}^{(d)}$ has good reduction at $\mathfrak p_5$ with $\#E_{\mathrm{tri}}^{(d)}(\F_5)\in\{4,8\}$; if $v_{\mathfrak p_5}(d)$ is odd, then $E_{\mathrm{tri}}^{(d)}$ has additive Kodaira type~$I_0^*$ reduction at $\mathfrak p_5$, whose smooth locus over $\F_5$ has order dividing $4\cdot 5$. In both cases, because the kernel of reduction is a pro-$5$-group, no prime $\ell\notin\{2,5\}$ can divide $\#E_{\mathrm{tri}}^{(d)}(K)_{\mathrm{tors}}$.
+
+\emph{No $5$-torsion.} A point of order~$5$ on $E_{\mathrm{tri}}^{(d)}(K)$ has $u$-coordinate $u=a/b\in K$ ($a,b\in\Z[i]$, $b\ne 0$) satisfying the $5$-division polynomial $\psi_5(u)=0$ of $E_{\mathrm{tri}}$, which is independent of~$d$. Clearing denominators gives the homogeneous degree-$12$ equation $\Psi_5(a,b)=0$, where
+\begin{align*}
+\Psi_5(a,b) &= 5a^{12}-20(1+i)a^{11}b+94ia^{10}b^2+80(1-i)a^9b^3+105a^8b^4-360(1+i)a^7b^5\\
+&\quad +780ia^6b^6+496(1-i)a^5b^7-445a^4b^8+140(1+i)a^3b^9-50ia^2b^{10}-b^{12}.
+\end{align*}
+Cancel any common factor of $\pi=2-i$ from $(a,b)$ so that $\pi\nmid a$ or $\pi\nmid b$. Under the ring homomorphism $\varphi_5:\Z[i]\to\F_5$ ($i\mapsto 2$, kernel $(\pi)$),
+\[
+\varphi_5(\Psi_5(a,b)) = 3\bar a^{10}\bar b^2 - \bar a^5\bar b^7 - \bar b^{12} = \bar b^{12}\bigl(3(\bar a/\bar b)^2 - (\bar a/\bar b) - 1\bigr)\pmod 5.
+\]
+If $\pi\nmid b$, then $\bar b\ne 0$ and $3t^2-t-1$ has discriminant $13\equiv 3\pmod 5$ (a non-square in $\F_5$), so $\varphi_5(\Psi_5(a,b))\ne 0$ and $\Psi_5(a,b)\ne 0$. If instead $\pi\mid b$ and $\pi\nmid a$, write $b=\pi b'$; then $\pi^2\mid -20(1+i)b$ and $\pi^2\mid b^k$ for every $k\ge 2$, while $5=\pi(2+i)$ satisfies $v_\pi(5)=1$ and $\varphi_5(2+i)=4\ne 0$. Hence $\pi^2\mid\bigl(\Psi_5(a,b)-5a^{12}\bigr)$ while $\pi^2\nmid 5a^{12}$, forcing $\Psi_5(a,b)\ne 0$. Therefore $\psi_5$ has no root in~$K$ (indeed no root in $\Q_5$), ruling out $5$-torsion for every~$d$.
+\end{proof}
+
+\subsection{Five-curve simultaneous coupling and infinite-family prime-kernel exclusions}
+
+Write $L=\ell k^2$ where $\ell:=\sfpart(L)\in\Z_{>0}$ is the squarefree part of~$L$ and $k\in\Z_{>0}$.
+
+\begin{theorem}[Five-curve coupling and infinite-family prime-kernel exclusion]\label{thm:five-curve}
+Let $(X,Y,L)$ be a primitive solution to~\eqref{eq:four-distances} with Gaussian corner colours $(m_0,m_1,m_2,m_3)$, canonical kernel $n=m_0m_1m_2m_3$, $\ell=\sfpart(L)$, and $u=U_0/L=(X+iY)/L\in K$.
+\begin{enumerate}
+\item The point $u$ produces five simultaneous infinite-order $K$-rational points: the point $Q\in E_n(K)$ of Theorem~\ref{thm:main-reduction} (with $\rank E_n(\Q)\ge 2$) together with four points on twists of $E_{\mathrm{tri}}$,
+\begin{align*}
+P_3 &= \bigl(u,\; y_3\bigr)\in E_{\mathrm{tri}}^{(\ell m_0m_1m_2)}(K), &
+P_0 &= \bigl(1+i-u,\; y_0\bigr)\in E_{\mathrm{tri}}^{(\ell m_1m_2m_3)}(K),\\
+P_2 &= \bigl(i(1-u),\; y_2\bigr)\in E_{\mathrm{tri}}^{(i\ell m_0m_1m_3)}(K), &
+P_1 &= \bigl(1+iu,\; y_1\bigr)\in E_{\mathrm{tri}}^{(i\ell m_0m_2m_3)}(K),
+\end{align*}
+all four lying in the $2$-adic and $3$-adic formal groups of their respective curves. In particular, all four curves $E_{\mathrm{tri}}^{(\ell m_0m_1m_2)}$, $E_{\mathrm{tri}}^{(\ell m_1m_2m_3)}$, $E_{\mathrm{tri}}^{(\ell m_0m_1m_3)}$, and $E_{\mathrm{tri}}^{(\ell m_0m_2m_3)}$ have $\rank_K\ge 1$ simultaneously.
+\item Whenever three corner colours equal~$1$---in particular, for every prime kernel $n=p$ (of arbitrary size and arbitrary $\rank E_p(\Q)$)---reindexing so that $m_1=m_2=m_3=1$ gives a non-zero point
+\[
+P_0 \in 2\,E_{\mathrm{tri}}^{(\ell)}(K)\setminus\{O\}
+\]
+on the curve $E_{\mathrm{tri}}^{(\ell)}$ \emph{independent of~$n$}. Consequently, no solution with a prime or one-colour kernel of any size $n<\infty$ can have $\rank E_{\mathrm{tri}}^{(\ell)}(K)=0$.
+\item Unconditionally (without GRH), the following $40$ squarefree values of $\ell\le 200$ satisfy $\rank E_{\mathrm{tri}}^{(\ell)}(K)=0$, and therefore cannot occur as $\sfpart(L)$ for any prime or one-colour kernel $n<\infty$:
+\begin{align*}
+\ell \in \bigl\{&1, 2, 7, 14, 15, 17, 23, 30, 33, 34, 46, 57, 66, 71,\\
+&73, 87, 89, 95, 97, 103, 111, 113, 114, 119, 129, 142, 143,\\
+&146, 151, 159, 161, 167, 174, 177, 178, 183, 190, 193, 194, 199\bigr\}.
+\end{align*}
+In particular, since $120\mid L$ for every prime kernel (Theorem~\ref{thm:main-mod5}), no prime-kernel solution of any height can have $L=120k^2$ ($\ell=30$) or $L=240k^2$ ($\ell=15$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Set $u_0:=1+i-u=-U_3/L$, $u_2:=i(1-u)=-iU_1/L$, and $u_1:=1+iu=iU_2/L$. Substituting $U_j=m_jw_j^2$ ($j=0,1,2,3$) and $L=\ell k^2$ into the four degree-$3$ products gives exact identities in $K$:
+\begin{align*}
+u(u-1)(u-i) &= \frac{U_0U_1U_2}{L^3} = (\ell m_0m_1m_2)\left(\frac{w_0w_1w_2}{\ell^2 k^3}\right)^2,\\
+u_0(u_0-1)(u_0-i) &= -\frac{U_1U_2U_3}{L^3} = (\ell m_1m_2m_3)\left(\frac{i\,w_1w_2w_3}{\ell^2 k^3}\right)^2,\\
+u_2(u_2-1)(u_2-i) &= i\,\frac{U_0U_1U_3}{L^3} = (i\ell m_0m_1m_3)\left(\frac{w_0w_1w_3}{\ell^2 k^3}\right)^2,\\
+u_1(u_1-1)(u_1-i) &= -i\,\frac{U_0U_2U_3}{L^3} = (i\ell m_0m_2m_3)\left(\frac{i\,w_0w_2w_3}{\ell^2 k^3}\right)^2.
+\end{align*}
+Since $u\notin\{0,1,i,1+i,\infty\}$ by Proposition~\ref{prop:degenerate}, none of $P_0,P_1,P_2,P_3$ lies in $E_{\mathrm{tri}}^{(d)}[2]$, so all four have infinite order by Theorem~\ref{thm:Etri-torsion}. Since $\overline{E_{\mathrm{tri}}^{(d)}}\cong E_{\mathrm{tri}}^{(id)}$, the curves $E_{\mathrm{tri}}^{(i\ell m_0m_1m_3)}$ and $E_{\mathrm{tri}}^{(i\ell m_0m_2m_3)}$ have the same $K$-ranks as $E_{\mathrm{tri}}^{(\ell m_0m_1m_3)}$ and $E_{\mathrm{tri}}^{(\ell m_0m_2m_3)}$. Moreover, $24\mid L$ while each $U_j$ is a unit at $p=2$ and $p=3$, so $v_2(u)=-v_2(L)\le -3$ and $v_3(u)=-v_3(L)\le -1$, placing all four points inside the $2$-adic and $3$-adic formal groups.
+
+(2) When $m_1=m_2=m_3=1$, the curve for $P_0$ is $E_{\mathrm{tri}}^{(\ell)}: Y^2=X(X-\ell)(X-\ell i)$ with $X=\ell u_0=-\ell U_3/L$. The three linear factors are exact squares in $K$:
+\[
+X = \left(\frac{iw_3}{k}\right)^2,\qquad
+X-\ell = -\frac{\ell U_2}{L} = \left(\frac{iw_2}{k}\right)^2,\qquad
+X-\ell i = -\frac{\ell U_1}{L} = \left(\frac{iw_1}{k}\right)^2.
+\]
+Hence the $2$-descent homomorphism $\delta_2:E_{\mathrm{tri}}^{(\ell)}(K)\to(K^\times/K^{\times 2})^3$ vanishes on $P_0$, so $P_0\in 2E_{\mathrm{tri}}^{(\ell)}(K)\setminus\{O\}$, forcing $\rank E_{\mathrm{tri}}^{(\ell)}(K)\ge 1$.
+
+(3) Verified unconditionally without GRH in \texttt{magma/verify\_coupled\_v21.m} by calling \texttt{TwoSelmerGroup} and \texttt{RankBounds} over~$K$ across all $122$ squarefree integers $d\le 200$: eight twists ($\ell\in\{1,2,15,30,87,143,159,174\}$) already have $2$-Selmer rank~$0$ ($\#\Sel^{(2)}=4$), and all $40$ listed twists have certified rank upper bound~$0$. Across all $122$ squarefree $d\le 200$, the $2$-Selmer rank obeys the exact parity law
+\[
+\dim_{\F_2}\Sel^{(2)}\bigl(E_{\mathrm{tri}}^{(d)}/K\bigr)-2 \equiv 0\pmod 2 \;\Longleftrightarrow\; d_{\mathrm{odd}}\equiv\pm 1\pmod 8
+\]
+with zero exceptions.
+\end{proof}

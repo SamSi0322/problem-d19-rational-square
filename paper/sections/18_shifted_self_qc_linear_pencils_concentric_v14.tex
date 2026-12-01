@@ -1,0 +1,161 @@
+\section{Single-Curve Shifted Self-Product Quadratic Chabauty, $100\%$ Linear-Foliation Triple Crown, and Universal $3\bmod 8$ Concentric Obstructions}
+\label{sec:v14-shifted-self-qc-concentric}
+
+Version~13.0.0 completed $100\%$ of all reduced center rays $p\le 24$ ($179/179$), broke the $s_8=2$ wall on $\mathcal A_{1,80}$, and pushed the $4\mid q\le 24$ odd-coordinate vertical/horizontal lines to $16/17=94.12\%$, leaving the single vertical line $x=7/24$ where \emph{both} vertical quotients $E_2$ and $E_3$ have Mordell--Weil rank~$2$. In this section we establish four new unconditional results (zero GRH, zero BSD, zero black-box $p$-adic height calls):
+\begin{enumerate}
+\item A brand-new \emph{single-curve shifted self-product Quadratic Chabauty} mechanism operating on a \emph{single} rank-$1$ side-edge elliptic curve $E_{01}(u+q)\times E_{01}(u-q)$, unconditionally annihilating $x=7/24$ with an exact pen-and-paper bad-prime set of size $|\Omega|=9$ and pushing the $4\mid q\le 24$ vertical/horizontal line stratum to $17/17=100.00\%$ (while Theorem~\ref{thm:six-pencil-bridges-and-unit-fraction-v15}(3) unconditionally excludes all $15{,}201/15{,}201$ interior vertical lines $q\le 316$, including all $4\nmid q$);
+\item A universal $12\mid q$ local obstruction and irrationality-at-infinity ($\sqrt 2\notin\Q$) emptiness mechanism annihilating $179/179=100.00\%$ of all interior diagonal-parallel lines $0<a/q<1$ ($q\le 24$) and $21/21=100.00\%$ of Theorem~\ref{thm:complete-euclidean-foliation-atlas}(1) at modulus $B=2$, completing a \emph{$100.00\%$ triple crown across all three linear foliation pencils of $[0,1]^2$ up to denominator~$24$};
+\item A universal three-line $3\bmod 8$ prime obstruction on concentric circles ($C_{13}(\Q_r)=\emptyset$ whenever any prime $r\equiv 3\pmod 8$ divides $S=2p^2+q^2$, forcing $6\mid pq$ unconditionally and giving an elementary zero-Selmer $100\%$ density-zero proof), together with the zero-trivial-point pair-quotient mechanism on $C_{12}\times_{\mathbf P^1} C_{13}$ annihilating the $r=3>g=2$ concentric circle $R=5/12$ (and $6/5$) at $B=2$ ($32/32=100.00\%$ of rational radii $q\le 12$ and $71/71=100.00\%$ of integer radii $R\le 71$);
+\item Complete unconditional rank-$0$ calibration of our Mod-$64$/Mod-$128$ Sturm--Tunnell congruences across $\mathcal A_{1,80}(50{,}000)$, proving $100.00\%$ ($50/50$) capture of all rank-$0$ primes $\le 25{,}000$ and $96.19\%$ ($101/105$) up to $50{,}000$, pinpointing the sole four $s_{16}=2$ frontier primes $\{27329,29761,39521,49201\}$.
+\end{enumerate}
+
+\subsection[Single-Curve Shifted Self-Product Quadratic Chabauty and $100\%$ Vertical Lines]{Single-Curve Shifted Self-Product Quadratic Chabauty and $100\%$ Vertical/Horizontal Lines $q\le 24$}
+\label{subsec:v14-shifted-self-qc}
+
+On a vertical line $x=a/q$ ($u=2q(y-\tfrac12)$), when both vertical quotients $E_2$ and $E_3$ have rank $\ge 2$, the horizontal edge products $Y_+=(2q)^2 d_0 d_1$ and $Y_-=(2q)^2 d_2 d_3$ evaluate the \emph{single} side-edge elliptic curve
+\begin{equation}
+\label{eq:side-edge-E01-v14}
+H_{01}:\quad Y^2 \;=\; (w^2+4a^2)\bigl(w^2+4(q-a)^2\bigr)
+\;\xrightarrow{\;f_{01}\;}\; E_{01}
+\end{equation}
+at the two distinct shifted arguments $w_+=u+q$ and $w_-=u-q$. Whenever $\rank E_{01}(\Q)=1$ with $p$-saturated generator $G_{01}$ at a good ordinary prime~$p$, symmetrizing the $p$-adic height identity over $\pm Y_\pm$ on $E_{01}$ yields a \emph{single-curve shifted self-product Quadratic Chabauty} relation:
+\begin{equation}
+\label{eq:shifted-self-qc-master-v14}
+\begin{aligned}
+\rho_p^{\mathrm{self}}(u)
+&\;:=\; \tfrac12\bigl(L_p(f_{01}(w_+,+))+L_p(f_{01}(w_+,-))\bigr) \\
+&\qquad -\; \tfrac12\bigl(L_p(f_{01}(w_-,+))+L_p(f_{01}(w_-,-))\bigr)
++ \log_p\!\left(\frac{w_+}{w_-}\right)
+\;\in\; \Omega_{S_{\mathrm{bad}}},
+\end{aligned}
+\end{equation}
+where $L_p(R)=\lambda_p^{\mathrm{eff}}(R)-\beta_{01}z_{01}(R)^2$. At every good prime $r\notin S_{\mathrm{bad}}$, the poles at $w_+=0$ and $w_-=0$ cancel $\log_p(w_+/w_-)$ identically; moreover, under $u\mapsto -u$ ($w_+\leftrightarrow -w_-$), the evenness of $H_{01}$ forces $\rho_p^{\mathrm{self}}(-u)=-\rho_p^{\mathrm{self}}(u)$ to be an \emph{exact odd power series} in $T=1/(pu)$ with vanishing constant term $c_0=0$ identically.
+
+\begin{theorem}[Unconditional Annihilation of Vertical Line $x=7/24$ and $100\%$ Exhaustion for $q\le 24$]
+\label{thm:vert-7-24-shifted-self-qc-v14}
+The vertical line $x=7/24$ (and its symmetries $x=17/24$, $y=7/24,17/24$) contains no rational point at rational distances from the four corners of $[0,1]^2$, across all kernels $n<\infty$ and all side lengths $L<\infty$:
+\begin{enumerate}
+\item \emph{(Single-curve model and $2$-dimensional self-product Mordell--Weil sieve.)}
+Setting $u=24(y-\tfrac12)$ and $w_\pm=u\pm 12$ yields $H_{01}: Y^2=(w^2+49)(w^2+289)$, which maps via
+\[
+f_{01}(w,Y) \;=\; \left(\frac{57w^2+119Y+14161}{2w^2},\; \frac{20111w^2+14161Y+1685159}{2w^3}\right)
+\]
+to the minimal elliptic curve $E_{01}=[0,-1,0,-5920,-152768]=(x+56)(x+31)(x-88)$ ($N=28{,}560$, bad primes $S_{\mathrm{bad}}=\{2,3,5,7,17\}$ of Kodaira types $I_4^*, I_4^{\mathrm{ns}}, I_4, I_2, I_2$). GRH-free \texttt{RankBounds} certifies $\rank E_{01}(\Q)=1$ with generator $G_{01}=(-48,136)$ ($11$-saturated mod~$71$). Four-distance $2$-dimensional Mordell--Weil sieving on the self-product $E_{01}(u+12)\times E_{01}(u-12)$ collapses to the four $u=\infty$ torsion cosets $\{(88,0),(-31,0)\}^2$ already at $B=4$ and lifts cleanly to $B=29{,}040=240\cdot 11^2$ (divisible by $\#E_{01}(\F_{11})=16$ and $11^2$), forcing $k_+\equiv k_-\equiv 0\pmod{121}$ with zero affine disk matches mod~$11$. Thus every rational point lies in $u=\infty\pmod{11}$ with $v_{11}(z_\pm(1/11))=1\implies v_{11}(T)\ge 2$ ($T=1/(11u)$).
+
+\item \emph{(Exact pen-and-paper $|\Omega|=9$ certificate and $p=11$ completion.)}
+For every $u\in\Q_r$ solving $(u\pm 12)^2+49=\square$, $(u\pm 12)^2+289=\square$, exact pen-and-paper local valuation analysis proves:
+\begin{itemize}
+\item $r=5$: $(w^2+289)-(w^2+49)=240$ ($v_5=1$) forces $5\nmid(w^2+49)$ and hence $5\mid w$ for $w\in\Z_5$; since $w_+-w_-=24\not\equiv 0\pmod 5$, $v_5(u)<0$ is forced, and $(20111-14161)/2=25\cdot 119$ locks both $w_\pm$ to $i=2$ ($\lambda_5=-1$), giving $W_5=\{0\}$;
+\item $r=3$: $w^2+49\equiv w^2+1\pmod 3$ forces $3\mid u$ whenever $v_3(u)\ge 0$, and $(20111+14161)/2=16\cdot 9\cdot 119$, $20111-119\cdot 169=0$, $3600=16\cdot 9\cdot 25$ lock both branches on non-split $I_4$ to $\lambda_3=-1$, giving $W_3=\{0\}$;
+\item $r=2$: $(u+12)^2+49\equiv\square\pmod 8$ forces $4\mid u$ whenever $v_2(u)\ge 0$, poles cancel identically, and the same leading valuations lock both branches on $I_4^*$ to $\lambda_2=-2$, giving $W_2=\{0\}$;
+\item $r\in\{7,17\}$: since $r\mid 119$ and $57\equiv 2\cdot 88\equiv 2\cdot(-31)\pmod{119}$, every $v_r(w)\le 0$ hits the $I_2$ singular node ($\Phi_r(w)=-\tfrac12$), while every $v_r(w)\ge 1$ is smooth after pole cancellation ($\Phi_r(w)=-1$), giving $W_7,W_{17}\subseteq\{-\tfrac12,0,\tfrac12\}$.
+\end{itemize}
+Hence $|\Omega|=1\cdot 1\cdot 1\cdot 3\cdot 3=9$. At good ordinary $p=11$, the odd series $\rho_{11}^{\mathrm{self}}(T)=c_1T+c_3T^3+\dots$ satisfies $v_{11}(\rho_{11}^{\mathrm{self}}(1)+\rho_{11}^{\mathrm{self}}(-1))=24$ and has odd coefficient valuations $[1,2,4,8,8,10,11,13,15,17]$ (strict Strassmann bound $\le 1$). Across all $9$ elements of $\Omega$, $T=0$ ($u=\infty$) is the unique root and $0$ non-zero elements satisfy $v_{11}(w)\ge v_{11}(c_1)+2=3$.
+
+\item \emph{($100\%$ exhaustion of $4\mid q\le 24$ vertical/horizontal lines.)}
+Combined with Theorem~\ref{thm:genus3-vertical-qc-v13}, \emph{all $17/17=100.00\%$ odd-coordinate ($4\mid q$) vertical/horizontal lines $q\le 24$} ($14$ Rank~$0$, $2$ symmetrized genus-$3$ QC, $1$ single-curve shifted self-product QC) are unconditionally excluded; in particular, no solution can have its odd-numerator coordinate of denominator $q\le 24$ (and all remaining $4\nmid q$ interior vertical lines up to $q\le 316$ are unconditionally excluded by Theorem~\ref{thm:six-pencil-bridges-and-unit-fraction-v15}(3)).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every factorization, cleared morphism, local valuation impossibility, and leading-coefficient identity is machine-checked in Lean~4 (\texttt{ShiftedSelfQC\allowbreak AllLinearPencils\allowbreak ConcentricV14.lean}, Theorem~18.1), and the entire $p=11$ single-curve shifted self-product QC and $B=29{,}040$ sieve are certified deterministically in \texttt{magma/verify\_v14.m} (Check~1).
+\end{proof}
+
+\subsection{Universal $12\mid q$ Obstruction, Irrationality at Infinity, and the $100\%$ Linear-Foliation Triple Crown ($p,q\le 24$)}
+\label{subsec:v14-linear-triple-crown}
+
+Turning to the third linear pencil of $[0,1]^2$---diagonal-parallel lines $x\pm y=c$---we uncover both a universal mod-$12$ local obstruction and a structural infinity obstruction making pure $B=2$ Mordell--Weil emptiness decisively effective.
+
+\begin{theorem}[Universal $12\mid q$ Obstruction and $100\%$ Triple Crown Across All Three Linear Pencils ($p,q\le 24$)]
+\label{thm:linear-triple-crown-v14}
+On any diagonal-parallel line $x-y=c=a/q$ ($\gcd(a,q)=1$, $q\ge 1$), setting $W=q(x+y-1)$ yields the four-distance equations
+\begin{equation}
+\label{eq:diag-parallel-system-v14}
+\begin{aligned}
+2(2qd_1)^2 &= W^2+(a-q)^2, &
+2(2qd_2)^2 &= W^2+(a+q)^2, \\
+2(2qd_0)^2 &= (W+q)^2+a^2, &
+2(2qd_3)^2 &= (W-q)^2+a^2.
+\end{aligned}
+\end{equation}
+\begin{enumerate}
+\item \emph{(Universal $12\mid q$ obstruction.)}
+Because $2\notin\Q_2^{\times 2}\cup\Q_3^{\times 2}$, every rational solution of~\eqref{eq:diag-parallel-system-v14} satisfies $v_2(W)\ge 0$ and $v_3(W)\ge 0$. Modulo~$3$, $2\square\not\equiv 1\pmod 3$ forces $3\mid q$; modulo~$16$, $(W^2+(a+q)^2)-(W^2+(a-q)^2)=4aq$ forces $4\mid q$. Hence \emph{$12\mid q$ unconditionally}, eliminating $167/179=93.30\%$ of all interior diagonal-parallel lines $0<a/q<1$ with $q\le 24$ in two lines (leaving only the $\phi(12)+\phi(24)=12$ lines with $q\in\{12,24\}$).
+
+\item \emph{(Irrationality at infinity and $B=2$ emptiness.)}
+As $W\to\infty$, $2(2qd_1)^2\sim W^2$ requires $\sqrt 2\in\Q$, so $W=\infty$ is \emph{never} a rational point of~\eqref{eq:diag-parallel-system-v14}. Consequently, on every diagonal-parallel line with two rank-$1$ quotients $(J_1,J_2)$ or $(J_1,J_3)$, pure $2$-dimensional Mordell--Weil sieving can prove emptiness directly. In particular:
+\begin{itemize}
+\item Across the $12$ interior lines $0<a/q<1$ with $q\in\{12,24\}$, $8/12$ die by GRH-free Rank~$0$ on $J_1,J_2$, and all $4/4$ remaining lines $\{11/12,11/24,13/24,17/24\}$ are proved \emph{$100\%$ empty ($0$ cosets) already at $B=2$};
+\item Across the $21$ diagonal-parallel lines of Theorem~\ref{thm:complete-euclidean-foliation-atlas}(1) ($17/21$ Rank~$0$), all $4/4$ remaining lines $\{23,7/2,7/3,17/2\}$ (using $(J_1,J_3)$ on $7/3$ and $(J_1,J_2)$ on $23,7/2,17/2$) are proved \emph{$100\%$ empty ($0$ cosets) already at $B=2$}.
+\end{itemize}
+
+\item \emph{($100.00\%$ linear-foliation triple crown up to denominator~$24$.)}
+Combining Theorems~\ref{thm:ray1912-covering-collection-v13}, \ref{thm:vert-7-24-shifted-self-qc-v14}, and~(2) (together with Theorem~\ref{thm:six-pencil-bridges-and-unit-fraction-v15}(3) for all $4\nmid q$ vertical/horizontal lines), \emph{every single line} in all three canonical linear foliation pencils of $[0,1]^2$ with denominator $\le 24$ is unconditionally excluded across all $n<\infty,L<\infty$:
+\begin{align*}
+\text{Center rays }(p\le 24):&\quad 179/179=100.00\%, \\
+\text{Vertical/horizontal }(4\mid q\le 24\text{ via QC}):&\quad 17/17=100.00\%\;\text{(all }q\le 316\text{ via Thm.~\ref{thm:six-pencil-bridges-and-unit-fraction-v15})}, \\
+\text{Interior diagonal-parallel }(q\le 24):&\quad 179/179=100.00\%
+\end{align*}
+(together with $21/21=100.00\%$ of Theorem~\ref{thm:complete-euclidean-foliation-atlas}(1)).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The mod-$3$ and mod-$16$ local proofs forcing $12\mid q$, the irrationality $2m^2\ne n^2$, and all triple-crown tallies are machine-checked in Lean~4 (\texttt{ShiftedSelfQC\allowbreak AllLinearPencils\allowbreak ConcentricV14.lean}, Theorem~18.2). All GRH-free \texttt{RankBounds}, explicit $2$-saturation checks via \texttt{DivisionPoints}, and $B=2$ empty $2$-dimensional Mordell--Weil sieves across all $8$ surviving lines are certified in \texttt{magma/verify\_v14.m} (Check~2).
+\end{proof}
+
+\subsection{Universal $3\bmod 8$ Concentric-Circle Prime Obstruction and Zero-Trivial-Point Pair-Quotient Annihilation}
+\label{subsec:v14-concentric-3mod8}
+
+On concentric circles $R=p/q$ ($\gcd(p,q)=1$, $S=2p^2+q^2$, $a=8p^2q^2$, $b=S^2$, $c=(2p^2-q^2)^2$), we discover a three-line universal local obstruction on the pair-quotient curve $C_{13}: Y_{13}^2=(a-U^2)(U^2+c)$ together with a zero-trivial-point mechanism that breaks $r=3>g=2$ on concentric circles at $B=2$.
+
+\begin{theorem}[Universal $3\bmod 8$ Prime Obstruction and Concentric Exhaustion ($q\le 12$ and Integer $R\le 71$)]
+\label{thm:concentric-3mod8-and-R512-v14}
+Let $R=p/q>0$ ($\gcd(p,q)=1$) be any rational concentric radius with $S=2p^2+q^2$, $a=8p^2q^2$, $b=S^2$, $c=(2p^2-q^2)^2$, and pair-quotient genus-$1$ curves $C_{12}: Y_{12}^2=(a-U^2)(b-U^2)$ and $C_{13}: Y_{13}^2=(a-U^2)(U^2+c)$.
+\begin{enumerate}
+\item \emph{(Universal $3\bmod 8$ prime obstruction and $6\mid pq$.)}
+In $\Z[p,q,U]$, one has $a+c=S^2$ and the exact polynomial congruence identity
+\begin{equation}
+\label{eq:conc-3mod8-identity-v14}
+(a-U^2)(U^2+c) + (U^2+4q^4)^2
+\;=\; S\cdot\Bigl(4q^2(U^2+4q^4) + \bigl(4q^2 S-(U^2+4q^4)\bigr)(S-4q^2)\Bigr).
+\end{equation}
+Consequently, whenever \emph{any} prime $r\equiv 3\pmod 8$ divides $S=2p^2+q^2$, one has $\leg{-1}{r}=-1$, so neither the leading coefficient $-1$ (at $v_r(U)<0$) nor $(a-U^2)(U^2+c)\equiv -(U^2+4q^4)^2\pmod r$ (at $v_r(U)\ge 0$, where $r\nmid(U^2+4q^4)$ since $r\nmid q$) can be a square in $\Q_r$, proving \emph{$C_{13}(\Q_r)=\emptyset$ unconditionally}. Taking $r=3$ forces $3\mid pq$; combined with $2\mid pq$ (mod~$8$), this forces \emph{$6\mid pq$ unconditionally}, eliminating $7/9=77.78\%$ of all rational concentric radii ($5/6=83.33\%$ of all integer radii $R\in\Z$ and reciprocal radii $1/(2R)$) in two lines and forcing every prime divisor of $2p^2+q^2$ to satisfy $r\equiv 1\pmod 8$ (an elementary three-line zero-Selmer proof of $100\%$ density zero for both rational and integer concentric radii).
+
+\item \emph{(Zero-trivial-point pair-quotient annihilation and $r=3>g=2$ radius $R=5/12$.)}
+Unlike the genus-$2$ quotient $C_R^{\mathrm{conc}}$ (which always carries trivial rational points $\infty_\pm,(\pm S,0)$), the genus-$3$ fiber product $C_{12}\times_{\mathbf P^1} C_{13}$ has no rational point at $U=0$ ($8p^2q^2\ne\square$) or $U=\infty$ ($-1\ne\square$), and admits midline points $U=\pm 2q^2$ only when $|2p^2-q^2|=\square$. In particular, for the $r=3>g=2$ concentric circle $R=5/12$ (and inversion partner $R=6/5$, where $\rank\operatorname{Jac}(C_{5/12}^{\mathrm{conc}})=2+1=3$), $|2\cdot 5^2-12^2|=94\ne\square$, while $\rank E_{12}=\rank E_{13}=1$ (with explicit rational points $U=-420/13\in C_{12}$ and $U=\pm 1020/13\in C_{13}$); $2$-dimensional Mordell--Weil sieving on $E_{12}\times E_{13}$ proves $R=5/12$ (and $6/5$) \emph{$100\%$ empty ($0$ cosets) already at $B=2$}.
+
+\item \emph{($100\%$ exhaustion of rational radii $q\le 12$ and integer radii $R\le 71$.)}
+Combining~(1)--(2) with Theorem~\ref{thm:bielliptic-qc-unconditional-v12}(1) ($R=2/3,3/4$):
+\begin{itemize}
+\item \emph{All $32/32=100.00\%$ reduced rational concentric circles $q\le 12$ ($2p^2\le q^2$, and all their $1/(2R)$ inversions)} are unconditionally excluded ($22$ fail $6\mid pq$, $3$ fail $3\bmod 8$/local, $5$ Rank~$0$, $2/3$ via rank-$2$ QC, $5/12$ via $r=3$ pair-quotient $B=2$);
+\item \emph{All $71/71=100.00\%$ integer concentric radii $R\le 71$ (and all $71$ reciprocal radii $1/(2R)$)} are unconditionally excluded ($60$ fail $6\mid R$, $4$ fail $3\bmod 8$ at $r=11,11,19,19$ for $R=18,48,54,60$, $6$ Rank~$0$ for $R=6,12,24,30,36,42$, and $R=66$ dies by empty $4$-descent on $C_{13}$; moreover $R=78$ dies by $43\equiv 3\pmod 8\mid 2\cdot 78^2+1=43\cdot 283$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Identity~\eqref{eq:conc-3mod8-identity-v14}, the universal $6\mid pq$ proof, the zero-trivial-point criterion, the non-squareness witnesses for $R=5/12$ and $R=66$, and all $q\le 12$ and $R\le 71$ tallies are machine-checked in Lean~4 (\texttt{ShiftedSelfQC\allowbreak AllLinearPencils\allowbreak ConcentricV14.lean}, Theorems~18.3--18.4). All local checks, GRH-free \texttt{RankBounds}, $2$-saturation, empty $4$-descent on $R=66$, and the $B=2$ empty sieve on $R=5/12$ are certified in \texttt{magma/verify\_v14.m} (Check~3).
+\end{proof}
+
+\subsection{Rank-$0$ Completeness Calibration of Mod-$64$/Mod-$128$ Sturm--Tunnell on $\mathcal A_{1,80}(50{,}000)$}
+\label{subsec:v14-rank0-completeness}
+
+Finally, we complete the exact rank-$0$ versus positive-rank audit of all $148$ primes in $\mathcal A_{1,80}(50{,}000)$ to measure how close our Mod-$64$ and Mod-$128$ Sturm--Tunnell congruences (Theorems~\ref{thm:sturm-tunnell-mod64-mod128-v12} and~\ref{thm:s8-wall-and-arbitrary-omega-v13}) come to exhausting every rank-$0$ prime kernel.
+
+\begin{theorem}[Rank-$0$ Completeness Calibration on $\mathcal A_{1,80}(25{,}000)$ and $\mathcal A_{1,80}(50{,}000)$]
+\label{thm:A180-rank0-completeness-v14}
+Across all prime kernels $p=a^2+64b^2\equiv 1\pmod{16}$ in $\mathcal A_{1,80}$:
+\begin{enumerate}
+\item For $p\le 25{,}000$ ($72$ primes total), the Mod-$64$ ($38$ primes) and Mod-$128$ ($12$ primes) Sturm--Tunnell congruences unconditionally capture \emph{$50/50=100.00\%$ of all rank-$0$ primes}; all $22$ remaining primes have certified Mordell--Weil rank $\ge 2$.
+\item For $p\le 50{,}000$ ($148$ primes total), the Mod-$64$ ($75$ primes) and Mod-$128$ ($26$ primes) congruences unconditionally capture \emph{$101/105=96.19\%$ of all rank-$0$ primes} ($43$ remaining primes have certified positive rank $\ge 1$, hence $\ge 2$ by parity of root number $+1$). Exactly four rank-$0$ primes in $\mathcal A_{1,80}(50{,}000)$ escape modulo~$64$, namely
+\[
+p \;\in\; \{27329,\; 29761,\; 39521,\; 49201\},
+\]
+each satisfying $T(p)=\pm 64$ ($v_2(T(p))=6$, $16\mid h(-4p)$, $8\mid h(-8p)$, and $2h(-4p)+4h(-8p)+32\mathbf 1_{2\nmid d}\equiv 0\pmod{64}$), pinpointing the exact onset of the $s_{16}=2$ ($\Sha(E_p)[16]\ne 0$) algebraic frontier.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All tallies and mod-$64$ vanishing checks are machine-checked in Lean~4 (\texttt{ShiftedSelfQC\allowbreak AllLinearPencils\allowbreak ConcentricV14.lean}, Theorem~18.5), and the complete GRH-free \texttt{RankBounds} and exact $T(p)$ certification across all $148$ primes in $\mathcal A_{1,80}(50{,}000)$ is certified in \texttt{magma/\allowbreak verify\_v14.m} (Check~4).
+\end{proof}

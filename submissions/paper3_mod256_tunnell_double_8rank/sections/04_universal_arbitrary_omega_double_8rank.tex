@@ -1,0 +1,167 @@
+\section{R\'edei \texorpdfstring{$8$}{8}-Rank Matrix Comparison for Paired Quadratic Class Groups}\label{sec:double-8rank}
+
+The Sturm--Tunnell congruences of Section~\ref{sec:sturm-tunnell} couple the class numbers $h(-4n)$ and $h(-8n)$. In this section we prove a general arbitrary-corank comparison theorem relating the $c \times c$ R\'edei $8$-rank matrices of the discriminants $-4n$ and $-8n$ via R\'edei reciprocity~\cite{stevenhagen2022}. Specializing to corank~$1$ yields a universal arbitrary-$\omega(n)$ class-number congruence modulo~$2^{t+2}$ and recovers the explicit semiprime $8$-rank laws.
+
+\subsection{The second-kind splitting space and arbitrary-corank R\'edei matrix comparison}\label{subsec:arbitrary-corank-redei}
+
+\begin{lemma}[Canonical $D_2$-splitting bijection]\label{lem:D2-splitting-bijection}
+Let $n = p_1\cdots p_t \in \mathcal A_1$ ($|S_7(n)|$ even), and set $p_j^* := (-1)^{(p_j-1)/2} p_j \equiv 1 \pmod 8$. For each column vector $w \in \F_2^t$, define the signed odd fundamental divisor
+\begin{equation}\label{eq:Delta-w-def}
+\Delta_w(n) \;=\; d(w) \;:=\; \prod_{w_j = 1} p_j^* \;\equiv\; 1 \pmod 8.
+\end{equation}
+Then $w \mapsto \bigl(d(w),\, D/d(w)\bigr)$ identifies $\ker(A_n^T)$ bijectively with the $\F_2$-vector space of second-kind ($D_2$) splittings of $D$ for \emph{both} $D = -4n$ and $D = -8n$. In particular,
+\[
+r_2(-4n) = r_2(-8n) = t, \qquad r_4(-4n) = r_4(-8n) = \operatorname{corank}_{\F_2}(A_n) = c.
+\]
+\end{lemma}
+
+\begin{proof}
+Both $-4n$ and $-8n$ are fundamental discriminants with $t + 1$ ramified primes $\{2, p_1, \dots, p_t\}$, so Gauss genus theory gives $r_2(-4n) = r_2(-8n) = t$. By R\'edei's theorem~\cite{redei1934}, $r_4(D)$ equals the $\F_2$-dimension of the space of $D_2$-splittings $D = D_1 D_2$ into coprime fundamental discriminants with $\leg{D_1}{p} = +1$ for all $p \mid D_2$ and $\leg{D_2}{p} = +1$ for all $p \mid D_1$ (the number of nontrivial splittings being $2^{r_4(D)} - 1$). Every splitting has a unique odd factor $D_1 = d(w) = \prod_{w_a=1} p_a^* \equiv 1 \pmod 8$ and even complementary factor $D_2 = D/d(w)$. Because every $p_a^* \equiv 1 \pmod 8$, the splitting condition at $p = 2$ holds automatically.
+
+For any index $b$ with $w_b = 0$, quadratic reciprocity $\leg{p_a^*}{p_b} = \leg{p_b}{p_a}$ yields that the additive Legendre bit of $\leg{D_1}{p_b}$ equals $\sum_{w_a=1} (A_n)_{a,b} = (A_n^T w)_b \pmod 2$. For $w_b = 1$, because $|S_7(n)| = 2k$ is even, we have $D_2 = (-4 \text{ or } -8)\prod_{w_a=0} p_a^*$, so $\leg{D_2}{p_b} = \leg{-1}{p_b}\prod_{w_a=0}\leg{p_b}{p_a}$. Comparing its additive bit with $(A_n^T w)_b = \sum_{a\ne b} (A_n)_{b,a} + \sum_{w_a=1,\,a\ne b}(A_n)_{a,b}$ introduces the discrepancy
+\[
+\sum_{a\ne b}\bigl((A_n)_{b,a} + (A_n)_{a,b}\bigr) \;=\; \#\{a \ne b : p_a \equiv p_b \equiv 7 \pmod 8\} \pmod 2.
+\]
+When $p_b \equiv 1 \pmod 8$, both the additive bit of $\leg{-1}{p_b}$ and this discrepancy vanish; when $p_b \equiv 7 \pmod 8$, the even total count $2k$ leaves $2k - 1 \equiv 1 \pmod 2$ primes $a \ne b$, canceling the additive bit of $\leg{-1}{p_b} = -1$ identically. Hence $D = d(w)\cdot(D/d(w))$ is a $D_2$-splitting if and only if $A_n^T w = 0$, giving $r_4(-4n) = r_4(-8n) = \dim\ker(A_n^T) = c$.
+\end{proof}
+
+\begin{theorem}[Comparison of the two R\'edei $8$-rank matrices in arbitrary corank]\label{thm:redei-matrix-comparison}
+Let $n \in \mathcal A_1$, $A = A_n$, $c = \dim\ker A$, $U = \ker A$, and $W = \ker A^T$ (with column vectors). Put $d(w) = \prod_{w_i=1} p_i^*$ and $m(u) = \prod_{u_i=1} p_i$. Choose a basis $w_1,\dots,w_c$ of $W$ and lifts $u_2,\dots,u_c$ of a basis of $U/\langle\mathbf 1\rangle$, and set $m_1 = 2$, $m_j = m(u_j)$ for $2 \le j \le c$. Using additive R\'edei symbols $[a,b,c] \in \F_2$ as normalized in Stevenhagen~\cite[Thm.~1.1, Defs.~4.4 and~7.8]{stevenhagen2022}, there exist $c \times c$ matrices $R_-, R_+ \in M_c(\F_2)$ for the discriminants $-4n$ and $-8n$ respectively such that
+\begin{equation}\label{eq:redei-matrix-comparison}
+r_8(-4n) = c - \operatorname{rank}_{\F_2} R_-, \qquad
+r_8(-8n) = c - \operatorname{rank}_{\F_2} R_+, \qquad
+(R_+ + R_-)_{ij} = [d(w_i), 2, m_j].
+\end{equation}
+In particular, the first column of $R_+ + R_-$ has $i$-th entry $(d(w_i) - 1)/8 \pmod 2$. If this column is nonzero, the ramified dyadic ideal cannot be a fourth power in both class groups; if it vanishes, it is a fourth power in one class group if and only if it is in the other.
+\end{theorem}
+
+\begin{proof}
+Write $C_-, C_+$ for the ordinary class groups $\mathrm{Cl}(-4n), \mathrm{Cl}(-8n)$. By Lemma~\ref{lem:D2-splitting-bijection}, the $D_2$-splittings of both discriminants are indexed by $w \in W$, with odd factor $d = d(w) \equiv 1 \pmod 8$ and even complementary squareclass $b = -n/d$ for $C_-$ and $2b$ for $C_+$.
+
+Write $J_m$ for the product of the ramified prime ideals above the primes dividing a squarefree $m \mid 2n$ in either field. For both fields, $[J_2] \in C[2] \cap 2C$: the $t$ independent genus characters attached to $p_i^*$ all satisfy $\leg{p_i^*}{2} = +1$. For odd $m = m(u)$, the genus character of $p_i^*$ on $J_m$ equals $\leg{m}{p_i}$ if $p_i \nmid m$ and $\leg{n/m}{p_i}$ if $p_i \mid m$ (indeed, in the latter case $J_m$ and $J_{n/m}$ have the same class in $C_-$ since $J_n = (\sqrt{-n})$, and differ by $J_2$ in $C_+$ since $J_2 J_n = (\sqrt{-2n})$, with trivial genus characters on $J_2$). Quadratic reciprocity identifies these values with $Au = 0$, so $[J_m] \in 2C \iff Au = 0$. Genus theory supplies exactly one principal relation among the ramified prime classes in either field (namely $[J_n] = 1$ in $C_-$ and $[J_2 J_n] = 1$ in $C_+$). Therefore $[J_{m_1}], \dots, [J_{m_c}]$ form a basis of $C[2] \cap 2C$ for each field (and $[J_2] \ne 0$ since $n > 1$).
+
+We verify the local Hilbert-symbol conditions required for trilinearity of the R\'edei symbol~\cite[Thm.~4.1]{stevenhagen2022}:
+\begin{itemize}
+\item The $D_2$-splitting gives $(d,b)_v = (d,2b)_v = 1$ at all places: at each odd prime dividing either factor the other is a square modulo that prime; at $2$, $d \equiv 1 \pmod 8$ is a square; at $\infty$, $d$ and $b$ have opposite signs.
+\item For an odd column $m = m(u)$ with $Au = 0$, Theorem~\ref{thm:selmer-redei}(4) gives $v_7\cdot u = 0$, hence $m \equiv 1 \pmod 8$ ($m > 0$). At an odd prime $q \mid n$ with $q \nmid m$, $m$ is a square modulo~$q$ by $Au = 0$. At $q \mid m$, write $n = qn_0$ and $m = qm_0$; then $(n_0m_0/q) = 1$ by $Au = 0$. If $q \mid d$, writing $d = qd_0$, the $D_2$-splitting gives $(-n_0d_0/q) = 1$, hence $(-d_0m_0/q) = 1$, which is $(d,m)_q = 1$, while $b$ is a square unit at~$q$. If $q \mid b$, $d$ is a square unit at~$q$ and $(-(b/q)m_0/q) = 1$ since $b/q = -n_0/d$. Thus $(d,m)_v = (b,m)_v = 1$ everywhere. Also $(2,m)_v = 1$ since every prime of $m$ splits in $\Q(\sqrt 2)$ and $m \equiv 1 \pmod 8$, $m > 0$.
+\item For $m = 2$, $(d,2)_v = (b,2)_v = (2,2)_v = 1$ since every odd prime dividing $d$ or $b$ splits in $\Q(\sqrt 2)$ and their $2$-adic odd parts are $\pm 1 \pmod 8$.
+\end{itemize}
+All archimedean conditions hold because $m$ and $2$ are positive; the discriminants for $d$ and $b$ (or $2b$) are coprime, and $d$ is odd so $[d,2,m]$ has no common discriminant prime (a symbol with trivial squareclass is~$0$).
+
+By Stevenhagen~\cite[Thm.~4.1 and Def.~4.4]{stevenhagen2022}, the entries of the two $8$-rank matrices in the chosen bases are $[d(w_i), b_i, m_j]$ and $[d(w_i), 2b_i, m_j]$; trilinearity gives their $\F_2$-sum $[d(w_i), 2, m_j]$, proving~\eqref{eq:redei-matrix-comparison}. By reciprocity, $[d,2,2] = [2,2,d]$; for the repeated argument~$2$, the governing real quartic character of conductor~$16$~\cite[Def.~7.1]{stevenhagen2022} (attached to $\Q(\zeta_{16})^+$) evaluates on $d \equiv 1 \pmod 8$ to $0 \in \F_2$ when $d \equiv 1 \pmod{16}$ and to $1 \in \F_2$ when $d \equiv 9 \pmod{16}$, with trivial archimedean contribution. Finally, $[J_2] \in 4C$ holds precisely when the first column of the corresponding matrix vanishes, yielding the final assertion.
+\end{proof}
+
+\begin{remark}[Higher-corank verification and necessity of non-dyadic columns]\label{rem:higher-corank-examples}
+Theorem~\ref{thm:redei-matrix-comparison} has been checked entrywise across $260$ matrix entries in $40$ examples of coranks $c = 2$ ($20$ examples) and $c = 3$ ($20$ examples), plus $229$ higher-corank dyadic fourth-power comparisons, with $0$ discrepancies. For $c \ge 2$, the non-dyadic columns $[d(w_i),2,m_j]$ ($j \ge 2$) carry genuine information invisible to residue classes modulo~$16$: for example, $n = 7081 = 73\cdot 97$ and $n = 8633 = 89\cdot 97$ share the same ordered prime residues modulo~$16$, the same zero Legendre matrix ($c = 2$), and $r_8(-4n) = 1$ ($\mathrm{Cl}(-4n)[2^\infty] \cong C_{16}\times C_4$ for both), yet $\mathrm{Cl}(-8\cdot 7081)[2^\infty] \cong C_4\times C_4$ ($r_8 = 0$) whereas $\mathrm{Cl}(-8\cdot 8633)[2^\infty] \cong C_{16}\times C_4$ ($r_8 = 1$).
+\end{remark}
+
+\subsection{Corank-\texorpdfstring{$1$}{1} arbitrary-\texorpdfstring{$\omega(n)$}{omega(n)} Double \texorpdfstring{$8$}{8}-Rank Law and semiprime specialization}\label{subsec:arbitrary-omega-double-8rank}
+
+\begin{corollary}[Universal corank-$1$ Double $8$-Rank Law and rank difference bound]\label{cor:double8-corank1}
+Let $n = p_1\cdots p_t \in \mathcal A_1$ have corank $c = \operatorname{corank}_{\F_2}(A_n) \ge 1$.
+\begin{enumerate}
+\item For arbitrary $c \ge 1$, $\bigl|r_8(-4n) - r_8(-8n)\bigr| \le \operatorname{rank}_{\F_2}\bigl([d(w_i), 2, m_j]\bigr)$.
+\item When $c = 1$ (equivalently $s_2(E_n/\Q) = 2$), let $w \in \ker(A_n^T)\setminus\{0\}$ be the unique nonzero left-kernel vector and $\Delta_w(n) = d(w) \equiv 1 \pmod 8$. Then both $2$-Sylow class groups have structure $(\Z/2\Z)^{t-1}\times \Z/2^e\Z$ ($e \ge 2$), and
+\begin{equation}\label{eq:universal-8rank-diff}
+(-1)^{r_8(-4n) + r_8(-8n)} \;=\; (-1)^{(\Delta_w(n)-1)/8},
+\end{equation}
+whence
+\begin{equation}\label{eq:universal-double8-sum}
+h(-4n) + h(-8n) \;\equiv\; 2^{t+1}\,\frac{\Delta_w(n) - 1}{8} \;\equiv\; 2^{t+1}\,\mathbf 1_{\Delta_w(n)\equiv 9\,(\mathrm{mod}\,16)} \pmod{2^{t+2}}.
+\end{equation}
+\item When $c = 1$ and every prime factor of~$n$ satisfies $p_j \equiv 1 \pmod 8$, we have $w = \mathbf 1$, $\Delta_w(n) = n$, and both individual class numbers are determined modulo~$2^{t+2}$:
+\begin{align}
+h(-4n) &\;\equiv\; 2^{t+1}\,\mathbf 1_{\prod_{j=1}^t \varepsilon_2(p_j) = -1} \pmod{2^{t+2}}, \label{eq:all1-h4-lock}\\
+h(-8n) &\;\equiv\; 2^{t+1}\,\mathbf 1_{(-1)^{(n-1)/8}\prod_{j=1}^t \varepsilon_2(p_j) = -1} \pmod{2^{t+2}}. \label{eq:all1-h8-lock}
+\end{align}
+For $t = 3$, assuming in addition $n \equiv 1 \pmod{16}$ and $\prod_{j=1}^3 \varepsilon_2(p_j) = +1$, we have $32 \mid h(-4n), h(-8n)$, so $8h(-8n) \equiv 0 \pmod{256}$ and $4h(-4n) \equiv 128\,\mathbf 1_{64\nmid h(-4n)} \pmod{256}$ in~\eqref{eq:mod256-tunnell-master} (to which the binary-theta and translated binary-theta terms must still be added).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Immediate from~\eqref{eq:redei-matrix-comparison} and subadditivity of matrix rank.
+
+(2) When $c = 1$, Lemma~\ref{lem:D2-splitting-bijection} gives $2$-Sylow structure $(\Z/2\Z)^{t-1}\times \Z/2^e\Z$ ($e \ge 2$) for both discriminants. Because the odd part of each class number is odd, $h(-4n) \equiv 2^{t+1}(1 - r_8(-4n)) \pmod{2^{t+2}}$ and $h(-8n) \equiv 2^{t+1}(1 - r_8(-8n)) \pmod{2^{t+2}}$. Theorem~\ref{thm:redei-matrix-comparison} for $c = 1$ gives $r_8(-4n) + r_8(-8n) \equiv R_- + R_+ \equiv (\Delta_w(n)-1)/8 \pmod 2$, proving~\eqref{eq:universal-8rank-diff} and~\eqref{eq:universal-double8-sum}.
+
+(3) When all $p_j \equiv 1 \pmod 8$ and $c = 1$, we have $A_n^T\mathbf 1 = A_n\mathbf 1 = 0$, so $w = \mathbf 1$ and $d(w) = n$, $b = -1$. The single entry of $R_-$ is $[n,-1,2] = \sum_{j=1}^t [p_j,-1,2]$; by Stevenhagen~\cite[\S6, (29)--(30)]{stevenhagen2022}, $[p_j,-1,2]$ is the additive bit of $\varepsilon_2(p_j)$. This proves~\eqref{eq:all1-h4-lock}, and adding $(n-1)/8 \pmod 2$ via~(2) proves~\eqref{eq:all1-h8-lock}. The $t = 3$ specialization follows immediately since $2^{3+2} = 32$.
+\end{proof}
+
+\begin{remark}[Necessity of $n \equiv 1 \pmod{16}$ and binary terms at $t = 3$]\label{rem:67609-counterexample}
+In Corollary~\ref{cor:double8-corank1}(3) at $t = 3$, the condition $n \equiv 1 \pmod{16}$ cannot be dropped: for $n = 67609 = 17\cdot 41\cdot 97 \equiv 9 \pmod{16}$, one has $c = 1$ ($s_2 = 2$), $\prod\varepsilon_2(p_j) = +1$, and $E_n(\Q)$ has rank $\ge 2$, witnessed by the two rational points
+\[
+\left(-\frac{6969600}{169},\;\frac{23902768560}{2197}\right),
+\qquad
+\left(\frac{52635329710441}{739459249},\;\frac{119447671844484405240}{20108115358057}\right)
+\]
+whose Kummer classes are independent modulo torsion (so $\Lambda_n \equiv 1$), yet $h(-4n) = 160$ and $h(-8n) = 400$, giving $8h(-8n) \equiv 128 \pmod{256}$. Even when $n \equiv 1 \pmod{16}$, the binary-theta terms in~\eqref{eq:mod256-tunnell-master} remain essential: at $n = 50881 = 17\cdot 41\cdot 73$, $h(-4n) = 192$, $h(-8n) = 224$, $4h(-4n) + 8h(-8n) \equiv 0 \pmod{256}$, while $B_{\mathrm{pure}}(50881) \equiv 128 \pmod{256}$ produces $2T(50881) \equiv 128 \pmod{256}$.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{Verification census for Corollary~\ref{cor:double8-corank1}(2) across $t = \omega(n) \in \{1,\dots,5\}$ (all $s_2 = 2$ kernels in the indicated ranges; note the $t = 5$ range contains no all-$1\pmod 8$ product).}\label{tab:double8-census}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$t = \omega(n)$ & Range & Modulus $2^{t+2}$ & Tested $s_2=2$ Kernels & Exceptions \\
+\midrule
+$1$ & $n \le 5{,}000$ & $8$ & $161$ & $0$ \\
+$2$ & $n \le 30{,}000$ & $16$ & $375$ & $0$ \\
+$3$ & $n \le 100{,}000$ & $32$ & $157$ & $0$ \\
+$4$ & $n \le 5\times 10^6$ ($p_j \le 1{,}200$) & $64$ & $609$ & $0$ \\
+$5$ & $n \le 5\times 10^7$ ($p_j \le 1{,}200$) & $128$ & $156$ & $0$ \\
+\midrule
+Total & & & $1{,}458$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Semiprime Double $8$-Rank Laws and single-class-number Mod-$64$ reduction]\label{thm:double-8rank-semiprimes}
+\leavevmode
+\begin{enumerate}
+\item \emph{($(7,7)$ semiprimes.)} Let $n = pq$ with $p,q \equiv 7 \pmod 8$, oriented so that $\leg{p}{q} = +1$ and $\leg{q}{p} = -1$, and write $p = u_p^2 - 2v_p^2$ ($u_p > 0$ totally positive). Then
+\begin{equation}\label{eq:77-double-8rank}
+(-1)^{1 + \operatorname{rk}_8\mathrm{Cl}(-4pq)} \;=\; \leg{u_p + v_p\sqrt 2}{q}, \qquad
+(-1)^{1 + \operatorname{rk}_8\mathrm{Cl}(-8pq)} \;=\; (-1)^{(q+1)/8}\leg{u_p + v_p\sqrt 2}{q},
+\end{equation}
+and consequently
+\begin{equation}\label{eq:77-class-sum}
+h(-4pq) + h(-8pq) \;\equiv\; q + 1 \pmod{16}.
+\end{equation}
+In particular, on every $\Lambda_{pq} \equiv 1$ survivor with $pq \equiv 1 \pmod{16}$ (so $\leg{u_p+v_p\sqrt 2}{q} = +1$ and $p \equiv q \pmod{16}$), Theorem~\ref{thm:sturm-tunnell-mod64-mod128}(3) reduces purely to $h(-4pq) \bmod 32$:
+\begin{equation}\label{eq:77-mod64-collapse}
+h(-4pq) \equiv 16\,\mathbf 1_{p\equiv 15\,(\mathrm{mod}\,16)} \pmod{32}
+\;\Longrightarrow\; T(pq) \equiv 32 \pmod{64}
+\;\Longrightarrow\; \rank E_{pq}(\Q) = 0.
+\end{equation}
+
+\item \emph{($(1,1)_{\leg{p}{q}=-1}$ semiprimes.)} Let $n = pq$ with $p,q \equiv 1 \pmod 8$ and $\leg{p}{q} = -1$. Then
+\begin{equation}\label{eq:11-double-8rank}
+h(-4pq) \;\equiv\; 8\,\mathbf 1_{\varepsilon_2(p)\ne\varepsilon_2(q)} \pmod{16}, \qquad
+h(-8pq) \;\equiv\; (pq-1) + 8\,\mathbf 1_{\varepsilon_2(p)\ne\varepsilon_2(q)} \pmod{16},
+\end{equation}
+and consequently
+\begin{equation}\label{eq:11-class-sum}
+h(-4pq) + h(-8pq) \;\equiv\; pq - 1 \pmod{16}.
+\end{equation}
+In particular, on every $\Lambda_{pq} \equiv 1$ survivor with $pq \equiv 1 \pmod{16}$ (so $\varepsilon_2(p) = \varepsilon_2(q)$), $16 \mid h(-4pq)$ and $16 \mid h(-8pq)$ hold universally, so Theorem~\ref{thm:sturm-tunnell-mod64-mod128}(4) reduces purely to $h(-4pq) \bmod 32$:
+\begin{equation}\label{eq:11-neg-mod64-collapse}
+h(-4pq) \equiv 16\,\mathbf 1_{\varepsilon_2(p)=+1} \pmod{32}
+\;\Longrightarrow\; T(pq) \equiv 32 \pmod{64}
+\;\Longrightarrow\; \rank E_{pq}(\Q) = 0.
+\end{equation}
+
+\item \emph{(Numerical calibration.)} Identities~\eqref{eq:77-double-8rank}--\eqref{eq:77-class-sum} hold on all $303/303$ $(7,7)$ semiprimes $\le 30{,}000$, and~\eqref{eq:11-double-8rank}--\eqref{eq:11-class-sum} hold on all $245/245$ $(1,1)_{\leg{p}{q}=-1}$ semiprimes $\le 100{,}000$. Among $\Lambda_{pq} \equiv 1$ survivors with $pq \equiv 1 \pmod{16}$, criteria~\eqref{eq:77-mod64-collapse} and~\eqref{eq:11-neg-mod64-collapse} detect $32/68$ of the $(7,7)$ pairs up to $30{,}000$ and $38/69$ of the negative-Legendre $(1,1)$ pairs up to $120{,}000$; imposing the further mod-$80$ condition $pq \equiv 1,49 \pmod{80}$ gives $19/35$ and $14/32$ respectively.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In both families $c = 1$, so by Lemma~\ref{lem:D2-splitting-bijection} and the proof of Theorem~\ref{thm:redei-matrix-comparison}, the norm-$2$ ramified ideal class $[J_2]$ is the unique nonzero element of $C[2] \cap 2C$ in each class group. (Any two quartic lifts of the quadratic splitting character differ by a quadratic character, which vanishes on $2C$, so the Artin symbol on $[J_2]$ is well-defined.)
+\begin{itemize}
+\item For $(7,7)$ semiprimes, $A_{pq} = \bigl(\begin{smallmatrix}1&1\\0&0\end{smallmatrix}\bigr)$, $w = (0,1)^T$, $d(w) = -q$, and $b = p$. By R\'edei reciprocity~\cite[Thm.~1.1]{stevenhagen2022}, the single entry of $R_-$ is $[-q,p,2] = [2,p,-q]$. Write $p = u_p^2 - 2v_p^2$ with $\beta = u_p + v_p\sqrt 2$ totally positive. The dihedral extension attached to $(2,p)$ is computed using $\beta$: since $\Nm(\beta) = p$, it is unramified outside $2,p$, and any minimal normalization differs by a quadratic twist supported on $\{-1,2,p\}$~\cite[Lemma~7.7]{stevenhagen2022}. At the signed argument $-q$, such twists do not alter the product of local values because $2$ and $p$ are squares modulo~$q$, while twisting by $-1$ flips both the $q$-factor and the infinite factor. In the totally positive normalization the infinite factor is trivial, leaving the finite symbol $\leg{\beta}{\mathfrak q} = \leg{u_p+v_p\sqrt 2}{q}$ for either prime $\mathfrak q$ of $\Q(\sqrt 2)$ above~$q$ (independent of $\mathfrak q$ as $\beta\bar\beta = p$ is a square modulo~$q$). This gives the first identity of~\eqref{eq:77-double-8rank}; adding $(-q-1)/8 \equiv (q+1)/8 \pmod 2$ via Theorem~\ref{thm:redei-matrix-comparison} gives the second and~\eqref{eq:77-class-sum}. Substituting into~\eqref{eq:tunnell-mod64-S7} on $\Lambda_{pq} \equiv 1$, $pq \equiv 1 \pmod{16}$ gives~\eqref{eq:77-mod64-collapse}.
+\item For $(1,1)$ semiprimes with $\leg{p}{q} = -1$, Corollary~\ref{cor:double8-corank1}(3) at $t = 2$ gives~\eqref{eq:11-double-8rank} and~\eqref{eq:11-class-sum} immediately; substituting into~\eqref{eq:tunnell-mod64-11} on $\Lambda_{pq} \equiv 1$, $pq \equiv 1 \pmod{16}$ yields~\eqref{eq:11-neg-mod64-collapse}. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}\label{rem:double8-specialization}
+At $t = 2$, the sum congruence~\eqref{eq:universal-double8-sum} of Corollary~\ref{cor:double8-corank1}(2) recovers both class-number sum congruences~\eqref{eq:77-class-sum} ($\Delta_w = -q$, $-q-1 \equiv q+1 \pmod{16}$) and~\eqref{eq:11-class-sum} ($\Delta_w = pq$, $pq-1 \pmod{16}$).
+\end{remark}

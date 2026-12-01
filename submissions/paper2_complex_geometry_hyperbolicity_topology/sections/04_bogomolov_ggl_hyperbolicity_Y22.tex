@@ -1,0 +1,197 @@
+\section{The Bogomolov-Positive Bidouble Cover \texorpdfstring{$Y_{2,2}$}{Y\_\{2,2\}}, Symmetric Differentials, Low-Genus Containing Curve, and the Hidden Sextic}\label{sec:bogomolov-ggl-Y22}
+
+Passing from $\widetilde{\mathcal S}$ ($c_1^2-c_2+\tfrac58 n_2=-31<0$) to the degree-$4$ bidouble cover $Y_{2,2}\to\widetilde{\mathcal S}$ branched over $B_{\mathrm{edge}}+B_{\mathrm{mid}}$ crosses into the Bogomolov-positive regime $c_1^2>c_2$. We prove its exact Chern numbers and $192$ $(-2)$-curves in characteristic~$0$, certify characteristic-$0$ regularity of explicit symmetric $2$-, $4$-, and $6$-differentials across an exhaustive SNC plane-arrangement resolution, prove $\dim_\C H^0(Y_{2,2},\operatorname{Sym}^2\Omega^1)=1$ across all $64$ characters, prove zero non-degenerate rational curves on $Y_{2,2,\C}$, establish an explicit plane curve of degree at most $6{,}248$ containing the image of every genus-$0$ or genus-$1$ curve on $Y_{2,2,\C}$ outside the degree-$15$ boundary arrangement, and reconcile this with the genus-$17$ pullback of the hidden rational sextic~$D$.
+
+\subsection{\texorpdfstring{Characteristic-$0$ invariants and minimality of $Y_{2,2}\to\widetilde{\mathcal S}$}{The minimal bidouble cover}}\label{ssec:bogomolov-Y22}
+
+\begin{theorem}[Bogomolov-positive smooth minimal bidouble cover $Y_{2,2}\to\widetilde{\mathcal S}$]\label{thm:bogomolov-Y22}
+Let $Y_{2,2}\to\widetilde{\mathcal S}$ be the minimal smooth resolution of the $\Q$-defined degree-$4$ bidouble cover
+\begin{equation}\label{eq:Y22-def}
+Y_{2,2}:\qquad Z_1^2 \;=\; \frac{X(X-L)Y(Y-L)}{L^4},\qquad Z_2^2 \;=\; \frac{(2X-L)(2Y-L)}{L^2},
+\end{equation}
+branched over $B_{\mathrm{edge}}+B_{\mathrm{mid}}$ (equivalently the minimal smooth resolution of the $(\Z/2\Z)^6$-cover of $\mathbf P^2_{(u:v:1)}$ obtained by adjoining $\sqrt{Q_0},\dots,\sqrt{Q_3},\sqrt{(u^2-\tfrac14)(v^2-\tfrac14)},\sqrt{uv}$). Then:
+\begin{enumerate}
+\item $Y_{2,2}$ is a smooth, minimal, $\Q$-defined surface of general type with exact invariants
+\begin{equation}\label{eq:Y22-chern}
+c_1(Y_{2,2})^2 = 736,\qquad c_2(Y_{2,2}) = 704,\qquad \chi(\OO_{Y_{2,2}}) = 120,\qquad c_1(Y_{2,2})^2 - c_2(Y_{2,2}) = +32 > 0,
+\end{equation}
+and its canonical-null locus consists of \emph{precisely $192$ smooth rational $(-2)$-curves} (giving node-corrected Miyaoka--Bogomolov number $32+\frac58\cdot 192=+152>0$).
+\item By Bogomolov's theorem~\cite{bogomolov1977}, $h^0(Y_{2,2},\operatorname{Sym}^m\Omega^1_{Y_{2,2}})\ge\frac{16}{3}m^3-O(m^2)$, so $Y_{2,2,\C}$ contains only finitely many rational and elliptic curves; by McQuillan's theorem~\cite{mcquillan1998}, every entire holomorphic curve $\C\to Y_{2,2,\C}$ is algebraically degenerate.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We give a completely characteristic-$0$ proof directly from the $15$-line arrangement on $\mathbf P^2_{(u:v:1)}$ (the $8$ isotropic lines $Q_j=0$ with inertia labels $e_j\in\F_2^6$, the $4$ edge lines with common label $E=e_4$, the $2$ midlines with common label $M=e_5$, and the unramified line at infinity with label~$0$). Pairwise intersection of the $15$ lines (\texttt{arrangement.py}) yields all multiple points and double points of equal nonzero labels modulo $D_4$-symmetry:
+\begin{equation}\label{eq:arrangement-table}
+\begin{array}{llll}
+\text{Point type} & \text{Count} & \text{Nonzero incident labels} & \text{Exceptional label}\\ \hline
+\text{Square corner} & 4 & e_j,e_j,E,E & 0\\
+\text{Circular point at }\infty & 2 & e_0,e_1,e_2,e_3 & \sum e_j\\
+\text{Isotropic/midline triple} & 8 & e_j,e_k,M\;(j\ne k) & e_j+e_k+M\\
+\text{Axis direction at }\infty & 2 & E,E,M & M\\
+\text{Midline center }(0,0) & 1 & M,M & 0
+\end{array}
+\end{equation}
+Let $Z\to\mathbf P^2$ be the blowup at these $4+2+8+2+1=17$ points followed by $2$ subsequent blowups where each axis-direction exceptional line meets the strict midline (both have label~$M$, giving an unramified exceptional line); thus $e(Z)=3+19=22$. The resulting boundary is SNC, and at every crossing any two nonzero labels are independent in $\F_2^6$, so the normalized $(\Z/2\Z)^6$-cover $Y_{2,2}\to Z$ is smooth. Exactly $14$ original lines and $12$ first exceptionals are ramified ($26$ smooth rational ramified components). Starting from $\binom{14}{2}=91$ pairs among the $14$ ramified lines, the $4$ corners remove $4\cdot 6$, the $2$ circular points each replace $6$ pairs by $4$, the $8$ triples and $2$ first axial blowups replace $3$ pairs by $3$, the center removes $1$, and the $2$ subsequent blowups remove $1$ each, leaving $91-24-4-1-2=60$ transverse crossings. Hence
+\[
+c_2(Y_{2,2}) \;=\; 64\left(e(Z)-\tfrac12(26\cdot 2)+\tfrac14(60)\right) \;=\; 64(22-26+15) \;=\; 704.
+\]
+On $\mathbf P^2$, $K_{\mathbf P^2}+\tfrac12 B=4H$; blowing up a point with $k$ incident ramified lines and exceptional ramification indicator $\delta\in\{0,1\}$ shifts the log canonical class by $(1-(k-\delta)/2)E$. Only the $4$ corners ($-1$) and $2$ circular points ($-\tfrac12$) have nonzero coefficients, giving $K_{Y_{2,2}}^2=64(4^2-4-2\cdot\frac14)=736$ and $\chi(\OO_{Y_{2,2}})=(736+704)/12=120$ (matching Catanese's bidouble-cover formulas~\cite{catanese1984} over $\widetilde{\mathcal S}$).
+
+On the $6$-point blowup of $\mathbf P^2$ at the $4$ corners and $2$ circular points, the smooth circumcircle passes through all $6$ points. Any other plane curve of degree~$d$ has total multiplicity at these $6$ points at most $2d$ by B\'ezout, so $4H-\sum_{\mathrm{corner}} E-\tfrac12\sum_{\mathrm{circ}} E$ has positive intersection with every strict transform, with the circumcircle (intersection~$3$), and with all $6$ exceptionals, and has positive square; by Nakai--Moishezon it is ample. Pulling back to $Y_{2,2}$ shows that $K_{Y_{2,2}}$ is nef and big (so $Y_{2,2}$ is minimal of general type) and that its sole canonical-null curves lie over the remaining $13$ exceptional lines of~$Z$. Computing residue monodromy on $\mathbf P^1$ from the crossing labels modulo generic inertia gives: $8\cdot 8=64$ rational components over the $8$ triple exceptionals, $32$ over the center exceptional, $2\cdot 16=32$ over the $2$ first axial exceptionals, and $2\cdot 32=64$ over the $2$ subsequent axial exceptionals---precisely $64+32+32+64=192$ smooth rational $(-2)$-curves. Part~(2) follows from~\cite{bogomolov1977} and~\cite{mcquillan1998}.
+\end{proof}
+
+\begin{remark}[Quadratic twists of $Y_{2,2}$]\label{rem:Y22-twists}
+Every rational point in $\mathcal U(\Q)$ lifts to a quadratic twist $Y_{2,2}^{(d_1,d_2)}(\Q)$ with $(d_1,d_2)=(\sfpart(X(X-L)Y(Y-L)),\sfpart((2X-L)(2Y-L)))$ lying in a potentially infinite parameter set of squarefree pairs; thus Theorem~\ref{thm:bogomolov-Y22} yields abundant symmetric differentials on the fixed cover $Y_{2,2}$, while uniform finiteness across all twists remains open.
+\end{remark}
+
+\subsection{\texorpdfstring{Exhaustive SNC chart regularity and complete $64$-character $\operatorname{Sym}^2$ classification}{SNC chart regularity and quadratic differentials}}\label{ssec:chart-coverage-sym2}
+
+\begin{lemma}[Exhaustive SNC chart coverage for orders $2,4,6$]\label{lem:chart-coverage}
+Put $q(x)=x(x^2-\tfrac14)$, $J=\prod_{j=0}^3 Q_j$, and for $m=2d\in\{2,4,6\}$ put $H_m=(q(u)q(v)J)^d$, $a_c=\lfloor(c+1)/2\rfloor$, $b_c=a_{m-c}$ ($0\le c\le m$). Any $D_4$- and $(\Z/2\Z)^6$-invariant tensor of the form
+\begin{equation}\label{eq:tensor-ansatz}
+\frac{1}{H_m}\sum_{c=0}^m p_c(u,v)\,q(u)^{a_c}q(v)^{b_c}(du)^{m-c}(dv)^c
+\end{equation}
+extends to a globally regular section in $H^0(Y_{2,2},\operatorname{Sym}^m\Omega^1_{Y_{2,2}})$ if and only if it is regular at the generic point of each of the $10$ $D_4$-orbits of boundary components of the SNC model $Z$ of Theorem~\ref{thm:bogomolov-Y22}, parametrized by $(u(t,h),v(t,h))$ with transcendental~$h$ and ramified uniformizer~$t$:
+\[
+\begin{array}{lll|lll}
+\text{Generic divisor} & u & v & \text{Generic divisor} & u & v\\ \hline
+\text{Isotropic line} & -\tfrac12+i(h+\tfrac12)+t^2 & h & \text{Midline} & t^2 & h\\
+\text{Corner exc.} & -\tfrac12+t & -\tfrac12+ht & \text{Center exc.} & t & ht\\
+\text{Infinity} & t^{-1} & h/t & \text{Triple exc.} & t^2/2 & -\tfrac12+\tfrac{i}{2}+ht^2\\
+\text{Circular exc.} & t^{-2} & i/t^2+h & \text{Axis exc.\ I} & h & t^{-2}\\
+\text{Edge line} & -\tfrac12+t^2 & h & \text{Axis exc.\ II} & t & (ht)^{-1}
+\end{array}
+\]
+Exact polynomial arithmetic over $\Q(i)(h)(t)$ in \texttt{check\_sextic\_charts.py} certifies regularity across all $10$ generic charts (and $3$ crossing charts) for: (i) the sign-corrected $\omega_2$ of~\eqref{eq:omega2-explicit}; (ii) both integer quartics in \texttt{quartics\_integer.txt}; and (iii) all $7$ integer sextic tensors in \texttt{sections\_integer.txt}. Moreover, for the full trivial $(\Z/2\Z)^6$-character, numerator polynomials before clearing have necessary degree bounds $3m+3(\lfloor(m-c)/2\rfloor+\lfloor c/2\rfloor)$ (respectively $18,15$ for $m=4$ and $27,24$ for $m=6$ at even, odd $c$).
+\end{lemma}
+
+\begin{proof}
+Because $Y_{2,2}\to Z$ is smooth with SNC branch divisor (Theorem~\ref{thm:bogomolov-Y22}) and symmetric tensors form a locally free sheaf on a smooth surface, regularity outside a codimension-$2$ set extends globally, so checking the generic point of every boundary component (one per $D_4$-orbit by invariance) suffices; any regular section on this smooth model descends to every smooth minimal model. Substituting $du=u_tdt+u_hdh, dv=v_tdt+v_hdh$ into~\eqref{eq:tensor-ansatz} and comparing $t$-valuations over $\Q(i)(h)(t)$ (without specializing $h$ or truncating series) certifies regularity of all $1+2+7$ exact tensors. Finally, along a simple branch line $r=t^2$, the coefficient of $(dr)^k(dh)^{m-k}$ has pole order at most $\lfloor k/2\rfloor$ in the trivial character, giving denominators $J^{m/2} q(u)^{\lfloor(m-c)/2\rfloor}q(v)^{\lfloor c/2\rfloor}$; contracting with $\partial/\partial u, \partial/\partial v$ at generic infinity ($u=1/t, v=h/t$) forces order $\ge m$, yielding the stated degree bounds.
+\end{proof}
+
+\begin{lemma}[Complete $64$-character classification of $H^0(Y_{2,2},\operatorname{Sym}^2\Omega^1_{Y_{2,2}})$]\label{lem:quadratic-dim-full}
+Across all $64$ characters of $(\Z/2\Z)^6$, the space of globally regular symmetric $2$-differentials on $Y_{2,2}$ is $1$-dimensional, spanned by the sign-corrected differential $\omega_2$ of~\eqref{eq:omega2-explicit}:
+\[
+H^0\bigl(Y_{2,2},\,\operatorname{Sym}^2\Omega^1_{Y_{2,2}}\bigr) \;=\; \C\cdot\omega_2 \qquad (\dim_\C = 1).
+\]
+\end{lemma}
+
+\begin{proof}
+Write a character of $(\Z/2\Z)^6$ as $(e_0,\dots,e_3;e_E,e_M)\in\{0,1\}^6$ with radical generator $b=\prod_j Q_j^{e_j/2}((u^2-\tfrac14)(v^2-\tfrac14))^{e_E/2}(uv)^{e_M/2}$, $s=\sum e_j+2e_E+e_M$, and $D=((u^2-\tfrac14)(v^2-\tfrac14))^{e_E}(uv)^{e_M}$. Along a simple branch line $r=t^2$, a coefficient of $(dr)^k(dh)^{2-k}$ (after removing~$b$) can have pole order at most $\lfloor(k+e_{\mathrm{line}})/2\rfloor$: in particular, the mixed $du\,dv$ coefficient can have a simple pole along edges or midlines when $e_E=1$ or $e_M=1$. Thus every regular eigentensor has the form
+\[
+\frac{b}{J}\left(\frac{A}{q(u)}\,du^2 + \frac{B}{D}\,du\,dv + \frac{C}{q(v)}\,dv^2\right),
+\qquad
+\deg A,\deg C\le 9-s,\quad \deg B\le 6+4e_E+2e_M-s
+\]
+(from contraction with $\partial/\partial u,\partial/\partial v$ at generic infinity, where $\ord(b)=-s$, without presuming cancellation between terms). Imposing the necessary no-pole conditions on the $10$ charts of Lemma~\ref{lem:chart-coverage} and their $D_4$-conjugates over $\F_{113}$ ($i\equiv 15\pmod{113}$) via \texttt{sym2\_full.cpp} yields, for the $6$ $D_4$-orbits of corner masks $0,1,3,9,7,15$ and $(e_E,e_M)=(0,0),(0,1),(1,0),(1,1)$, the column-count matrix
+\[
+\begin{pmatrix}
+138 & 126 & 117 & 111\\
+111 & 100 & 92 & 87\\
+87 & 77 & 70 & 66\\
+87 & 77 & 70 & 66\\
+66 & 57 & 51 & 48\\
+48 & 40 & 35 & 33
+\end{pmatrix}.
+\]
+Every entry has full column rank except the top-left trivial character $(0;0,0)$, which has rank $137$ (nullity~$1$). Since good-prime specialization gives an upper bound on characteristic-$0$ dimension and $\omega_2$ is nonzero and globally regular in characteristic~$0$ by Lemma~\ref{lem:chart-coverage}, $\dim_\C H^0(Y_{2,2},\operatorname{Sym}^2\Omega^1_{Y_{2,2}})=1$.
+\end{proof}
+
+\subsection{\texorpdfstring{Effective Bogomolov Theorem and explicit degree-$\le 6{,}248$ containing curve on $Y_{2,2,\C}$}{Effective Bogomolov and low-genus containing locus}}\label{ssec:Y22-effective-bogomolov}
+
+Let $U_{2,2}\subset Y_{2,2,\C}$ denote the finite \'etale open preimage of the plane complement of the degree-$15$ boundary arrangement $\Delta_{15}:=\{L=0\}\cup\{Q_0Q_1Q_2Q_3=0\}\cup\{uv(u^2-\tfrac14)(v^2-\tfrac14)=0\}$.
+
+\begin{theorem}[Characteristic-$0$ quartic differential and zero non-degenerate rational curves on $Y_{2,2,\C}$]\label{thm:Y22-effective-bogomolov}
+\leavevmode
+\begin{enumerate}
+\item The two integer tensors in \texttt{quartics\_integer.txt} span a $2$-dimensional subspace of $H^0(Y_{2,2},\operatorname{Sym}^4\Omega^1_{Y_{2,2}})^{(\Z/2)^6,D_4}$ containing $\omega_2^2$ and an independent section $\omega_4^{(1)}$, both globally regular in characteristic~$0$ by Lemma~\ref{lem:chart-coverage}.
+\item Clearing denominators, the resultant of the binary quadratic $\omega_2(du,dv)$ and binary quartic $\omega_4^{(1)}(du,dv)$ factors identically over~$\Q$ (\texttt{quartic\_resultant.py}) as
+\begin{equation}\label{eq:Res-w2-w4-Y22}
+\begin{aligned}
+\operatorname{Res}\bigl(\omega_2,\omega_4^{(1)}\bigr)
+\;=\; c\cdot\bigl(u(u^2-\tfrac14)\bigr)^4&\bigl(v(v^2-\tfrac14)\bigr)^4(u^2-v^2)^4(Q_0Q_1Q_2Q_3)^4 \\
+&\cdot \bigl(u^2+v^2-\tfrac12\bigr)^2 \cdot S_6(u,v)^2 \qquad (c\in\Q^\times),
+\end{aligned}
+\end{equation}
+where $S_6(u,v)=u^4v^2+u^2v^4+\tfrac34(u^4+v^4)-u^2v^2-\tfrac{1}{16}(u^2+v^2)-\tfrac{1}{32}$.
+\item Every non-constant morphism $\phi:\mathbf P^1_\C\to Y_{2,2,\C}$ has image contained in the inverse image of $\Delta_{15}\cup\{u^2-v^2=0\}$; in particular, $Y_{2,2,\C}$ contains \emph{zero non-degenerate complex rational curves}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) Regularity follows from Lemma~\ref{lem:chart-coverage}, and exact factorization~\eqref{eq:Res-w2-w4-Y22} is verified in \texttt{quartic\_resultant.py} (showing $\omega_2^2$ lies in the span of the two integer generators).
+
+(3) Any non-constant morphism $\phi:\mathbf P^1_\C\to Y_{2,2,\C}$ pulls back both $\omega_2$ and $\omega_4^{(1)}$ to~$0$ (as $H^0(\mathbf P^1,\OO(-2m))=0$), forcing $\phi(\mathbf P^1_\C)$ over $\operatorname{Res}(\omega_2,\omega_4^{(1)})=0$. Away from $\Delta_{15}$ and the diagonals $u^2=v^2$, the only two irreducible factors are $u^2+v^2=\tfrac12$ and $S_6(u,v)=0$:
+\begin{itemize}
+\item On the circumcircle $u=(1-t^2+2t)/(2(1+t^2))$, $v=(1-t^2-2t)/(2(1+t^2))$, one has $(u^2-\tfrac14)(v^2-\tfrac14)=-(t(t^2-1)/(1+t^2)^2)^2$ and $uv=(t^4-6t^2+1)/(4(1+t^2)^2)$; substituting $t=(s^2-1)/(2s)$ on the $\widetilde{\mathcal S}$-lift yields $8$ distinct simple roots of $uv=0$, so Riemann--Hurwitz gives $2g-2=2(-2)+8\implies g=3$ on $Y_{2,2,\C}$.
+\item On $S_6(u,v)=0$, putting $h=u^2+v^2$ yields $u^2v^2=-(4h-1)(6h+1)/(16(2h-5))$ and $(u^2-v^2)^2=(2h-1)(2h+1)^2/(4(2h-5))$. Setting $r=2(u^2-v^2)/(2h+1)$ gives
+\[
+u^2 \;=\; \frac{(2r-1)(3r+1)}{4(r-1)}, \qquad v^2 \;=\; -\frac{(2r+1)(3r-1)}{4(r+1)}.
+\]
+Neither $2h=5$ nor $2h=-1$ is a component of $S_6=0$. The two squareclasses have private simple zeros, so the biquadratic function field is connected and normalizes $S_6$ birationally, with $7$ branch values $\pm\tfrac12, \pm\tfrac13, \pm 1, \infty$ of inertia~$2$; Riemann--Hurwitz gives $2g-2=-8+2\cdot 7=6$, hence $g(S_6)=4$ already on $\mathbf P^2_\C$.
+\end{itemize}
+Thus no rational curve on $Y_{2,2,\C}$ maps into $U_{2,2}\setminus\{u^2=v^2\}$.
+\end{proof}
+
+\begin{theorem}[Explicit degree-$\le 6{,}248$ containing curve for all genus-$0$ and genus-$1$ curves on $Y_{2,2,\C}$]\label{thm:strong-ggl-hyperbolicity}
+Let $V_6\subset H^0(Y_{2,2},\operatorname{Sym}^6\Omega^1_{Y_{2,2}})$ be the $7$-dimensional characteristic-$0$ system spanned by the seven integer tensors in \texttt{sections\_integer.txt} (certified globally regular by Lemma~\ref{lem:chart-coverage}). Then there exists an explicit nonzero plane polynomial $R(u,v)\in\Q[u,v]$ of total degree at most $6{,}248$ such that the plane image of \emph{every} curve of geometric genus $0$ or $1$ on $Y_{2,2,\C}$ meeting $U_{2,2}$ lies in $R(u,v)=0$. In particular:
+\begin{enumerate}
+\item the sum of the degrees of all distinct plane image curves of genus-$\le 1$ curves on $Y_{2,2,\C}$ meeting $U_{2,2}$ is at most $6{,}248$;
+\item the inverse image of $\{R=0\}\cup\Delta_{15}$ in $Y_{2,2,\C}$ is a fixed proper Zariski-closed subset of dimension~$1$ containing every rational curve, every elliptic curve, and (by McQuillan~\cite{mcquillan1998} and uniformization) every non-constant entire holomorphic curve $\C\to Y_{2,2,\C}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On $U_{2,2}$, the projection to $\mathbf P^2\setminus\Delta_{15}$ is finite \'etale. In the common trivialization~\eqref{eq:tensor-ansatz} for $V_6$, write $P_1,\dots,P_7$ for the binary sextics in $[S:T]=[du:dv]$ obtained by clearing $H_6$. Put $Q_x=u(u^2-\tfrac14)$ and $Q_y=v(v^2-\tfrac14)$. By Lemma~\ref{lem:chart-coverage}, the numerator polynomials for $S^6, S^5T, \dots, T^6$ before clearing have plane degree bounds $27,24,27,24,27,24,27$, and their clearing multipliers are $Q_y^3, Q_xQ_y^3, Q_xQ_y^2, Q_x^2Q_y^2, Q_x^2Q_y, Q_x^3Q_y, Q_x^3$ (degrees $9,12,9,12,9,12,9$). Hence every coefficient of every $P_i$ has plane degree at most $36$. Form the $7\times 4$ projective first-jet matrix with rows $(\partial_S P_i, \partial_T P_i, \partial_u P_i, \partial_v P_i)$. Its $35$ maximal $4\times 4$ minors $D_I(u,v;S,T)$ are homogeneous of degree $5+5+6+6=22$ in $(S,T)$ with plane coefficient degrees at most $36+36+35+35=142$.
+
+At $(u,v)=(1,2)$, set $S=1, T=t$. By Euler's identity $S\partial_S P_i + T\partial_T P_i = 6P_i$, the four columns are equivalent to $(P_i, \partial_u P_i, \partial_v P_i, \partial_t P_i)$. Exact integer polynomial arithmetic in \texttt{projective\_fiber.py} certifies that the primitive gcd in $\Q[t]$ of the two minors $D_{1234}(1,2;1,t)$ and $D_{1235}(1,2;1,t)$ equals~$1$. On the opposite projective tangent chart $[S:T]=[0:1]$ at $(1,2)$, after scaling each section by $4^4$, the minor $D_{1234}$ reduces modulo~$1009$ to $539\not\equiv 0$ (\texttt{projective\_fiber.py}). Therefore the two binary degree-$22$ forms $D_{1234}(1,2;S,T)$ and $D_{1235}(1,2;S,T)$ have no common root on $\mathbf P^1_{[S:T]}$, so their resultant
+\[
+R(u,v) \;:=\; \operatorname{Res}_{S,T}\bigl(D_{1234},\, D_{1235}\bigr) \;\in\; \Q[u,v]
+\]
+is nonzero at $(1,2)$. Because the resultant has bidegree $(22,22)$ in the two coefficient lists, $\deg R \le 22\cdot 142 + 22\cdot 142 = 6{,}248$.
+
+Now let $\phi:C\to Y_{2,2,\C}$ be a non-constant morphism from a smooth projective curve of genus $g\le 1$ meeting $U_{2,2}$, and let $\widetilde\phi:C\to\mathbf P(\Omega^1_{Y_{2,2}})$ be its tangent lift, with ramification divisor $R_\phi\ge 0$. The tautological bundle $\widetilde\phi^*\OO_{\mathbf P(\Omega^1)}(6)\cong(\Omega^1_C(-R_\phi))^{\otimes 6}$ has degree $6(2g-2-\deg R_\phi)\le 0$. Thus either every section in $V_6$ vanishes identically along $\widetilde\phi(C)$ (in which case Euler's identity forces a linear relation between the first two columns of the $7\times 4$ matrix), or else the induced rational map $\Phi_6\circ\widetilde\phi:C\dashrightarrow\mathbf P^6$ is constant (in which case the differential of $\Phi_6$ kills the nonzero tangent vector to $\widetilde\phi(C)$ at a general point over $U_{2,2}$, again forcing rank $\le 3$). In both cases every $4\times 4$ minor $D_I$ vanishes along $\widetilde\phi(C)$, so $R(u,v)=0$ along the plane image of~$C$.
+
+Finally, by McQuillan's theorem~\cite{mcquillan1998} for surfaces of general type with $c_1^2>c_2$, any non-constant entire holomorphic curve $\C\to Y_{2,2,\C}$ has algebraic curve closure; lifting to the normalization gives geometric genus $\le 1$ by uniformization, placing its image in the same closed locus.
+\end{proof}
+
+\begin{remark}[Descent from $Y_{2,2,\C}$ to $\widetilde{\mathcal S}_\C$]\label{rem:Y22-vs-Stilde-descent}
+On a connected restricted Kummer cover of degree~$h$ of a genus-$g$ curve $C\subset\widetilde{\mathcal S}_\C$ off the branch support $B_{\mathrm{edge}}+B_{\mathrm{mid}}$, having $b$ odd-valuation branch places of inertia~$2$ gives $2g'-2=h(2g-2+b/2)$, which forces $g'\ge 2$ whenever $b > 4-4g$. Thus low-genus curves on $\widetilde{\mathcal S}_\C$ meeting $B_{\mathrm{edge}}+B_{\mathrm{mid}}$ in $>4-4g$ odd-order places jump to genus $\ge 2$ on $Y_{2,2,\C}$, as illustrated next.
+\end{remark}
+
+\subsection{\texorpdfstring{The hidden rational sextic $D$ on $X_\C$ and its genus-$17$ reconciliation with $Y_{2,2,\C}$}{The rational sextic on the two surfaces}}\label{ssec:hidden-sextic-Y22}
+
+Writing $(a_0,b_0,c_0,d_0)$ for the four signed distances in corner order $(0,0),(1,0),(0,1),(1,1)$ and setting $S=a_0+d_0$, $T=b_0+c_0$, $P=a_0-d_0$, $Q=b_0-c_0$, $t=(S-T)/2$, $s=(S+T)/2$, the signed half-sum pencil $C_t$ ($t\in\C^\times$) is given by
+\begin{equation}\label{eq:halfsum-Ct}
+C_t:\qquad P^2 \;=\; \frac{N(s)}{D_t(s)},\qquad Q^2 \;=\; \frac{N(-s)}{D_t(s)},
+\end{equation}
+where $N(s)=(2-(s-t)^2)(2ts-1)$ and $D_t(s)=s^2+t^2-1$.
+
+\begin{theorem}[Hidden rational sextic on $X_\C$, half-sum fibre genera, and $Y_{2,2}$ pullback genus $17$]\label{thm:rational-sextic-Y22-reconciliation}
+Set $U=x+y-1$, $V=y-x$, and $T=U^2+V^2$. Consider the plane sextic
+\begin{equation}\label{eq:sextic-D}
+D:\qquad (T-1)^2(T-3) + U^2V^2 \;=\; 0.
+\end{equation}
+\begin{enumerate}
+\item $D$ is geometrically integral of arithmetic genus~$10$ and geometric genus~$0$, with smooth projective normalization $M:a^2+b^2=3d^2$ via $U=a(a^2-2), V=b(2-b^2)$ on $d=1$ and inverse $a=U(T-2)/(1-V^2)$, $b=V(T-2)/(U^2-1)$. It lifts to \emph{sixteen} distinct non-degenerate genus-$0$ degree-$6$ curves on $X_\C$, defined and rational over $\Q(\sqrt 2)$, with four signed distances $(A,B,C,E)/\sqrt 2$ where
+\begin{equation}\label{eq:sextic-roots}
+A=a^2-a-2,\quad B=a^2+a-2,\quad C=b^2+b-2,\quad E=b^2-b-2,\qquad A+B+C+E=-2
+\end{equation}
+(corresponding in order to $T-2U+1, T+2U+1, T+2V+1, T-2V+1$). For any number field~$L$, $D$ carries an affine point with all four signed distances in~$L$ iff $\sqrt 2\in L$.
+\item $M(\Q_3)=\emptyset$, the affine $\Q$-points of~$D$ are the eight ordinary nodes $\{(\pm 1,0),(0,\pm 1),(\pm 1,\pm 1)\}$ (Hessians $-32,-80$), the two places $d=0$ map to two ordinary $(2,3)$-cusps at infinity (each contributing $\delta=1$), and for every prime $p>5$, $\#D(\F_p)=p+1-4\leg{2}{p}-4\leg{5}{p}$.
+\item For $t\in\C^\times$ in~\eqref{eq:halfsum-Ct} ($U_\pm=2t^2\pm 4t+1$), the horizontal component dominating the $s$-line has branch count~$b$ and geometric genus $g=b-3$ given exhaustively by $(b,g)=(3,0)$ for $2t^2=1$; $(5,2)$ for $U_-U_+=0$; $(7,4)$ for $t^2=1$; $(8,5)$ for $t^2=2$; and $(9,6)$ otherwise. In particular $D$ is the unique genus-$0$ fibre ($t=\pm 1/\sqrt 2$) and every $t\in\Q^\times$ has horizontal genus $\ge 4$.
+\item \emph{(Exact compatibility with $Y_{2,2}$: pullback genus $17$.)} Setting $s=a+b$ and $r=a-b$ on $M$ ($s^2+r^2=6$) yields
+\begin{equation}\label{eq:Y22-sextic-pullback}
+\begin{gathered}
+U^2-V^2 \;=\; \tfrac14\,sr(5-s^2)(5-r^2), \\
+\bigl((U-V)^2-1\bigr)\bigl((U+V)^2-1\bigr) \;=\; \tfrac{1}{16}\,(s^2-4)(r^2-4)(s^4-6s^2+1)^2.
+\end{gathered}
+\end{equation}
+At the two places at infinity ($d=0$), $s,r$ have simple poles so the midpoint and edge radicands have even pole orders $6$ and $12$ respectively (unbranched at $\infty$). Thus the pullback of~$M$ acquires $12$ simple branch points on $B_{\mathrm{mid}}$ ($g(D_{Y_{\mathrm{mid}}})=5$), $8$ completely disjoint simple branch points on $B_{\mathrm{edge}}$ ($g(D_{Y_{\mathrm{edge}}})=3$), and $20$ simple branch points on the third intermediate cover ($g=9$), giving exact geometric genus $g(D_{Y_{2,2}})=5+3+9=17$ on $Y_{2,2,\C}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All algebraic identities, Hessians, four pencil eliminants, $\F_p$-counts through $p\le 109$, and factorizations~\eqref{eq:Y22-sextic-pullback} are verified symbolically in \texttt{checks.py}. At any affine $L$-point of~$D$ (including a node), an affine geometric preimage on~$M$ has four displayed signed distances $(A,B,C,E)/\sqrt 2$ differing from the $L$-distances only by signs, so~\eqref{eq:sextic-roots} forces $\sqrt 2\in L$. For~(4), the $12$ roots $s^2\in\{0,5,1,6\}$ and $8$ roots $s^2\in\{4,2\}$ on $s^2+r^2=6$ are disjoint and simple, with even pole orders at $d=0$; each root has private branch places, so the biquadratic pullback is connected with $2g-2 = 4(-2) + 2\cdot 20 = 32$, i.e.\ $g=17$.
+\end{proof}

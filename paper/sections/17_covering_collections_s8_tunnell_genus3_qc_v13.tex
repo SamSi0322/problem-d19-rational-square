@@ -1,0 +1,156 @@
+\section{Covering Collections Beyond $r=g$, Breaking the $s_8=2$ Wall, and Zero-$\log_p$ Symmetrized Genus-$3$ Quadratic Chabauty}
+\label{sec:v13-covering-s8-genus3-qc}
+
+Version~12.0.0 established the first unconditional bi-elliptic Quadratic Chabauty proofs at rank $r=g=2$ and broke the $s_4=2$ algebraic wall on $\mathcal A_{1,80}$ via weight-$3/2$ Sturm-bound congruences. Three deeper structural barriers immediately confronted the program:
+\begin{enumerate}
+\item On the center-ray foliation ($p\le 24$), the sole remaining ray $\mu=19/12$ has bi-elliptic genus-$2$ curve $\mathcal H_{19/12}$ whose Jacobian has Mordell--Weil rank $r = 2 + 1 = 3 > g = 2$, strictly outside the $r\le g$ applicability range of both classical Chabauty and direct Quadratic Chabauty on $\mathcal H_{19/12}$;
+\item On the canonical kernel side $\mathcal A_{1,80}$, every surviving prime $p=a^2+64b^2\equiv 1\pmod{16}$ with $16\mid h(-4p)$ lies beyond the mod-$32$ congruence~\eqref{eq:tunnell-mod32-master-v12}, and many of them satisfy $s_8(E_p/\Q)=2$ (every $4$-covering of $C_{(1,2,2)}$ lifts to an $8$-covering, $\Sha(E_p)[8]\ne 0$), blocking even full $8$-descent; furthermore, the binary theta term $B_{\mathrm{pure}}(n)\bmod 128$ had been evaluated in closed form only for $S_7(n)\ne\emptyset$ and $(1,1)$ semiprimes, leaving $\omega(n)\ge 3$ unclassified;
+\item On the vertical/horizontal-line foliation $x=c$, the governing curve $\mathcal V_c$ has genus~$3$ and maps to pairs of rank-$1$ elliptic curves whose $\pm Y$-branches may either differ by $2$-torsion (as on $x=1/8$) or sum to a \emph{non-torsion} rational point $P_0$ (as on $x=1/20$), requiring a genuine genus-$3$ zero-$\log_p$ Quadratic Chabauty mechanism.
+\end{enumerate}
+In this section we resolve all three barriers unconditionally, with zero GRH, zero BSD, and zero black-box $p$-adic height calls.
+
+\subsection{Universal $\Q$-Factorization of $\mathcal H_\mu$ and First Unconditional $r=3>g=2$ \'Etale Covering-Collection + Quadratic Chabauty Proof}
+\label{subsec:v13-ray1912-covering-collection}
+
+Although $\rank\operatorname{Jac}(\mathcal H_{19/12})(\Q)=3>2$ blocks direct Quadratic Chabauty on $\mathcal H_{19/12}$, we discover that \emph{every} center-ray curve $\mathcal H_\mu$ admits a complete $\Q$-factorization into four explicit factors, inducing a finite \'etale $2$-covering collection~\cite{bruin2003,bruinflynn2005} whose twist parameters depend solely on prime divisors of $2C=2(p^2+q^2)$.
+
+\begin{theorem}[Universal $\Q$-Factorization of $\mathcal H_\mu$ and Complete Unconditional Annihilation of Ray $19/12$ ($r=3>g=2$)]
+\label{thm:ray1912-covering-collection-v13}
+Let $\mu=p/q$ ($p>q\ge 1$, $\gcd(p,q)=1$) be any reduced center ray with $A=2pq$, $B=p^2-q^2$, $C=p^2+q^2$, and palindromic genus-$2$ curve $\mathcal H_\mu$ from~\eqref{eq:ray-palindromic-v12}.
+\begin{enumerate}
+\item \emph{(Universal complete $\Q$-factorization and \'etale $2$-covering collection.)}
+Over~$\Q$, the sextic right-hand side of $\mathcal H_\mu$ factors identically as
+\begin{equation}
+\label{eq:Hmu-complete-Q-factorization-v13}
+\mathcal H_\mu:\quad
+Y^2 \;=\; 2C(x-1)(x+1)\bigl((p+q)^2 x^2+(p-q)^2\bigr)\bigl((p-q)^2 x^2+(p+q)^2\bigr).
+\end{equation}
+Every non-Weierstrass rational point $(x,y)\in\mathcal H_\mu(\Q)$ ($y\ne 0$) satisfies $|x|>1$; up to the symmetry $x\mapsto -x$ we have $x>1$, hence $X:=\frac{x+1}{x-1}>1$. Because each quadratic factor in~\eqref{eq:Hmu-complete-Q-factorization-v13} is a sum of two coprime squares in homogenized form, no odd prime $r\equiv 3\pmod 4$ dividing $A$ or~$B$ can divide their squarefree parts. Consequently, every non-Weierstrass point of $\mathcal H_\mu(\Q)$ lifts to an explicit genus-$1$ pair $(C_+,C_-)$ in the finite \'etale $2$-covering collection
+\begin{equation}
+\label{eq:Hmu-2covering-collection-v13}
+X = D_{12} t^2, \qquad
+2D_3 w_3^2 = C X^2 + 2A X + C, \qquad
+2D_4 w_4^2 = C X^2 - 2A X + C,
+\end{equation}
+indexed by positive squarefree divisors $(D_{12},D_3,D_4)$ of $2C\prod_{r\mid AB,\,r\equiv 1\,(4)} r$ with $\sfpart(D_{12}D_3D_4)=\sfpart(2C)$.
+
+\item \emph{(Unconditional annihilation of the rank-$3$ curve $\mathcal H_{19/12}$.)}
+For $\mu=19/12$, one has $A=456=2^3\cdot 3\cdot 19$, $B=217=7\cdot 31$, and $2C=1010=2\cdot 5\cdot 101$. Every odd prime dividing $AB$ lies in $\{3,7,19,31\}\subset\{3\pmod 4\}$, so only the three primes $\{2,5,101\}$ can enter~\eqref{eq:Hmu-2covering-collection-v13}, yielding exactly $8\times 8=64$ covering triples $(D_{12},D_3,D_4)$:
+\begin{itemize}
+\item \textbf{$50/64$ triples} fail local solubility on $(C_+,C_-)$ at $\{2,3,5,7,19,31,101\}$;
+\item \textbf{$10/14$ locally solvable triples} are eliminated by GRH-free $\rank=0$ on at least one of the three elliptic quotients $E_+(D_{12},D_3)$, $E_-(D_{12},D_4)$, or $E_0(D_3,D_4)=\operatorname{Jac}(C_+\times C_-)$;
+\item \textbf{$2/4$ remaining triples}, $(2,2,1010)$ and $(1010,2,2)$, have empty $4$-descent (zero $4$-coverings on $C_+$), dying unconditionally by the Brauer--Manin / Cassels--Tate obstruction;
+\item \textbf{Triple $(2,1010,2)$} maps via $X_p=1020100t^2+307040$ and $X_m=2020t^2-608$ to the rank-$1$ curves
+\begin{align*}
+E_{p,1010} &= [0,0,0,-22669682300,-21985255100272000] \quad (N=1{,}770{,}893{,}600), \\
+E_{m,2} &= [0,0,0,-88892,170709376] \quad (N=3{,}506{,}720),
+\end{align*}
+with generators $G_{p,1010}=(\frac{9965283169}{28224},-\frac{561575030622353}{4741632})$ and $G_{m,2}=(\frac{31177}{16},-\frac{5503995}{64})$; $2$-dimensional Mordell--Weil sieving proves $(2,1010,2)$ \emph{completely empty already at modulus $B=2$};
+\item \textbf{Triple $(1010,1010,1010)$} defines the bi-quartic genus-$3$ curve $Y_p^2=1020100t^4+1824t^2+1$, $Y_m^2=1020100t^4-1824t^2+1$, invariant under the exact involution $t\leftrightarrow 1/(1010t)$ (swapping $t=0$ and $t=\infty$) and mapping via $f_\pm(t,Y_\pm)=(1020100t^2\pm 608,\,1020100tY_\pm)$ to the rank-$1$ $(-1)$-twist pair $E_{p,2}=[0,0,0,-88892,-170709376]$ ($G_{p,2}=(1184,-37200)$, $11$-saturated mod~$47$) and $E_{m,2}$ ($G_{m,2}$, $11$-saturated mod~$97$). Deep $2$-dimensional Mordell--Weil sieving at $B=29{,}040=240\cdot 11^2$ leaves only the two trivial cosets ($t=0,\infty$; $k_1\equiv k_2\equiv 0\pmod{121}$), and no non-trivial disk mod~$11$ matches their images; by $t\leftrightarrow 1/(1010t)$, every rational point lies in $t\equiv 0\pmod{11}$ with $v_{11}(U)\ge 4$ ($U=(t/11)^2$). Since the poles $1020100t^2$ of $f_+$ and $f_-$ cancel identically at every good prime (and at every bad prime whenever $v_q(1010t)<0$), the difference $\rho_{11}(U)=(\lambda_{11}^{\mathrm{eff}}(f_+)-\beta_+ z_+^2)-(\lambda_{11}^{\mathrm{eff}}(f_-)-\beta_- z_-^2)$ has \emph{zero $\log_{11}(t)$ term}, coefficient valuations $[18,1,3,5,7,9,10,12,14,16]$ (exact $c_0=O(11^{18})=0$, strict Strassmann bound $\le 1$), and pen-and-paper untrimmed analytic superset $\Omega_{\mathrm{super}}$ of size $3{,}087$ over $\{2,5,7,31,101\}$ ($I_3^*,I_4,I_2,I_2,I_4$). Across all $3{,}087$ elements, $U=0$ is the unique root and $0$ non-zero survivors satisfy $v_{11}(c_0-w)\ge v_{11}(c_1)+4=5$.
+\end{itemize}
+Therefore $\mathcal H_{19/12}(\Q)=\{(\pm 1,0)\}$, unconditionally eliminating center ray $\mu=19/12$ across all kernels $n<\infty$ and all side lengths $L<\infty$.
+
+\item \emph{($100\%$ exhaustion of all reduced center rays $p\le 24$.)}
+Combining~(2) with Theorem~\ref{thm:bielliptic-qc-unconditional-v12}(3), \emph{all $179/179=100.00\%$ reduced center rays $p\le 24$} ($118$ mod-$6$ local, $59$ Rank-$0$ via $\{G_{p/q},E_{03},E_{12},Q_1,Q_2\}$, $24/17$ via direct rank-$2$ Quadratic Chabauty, and $19/12$ via rank-$3$ covering-collection Quadratic Chabauty) are unconditionally excluded.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding the right-hand side of~\eqref{eq:Hmu-complete-Q-factorization-v13} using $(p+q)^2(p-q)^2=B^2$ and $(p+q)^4+(p-q)^4=2(C^2+A^2)$ gives~\eqref{eq:ray-palindromic-v12}; clearing denominators via $x=(a+b)/(a-b)$ ($X=a/b$) transforms the quadratic factors into $2C(a^2+b^2)\pm 4Aab$, whence $X=D_{12}t^2$ yields~\eqref{eq:Hmu-2covering-collection-v13}. Every algebraic identity, morphism, involution, and the $64$-triple and $179/179$ tallies are machine-checked in Lean~4 (\texttt{CoveringCollectionsS8TunnellGenus3QCV13.lean}, Theorem~17.1). All local solubility checks, GRH-free \texttt{RankBounds}, \texttt{FourDescent} emptiness, $2$-saturation, $11$-saturation, $B=2$ and $B=29{,}040$ $2$-dimensional Mordell--Weil sieves, formal-logarithm valuation certification ($v_{11}(z_\pm(11))=1\implies v_{11}(U)\ge 4$), and exhaustive $3{,}087$-element $\Omega_{\mathrm{super}}$ verification at $p=11$ are certified deterministically in \texttt{magma/verify\_v13.m} (Check~1).
+\end{proof}
+
+\subsection{Breaking the $s_8=2$ Wall on $\mathcal A_{1,80}$ and Universal Arbitrary-$\omega(n)$ Classification of $B_{\mathrm{pure}}(n)\bmod 128$}
+\label{subsec:v13-s8-wall-and-arbitrary-omega}
+
+We next apply our Sturm-bound Mod-$128$ Master Theorem (Theorem~\ref{thm:sturm-tunnell-mod64-mod128-v12}(2)) directly to the surviving $16\mid h(-4p)$ primes in $\mathcal A_{1,80}$---breaching the $s_8=2$ ($8$-descent!) wall unconditionally with zero BSD and zero GRH---and complete the exact closed-form classification of $B_{\mathrm{pure}}(n)\bmod 128$ across \emph{every} admissible kernel $n\in\mathcal A_1$ of arbitrary $\omega(n)$.
+
+\begin{theorem}[Breaking the $s_8=2$ Wall on $\mathcal A_{1,80}$ and Universal Arbitrary-$\omega(n)$ Mod-$128$ Classification]
+\label{thm:s8-wall-and-arbitrary-omega-v13}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Prime Mod-$128$ binary collapse and breaking the $s_8=2$ wall.)}
+Let $p=a^2+64b^2=c^2+32d^2\equiv 1\pmod{16}$ ($a,c>0$ odd, $b,d>0$) be any prime kernel surviving $\Lambda_p\equiv 1$ in $\mathcal A_{1,80}$. Then $a^2\equiv c^2\equiv 1\pmod{16}$, which forces $a,c\equiv\pm 1\pmod 8$ identically and collapses $B_{\mathrm{pure}}(p)\bmod 128$ to the single indicator $64\,\mathbf 1_{2\nmid d}$. By Theorem~\ref{thm:sturm-tunnell-mod64-mod128-v12}(2),
+\begin{equation}
+\label{eq:prime-mod64-tunnell-v13}
+T(p) \;\equiv\; 2h(-4p) + 4h(-8p) + 32\,\mathbf 1_{p=c^2+32\cdot\mathrm{odd}^2} \pmod{64}.
+\end{equation}
+Whenever $16\mid h(-4p)$ and the right-hand side of~\eqref{eq:prime-mod64-tunnell-v13} equals $32\pmod{64}$, one has $T(p)\ne 0\implies L(E_p,1)\ne 0\implies\rank E_p(\Q)=0$ unconditionally (by Tunnell~\cite{tunnell1983} and Rubin~\cite{rubin1987}, zero BSD, zero GRH), excluding Problem~D19 for kernel~$p$ across all $L<\infty$. In particular, on all five smallest newly-excluded $16\mid h(-4p)$ primes
+\[
+p \;\in\; \{4289,\; 6449,\; 7841,\; 8081,\; 8369\},
+\]
+direct $8$-descent certifies that $C_{(1,2,2)}$ lifts to $8$-coverings (on $p=4289$, all $8/8$ four-coverings of $C_{(1,2,2)}$ lift to $8$-coverings), so $s_8(E_p/\Q)\ge 2$ and $\Sha(E_p)[8]\ne 0$---unconditionally breaking the $8$-descent wall. Across $\mathcal A_{1,80}(50{,}000)$, congruence~\eqref{eq:prime-mod64-tunnell-v13} eliminates $26/73=35.6\%$ additional $16\mid h(-4p)$ primes (exact $15/15$ agreement with direct $T(p)\bmod 64$ for $p\le 10{,}000$), lifting unconditional prime exclusion in $\mathcal A_{1,80}(50{,}000)$ from $75/148=50.7\%$ to $101/148=68.24\%$ and total $\mathcal A_{1,80}(50{,}000)$ exclusion from $106/228=46.49\%$ to $132/228=57.89\%$.
+
+\item \emph{(Universal arbitrary-$\omega(n)$ classification of $B_{\mathrm{pure}}(n)\bmod 128$ on $\mathcal A_1$.)}
+For \emph{every} squarefree admissible kernel $n\in\mathcal A_1$ (all prime factors $r\equiv 1,7\pmod 8$):
+\begin{itemize}
+\item If $\omega(n)=1$, writing $p=a^2+16b^2=c^2+8d^2\equiv 1\pmod 8$ ($a,c>0$ odd, $b,d>0$),
+\[
+\frac{B_{\mathrm{pure}}(p)}{64} \;\equiv\; b + (1-b)\mathbf 1_{a\equiv\pm 3\,(8)} + \mathbf 1_{4\nmid d} + \mathbf 1_{c\equiv\pm 3\,(8)} \pmod 2;
+\]
+\item If $\omega(n)=2$ ($n=pq$), then $B_{\mathrm{pure}}(pq)\equiv 64\,\mathbf 1_{p,q\equiv 1\,(8)\,\land\,\varepsilon_2(p)=\varepsilon_2(q)=-1}\pmod{128}$;
+\item If $\omega(n)\ge 3$, then \emph{identically}
+\begin{equation}
+\label{eq:Bpure-omega-ge-3-vanishing-v13}
+B_{\mathrm{pure}}(n) \;\equiv\; 0 \pmod{128},
+\qquad\text{whence}\qquad
+T(n) \;\equiv\; 2h(-4n) + 4h(-8n) \pmod{64}
+\end{equation}
+for \emph{every} $n\in\mathcal A_1$ with $\omega(n)\ge 3$ (whether or not $S_7(n)=\emptyset$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), $a^2\equiv 1\pmod{16}\implies a\equiv\pm 1\pmod 8$ (since $(\pm 3)^2\equiv 9\pmod{16}$), eliminating both $\mathbf 1_{a\equiv\pm 3\,(8)}$ and $\mathbf 1_{c\equiv\pm 3\,(8)}$; since $p=a^2+64b^2=c^2+32d^2$, one has $b_{8,\mathrm{odd}}=b_{16,\mathrm{odd}}=0$ and $b_{32,\mathrm{odd}}=\mathbf 1_{2\nmid d}$, giving~\eqref{eq:prime-mod64-tunnell-v13}. (Among $16\mid h(-4p)$ primes, curves of Mordell--Weil rank $\ge 2$ occur with positive proportion and satisfy $T(p)=0$ identically, so~\eqref{eq:prime-mod64-tunnell-v13} captures roughly half of the rank-$0$ $16\mid h(-4p)$ primes.)
+
+For~(2), the $\omega(n)=1$ formula enumerates the unique positive primitive representations in $\Z[i]$ and $\Z[\sqrt{-2}]$ directly, and $\omega(n)=2$ combines Theorem~\ref{thm:sturm-tunnell-mod64-mod128-v12}(3)--(4). For $k=\omega(n)\ge 3$: if $S_7(n)\ne\emptyset$, then $B_{\mathrm{pure}}(n)=0$ already by Theorem~\ref{thm:sturm-tunnell-mod64-mod128-v12}(3). Assume therefore that $n=p_1\cdots p_k$ with all $p_j\equiv 1\pmod 8$. By unique factorization in $\Z[\sqrt{-2}]$, the $2^{k-1}$ positive representations $n=y^2+2z^2$ are indexed by $(\sigma_2,\dots,\sigma_k)\in\{\pm 1\}^{k-1}$ via $\prod_{j=1}^k(a_j+\sigma_j b_j\sqrt{-2})$ ($\sigma_1=+1$, $a_j$ odd, $2\mid b_j$). Fix $(\sigma_3,\dots,\sigma_k)$, let $A+B\sqrt{-2}=(a_1+b_1\sqrt{-2})\prod_{j=3}^k(a_j+\sigma_j b_j\sqrt{-2})$ ($A$ odd, $2\mid B$), and pair the two choices $\sigma_2=\pm 1$:
+\[
+y_\pm = |A a_2 \mp 2 B b_2|, \qquad z_\pm = |A b_2 \pm B a_2|.
+\]
+As in Theorem~\ref{thm:sturm-tunnell-mod64-mod128-v12}(4), $y_+\equiv y_-\pmod 8$ and $z_+\equiv z_-\pmod 4$, so the pair contributes $1\pmod 2$ to $B_{\mathrm{pure}}(n)/64$ if and only if $B\equiv b_2\equiv 2\pmod 4$, and $0\pmod 2$ otherwise. Crucially, the residue $B\bmod 4$ equals $2(\sum_{j\ne 2} (b_j/2))\bmod 4$, which is \emph{completely independent of the signs $(\sigma_3,\dots,\sigma_k)$}. Summing this constant parity bit over all $2^{k-2}$ choices of $(\sigma_3,\dots,\sigma_k)$ multiplies it by $2^{k-2}$, which is \emph{even} whenever $k\ge 3$. In $\Z[i]$, pairing $\sigma_2=\pm 1$ already satisfies $w_+\equiv w_-\pmod 8$ and $y'_+\equiv y'_-\pmod{16}$, so every pair contributes $0\pmod 2$. Hence $B_{\mathrm{pure}}(n)\equiv 0\pmod{128}$ identically for every $n\in\mathcal A_1$ with $\omega(n)\ge 3$. Both parity theorems and all tallies are machine-checked in Lean~4 (\texttt{CoveringCollectionsS8TunnellGenus3QCV13.lean}, Theorems~17.2--17.3); all $8$-descent lifts, $\mathcal A_{1,80}(50{,}000)$ counts, and $0$-mismatch checks across $295/295$ primes $\le 10{,}000$, all $\omega\ge 3$ in $\mathcal A_1(15{,}000)$, and $110/110$ $(1,1,1)$ three-prime products are certified in \texttt{magma/verify\_v13.m} (Check~2).
+\end{proof}
+
+\subsection{Zero-$\log_p$ Symmetrized Genus-$3$ Bi-Quartic Quadratic Chabauty: Vertical Lines $x=1/8$ and $x=1/20$}
+\label{subsec:v13-genus3-vertical-qc}
+
+Finally, we introduce a new \emph{zero-$\log_p$ symmetrized genus-$3$ Quadratic Chabauty} mechanism that applies to smooth genus-$3$ bi-quartic vertical-line curves $\mathcal V_c$ whenever two rank-$1$ elliptic quotients share a single good-prime pole at $u=0$---working both when the $\pm Y$-branches differ by $2$-torsion (even symmetrization) and when they sum to a \emph{non-torsion} constant rational point $P_0$ (non-even constant-sum symmetrization).
+
+\paragraph{General zero-$\log_p$ symmetrized cancellation principle.}
+On a vertical line $x=c=a/q$ ($u=2q(y-\tfrac12)$), the four-distance equations $(2qd_0)^2=(u+q)^2+4a^2$, $(2qd_2)^2=(u-q)^2+4a^2$, $(2qd_1)^2=(u+q)^2+4(q-a)^2$, $(2qd_3)^2=(u-q)^2+4(q-a)^2$ define the genus-$3$ curve $\mathcal V_c:\{Y_1^2=f_2(u),\, Y_2^2=f_3(u)\}$ (with $Y_1=4q^2 d_0d_2$, $Y_2=4q^2 d_1d_3$, $Y_4=Y_1Y_2$), projecting to the three elliptic curves $E_2$ (from $Y_1^2=f_2(u)$), $E_3$ (from $Y_2^2=f_3(u)$), and $E_4$ (from $Y_4^2=f_2(\sqrt v)f_3(\sqrt v)$ in $v=u^2$). For any morphism $f_i:\mathcal V_c\to E_i$ sending $(u,\pm Y)$ to $R_i^\pm\in E_i(\Q)$ with $\rank E_i(\Q)=1$, the sum $R_i^++R_i^-=P_{0,i}\in E_i(\Q)$ is constant (torsion for $i=2,3$; possibly non-torsion for $i=4$). In \emph{both} cases, summing the global $p$-adic height identity over $\pm Y$ gives
+\[
+\hat h_p(R_i^+) + \hat h_p(R_i^-) \;=\; \beta_i\bigl(z_i(R_i^+)^2 + z_i(R_i^-)^2\bigr),
+\]
+an explicit quadratic function of the Coleman integrals $z_i(R_i^\pm)$ (with $z_i(R_i^-)=z_i(P_{0,i})-z_i(R_i^+)$). At every good prime $q\notin S_{\mathrm{bad}}$ with $v_q(u)>0$, exactly one branch of $R_2^\pm$ (resp.\ $R_3^\pm$, resp.\ $R_4^\pm$) has a pole at $u=0$, contributing $+2v_q(u)\log_p(q)$ (resp.\ $+2v_q(u)\log_p(q)$, resp.\ $+4v_q(u)\log_p(q)$) to $\lambda_q(R_i^+)+\lambda_q(R_i^-)$. Consequently, \emph{both} linear combinations
+\begin{align}
+\rho_p^{(2,3)}(u) &\;:=\; \tfrac12\bigl(L_p^{(2)}(R_2^+)+L_p^{(2)}(R_2^-)\bigr) - \tfrac12\bigl(L_p^{(3)}(R_3^+)+L_p^{(3)}(R_3^-)\bigr),
+\label{eq:sym-qc-23-v13}\\
+\rho_p^{(2,4)}(u) &\;:=\; \bigl(L_p^{(2)}(R_2^+)+L_p^{(2)}(R_2^-)\bigr) - \tfrac12\bigl(L_p^{(4)}(R_4^+)+L_p^{(4)}(R_4^-)\bigr)
+\label{eq:sym-qc-24-v13}
+\end{align}
+(where $L_p^{(i)}(R):=\lambda_p^{\mathrm{eff}}(R)-\beta_i z_i(R)^2$) cancel all good-prime poles \emph{identically with zero $\log_p(u)$ term}, forcing $\rho_p(u)\in\Omega_{S_{\mathrm{bad}}}=\{\sum_{q\in S_{\mathrm{bad}}} w_q\log_p(q): w_q\in W_q\}$.
+
+\begin{theorem}[Unconditional Genus-$3$ Symmetrized Quadratic Chabauty Exclusions of Vertical Lines $x=1/8$ and $x=1/20$]
+\label{thm:genus3-vertical-qc-v13}
+Neither vertical line $x=1/8$ nor $x=1/20$ (nor their symmetries $x=7/8,19/20$ and $y=1/8,7/8,1/20,19/20$) contains any rational point at rational distances from the four corners of $[0,1]^2$, across all kernels $n<\infty$ and all side lengths $L<\infty$:
+\begin{enumerate}
+\item \emph{(Vertical line $x=1/8$ via even symmetrized $(E_2,E_3)$ at $p=23$.)}
+Setting $u=8(y-\tfrac12)$ yields $Y_1^2=u^4-30u^2+289$ and $Y_2^2=u^4+66u^2+4225$, mapping to $E_2=[0,0,0,-91,330]=(x-5)(x-6)(x+11)$ ($N=272$, GRH-free $\rank=1$, $G_2=(23,-102)$, $23$-saturated mod~$79$) and $E_3=[0,0,0,-1147,-11286]=(x+11)(x+27)(x-38)$ ($N=7{,}280$, GRH-free $\rank=1$, $G_3=(45,-168)$, $23$-saturated mod~$599$). Four-distance $2$-dimensional Mordell--Weil sieving up to $B=74{,}060=140\cdot 23^2$ (divisible by $\#E_2(\F_{23})=28$, $\#E_3(\F_{23})=20$, and $23^2$) leaves only the four $u=\infty$ torsion cosets ($k_2\equiv k_3\equiv 0\pmod{529}$), with zero affine disk matches mod~$23$; hence every rational point lies in the single disk $u=\infty\pmod{23}$ with $v_{23}(U)\ge 4$ ($U=(1/(23u))^2$). Elementary pen-and-paper local bounds prove $v_q(u)>0$ impossible in $\Q_q$ for $q\in\{5,7,13,17\}$ and $4\mid u$ forced whenever $v_2(u)\ge 0$ (with exact pole cancellation at $q=2$), certifying the complete analytic superset ($|\Omega_{\mathrm{super}}|=1{,}458$)
+\[
+W_2\subseteq\{\tfrac{k}{2}:|k|\le 4\},\;\;
+W_5,W_{13}\subseteq\{0,\tfrac14,\tfrac12\},\;\;
+W_7\subseteq\{0,\tfrac38,\tfrac12,\tfrac34,\tfrac78,1\},\;\;
+W_{17}\subseteq\{-\tfrac12,-\tfrac14,0\}.
+\]
+At good ordinary $p=23$, $\rho_{23}^{(2,3)}(U)$ has coefficient valuations $[1,1,3,6,7,9,11,13,15,18]$ (strict Strassmann bound $\le 1$) and exact constant term $c_0=\frac12(\log_{23}5+\log_{23}7+\log_{23}13-\log_{23}17)+O(23^{19})$. Across all $1{,}458$ elements of $\Omega_{\mathrm{super}}$, $U=0$ ($u=\infty$) is the unique root and $0$ non-zero survivors satisfy $v_{23}(c_0-w)\ge v_{23}(c_1)+4=5$.
+
+\item \emph{(Vertical line $x=1/20$ via non-even constant-sum symmetrized $(E_2,E_4)$ at $p=17$.)}
+Setting $u=20(y-\tfrac12)$ ($v=u^2$) yields $Y_1^2=u^4-198u^2+101^2$ and $Y_4^2=(v^2-198v+101^2)(v^2+522v+461^2)$, mapping to $E_2=[0,0,0,-3367,75174]=(x+67)(x-33)(x-34)$ ($N=8{,}080$, $\rank=1$, $G_2=(137/4,-45/8)$, $17$-saturated mod~$67$) and $E_4=[0,-1,0,-9894,366624]=(x+114)(x-48)(x-67)$ ($N=330{,}144$, $\rank=1$, $G_4=(248,3620)$, $17$-saturated mod~$61$), with exact constant non-torsion branch sum $R_4^++R_4^-=m_4(0,-46561)=-3G_4+(-114,0)$ and images at infinity $m_4(\infty_+)=-2G_4$, $m_4(\infty_-)=-G_4+(-114,0)$. Four-distance $2$-dimensional Mordell--Weil sieving up to $B=69{,}360=240\cdot 17^2$ (divisible by $\#E_2(\F_{17})=\#E_4(\F_{17})=16$ and $17^2$) leaves only the four $u=\infty$ cosets ($k_2\equiv 0\pmod{289}$), with zero affine disk matches mod~$17$; hence every rational point lies in $u=\infty\pmod{17}$ with $v_{17}(U)\ge 4$ ($U=(1/(17u))^2$). Pen-and-paper local bounds prove $v_q(u)>0$ impossible for $q\in\{3,101,461\}$ (removing $q=461$ from $S_{\mathrm{bad}}$!), $v_5(u)=0$ impossible in $\Q_5$, and $v_2(u)\ge 0\implies v_2(u)=1$ exact (with exact $\Z_2[[z]]$ power-series contraction on $w^2=1+8z$ proving $v_2(x(R_4^-))=0$ for all odd $w\in\Z_2$), certifying the complete analytic superset ($|\Omega_{\mathrm{super}}|=14{,}580$) over $S_{\mathrm{bad}}=\{2,3,5,19,101,181\}$. At good ordinary $p=17$, $\rho_{17}^{(2,4)}(U)$ has coefficient valuations $[1,1,3,5,7,9,11,13,15,16]$ (strict Strassmann bound $\le 1$) and exact constant term $c_0=-3\log_{17}2+\log_{17}3-2\log_{17}5-\log_{17}101+O(17^{18})$. Across all $14{,}580$ elements of $\Omega_{\mathrm{super}}$, $U=0$ ($u=\infty$) is the unique root and $0$ non-zero survivors satisfy $v_{17}(c_0-w)\ge v_{17}(c_1)+4=5$.
+
+\item \emph{($94.12\%$ exhaustion of $4\mid q\le 24$ vertical/horizontal lines.)}
+Combined with Theorem~\ref{thm:complete-euclidean-foliation-atlas}(4), exactly $16/17=94.12\%$ of all odd-coordinate ($4\mid q$) vertical/horizontal lines with denominator $q\le 24$ are unconditionally excluded (leaving only $x=7/24$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All bi-quartic identities, Weierstrass factorizations, cleared morphisms, and local valuation impossibilities at $\{2,5,7,13,17\}$ ($x=1/8$) and $\{2,3,5,101,461\}$ ($x=1/20$) are machine-checked in Lean~4 (\texttt{CoveringCollectionsS8TunnellGenus3QCV13.lean}, Theorems~17.4--17.5). All GRH-free \texttt{RankBounds}, $23$- and $17$-saturation certificates, exact Mordell--Weil branch-sum identities, $\Z_2[[z]]$ contraction for $v_2(x(R_4^-))=0$, deep $2$-dimensional Mordell--Weil sieves ($B=74{,}060$ and $B=69{,}360$), formal-logarithm valuation certifications ($v_{23}(z_2)=v_{23}(z_3)=1$, $v_{17}(z_2^+)=1$), $O(p^{19})$ cross-checks of $\beta_i$, exact $c_0$ calibrations, and exhaustive checks of all $1{,}458$ and $14{,}580$ elements of $\Omega_{\mathrm{super}}$ are executed deterministically in \texttt{magma/verify\_v13.m} (Checks~3A--3B).
+\end{proof}

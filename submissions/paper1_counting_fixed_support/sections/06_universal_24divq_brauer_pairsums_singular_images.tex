@@ -1,0 +1,145 @@
+\section{Universal \texorpdfstring{$24\mid q$}{24|q}, Unramified Brauer Class, Integer Pair-Sum Exclusions, and Singular Plane Images}\label{sec:24divq-brauer-singular}
+
+Write a rational four-distance point as $(x,y)=(a/q,b/q)$ with $q>0$, $\gcd(a,b,q)=1$, $A_j=a-u_jq$, $B_j=b-v_jq$, and $R_j=qr_j\in\Z_{>0}$ ($j\in\{0,1,2,3\}$).
+
+\subsection{Universal \texorpdfstring{$24\mid q$}{24|q}, splitting of corner sums, and the unramified Brauer class \texorpdfstring{$\alpha$}{alpha}}\label{subsec:24divq-brauer}
+
+\begin{proposition}[Universal $24\mid q$ and $\Q(\sqrt 2)$-splitting of corner sums and differences]\label{prop:24divq-splitting}
+Every rational four-distance point satisfies $24\mid q$ and $a+b,a-b\in\{1,7\}\pmod 8$, and every member of the two triples
+\[
+(a+b,\,a+b-q,\,a+b-2q),\qquad (a-b-q,\,a-b,\,a-b+q)
+\]
+is an odd nonzero integer all of whose prime factors split in $\Q(\sqrt 2)$ ($p\equiv\pm 1\pmod 8$). Consequently, for every primitive direction $(u,v)\in\Z^2$ with nonsquare norm $n=u^2+v^2$, the rational parameters $h\in\Q$ (ordered by naive height $H(h)=\max(|r|,s)$ for reduced $h=r/s$) for which the line $vx-uy=h$ contains a four-distance point have natural density~$0$ in~$\Q$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:dyadic-mod3-normalization}, $12\mid q$, and one of $a,b$ is odd while the other is divisible by~$4$, so all six entries of the two triples are odd. None can vanish (by Proposition~\ref{prop:degenerate}, and $3$ cannot divide any entry because $3\mid q$ and $3$ divides exactly one of $a,b$). If an odd prime $p$ with $\leg{2}{p}=-1$ divided $A_j\pm B_j$, then $R_j^2=A_j^2+B_j^2\equiv 2A_j^2\pmod p$ would force $p\mid A_j,B_j$, whence the opposite corner gives $R_{3-j}^2\equiv 2q^2\pmod p$, forcing $p\mid q$ and contradicting $\gcd(a,b,q)=1$. Thus every prime divisor of all six entries satisfies $p\equiv\pm 1\pmod 8$, so every signed product lies in $\{\pm 1\}\pmod 8$. Since adjacent entries in each triple differ by~$q$ and $4\mid q$, the difference of two residues in $\{\pm 1\}\pmod 8$ lies in $\{0,\pm 2\}\pmod 8$, ruling out $q\equiv 4\pmod 8$ and forcing $8\mid q$, hence $24\mid q$ and $a\pm b\in\{1,7\}\pmod 8$.
+
+For a primitive direction $(u,v)$ with nonsquare norm $n=u^2+v^2$, let $p\nmid 2n$ be any odd prime with $\leg{2}{p}=\leg{n}{p}=-1$. If $p\mid(va-ub)$, then $(a,b)\equiv\lambda(u,v)\pmod p$ gives $R_0^2=a^2+b^2\equiv \lambda^2 n\pmod p$, forcing $\lambda\equiv 0$ (hence $p\mid a,b$) and then $R_3^2\equiv 2q^2\pmod p$ forces $p\mid q$, contradicting $\gcd(a,b,q)=1$. Reducing $h=(va-ub)/q$ to lowest terms $r/s$ cannot introduce~$p$ into~$r$, so $p\nmid r$. Among primitive pairs $(r,s)$ with $\max(|r|,s)\le B$, the Chinese remainder theorem removes a local fraction $1/(p+1)$ for each prime $p$ in any finite set $\mathcal P$ of such primes (density $1/2$ if $n=2\square$ and $1/4$ otherwise, by quadratic reciprocity and Dirichlet's theorem). Since $\sum_{p\in\mathcal P} 1/(p+1)$ diverges as $\mathcal P$ grows, the admissible parameters $h\in\Q$ have natural density~$0$.
+\end{proof}
+
+\begin{proposition}[Explicit nonconstant unramified Brauer class]\label{prop:brauer-alpha}
+On every smooth proper model $V/\Q$ of the signed four-distance surface~$X$, the quaternion algebra
+\begin{equation}\label{eq:brauer-alpha}
+\alpha \;=\; \left(2,\;\frac{x+y}{x+y-1}\right) \;\in\; \operatorname{Br}(V)[2]\setminus\operatorname{Br}(\Q)
+\end{equation}
+is everywhere unramified and nonconstant: its local Hilbert-symbol evaluation on lifts to $V$ vanishes identically at~$\R$ and at every odd prime~$p$, while at $p=2$ the smooth affine $\Q_2$-points $(1/4,0)$ and $(1/8,0)$ yield Hilbert symbols $(2,-1/3)_2=-1$ and $(2,-1/7)_2=+1$. After base change to $K=\Q(i)$ with uncentered coordinates $z=x+iy, w=x-iy$, $\alpha$ agrees with $(2,(z-c_j)/(z-c_k))$ for every adjacent corner pair (vanishing for opposite pairs) and remains nonconstant at $z=w=-(1+i)/4$ and $-1/4$ in~$K_2$.
+\end{proposition}
+
+\begin{proof}
+Let $v$ be any divisorial valuation of $\Q(X)$ trivial on~$\Q$, with residue field~$k$. Put $s=x+y$. If $v(s)<0$, then $v(s/(s-1))=0$. If $v(s/(s-1))$ is odd, there is $e\in\{0,1\}$ with $v(s-e)>0$. Choose a corner $(u_j,v_j)$ of coordinate sum~$e$ and put $A=x-u_j$, $B=y-v_j$. If $v(A)\le 0$, then $B/A=-1+(s-e)/A$ reduces to $-1$ in~$k$; hence the unit $r_j/A$ has residue in~$k$ whose square is~$2$. If $v(A)>0$, then $v(B)>0$ as well; at the opposite corner $3-j$, both displacements reduce to $\pm 1$ and $\overline{r_{3-j}}^2=2$. Thus the tame residue $[2]^{v(s/(s-1))}\in k^\times/k^{\times 2}$ is always trivial. This applies to \emph{every} prime divisor of every resolution~$V$, including all $40$ nodal exceptional divisors and all divisors where $x,y$ both have poles. By Grothendieck's purity theorem, $\alpha$ extends to $\operatorname{Br}(V)[2]$.
+
+For an odd prime~$p$ with $2$ nonsquare in~$\Q_p$, the extension $\Q_p(\sqrt 2)/\Q_p$ is unramified, so the same reduction at any $\Q_p$-point forces $v_p(s/(s-1))$ even, killing the Hilbert symbol; at the remaining odd primes and at~$\R$, $2$ is already a square. Continuity extends these trivial evaluations from the dense open where~\eqref{eq:brauer-alpha} is regular to all local points of~$V$. Over~$\Q_2$, $(1/4,0)$ and $(1/8,0)$ have remaining squared distances $17/16,25/16$ and $65/64,113/64$ ($\equiv 1\pmod 8$, hence $\Q_2$-squares), giving Hilbert symbols $(2,-1/3)_2=-1$ and $(2,-1/7)_2=+1$.
+
+Over $K=\Q(i)$, setting $L_j=r_j+A_j/q$, the identities $(L_j+B_j/q)^2-2(B_j/q)^2=2L_j(A_j+B_j)/q$ and $(z-c_j+r_j)^2=2(z-c_j)L_j$ show $(2,x+y)=(2,L_0)=(2,z)$ (as $2$ is a norm) and similarly $(2,x+y-1)=(2,z-1)$. For any pair $(c_j,c_k)$ with $v=(z-c_j)/(z-c_k)$ and $D=|c_k-c_j|^2\in\{1,2\}$, the identity $(v-1)(r_j^2-vr_k^2)=Dv$ shows $Dv$ is a norm from $K(X)(\sqrt v)$ (as $v-1$ and $r_j^2-vr_k^2$ are norms up to $-1=i^2$), so $(2,v)=0$ when $D=2$ (opposite pairs), and $\alpha=(2,(z-c_j)/(z-c_k))$ on all adjacent pairs. At $z=w=-(1+i)/4$ and $-1/4$ in~$K_2$, exact local-square tests confirm all four distances lie in $K_2$ and the norm Hilbert symbols are $-1$ and $+1$ respectively (\texttt{pairs.gp}).
+\end{proof}
+
+\subsection{Sharpened unrestricted integer pair-sum exclusions and \texorpdfstring{$\omega(q)\ge 4$}{omega(q)>=4} on the radius-\texorpdfstring{$\sqrt{17/2}$}{sqrt(17/2)} disk}\label{subsec:pairsums-omega4}
+
+\begin{proposition}[Unrestricted integer pair sums: $N_{\mathrm{opp}}\ge 97$ and $N_{\mathrm{adj}}\ge 12$]\label{prop:pairsums97}
+Across the entire affine plane with \emph{arbitrary} common distance content $g\ge 1$:
+\begin{enumerate}
+\item No rational four-distance point has an integral opposite pair sum $r_0+r_3=N$ (or $r_1+r_2=N$) for any even integer~$N$, any $N$ divisible by a prime $p\equiv 3,5\pmod 8$, any $N\equiv 0,\pm 5\pmod{11}$, or any $N<97$. Thus every integral opposite pair sum satisfies $N_{\mathrm{opp}}\ge 97$.
+\item Every integral adjacent pair sum $r_0+r_1=N$ (or square-symmetric image) satisfies $N\equiv 0,1,4,7\pmod 8$, $N\not\equiv\pm 2\pmod{11}$, and either $3\mid N$ or $v_3(N^2-1)=2m\ge 2$ with $(N^2-1)/3^{2m}\equiv 2\pmod 3$. Thus every integral adjacent pair sum satisfies $N_{\mathrm{adj}}\ge 12$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: Elementary mod-$2$, mod-$3$, and split-prime conditions.}
+For $r_0+r_3=N\in\Z_{>1}$ with $U=x+y-1=(a+b-q)/q$ and $V=y-x=(b-a)/q$, clearing denominators from $U^2/N^2+V^2/(N^2-2)=1/2$ yields
+\begin{equation}\label{eq:opp-conic}
+2(N^2-2)(a+b-q)^2 + 2N^2(b-a)^2 \;=\; N^2(N^2-2)q^2.
+\end{equation}
+If $N=2M$ is even, dividing by~$4$ gives $(2M^2-1)(a+b-q)^2+2M^2(b-a)^2=2M^2(2M^2-1)q^2$, impossible mod~$2$ since $a+b-q$ is odd. If an odd prime $p\mid N$, then $p\nmid (N^2-2)$, so $p^2\mid 2(N^2-2)(a+b-q)^2$ forces $p\mid (a+b-q)$, whence $p\equiv\pm 1\pmod 8$ by Proposition~\ref{prop:24divq-splitting}.
+
+For $r_0+r_1=N\in\Z_{>1}$ (note $N=1$ is excluded off extended edges by the triangle inequality), clearing denominators from $(2x-1)^2/N^2+(2y)^2/(N^2-1)=1$ yields
+\begin{equation}\label{eq:adj-conic}
+(N^2-1)(2a-q)^2 + N^2(2b)^2 \;=\; N^2(N^2-1)q^2.
+\end{equation}
+Since $8\mid q$ (Proposition~\ref{prop:24divq-splitting}) and either ($a$ odd, $4\mid b$) or ($b$ odd, $4\mid a$), reducing modulo~$64$ forces $16\mid(N^2-1)$ in the first case ($N\equiv\pm 1\pmod 8$) and $16\mid N^2$ in the second ($4\mid N$), so $N\equiv 0,1,4,7\pmod 8$. Since $3\mid q$ and $3$ divides exactly one of $a,b$: if $3\nmid N$, then $3\mid a$ yields $N^2(2b)^2\equiv 0\pmod 3$ (impossible), while $3\mid b$ forces $v_3(N^2-1)=2v_3(b)=2m\ge 2$ and $(N^2-1)/3^{2m}\equiv 2\pmod 3$. This already eliminates $N_{\mathrm{adj}}\in\{2,3,4,5,6,7,8\}$.
+
+\emph{Step 2: Two-chart reduction modulo~$11$.}
+If $11\nmid q$, direct check of the four shifted sums of squares against the squares $\{0,1,3,4,5,9\}\subset\F_{11}$ (\texttt{localscan.py}) leaves exactly four possible coordinate pairs $(x,y)\in\{(0,6),(1,6),(6,0),(6,1)\}\subset\F_{11}^2$; computing all adjacent and opposite pair sums excludes $N_{\mathrm{adj}}\equiv\pm 2\pmod{11}$ and $N_{\mathrm{opp}}\equiv 0,\pm 5\pmod{11}$. If $11\mid q$, then $R_0\not\equiv 0\pmod{11}$ because $-1$ is nonsquare in $\F_{11}$ and $\gcd(a,b,q)=1$. Set $(A,B):=(a,b)/R_0\in\F_{11}^2$, so $A^2+B^2=1$. From $R_0+R_k=Nq$ and $N(R_0-R_k)=(R_0^2-R_k^2)/q$, reducing modulo~$11$ gives $N\equiv A$ (horizontal adjacent pair) or $N\equiv A+B$ (opposite pair), so $1-N^2$ (resp.\ $2-N^2$) must be a square in $\F_{11}$. This gives the \emph{exact same} exclusions $N_{\mathrm{adj}}\not\equiv\pm 2$ and $N_{\mathrm{opp}}\not\equiv 0,\pm 5\pmod{11}$ in both charts! Combined with Step~1, $N_{\mathrm{adj}}\in\{9,10,11\}$ are all excluded ($9\equiv -2$, $10\equiv 2\pmod 8$, $11\equiv 3\pmod 8$), proving $N_{\mathrm{adj}}\ge 12$.
+
+\emph{Step 3: Two elliptic quotients $E_A(N)$ and $B_N$ for opposite sums.}
+For $r_0+r_3=N$, set $c=N^2-2$, $s=4U^2/N^2>0$ (as $U\ne 0$ off the anti-diagonal), and $w=2-s$. From $U^2/N^2+V^2/c=1/2$ and $16r_1^2r_2^2=4((U^2+V^2+1)^2-4V^2)$, we obtain both
+\[
+(4r_1r_2)^2 = s^2+2(3N^2-4)s+(N^2-4)^2,
+\qquad
+cw=4V^2,\quad (4r_1r_2)^2=w^2+(4-6N^2)w+(N^2+2)^2.
+\]
+Hence $(X_1,Y_1)=(s,8Ur_1r_2/N)$ and $(X_2,Y_2)=(4V^2,8Vcr_1r_2)$ are rational points with $X_1>0, X_2>0$ on the two elliptic quotients
+\begin{align}
+E_A(N):&\qquad Y_1^2 \;=\; X_1\bigl(X_1^2+2(3N^2-4)X_1+(N^2-4)^2\bigr), \label{eq:opp-EA}\\
+B_N:&\qquad Y_2^2 \;=\; X_2\bigl(X_2^2+(4-6N^2)cX_2+(N^2+2)^2c^2\bigr). \label{eq:opp-BN}
+\end{align}
+The integers $2\le N<97$ surviving Step~1 are $7,17,23,31,41,47,49,71,73,79,89$. Step~2 excludes $49\equiv 5$ and $71\equiv 5\pmod{11}$. For $N\in\{7,17,31,41,73,79,89\}$, exact $2$-descent (\texttt{pairs.gp}) certifies $\rank E_A(N)(\Q)=0$ and $\#E_A(N)(\Q)_{\mathrm{tors}}=4$, exhausted by $\{O,(0,0),(-(N^2-4),\pm 2N(N^2-4))\}$, none of which has $X_1>0$.
+
+At $N=23,47$, $E_A(N)$ has positive rank, so we use $B_N$, which has rational torsion $\{O,(0,0)\}$ ($X_2\le 0$) and global root number $+1$. For conductor $C$, put $u=\exp(-2\pi/\sqrt C)$; splitting the Mellin integral at $1/\sqrt C$ gives $L(B_N,1)=2\sum_{k\ge 1} a_k u^k/k$, with $|a_k|\le d(k)\sqrt k\le 2k$ and tail $\le 4u^{M+1}/(1-u)$. Working in outward integer-interval arithmetic on the grid $B^{-1}\Z$ ($B=10^{28}$, bracketing $\pi$ via Machin's formula and $u\in[v/B, w'/B]$ by alternating exponential series, evaluating $S_M=2\sum_{k\le M} a_k u^k/k$ by downward-rounded Horner's rule with total error $\le (4M+2+2M(M+1)(w'-v))/B$ and upward-rounded repeated squaring for the tail), \texttt{analytic.gp} certifies:
+\[
+\begin{array}{r|r|r|r|r|r}
+N & C & M & \lfloor 1000 S_0\rfloor & 1000\,|\mathrm{tail}|\le & 1000\,|S_0-S_M|\le \\ \hline
+23 & 36\,180\,312\,288 & 600\,000 & 1272 & 1 & 1 \\
+47 & 16\,197\,248\,497\,056 & 11\,300\,000 & 608 & 56 & 1
+\end{array}
+\]
+giving $L(B_{23},1)>1.26$ and $L(B_{47},1)>0.55$. By modularity of elliptic curves over~$\Q$~\cite{breuilconraddiamondtaylor2001} and the analytic-rank-zero theorem of Gross--Zagier~\cite{grosszagier1986} and Kolyvagin~\cite{kolyvagin1990}, $\rank B_{23}(\Q)=\rank B_{47}(\Q)=0$, excluding $N=23,47$ and proving $N_{\mathrm{opp}}\ge 97$.
+\end{proof}
+
+\begin{corollary}[Four-prime denominator bound on the radius-$\sqrt{17/2}$ disk and compact finiteness]\label{cor:omega4-compact}
+\leavevmode
+\begin{enumerate}
+\item Every rational four-distance point with $g=1$ and
+\begin{equation}\label{eq:omega4-12}
+r_0+r_1+r_2+r_3 \;<\; 12
+\end{equation}
+satisfies $\omega(q)\ge 4$. In particular, this applies to every $g=1$ solution in the \emph{closed} disk $(x-\frac12)^2+(y-\frac12)^2\le \frac{17}{2}$ (radius $\sqrt{17/2}\approx 2.915$) and throughout the $3\times 3$ box $[-1,2]^2$.
+\item More generally, for every compact $K_0\subset\R^2$ and every constant $G\ge 1$, there are only finitely many four-distance points in~$K_0$ with $\omega(q)\le 3$ and $g\le G$ (allowing the third prime to vary freely).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) If $\omega(q)\le 3$ and $g=1$, then $\omega(q)=3$ by Theorem~\ref{thm:three-prime-denom}(3). Normalizing the first sign row to $(1,1,1,1)$, the three finite sign rows $s_p=(1,s_{p,1},s_{p,2},s_{p,3})$ belong to the $8$ sign rows of $\{\pm 1\}^4$ with first entry~$+1$; exhausting all triples (\texttt{check\_p1a.py}) yields a common nonzero integral normal $c$ of shape $e_i\pm e_j$ ($i\ne j$) or $(\pm 1,\pm 1,\pm 1,\pm 1)$ such that $L=\sum c_jr_j\in\Z$.
+\begin{itemize}
+\item Two-term differences $e_i-e_j$ are excluded by Theorem~\ref{thm:three-prime-denom}(1).
+\item Two-term sums $e_i+e_j$ give $\sum_{k=0}^3 r_k > N_{\mathrm{adj}}\ge 12$ (in fact $>2N_{\mathrm{adj}}-2\ge 22$ by triangle inequalities) or $\sum r_k > N_{\mathrm{opp}}\ge 97$ by Proposition~\ref{prop:pairsums97}.
+\item For any four-term normal $c\in\{\pm 1\}^4$, orthogonality to $s_2$ yields $L\equiv\sum_{j=0}^3 u_j\equiv 0\pmod 2$ as in Theorem~\ref{thm:three-prime-denom}(2), so $L=2t$ ($t\in\Z$). If $c$ is balanced (two $+1$'s, two $-1$'s), $|L|<2$ forces $L=0$ (a midline). If $c$ is unbalanced (three signs alike, one opposite), $t=0$ is impossible since an opposite difference is strictly $< \sqrt 2$ while the remaining opposite sum is strictly $> \sqrt 2$; hence $t\in\Z\setminus\{0\}$ is a nonzero integer signed half-sum parameter on~\eqref{eq:Ct-model}.
+
+When $v_3(t^2-1)=1$ (covering $t\in\{\pm 2,\pm 4,\pm 5\}$), $U_t(\Q_3)=\emptyset$: for $v_3(z)>0$, $v_3(D_t(z))=1$ while both numerators $N_t(\pm z)\equiv -1\pmod 3$ are units (odd valuation); for $v_3(z)=0$, $D_t(z)\equiv 1\pmod 3$ while one of $N_t(\pm z)\equiv 2\pmod 3$ is nonsquare; for $v_3(z)<0$, $N_t(z)/N_t(-z)\equiv -1\pmod 3$ is nonsquare. When $t=\pm 1$, $v_3(z)=0$ and $v_3(z)<0$ fail identically, while for $v_3(z)>0$ we have $D_{\pm 1}(z)=z^2$ (even valuation) and $N_{\pm 1}(\pm z)\equiv -1\pmod 3$ (nonsquare; $z=0$ contradicts the cross-multiplied equation). At $t=\pm 3$, the elliptic quotient $E_3:W^2=UF_3(U)$ has $F_3(U)=(1-36U)(U^2-22U+49)$, whose Jacobian has exact rank~$0$ and torsion order~$2$ (\texttt{pairs.gp}), so $E_3(\Q)$ has no finite points beyond $U=0,1/36$ (and no real points at infinity as the leading coefficient is negative); at $z=0$ both radicands equal $7/8$ (nonsquare), and at $z=\pm 1/6$ they equal $0,2$ in either order (none rational). Hence $|t|\ge 6$, giving $\sum r_j\ge |L|=2|t|\ge 12$.
+\end{itemize}
+Thus $\sum r_j < 12$ forces $\omega(q)\ge 4$. On the closed disk $(x-\frac12)^2+(y-\frac12)^2\le \frac{17}{2}$, Cauchy--Schwarz gives
+\[
+\Bigl(\sum_{j=0}^3 r_j\Bigr)^2 \;\le\; 4\sum_{j=0}^3 r_j^2 \;=\; 16\Bigl(\bigl(x-\tfrac12\bigr)^2+\bigl(y-\tfrac12\bigr)^2+\tfrac12\Bigr) \;\le\; 144,
+\]
+with equality in the first inequality only when $r_0=r_1=r_2=r_3$, i.e.\ at the excluded center $(1/2,1/2)$; hence $\sum r_j < 12$ throughout the closed disk (which strictly contains $[-1,2]^2$, where $\max\sum r_j = 3\sqrt 2+2\sqrt 5 < 8.72$).
+
+(2) For compact $K_0\subset\R^2$ and $g\le G$ with $\omega(q)\le 3$: at any odd $p\mid q$, if $v_p(q)=2v_p(g)$ then $gr_j\in\Z_p$ directly; if $v_p(q)>2v_p(g)$, the normalized signed units $R_j/p^{v_p(g)}$ have equal squares modulo $p^{v_p(q)-2v_p(g)}$, hence agree up to sign modulo that power, giving $g(s_{p,j}r_j-r_0)\in\Z_p$. At $p=2$, $g$ is odd so $s_{2,j}r_j-r_0\in\Z_2$ as in Theorem~\ref{thm:three-prime-denom}(2). Hence $L=\sum c_jr_j\in G^{-1}\Z$ takes only finitely many bounded rational values on~$K_0$. Each two-term level is a rational line or conic (finitely many points by Theorem~\ref{thm:all-smooth-plane-curves}(1)), and each four-term nonzero level is a sign translate of a rational half-sum fibre $C_t$ of horizontal genus $\ge 4$ (Theorem~\ref{thm:rational-sextic}(3)), having only finitely many rational points by Faltings' theorem~\cite{faltings1983} (after discarding finitely many exceptional points of the birational map~\eqref{eq:Ct-model}).
+\end{proof}
+
+\subsection{Gaussian projection degree parity and singular elliptic and rational plane images}\label{subsec:elliptic-rational-images}
+
+\begin{theorem}[Unrestricted rational-point finiteness on singular elliptic and rational plane images]\label{thm:singular-elliptic-rational-images}
+Work over $K=\Q(i)$ with centered Gaussian coordinates $z=U+iV,w=U-iV$ (corners $c\in\mu_4$).
+\begin{enumerate}
+\item \emph{(Gaussian degree parity.)} On every smooth projective geometrically integral curve $C/K$ mapping to the signed surface~$X_K$, if $z$ (resp.\ $w$) is nonconstant on~$C$, then $\deg(z)$ (resp.\ $\deg(w)$) is even.
+\item \emph{(Singular plane curves of geometric genus~$1$.)} Let $B_0/\Q$ be a geometrically integral plane curve whose smooth projective normalization $B$ has genus~$1$, with Gaussian degree $d=\deg(z:B\to\mathbf P^1)$. If any one of the following holds:
+\begin{center}
+\textup{(a)} $d$ is odd; \qquad \textup{(b)} $B_0$ has at most one geometric branch at each corner it meets; \qquad \textup{(c)} $d=2$;
+\end{center}
+then $B_0(\Q)$ contains only finitely many rational four-distance points (with arbitrary singularities elsewhere and zero restriction on denominators or~$g$).
+\item \emph{(Unibranch rational signed curves.)} Every geometrically integral signed component over~$\Q$ with normalization $C\simeq\mathbf P^1_\Q$ and nonconstant plane image $B_0$ has even Gaussian degree~$d$, and if $B_0$ is geometrically unibranch at every corner it meets, then $w=M(z)$ is a M\"obius graph (hence carries no rational four-distance family by Theorem~\ref{thm:all-smooth-plane-curves}(1)).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) If $z$ is nonconstant on $C/K$, let $P\in z^{-1}(c_j)$ be a closed point of odd multiplicity. If $w$ had a pole at~$P$, choosing $c'\in\mu_4\setminus\{c_j\}$ would force $\ord_P(w)$ even from $(z-c')(w-\bar c')=\square$, whereas $(z-c_j)(w-\bar c_j)=\square$ forces $\ord_P(w)$ odd, a contradiction. Hence $w(P)=\bar c_j$, so at the opposite corner the physical squared distance specializes to $2$, putting $\sqrt 2\in K(P)$ and forcing $2\mid[K(P):K]$. Summing $e_P[K(P):K]$ over $z^{-1}(c_j)$ shows $2\mid\deg(z)$, and symmetrically for~$w$. (The unramifiedness of $(2,(z-c_j)/(z-c_k))$ on smooth proper models $V_K$ already follows from Proposition~\ref{prop:brauer-alpha}.)
+
+(2) Suppose $B_0(\Q)$ contains infinitely many rational four-distance points. Discarding finitely many singular and branch points, Galois descent as in Theorem~\ref{thm:curvewise-S-integral} produces a geometrically integral $\Q$-defined signed component $C\to B$ with infinitely many rational points. By Faltings' theorem~\cite{faltings1983} and Riemann--Hurwitz, $g(C)=1$ and $f:C\to B$ is an \'etale isogeny (after choosing a rational point of~$C$ as origin and its image $O_B$ as origin on~$B$) with constant elementary abelian $2$-group kernel~$G$.
+\begin{itemize}
+\item[(a)] Because $G$ is elementary abelian of exponent~$2$, $[2]:B\to B$ factors through~$f$, so the Kummer connecting homomorphism $\delta:B(K)\to H^1(K,G)$ factors through $B(K)/2B(K)$. For each $c\in\mu_4$, write $(z-c)_0=D_c+2A_c$ with $D_c$ reduced and $A_c$ effective ($\deg D_c\equiv d\pmod 2$). Since the pole divisor $(z)_\infty$ is independent of~$c$, the divisor class $[D_c-\deg(D_c)O_B]\in B(K)/2B(K)$ is independent of~$c$. At every point $P\in\operatorname{supp}(D_c)$, unramifiedness forces $w(P)=c^{-1}$ as in~(1), so the opposite and the two adjacent squared distances specialize respectively to $2,1,1$. For any of these three characters $\chi$ of~$G$, $\chi(\delta(P))$ is the squareclass of that nonzero squared distance; applying corestriction from $K(P)$ to~$K$ and summing over $D_c$ shows that the opposite coordinate of $\delta([D_c-\deg(D_c)O_B])$ equals $[2]^{\deg D_c}\in K^\times/K^{\times 2}$, whereas its adjacent coordinates are trivial. If $d$ were odd, every $\deg D_c$ would be odd, and reading the same coordinate as an opposite coordinate for one~$c$ and an adjacent coordinate for another contradicts $[2]\ne 1$ in $K^\times/K^{\times 2}$.
+\item[(b)] If $d$ is even and $B_0$ is unibranch at every corner it meets, each $D_c$ has support of size $\le 1$ and even degree, hence $D_c=0$ for all $c\in\mu_4$. Since each of the four fibres $z^{-1}(c)$ has all multiplicities even, they consume at least $4(d/2)=2d$ ramification; on the genus-$1$ curve~$B$, Riemann--Hurwitz has total ramification budget $2d$, forcing all four fibres to consist purely of double points, no ramification elsewhere, and all poles of~$z$ to be simple (and by the four squareclass equations, to coincide with the simple poles of~$w$). Adjoining $\sqrt{z^4-1}$ and $\sqrt{w^4-1}$ yields a connected component $B'$ of an \'etale elliptic cover of~$B$ carrying two morphisms $f,g:B'\to E:v^2=u^4-1\simeq(Y^2=X^3+4X)$ sharing the inverse image of the pole pair $H=\{O,(0,0)\}$. Translating a common pole to the origin of~$B'$ and translating $f,g$ by elements of~$H$ makes them homomorphisms whose compositions $\pi\circ f,\pi\circ g$ with the $2$-isogeny $\pi:E\to E/H\simeq(Y'^2=X'^3-16X')$ ($(X,Y)\mapsto(X+4/X,Y(1-4/X^2))$) share the exact same reduced kernel; hence $\pi\circ g=\bar\alpha\circ(\pi\circ f)$ for an automorphism $\bar\alpha$ of $E/H$. Because $\pi$ intertwines the order-$4$ CM automorphisms $(-X,iY)$, every origin-preserving automorphism of $E/H$ lifts to an automorphism $\alpha$ of~$E$ preserving~$H$, yielding $g=\alpha f+T_0$ ($T_0\in H$). This commutes with the quartic deck involution $P\mapsto T-P$ ($T=(0,0)$), descending to a M\"obius relation $w=M(z)$ and contradicting $g(B)=1$ (since $K(B)=K(z,w)$).
+\item[(c)] If $d=2$, then $z:B\to\mathbf P^1$ has $4$ branch values, so at least one of the $5$ marked values $\mu_4\cup\{\infty\}$ is unramified under~$z$. For a finite unramified value $c\in\mu_4$, the odd-zero rule forces the complete two-point fibre $z^{-1}(c)$ to match $w^{-1}(c^{-1})$; at an unramified $\infty$, the two simple poles match. Thus $z$ and $w$ share a complete degree-$2$ fibre~$D$, and since $h^0(B,\OO(D))=2$ by Riemann--Roch, $w$ is a M\"obius function of~$z$, contradicting $g(B)=1$.
+\end{itemize}
+
+(3) On $B\simeq\mathbf P^1_\Q$ with a signed cover $C\to B$ of degree $n=2^r$ ($C\simeq\mathbf P^1_\Q$), each branch point carries an inertia label in $\{0,e_0,e_1,e_2,e_3,s\}\subset\F_2^4$ ($e_j$ the $j$-th standard basis vector for a corner mismatch, $s=(1,1,1,1)$ for a pole mismatch). Real points of~$B$ cannot be branch points because each real local norm $(x-u_j)^2+(y-v_j)^2$ has even valuation; hence complex conjugation pairs all branch points into an even number~$b$, and Riemann--Hurwitz $2g(C)-2 = n(-2+b/2)$ with $g(C)=0$ forces either $n=1$ or $n=2, b=2$ (with deck group $\{0,v\}$, $v\ne 0$ decomposing uniquely as a sum of two of the six labels). For each corner~$j$, the odd-multiplicity matched divisor has degree $m_j\equiv d-\mathbf 1_{j\text{ in }v}\pmod 2$; whenever $m_j$ is odd, it contains a closed point of odd residue degree over~$K$, where $\sqrt 2\in K(P)$ forces $v\in\{e_{\mathrm{opp}(j)}, e_{\mathrm{opp}(j)}+e_j\}$. Checking all pair types for~$v$ rules out odd~$d$; for even~$d$ under the unibranch corner hypothesis, only an opposite pair $v=e_j+e_{\mathrm{opp}(j)}$ survives, leaving exactly $4$ common simple odd places for $z^4-1$ and $w^4-1$ and reducing by the same pole-pair argument as in~(2)(b) to a M\"obius relation $w=M(z)$.
+\end{proof}

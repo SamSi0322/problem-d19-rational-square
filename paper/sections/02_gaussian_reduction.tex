@@ -1,0 +1,124 @@
+\section{Gaussian Normalization and Reduction to $E_n(\Q(i))$}\label{sec:reduction}
+
+\subsection{Exclusion of degenerate loci}
+
+\begin{proposition}\label{prop:degenerate}
+No point $(x,y)\in\Q^2$ satisfying~\eqref{eq:four-distances} with $r_0,r_1,r_2,r_3>0$ lies on the vertices, the extended edges ($x\in\{0,1\}$ or $y\in\{0,1\}$), the midlines ($x=\frac{1}{2}$ or $y=\frac{1}{2}$), or the diagonals ($y=x$ or $y=1-x$) of $[0,1]^2$.
+\end{proposition}
+
+\begin{proof}
+At any vertex, one $r_j$ vanishes. Along $y=x$, one has $r_0=|x|\sqrt 2$ and $r_3=|1-x|\sqrt 2$; since $x\in\Q$ cannot equal both $0$ and $1$, at least one distance is irrational. The diagonal $y=1-x$ is identical by symmetry.
+
+Along the midline $x=\frac{1}{2}$, set $u=2y-1\in\Q$. Then $(2r_0)^2=1+(u+1)^2$ and $(2r_2)^2=1+(u-1)^2$, so $(u,v):=(u,4r_0r_2)$ lies on the genus-$1$ curve
+\[
+C_{\mathrm{mid}}:\quad v^2=\bigl((u+1)^2+1\bigr)\bigl((u-1)^2+1\bigr)=u^4+4.
+\]
+Mapping the rational point $(0,2)$ to infinity yields the Weierstrass model $E_1:Y^2=X^3-X$, whose Mordell--Weil group is $E_1(\Q)\cong\Z/2\Z\times\Z/2\Z$ (confirmed by $\dim_{\F_2}\Sel^{(2)}(E_1/\Q)=2$). Thus $C_{\mathrm{mid}}(\Q)=\{\infty_+,\infty_-,(0,\pm 2)\}$. The only finite solution $u=0$ gives $(x,y)=(\frac{1}{2},\frac{1}{2})$, where $r_0=1/\sqrt 2\notin\Q$.
+
+Along the extended edge $y=0$, the conditions $r_2^2=x^2+1$ and $r_3^2=(x-1)^2+1$ force $(x,v):=(x,r_2r_3)$ onto the genus-$1$ curve
+\[
+C_{\mathrm{edge}}:\quad v^2=(x^2+1)\bigl((x-1)^2+1\bigr).
+\]
+Sending the rational point at infinity $[1:1:0]$ to the identity produces the minimal Weierstrass model $E_{\mathrm{edge}}:Y^2=X^3-7X-6=(X+1)(X+2)(X-3)$. A $2$-descent gives $\dim_{\F_2}\Sel^{(2)}(E_{\mathrm{edge}}/\Q)=2$, so $E_{\mathrm{edge}}(\Q)=E_{\mathrm{edge}}(\Q)[2]\cong\Z/2\Z\times\Z/2\Z$ has order~$4$. Hence $C_{\mathrm{edge}}(\Q)=\{\infty_+,\infty_-,(\frac{1}{2},\pm\frac{5}{4})\}$. At $x=\frac{1}{2}$, one has $r_2^2=r_3^2=\frac{5}{4}\notin\Q^{\times 2}$. All remaining edges and the other midline follow by $D_4$-symmetry of the square.
+\end{proof}
+
+\subsection{Primitive integral and Gaussian model}
+
+Let $(x,y)=(X/L,Y/L)\in\Q^2$ be a solution to~\eqref{eq:four-distances} with $L>0$, $\gcd(X,Y,L)=1$, and $A_j=Lr_j\in\Z_{>0}$.
+
+\begin{lemma}[Dyadic normalization and Gaussian roots]\label{lem:gaussian-roots}
+Up to exchanging $x$ and $y$, one has $X$ odd, $4\mid Y$, and $8\mid L$. Put $c_0=0, c_1=1, c_2=i, c_3=1+i$, and set
+\[
+U_j=(X+iY)-Lc_j\in\Z[i],\qquad g_j=\gcd\bigl(|\operatorname{Re}U_j|,|\operatorname{Im}U_j|\bigr),\qquad m_j=\sfpart(g_j).
+\]
+Then:
+\begin{enumerate}
+\item The integers $m_0,m_1,m_2,m_3$ are odd, positive, squarefree, pairwise coprime, and coprime to~$L$.
+\item Every prime $p\mid m_0m_1m_2m_3$ satisfies $p\equiv 1\text{ or }7\pmod 8$.
+\item For each $j\in\{0,1,2,3\}$ there exists $w_j\in\Z[i]$ with
+\begin{equation}\label{eq:Uj-square}
+U_j=m_jw_j^2,\qquad \Nm_{\Q(i)/\Q}(w_j)=\frac{A_j}{m_j}>0,\qquad A_j\equiv m_j\pmod 4.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $L$ were odd, one of the four displacements $U_j$ would have both real and imaginary parts odd, forcing $A_j^2\equiv 2\pmod 4$, impossible. Thus $2\mid L$. By $\gcd(X,Y,L)=1$, not both $X,Y$ are even, and $X^2+Y^2=A_0^2$ rules out both odd. Exchanging $x$ and $y$ if necessary, $X$ is odd and $Y$ is even. Then at every corner $j$, $\operatorname{Re}U_j$ is odd and $\operatorname{Im}U_j$ is even, so $g_j$ is odd and $\bigl(\operatorname{Re}U_j/g_j,\operatorname{Im}U_j/g_j,A_j/g_j\bigr)$ is a primitive Pythagorean triple with odd first leg and even second leg. In particular $4\mid \operatorname{Im}U_j$ for every $j$, which yields $4\mid Y$ and $4\mid L$, while all four $A_j$ are odd.
+
+To upgrade $4\mid L$ to $8\mid L$, consider the odd integer $M:=(X-Y)(X+Y-L)$, which is nonzero by Proposition~\ref{prop:degenerate}. Let $p$ be any odd prime divisor of~$M$. If $p\mid (X-Y)$, then either $p\nmid X$ and $A_0^2=X^2+Y^2\equiv 2X^2\pmod p$, or $p\mid X,Y$, whence $p\nmid L$ by primitivity and $A_3^2=(X-L)^2+(Y-L)^2\equiv 2L^2\pmod p$; in either case $\leg{2}{p}=1$. If $p\mid (X+Y-L)$, then $X-L\equiv -Y$ and $Y-L\equiv -X\pmod p$, giving $A_1^2\equiv 2Y^2$ and $A_2^2\equiv 2X^2\pmod p$; since $p$ cannot divide both $X$ and $Y$ (else $p\mid L$), again $\leg{2}{p}=1$. Thus every prime divisor of~$M$ satisfies $p\equiv\pm 1\pmod 8$, forcing $M\equiv\pm 1\pmod 8$. On the other hand, with $X$ odd and $4\mid Y,L$,
+\[
+M=(X-Y)(X+Y-L)=X^2-Y^2-LX+LY\equiv 1-L\pmod 8.
+\]
+If $L\equiv 4\pmod 8$, then $M\equiv 5\pmod 8$, a contradiction; hence $8\mid L$.
+
+If an odd prime $p$ divided both $g_j$ and $L$, then $p\mid X,Y,L$, contradicting $\gcd(X,Y,L)=1$. If $p\mid g_j$ and $p\mid g_k$ ($j\ne k$), then $p\mid (U_j-U_k)=L(c_k-c_j)$, so $p\mid L$, again impossible. Thus $m_0,m_1,m_2,m_3$ are pairwise coprime and coprime to~$L$. If $p\mid g_j$, then $U_j\equiv 0\pmod p$ and $p\nmid L$, so the opposite corner $3-j$ satisfies $|U_{3-j}|^2\equiv |L(1+i)|^2=2L^2\pmod p$; hence $A_{3-j}^2\equiv 2L^2\pmod p$, forcing $\leg{2}{p}=1$ and $p\equiv \pm 1\pmod 8$.
+
+Finally, for each primitive Pythagorean triple $(a,b,k)=(\operatorname{Re}U_j/g_j,\operatorname{Im}U_j/g_j,A_j/g_j)$ with $a$ odd and $b$ even, the integers $(k+a)/2$ and $(k-a)/2$ are coprime positive integers with product $(b/2)^2$, hence squares $s^2,t^2$. Choosing the sign of $t$ gives $a+ib=(s+it)^2$. Setting $w_j=\sqrt{g_j/m_j}\,(s+it)\in\Z[i]$ gives $U_j=m_jw_j^2$ and $\Nm(w_j)=A_j/m_j$. Since $A_j/m_j$ is an odd sum of two squares, $A_j/m_j\equiv 1\pmod 4$, so $A_j\equiv m_j\pmod 4$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main-reduction}}
+
+Set $K=\Q(i)$ and $n=m_0m_1m_2m_3$. By Proposition~\ref{prop:degenerate}, all four $U_j$ are nonzero, and we define
+\begin{equation}\label{eq:xQ-def}
+x_Q:=ni\,\frac{U_0}{U_3}\in K^\times.
+\end{equation}
+Direct algebra gives the three linear factors:
+\begin{align}
+x_Q &= ni\,\frac{U_0}{U_3} = im_1m_2\left(\frac{m_0w_0}{w_3}\right)^2, \label{eq:factor0}\\
+x_Q-n &= n\,\frac{iU_0-U_3}{U_3} = n(i-1)\,\frac{U_2}{U_3} = (i-1)m_0m_1\left(\frac{m_2w_2}{w_3}\right)^2, \label{eq:factor1}\\
+x_Q+n &= n\,\frac{iU_0+U_3}{U_3} = n(1+i)\,\frac{U_1}{U_3} = (1+i)m_0m_2\left(\frac{m_1w_1}{w_3}\right)^2. \label{eq:factor2}
+\end{align}
+Multiplying~\eqref{eq:factor0}--\eqref{eq:factor2} together and using $i(i-1)(1+i)=-2i=(1-i)^2$, we obtain
+\[
+x_Q(x_Q-n)(x_Q+n)=-2i\left(\frac{(m_0m_1m_2)^2\,w_0w_1w_2}{w_3^3}\right)^2=\left((1-i)\,\frac{(m_0m_1m_2)^2\,w_0w_1w_2}{w_3^3}\right)^2.
+\]
+Hence $Q=(x_Q,y_Q)$ with $y_Q=(1-i)(m_0m_1m_2)^2\,w_0w_1w_2/w_3^3\in K$ is a $K$-rational point on the congruent-number curve $E_n:Y^2=X^3-n^2X$. Equations~\eqref{eq:factor0}--\eqref{eq:factor2} immediately establish part~(1) of Theorem~\ref{thm:main-reduction}.
+
+For part~(2), subtract $ni$ from~\eqref{eq:xQ-def}:
+\[
+x_Q-ni = ni\,\frac{U_0-U_3}{U_3} = ni\,\frac{(1+i)L}{U_3}.
+\]
+Taking the norm from $K$ to $\Q$ and using $\Nm(U_3)=A_3^2$ yields
+\[
+\Nm_{K/\Q}(x_Q-ni) = n^2\cdot 2\cdot \frac{L^2}{A_3^2} = 2\left(\frac{nL}{A_3}\right)^2 \in 2\Q^{\times 2}.
+\]
+
+For part~(3), consider the two traces
+\[
+R_+:=Q+\overline Q\in E_n(\Q),\qquad R_-:=[i](Q-\overline Q)\in E_n(\Q),
+\]
+where $[i](X,Y)=(-X,iY)$ is the CM automorphism of $E_n$ over $K$. Note that $R_+,R_-$ are fixed by complex conjugation, hence lie in $E_n(\Q)$, and satisfy
+\begin{equation}\label{eq:2Q-decomp}
+2Q = R_+ - [i]R_-.
+\end{equation}
+We verify that neither $R_+$ nor $R_-$ is a $2$-torsion point. If $R_+\in E_n[2]$, then $\delta_2(R_+)$ would equal one of $(1,1,1)$, $(-1,-n,n)$, $(n,2n,2)$, $(-n,-2,-2n)$ in $(\Q^\times/\Q^{\times 2})^3$. On the other hand, by multiplicativity of the $2$-descent homomorphism $\delta_2:E_n(K)\to (K^\times/K^{\times 2})^3$ and~\eqref{eq:factor0}--\eqref{eq:factor2},
+\begin{align*}
+\delta_2(R_+) &= \delta_2(Q)\cdot\overline{\delta_2(Q)} \\
+&= \bigl((im_1m_2)(-im_1m_2),\; ((i-1)m_0m_1)((-i-1)m_0m_1),\; ((1+i)m_0m_2)((1-i)m_0m_2)\bigr)\\
+&\equiv (1,2,2)\pmod{(K^{\times 2})^3}.
+\end{align*}
+Since $\ker(\Q^\times/\Q^{\times 2}\to K^\times/K^{\times 2})=\{\pm 1\}$, we obtain $\delta_2(R_+)\equiv (\pm 1,\pm 2,\pm 2)$ in $(\Q^\times/\Q^{\times 2})^3$. None of the four $2$-torsion images has this shape (as $n$ is odd, so $2\notin\{\pm 1,\pm n\}$ in $\Q^\times/\Q^{\times 2}$). Likewise, $\delta_2(Q-\overline Q)=\delta_2(R_+)\equiv (1,2,2)\pmod{(K^{\times 2})^3}$, and $[i]$ sends $(a,b,c)\mapsto(-a,-c,-b)$, giving $\delta_2(R_-)\equiv (1,2,2)\pmod{(K^{\times 2})^3}$ as well; thus $R_-\notin E_n[2]$.
+
+Finally, the complex locus $E_n(\C)$ is connected, and the continuous maps $P\mapsto P+\overline P$ and $P\mapsto [i](P-\overline P)$ from $E_n(\C)$ to $E_n(\R)$ both send $O$ to $O$. Therefore their images lie in the identity component $E_n(\R)^0=\{O\}\cup\{(X,Y)\in E_n(\R):X\ge n\}$. Since $R_+,R_-\notin E_n[2]$, both satisfy $x(R_\pm)>n>0$, so all three coordinates $x(R_\pm),x(R_\pm)-n,x(R_\pm)+n$ are strictly positive. This fixes all signs in $(\pm 1,\pm 2,\pm 2)$, proving $\delta_2(R_+)=\delta_2(R_-)=(1,2,2)$ in $(\Q^\times/\Q^{\times 2})^3$. As $\ker(\delta_2:E_n(\Q)\to(\Q^\times/\Q^{\times 2})^3)=2E_n(\Q)$, we conclude $R_+-R_-\in 2E_n(\Q)$. This completes the proof of Theorem~\ref{thm:main-reduction}. \qed
+
+\begin{remark}[Orientation locking]\label{rem:orientation}
+Because $\sqrt{i}\notin K$, neither $[i]Q$ nor $\overline Q$ lies in the $\Q(i)$-Kummer class of~\eqref{eq:factor0}--\eqref{eq:factor2}: both exchange the factors $(i-1)$ and $(1+i)$ modulo $K^{\times 2}$, whose ratio is $i\notin K^{\times 2}$. Only the involution $Q\mapsto [i]\overline Q$ preserves the Kummer class (swapping $m_1\leftrightarrow m_2$), and it preserves $x=+ni$. Thus the global Kummer class uniquely distinguishes the $4$-torsion point $+S_i=(ni,\dots)$ from $-S_i=(-ni,\dots)$.
+\end{remark}
+
+\begin{proposition}[Cross-divisibility, interior denominator bound, and quartic prime filter]\label{prop:cross-div}
+Under the normalization of Lemma~\ref{lem:gaussian-roots} ($X$ odd, $4\mid Y$, $8\mid L$):
+\begin{enumerate}
+\item $m_0m_2\mid X$, $m_1m_3\mid(X-L)$, $4m_0m_1\mid Y$, and $4m_2m_3\mid(Y-L)$; moreover, $3\mid L$ and exactly one of $X,Y$ is divisible by~$3$. In particular, $|X(X-L)|\ge n$ and $|Y(Y-L)|\ge 16n$, and every strictly interior solution ($0<X,Y<L$) satisfies
+\[
+L\ge 8\sqrt n
+\]
+(strengthened to $L\ge 24\sqrt n$ whenever $3\mid Y$).
+\item The identity $U_3-(1+i)U_1=-iU_0$ implies $m_3w_3^2\equiv (1+i)m_1w_1^2\pmod{m_0}$. In particular, for any prime kernel $n=p\equiv 1\pmod{16}$ ($m_0=p$, $m_1=m_2=m_3=1$), the element $1+i$ must be a square modulo every Gaussian prime $\pi\mid p$, which is equivalent to $\left(\frac{2}{p}\right)_4=1$, i.e.\ $p=a^2+64b^2$ (eliminating half of all primes $p\equiv 1\pmod{80}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By Lemma~\ref{lem:gaussian-roots}, $m_j\mid\operatorname{Re} U_j$ and $m_j\mid\operatorname{Im} U_j$, and the four odd integers $m_0,m_1,m_2,m_3$ are pairwise coprime. Hence $m_0m_2\mid X$, $m_1m_3\mid(X-L)$, $4m_0m_1\mid Y$, and $4m_2m_3\mid(Y-L)$ (using $4\mid Y$ and $8\mid L\implies 4\mid(Y-L)$). Since $X^2+Y^2=A_0^2$, reducing modulo~$3$ forces $3\mid X$ or $3\mid Y$, and not both because $3\mid L$ (Theorem~\ref{thm:main-padic}) and $\gcd(X,Y,L)=1$. By Proposition~\ref{prop:degenerate}, $X,X-L,Y,Y-L\ne 0$, giving $|X(X-L)|\ge n$ and $|Y(Y-L)|\ge 16n$. For $0<Y<L$, AM--GM yields $16n\le Y(L-Y)\le L^2/4$, so $L\ge 8\sqrt n$; if $3\mid Y$ then $12m_0m_1\mid Y$ and $12m_2m_3\mid(L-Y)$, giving $144n\le L^2/4$ and $L\ge 24\sqrt n$.
+
+(2) Directly, $U_3-(1+i)U_1=((X-L)+i(Y-L))-(1+i)((X-L)+iY)=-i(X+iY)=-iU_0$, so $m_3w_3^2-(1+i)m_1w_1^2=-im_0w_0^2\equiv 0\pmod{m_0}$. When $m_0=p\equiv 1\pmod{16}$ and $m_1=m_2=m_3=1$, $\pi\nmid U_1=-L$ forces $w_3^2\equiv (1+i)w_1^2\pmod\pi$ with $\pi\nmid w_1$, so $(1+i)^{(p-1)/2}\equiv 1\pmod\pi$. Since $(1+i)^2=2i$ and $i^{(p-1)/4}=(-1)^{(p-1)/8}=1$ for $p\equiv 1\pmod{16}$, this reduces to $2^{(p-1)/4}\equiv 1\pmod p$, i.e.\ $p=a^2+64b^2$.
+\end{proof}

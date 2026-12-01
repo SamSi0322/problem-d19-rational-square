@@ -1,0 +1,218 @@
+\section{Richelot Genus-$2$ Descent, Unconditional $100\%$ Asymptotic Density Theorems, and Arbitrary-$\omega$ All-$3\bmod 8$ Exclusions}\label{sec:asymptotic-density}
+
+Sections~\ref{sec:infinite-families} and~\ref{sec:kernel-obstructions} established infinite families and sharp prime/semiprime exclusion densities ($96.875\%$ of rational primes and $98.34\%$ of rational semiprimes) by pure algebra. We now establish the first unconditional \emph{$100\%$ natural-density} rank bounds and exclusion theorems for Guy's Problem~D19 across all positive squarefree integers $d\le X$.
+
+The key obstacle to applying Alexander Smith's $2^\infty$-Selmer distribution theorem~\cite{smith2022a,smith2022b} directly to the rational twist family $E_{\mathrm{tri}}^{(d)}/\Q(i)$ ($d\in\Z_{>0}$ squarefree) is that its Weil restriction $A:=\operatorname{Res}_{\Q(i)/\Q}(E_{\mathrm{tri}})$ over~$\Q$ is \emph{not} potentially favored: at every inert prime $p\equiv 3\pmod 4$, the diagonal Lagrangian $\Delta\subset A[2]$ satisfies $\dim_{\F_2}H^0(G_p,(A/\Delta)[2])>\dim_{\F_2}H^0(G_p,A[2])=2$, causing $s_2(E_{\mathrm{tri}}^{(d)}/\Q(i))$ to grow linearly with $\omega_3(d)+2\omega_7(d)$ (for instance, $s_2(E_{\mathrm{tri}}^{(d)}/\Q(i))=9$ at $d=3\cdot 7\cdot 11\cdot 19\cdot 23\cdot 31$).
+
+Passing to the Richelot-isogenous principally polarized abelian surface $J:=A/\Delta$ resolves this obstacle completely. Descending the bi-elliptic cover via a Cayley transformation exhibits $J$ explicitly as the Jacobian of an odd-degree genus-$2$ curve $C/\Q$ with good reduction outside~$2$, cancels the Tamagawa explosion globally (so $100\%$ of all squarefree integers $d\le X$ are favored twists of~$J$), satisfies all five hypotheses of Smith's Alternating Case~\cite[Case~2.13 \& Theorem~2.14]{smith2022b}, and simultaneously collapses $2$-descent on all-$3\bmod 8$ twists of arbitrary $\omega(d)$ with zero Legendre conditions.
+
+\subsection{Explicit bi-elliptic genus-$2$ descent $\operatorname{Jac}(C^d)\sim_2\operatorname{Res}_{\Q(i)/\Q}(E_{\mathrm{tri}}^{(d)})$}
+
+\begin{theorem}[Explicit Richelot descent to $C: y^2=x(x^2-1)(x^2+2x-1)$]\label{thm:genus2-descent}
+Consider the odd-degree hyperelliptic genus-$2$ curve over~$\Q$:
+\begin{equation}\label{eq:genus2-C}
+C:\quad y^2 = f(x) := x(x^2-1)(x^2+2x-1) = x^5 + 2x^4 - 2x^3 - 2x^2 + x,
+\end{equation}
+and let $J:=\operatorname{Jac}(C)/\Q$ with its standard principal polarization $\lambda:J\xrightarrow{\sim} J^\vee$ induced by the $\Q$-rational symmetric theta divisor $\Theta=\{[P-\infty]:P\in C\}$. Then:
+\begin{enumerate}
+\item The quintic~$f$ has discriminant $\operatorname{disc}(f)=512=2^9$, so $C$ and~$J$ have good reduction at every odd prime $p\ge 3$, and the Poonen--Stoll class $c_\lambda\in\Sel^{(2)}(J/\Q)$ vanishes identically.
+\item For every $d\in\Q^\times$, let $C^d: y^2=df(x)$ be the quadratic twist of~$C$ by~$d$ over~$\Q$, and set $K:=\Q(i)$. The pair of Galois-conjugate degree-$2$ morphisms over~$K$,
+\begin{align}
+\varphi_1: C^d_K &\longrightarrow E_{\mathrm{tri}}^{(d)}: Y^2=U(U-d)(U-di), &
+(x,y) &\longmapsto \left(\frac{d(x^2+2x-1)}{(x-i)^2},\;\frac{2dy}{(x-i)^3}\right), \label{eq:phi1}\\
+\varphi_2: C^d_K &\longrightarrow \overline{E_{\mathrm{tri}}^{(d)}}: Y^2=U(U-d)(U+di), &
+(x,y) &\longmapsto \left(\frac{d(x^2+2x-1)}{(x+i)^2},\;\frac{2dy}{(x+i)^3}\right), \label{eq:phi2}
+\end{align}
+pulls back the invariant differentials to the basis of $H^0(C^d_K,\Omega^1)$ given by
+\begin{equation}\label{eq:pullback-omega}
+\varphi_1^*\!\left(\frac{dU}{Y}\right) = \bigl(-(1+i)x+(1-i)\bigr)\frac{dx}{y},\qquad
+\varphi_2^*\!\left(\frac{dU}{Y}\right) = \bigl(-(1-i)x+(1+i)\bigr)\frac{dx}{y}
+\end{equation}
+(determinant $-4i\ne 0$), hence descends to a $\Q$-rational $(2,2)$-isogeny $\operatorname{Jac}(C^d)\sim_2\operatorname{Res}_{K/\Q}(E_{\mathrm{tri}}^{(d)})$ with kernel the Richelot dual of the diagonal $\Delta\subset\operatorname{Res}_{K/\Q}(E_{\mathrm{tri}}^{(d)})[2]$.
+\item In particular, for \emph{every} rational twist $d\in\Q^\times$,
+\begin{equation}\label{eq:rank-eq-genus2}
+\rank \operatorname{Jac}(C^d)(\Q) \;=\; \rank E_{\mathrm{tri}}^{(d)}\bigl(\Q(i)\bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Over $K_2:=\Q(\sqrt 2)$, the five finite Weierstrass roots of~$f$ are $c_1=0$, $c_2=1$, $c_3=-1$, $c_4=-1+\sqrt 2$, $c_5=-1-\sqrt 2$; direct multiplication of the $10$ pairwise differences yields $\prod_{1\le a<b\le 5}(c_a-c_b)^2=512=2^9$ (formalized in \texttt{genus2\_discriminant\_512} of \texttt{GenusTwoDensity.lean}). Since $C$ has the $\Q$-rational Weierstrass point $\infty\in C(\Q)$, the theta divisor $\Theta=\{[P-\infty]\}$ is $\Q$-rational and symmetric, so the Poonen--Stoll class vanishes by~\cite[Corollary~12]{poonenstoll1999}.
+
+(2) Write $N_1(x):=d(x^2+2x-1)$ and $D_1(x):=(x-i)^2=x^2-2ix-1$. Direct subtraction gives
+\[
+N_1 - dD_1 = 2(1+i)dx,\qquad N_1 - diD_1 = (1-i)d(x^2-1).
+\]
+Since $2(1+i)(1-i)=4$, multiplying yields
+\[
+N_1(N_1-dD_1)(N_1-diD_1) = 4d^3 x(x^2-1)(x^2+2x-1) = (2dy)^2
+\]
+on $C^d_K$, proving that $\varphi_1$ maps $C^d_K$ onto $E_{\mathrm{tri}}^{(d)}$; complex conjugation gives $\varphi_2=\overline{\varphi_1}$ onto $\overline{E_{\mathrm{tri}}^{(d)}}$ (formalized in \texttt{phi1\_phi2\_bielliptic\_identities}). Differentiating $U_1=d(x^2+2x-1)/(x-i)^2$ gives
+\[
+\frac{dU_1}{dx} = \frac{2d(x-i)\bigl(-(1+i)x+(1-i)\bigr)}{(x-i)^4} = \frac{2d\bigl(-(1+i)x+(1-i)\bigr)}{(x-i)^3},
+\]
+so dividing by $Y_1=2dy/(x-i)^3$ yields~\eqref{eq:pullback-omega}; the $2\times 2$ coefficient matrix in the basis $\{x\,dx/y,dx/y\}$ of $H^0(C^d_K,\Omega^1)$ has determinant $-(1+i)^2+(1-i)^2=-4i\ne 0$ (\texttt{phi\_pullback\_differentials\_basis}). Hence $(\varphi_{1*},\varphi_{2*}):\operatorname{Jac}(C^d)_K\to E_{\mathrm{tri}}^{(d)}\times\overline{E_{\mathrm{tri}}^{(d)}}$ is a degree-$4$ $(2,2)$-isogeny over~$K$ commuting with $\operatorname{Gal}(K/\Q)$ (since $\varphi_2=\overline{\varphi_1}$), so it descends to a $\Q$-isogeny $\operatorname{Jac}(C^d)\to\operatorname{Res}_{K/\Q}(E_{\mathrm{tri}}^{(d)})$. Taking Mordell--Weil ranks over~$\Q$ and using $\operatorname{Res}_{K/\Q}(E_{\mathrm{tri}}^{(d)})(\Q)=E_{\mathrm{tri}}^{(d)}(K)$ gives~\eqref{eq:rank-eq-genus2}.
+\end{proof}
+
+\subsection{Exact $\operatorname{Gal}(\Q(J[4])/\Q)\cong C_2^2\rtimes C_4$ analysis and verification of Smith's Alternating Case}
+
+We equip the twistable module $N:=J[2^\infty]$ over $F=\Q$ with $\mathcal F=\{\pm 1\}$ ($\ell=2,k_0=1,\omega=-2$), bad place set $\mathcal V_0=\{2,\infty\}$, and the Bloch--Kato local conditions $W_v(\chi)=\ker(H^1(G_v,J^\chi[2^\infty])\to H^1(G_v,J^\chi))$. Every positive squarefree integer $d\in\Z_{>0}$ corresponds to a quadratic twist character $\chi_d\in\mathbb X_\Q$ of conductor-radical height $h_\Q(\chi_d)=d_{\mathrm{odd}}$ (the odd part of~$d$); fixing a local twist tuple $(\chi_2,\chi_\infty)$ fixes $\operatorname{sgn}(d)=+1$, $v_2(d)\in\{0,1\}$, and $d_{\mathrm{odd}}\bmod 8\in\{1,3,5,7\}$ ($8$ positive local classes).
+
+\begin{theorem}[Exact $4$-torsion Galois group and verification of Smith's Case~2.13 with $P_0=1$]\label{thm:smith-hypotheses}
+Let $J=\operatorname{Jac}(C)/\Q$ be the Jacobian of~\eqref{eq:genus2-C}, with canonical $2$-torsion basis $e_1=[P_1-\infty]$, $e_2=[P_2-\infty]$, $e_3=[P_3-\infty]$, $e_4=[P_4-\infty]$ corresponding to $c_1=0,c_2=1,c_3=-1,c_4=-1+\sqrt 2$ (and $e_5=e_1+e_2+e_3+e_4$ for $c_5=-1-\sqrt 2$). Then:
+\begin{enumerate}
+\item \emph{Exact $4$-torsion field and Galois group:} One has $\Q(J[2])=\Q(\sqrt 2)$ (with generator $\tau:\sqrt 2\mapsto-\sqrt 2$ fixing $e_1,e_2,e_3$ and sending $e_4\mapsto e_1+e_2+e_3+e_4$) and
+\begin{equation}\label{eq:QJ4-field}
+\Q(J[4]) \;=\; \Q\bigl(i,\;2^{1/4},\;\sqrt{1+\sqrt 2}\bigr),\qquad
+G_0 := \operatorname{Gal}\bigl(\Q(J[4])/\Q\bigr) \;\cong\; C_2^2\rtimes C_4,
+\end{equation}
+of exact order $|G_0|=16$ with $10$ conjugacy classes of sizes $(1,1,1,1,2,2,2,2,2,2)$.
+\item \emph{All five hypotheses of Smith's Alternating Case (\cite[Case~2.13]{smith2022b}) hold for every local twist tuple $(\chi_2,\chi_\infty)$:}
+\begin{enumerate}
+\item $\mathcal F=\{\pm 1\}$ has order~$2$, and $N=J[2^\infty]$ has alternating structure with vanishing Poonen--Stoll class $c_\lambda=0$.
+\item \emph{Potentially favored with $P_0=1$ and uncofavored:} The module $J[2]$ has exactly $25$ proper non-zero $G_\Q$-submodules $T_1,\dots,T_{25}$ ($7$ of dimension~$1$, $11$ of dimension~$2$, $7$ of dimension~$3$). Every $T_k$ satisfies the strict Tamagawa inequality
+\begin{equation}\label{eq:tamagawa-strict}
+\sum_{\sigma\in G_0}\Bigl(\dim_{\F_2}H^0\bigl(\langle\sigma\rangle,(J/T_k)[2]\bigr)-\dim_{\F_2}H^0\bigl(\langle\sigma\rangle,J[2]\bigr)\Bigr) \;\le\; -4 \;<\; 0.
+\end{equation}
+In fact, $24$ of the $25$ submodules satisfy $\dim H^0(\langle\sigma\rangle,(J/T_k)[2])\le\dim H^0(\langle\sigma\rangle,J[2])$ for \emph{every} $\sigma\in G_0$, while the unique remaining submodule $T_{13}:=\langle e_1,e_2+e_3\rangle$ (the Richelot kernel back to $\operatorname{Res}_{\Q(i)/\Q}(E_{\mathrm{tri}})$) has sum $-8$ and exact Tamagawa ratio
+\begin{equation}\label{eq:T13-ratio}
+\log_2\mathcal T_{J,T_{13}}(d) \;=\; \omega_5(d) - \omega_3(d) - 2\omega_7(d),
+\end{equation}
+where $\omega_r(d):=\#\{p\mid d:p\equiv r\pmod 8\}$. Consequently, $J$ is uncofavored and potentially favored with limiting favored proportion $P_0=1$ in every local class; indeed, the non-favored squarefree twists satisfy
+\begin{equation}\label{eq:nonfav-bound}
+\#\bigl\{1\le d\le X\text{ squarefree}:\; \chi_d\notin\mathbb X^{\mathrm{fav}}_{\Q,J}\bigr\} \;\ll\; X(\log X)^{-17/192} \;=\; o(X).
+\end{equation}
+\item \emph{No extra automorphisms:} Among all $192$ elements of $\operatorname{Aut}_{G_\Q}(J[2])=C_{\mathrm{GL}_4(\F_2)}(\tau)$, the \emph{only} automorphism commuting with the connecting maps $\delta_\sigma:H^0(\langle\sigma\rangle,J[2])\to\allowbreak H^1(\langle\sigma\rangle,J[2])$ for all $\sigma\in G_0$ (already forced by $\operatorname{Frob}_3$, $\operatorname{Frob}_{17}$, $\operatorname{Frob}_{31}$, or by $\operatorname{Frob}_3$, $\operatorname{Frob}_5$, $\operatorname{Frob}_7$) is the identity.
+\item \emph{No non-zero universal $2$-Selmer elements:} The restriction kernel $\ker\bigl(H^1(G_\Q,J[2])\to\allowbreak \prod_{\sigma\in G_\Q}H^1(\langle\sigma\rangle,J[2])\bigr)$ vanishes, so $N$ has no non-zero universal $2$-Selmer element for any $(\chi_2,\chi_\infty)$.
+\end{enumerate}
+\item \emph{Parity-invariant subcase:} The Morgan parity map $\varepsilon(\sigma):=\dim_{\F_2}H^0(\langle\sigma\rangle,J[2])\bmod 2$ coincides with the quadratic character $\chi_{\sqrt 2}:G_\Q\to\F_2$ (a homomorphism!), and for every positive squarefree integer~$d$,
+\begin{equation}\label{eq:J-parity}
+s_2(J^d/\Q) := \dim_{\F_2}\Sel^{(2)}(J^d/\Q) - 3 \equiv
+\begin{cases}
+0\pmod 2 & \text{if } d_{\mathrm{odd}}\equiv\pm 1\pmod 8,\\
+1\pmod 2 & \text{if } d_{\mathrm{odd}}\equiv\pm 3\pmod 8.
+\end{cases}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Over $K_2=\Q(\sqrt 2)$, all five finite Weierstrass points $P_j=(c_j,0)$ are $K_2$-rational, so $\Q(J[2])=K_2$. Since $G_{K_2}$ acts trivially on $J[2]$, an element $\sigma\in G_{K_2}$ acts trivially on $J[4]$ if and only if the connecting map $\delta:J[2]\to H^1(G_{K_2},J[2])$ satisfies $\delta(x)(\sigma)=0$ for all $x\in J[2]$. By Schaefer's explicit Kummer formula~\cite[Theorem~1.1]{schaefer1995}, under $H^1(G_{K_2},J[2])\cong\ker(N:(K_2^\times/K_2^{\times 2})^5\to K_2^\times/K_2^{\times 2})$, $\delta(e_i)$ has $j$-th entry $c_i-c_j$ ($j\ne i$) and $i$-th entry $\prod_{k\ne i}(c_i-c_k)$. Direct factorization in $\Z[\sqrt 2]$ shows that every $2(c_i-c_j)$ ($i\ne j$, with $2=(\sqrt 2)^2$) lies in $\langle -1,\sqrt 2,1+\sqrt 2\rangle\cdot K_2^{\times 2}$, while $c_1-c_2=-1$, $c_3-c_5=\sqrt 2$, and $c_1-c_5=1+\sqrt 2$ realize all three generators (\texttt{schaefer\_differences\_in\_K2\_subgroup}). Taking norms $\Nm(-1)=1$, $\Nm(\sqrt 2)=-2$, $\Nm(1+\sqrt 2)=-1$, $\Nm(\sqrt 2(1+\sqrt 2))=2\notin\Q^{\times 2}$ and real signs proves that $\langle -1,\sqrt 2,1+\sqrt 2\rangle\subset K_2^\times/K_2^{\times 2}$ has exact order~$8$ (\texttt{K2\_subgroup\_order\_8}). Since $\tau(\sqrt 2)=-\sqrt 2$ and $\tau(1+\sqrt 2)=1-\sqrt 2=-(1+\sqrt 2)^{-1}$ preserve this subgroup, $L:=\Q(i,2^{1/4},\sqrt{1+\sqrt 2})=\Q(J[4])$ is Galois over~$\Q$ of exact degree $2\cdot 8=16$.
+
+(2) In a $\Z/4\Z$-basis $(b_1,b_2,b_3,b_4)$ of $J[4]$ lifting $2b_i=e_i$, the Frobenius elements $\operatorname{Frob}_3$, $\operatorname{Frob}_{17}$, and $\operatorname{Frob}_{31}$ act by the matrices
+\[
+M_3=\begin{pmatrix}3&0&2&2\\2&3&0&2\\2&0&3&0\\1&3&3&3\end{pmatrix},\qquad
+M_{17}=\begin{pmatrix}3&2&2&0\\0&1&0&0\\2&2&3&0\\0&2&0&1\end{pmatrix},\qquad
+M_{31}=\begin{pmatrix}3&0&2&2\\0&1&0&0\\0&0&1&2\\0&0&0&3\end{pmatrix}
+\in\mathrm{GL}_4(\Z/4\Z),
+\]
+which generate a subgroup $G_0\le\mathrm{GL}_4(\Z/4\Z)$ of exact order~$16$ (\texttt{G0\_is\_exact\_\allowbreak group\_order\_16}) matching all $10$ conjugacy classes of $\operatorname{Gal}(L/\Q)\cong C_2^2\rtimes C_4$ (verified across prime Frobenius representatives $p\in\{113,73,41,17,31,7,11,3,13,5\}$ in \texttt{verify\_asymptotic\_\allowbreak density\_v5.m}).
+
+For~(2b), any $\tau$-invariant subspace $T\subset\F_2^4$ of dimension $1,2,3$ is either spanned by a non-zero $v\in H^0(\tau)$ ($7$ of dim~$1$), a $2$-plane in $H^0(\tau)$ ($7$), a $2$-plane containing $(\tau-1)e_4=(1,1,1,0)$ and meeting $\{v_4=1\}$ ($4$), or the annihilator of a non-zero $w\in H^0(\tau^T)$ ($7$), giving $25$ submodules in total (\texttt{all25Submodules\_\allowbreak valid\_and\_complete}). Evaluating $\dim H^0(\langle M\rangle,(J/T_k)[2])-\dim H^0(\langle M\rangle,J[2])$ over all $16$ elements $M\in G_0$ yields strictly negative sums $\le -4$ for every $k=1,\dots,25$, with $24$ submodules everywhere $\le 0$ and the unique Richelot kernel $T_{13}=\langle e_1,e_2+e_3\rangle$ attaining values $(0,-1,+1,-2)$ on the four size-$4$ cosets $p\equiv (1,3,5,7)\pmod 8$, summing to $-8$ (\texttt{smith\_potentially\_favored\_\allowbreak P0\_eq\_1\_and\_uncofavored}). Thus $J$ is uncofavored and potentially favored (with constant superlative $w\equiv 1$). Moreover, $\chi_d\notin\mathbb X^{\mathrm{fav}}_{\Q,J}$ occurs if and only if $\omega_5(d)-\omega_3(d)-2\omega_7(d)>0$; applying Rankin's trick with the multiplicative function $f(d):=\prod_{p\mid d}x_p$ where $(x_1,x_3,x_5,x_7)=(1,\frac{3}{4},\frac{4}{3},\frac{9}{16})$ and Halberstam--Richert's multiplicative upper bound~\cite[Theorem~01]{halltenenbaum1988} yields
+\begin{align*}
+\sum_{\substack{d\le X\text{ sqfree}\\\omega_5(d)>\omega_3(d)+2\omega_7(d)}} 1
+&\;\le\; \sum_{d\le X\text{ sqfree}} \left(\frac{4}{3}\right)^{\omega_5(d)-\omega_3(d)-2\omega_7(d)}\\
+&\;\ll\; X(\log X)^{\frac{1}{4}(1+\frac{4}{3}+\frac{3}{4}+\frac{9}{16})-1}
+\;=\; X(\log X)^{-17/192}
+\end{align*}
+(\texttt{rankin\_weight\_three\_quarters\_saving}), proving~\eqref{eq:nonfav-bound} and hence $P_0=1$ in every local class.
+
+For~(2c), any invertible $P\in\mathrm{GL}_4(\F_2)$ commuting with $\tau$ satisfies $P_{03}=P_{13}=P_{23}=0$, $P_{33}=1$, and $P_{2j}=P_{0j}+P_{1j}+1$ ($j=0,1,2$) (\texttt{centralizer\_tau\_characterization}), giving exactly $192$ matrices; testing $\delta_M\circ P\equiv P\circ\delta_M\pmod{(M-I)J[2]}$ on $\{M_3,M_{17},M_{31}\}$ eliminates all $191$ non-identity matrices (\texttt{smith\_unique\_\allowbreak identity\_automorphism}).
+
+For~(2d), if $\phi\in H^1(G_\Q,J[2])$ vanishes in $H^1(\langle\sigma\rangle,J[2])$ for all $\sigma\in G_\Q$, then $\phi(\sigma)=0$ for every $\sigma\in G_{K_2}$ (as $G_{K_2}$ acts trivially on $J[2]$), so inflation--restriction places $\phi\in H^1(\operatorname{Gal}(K_2/\Q),J[2])=H^1(\langle\tau\rangle,J[2])$; taking $\sigma=\tau$ then forces $\phi=0$.
+
+(3) On $G_0$, $\dim H^0(\langle M\rangle,J[2])$ equals $4\equiv 0\pmod 2$ for $M\equiv I_4\pmod 2$ and $3\equiv 1\pmod 2$ for $M\equiv\tau\pmod 2$, so $\varepsilon=\chi_{\sqrt 2}$ is a homomorphism (\texttt{smith\_no\_universal\_\allowbreak selmer\_and\_morgan\_parity}). By~\cite[Section~10.1]{smith2022b}, $s_2(J^d/\Q)\bmod 2$ depends solely on the local class $(\chi_2,\chi_\infty)$; evaluating the eight positive representatives $d\in\{1,2,3,5,6,7,10,14\}$ gives $s_2=(0,0,1,1,1,0,1,0)$ (verified unconditionally in \texttt{verify\_asymptotic\_\allowbreak density\_v5.m}), establishing~\eqref{eq:J-parity}.
+\end{proof}
+
+\subsection{Unconditional $100\%$ asymptotic rank and exclusion theorems for Problem~D19}
+
+Combining Theorem~\ref{thm:genus2-descent}, Theorem~\ref{thm:smith-hypotheses}, and Smith's $2^\infty$-Selmer distribution theorem~\cite[Theorem~2.14]{smith2022b} yields unconditional $100\%$ density theorems across all positive squarefree integers.
+
+\begin{theorem}[Unconditional $100\%$ asymptotic rank and exclusion theorems for Problem~D19]\label{thm:100-percent-density}
+There exist constants $c,C>0$ such that for all $X>C$:
+\begin{enumerate}
+\item \emph{Unconditional $100\%$ rank dichotomy for $E_{\mathrm{tri}}^{(d)}/\Q(i)$:}
+\begin{itemize}
+\item For $100\%$ of all positive squarefree integers $d\le X$ with $d_{\mathrm{odd}}\equiv\pm 1\pmod 8$ (exception proportion at most $\exp(-c(\log\log\log X)^{1/2})$), one has $r_{2^\infty}(\operatorname{Jac}(C^d)/\Q)=0$, hence
+\begin{equation}\label{eq:100-rank0}
+\rank E_{\mathrm{tri}}^{(d)}\bigl(\Q(i)\bigr) \;=\; \rank\operatorname{Jac}(C^d)(\Q) \;=\; 0.
+\end{equation}
+\item For $100\%$ of all positive squarefree integers $d\le X$ with $d_{\mathrm{odd}}\equiv\pm 3\pmod 8$ (exception proportion at most $\exp(-c(\log\log\log X)^{1/2})$), one has $r_{2^\infty}(\operatorname{Jac}(C^d)/\Q)=1$, hence
+\begin{equation}\label{eq:100-rank1}
+\rank E_{\mathrm{tri}}^{(d)}\bigl(\Q(i)\bigr) \;=\; \rank\operatorname{Jac}(C^d)(\Q) \;\le\; 1.
+\end{equation}
+\end{itemize}
+In particular, $100\%$ of \emph{all} positive squarefree integers $d\le X$ satisfy $\rank E_{\mathrm{tri}}^{(d)}(\Q(i))\le 1$ (and satisfy the Chabauty--Coleman condition $\rank\operatorname{Jac}(C^d)(\Q)<2=g(C^d)$).
+\item \emph{$100\%$ exclusion of composite twists $\ell n$ for all $1$-colour and $2$-colour solutions:}
+$100\%$ (natural density~$1$) of all positive squarefree integers $d\le X$ cannot arise as $\ell n=\sfpart(L)\cdot n$ for any $1$-colour or $2$-colour solution of~\eqref{eq:four-distances}---in particular, for \emph{any} prime kernel $n=p$ or \emph{any} semiprime kernel $n=pq$ of arbitrary size and arbitrary height.
+\item \emph{$100\%$ exclusion of all $d_{\mathrm{odd}}\equiv\pm 1\pmod 8$ across all $4$-colour solutions:}
+$100\%$ of all positive squarefree integers $d\le X$ with $d_{\mathrm{odd}}\equiv\pm 1\pmod 8$ cannot occur as \emph{any} of the four twist parameters $d_j=\ell n/m_j$ ($j=0,1,2,3$) of any $4$-colour solution of~\eqref{eq:four-distances} of any height.
+\item \emph{Asymptotic side-length exclusion ($\ge 75\%$ by odd part, $\ge 2/3$ by size, $100\%$ on $\ell_{\mathrm{odd}}\equiv\pm 1\pmod 8$):}
+For $100\%$ of odd squarefree integers $m\le X$ with $m\equiv\pm 1\pmod 8$, \emph{both} $m$ and $2m$ are excluded from $\{d_0,d_1,d_2,d_3\}$ of every $4$-colour solution (and from $\sfpart(L)$ of every $1$-colour or prime-kernel solution). For $100\%$ of odd squarefree $m\le X$ with $m\equiv\pm 3\pmod 8$, \emph{at least one} of $\{m,2m\}$ is unconditionally excluded from $\{d_0,d_1,d_2,d_3\}$ (and from $\sfpart(L)$ of every $1$-colour or prime-kernel solution). Consequently, at least $75\%$ of all squarefree integers $\ell$ ordered by odd part $\ell_{\mathrm{odd}}\le X$ (and at least $2/3=66.67\%$ ordered by $\ell\le X$) are unconditionally excluded.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Fix any of the eight positive local twist classes $(\chi_2,\chi_\infty)$ corresponding to $(v_2(d),d_{\mathrm{odd}}\bmod 8)\in\{0,1\}\times\{1,3,5,7\}$. By Theorem~\ref{thm:smith-hypotheses}, $N=J[2^\infty]$ satisfies all hypotheses of Smith's Alternating Case~\cite[Case~2.13]{smith2022b} and is parity-invariant with parity~\eqref{eq:J-parity}. Applying~\cite[Theorem~2.14]{smith2022b} to $\mathbb X^{\mathrm{fav}}_{\Q,J}(H,(\chi_2,\chi_\infty))$ (with $H=X$ for $v_2=0$ and $H=X/2$ for $v_2=1$), the joint distribution of $(r_2(J^d/\Q),r_4(J^d/\Q),\dots)$ agrees with the alternating Markov chain $P_{\mathrm{th}}$ up to total variation error $\le\exp(-c_1(\log\log\log X)^{1/2})$. Under the alternating Markov chain, the terminal $2^\infty$-Selmer corank $r_{2^\infty}=\lim_{k\to\infty}r_{2^k}$ equals $0$ with probability~$1$ on even-parity classes ($d_{\mathrm{odd}}\equiv\pm 1\pmod 8$) and equals $1$ with probability~$1$ on odd-parity classes ($d_{\mathrm{odd}}\equiv\pm 3\pmod 8$). By~\eqref{eq:nonfav-bound}, the excluded non-favored proportion in each local class is $O((\log X)^{-17/192})=o(\exp(-c_1(\log\log\log X)^{1/2}))$. Combining with $\rank J^d(\Q)\le r_{2^\infty}(J^d/\Q)$ and~\eqref{eq:rank-eq-genus2} yields~\eqref{eq:100-rank0} and~\eqref{eq:100-rank1}.
+
+(2) By Theorem~\ref{thm:second-rank2}(2), every $1$-colour or $2$-colour solution satisfies $\rank E_{\mathrm{tri}}^{(\ell n)}(\Q(i))\ge 2$, contradicting~\eqref{eq:100-rank0}--\eqref{eq:100-rank1} on a set of density~$1$.
+
+(3) By Theorem~\ref{thm:pi2-locking}(1), every $4$-colour solution produces an infinite-order point on $E_{\mathrm{tri}}^{(d_j)}(\Q(i))$ for each $j=0,1,2,3$, forcing $\rank E_{\mathrm{tri}}^{(d_j)}(\Q(i))\ge 1$ and contradicting~\eqref{eq:100-rank0}.
+
+(4) For $m\equiv\pm 1\pmod 8$, both $m$ and $2m$ have odd part $\equiv\pm 1\pmod 8$ and hence rank~$0$ by~\eqref{eq:100-rank0}. For $m\equiv\pm 3\pmod 8$,~\eqref{eq:100-rank1} gives $\rank E_{\mathrm{tri}}^{(m)}(\Q(i))\le 1$ for $100\%$ of $m\le X$; by Theorem~\ref{thm:pi2-locking}(2) ($\pi_2$-adic locking on conjugate pairs $\{m,2m\}$), at least one of $\{m,2m\}$ cannot appear in $\{d_0,d_1,d_2,d_3\}$. Ordering by $\ell_{\mathrm{odd}}\le X$ pairs every odd $m$ with $2m$, excluding $100\%$ of the $m\equiv\pm 1\pmod 8$ half and at least $50\%$ of the $m\equiv\pm 3\pmod 8$ half, for a total density $\ge 3/4=75\%$. Ordering by $\ell\le X$, the $\ell_{\mathrm{odd}}\equiv\pm 1\pmod 8$ half contributes $1/2$, while the paired subset $\{m,2m: m\le X/2,\; m\equiv\pm 3\pmod 8\}$ accounts for $2/3$ of the $\ell_{\mathrm{odd}}\equiv\pm 3\pmod 8$ half, contributing at least $\frac{1}{2}\cdot\frac{2}{3}\cdot\frac{1}{2}=\frac{1}{6}$, for a total density $\ge \frac{1}{2}+\frac{1}{6}=\frac{2}{3}$.
+\end{proof}
+
+\subsection{Universal all-$3\bmod 8$ arbitrary-$\omega$ pure $2$-descent theorem on $\operatorname{Jac}(C^d)$}
+
+Beyond the asymptotic density theorem, the curve~$C$ reveals an exact algebraic collapse on every twist supported solely on primes $q\equiv 3\pmod 8$---completely eliminating \emph{all} quadratic reciprocity conditions between the primes for arbitrary $\omega(d)$.
+
+\begin{theorem}[Universal all-$3\bmod 8$ arbitrary-$\omega$ pure $2$-descent theorem]\label{thm:all-3mod8}
+Let $d=2^\epsilon q_1 q_2\cdots q_r$ ($\epsilon\in\{0,1\}$, $r\ge 0$) be \emph{any} positive squarefree integer all of whose odd prime factors satisfy $q_j\equiv 3\pmod 8$, with \emph{no} Legendre symbol conditions among $q_1,\dots,q_r$. Then:
+\begin{enumerate}
+\item Every class in $\Sel^{(2)}(\operatorname{Jac}(C^d)/\Q)$ has constant $q_j$-valuations across all $1\le j\le r$ and hence collapses into a fixed $10$-dimensional space $V_{\mathrm{const}}(d)$ whose local conditions depend only on $(\epsilon,r\bmod 2)$. Consequently,
+\begin{equation}\label{eq:all3-s2}
+s_2\bigl(\operatorname{Jac}(C^d)/\Q\bigr) \;=\;
+\begin{cases}
+0 & \text{if } r\text{ is even},\\
+1 & \text{if } r\text{ is odd}.
+\end{cases}
+\end{equation}
+\item \emph{Zero-reciprocity infinite rank-$0$ families (even $r=2k\ge 0$):} For \emph{every} $k\ge 0$ and \emph{every} set of $2k$ distinct primes $q_1<\dots<q_{2k}$ with $q_j\equiv 3\pmod 8$,
+\[
+\rank E_{\mathrm{tri}}^{(q_1\cdots q_{2k})}\bigl(\Q(i)\bigr)
+\;=\; \rank E_{\mathrm{tri}}^{(2q_1\cdots q_{2k})}\bigl(\Q(i)\bigr) \;=\; 0.
+\]
+Hence $100\%$ of all such twists $q_1\cdots q_{2k}$ and $2q_1\cdots q_{2k}$ (in particular $100\%$ of all $(3,3)\bmod 8$ semiprimes $q_1q_2$ and $2q_1q_2$, all $(3,3,3,3)\bmod 8$ $4$-tuples, etc.) are unconditionally excluded from $\{d_0,d_1,d_2,d_3\}$ of every $4$-colour solution and as $\sfpart(L)$ of every $1$-colour or prime-kernel solution of~\eqref{eq:four-distances}.
+\item \emph{Zero-reciprocity infinite rank-$\le 1$ families (odd $r=2k+1\ge 1$):} For \emph{every} $k\ge 0$ and \emph{every} $q_1<\dots<q_{2k+1}$ with $q_j\equiv 3\pmod 8$, $\rank E_{\mathrm{tri}}^{(q_1\cdots q_{2k+1})}(\Q(i))=\rank E_{\mathrm{tri}}^{(2q_1\cdots q_{2k+1})}(\Q(i))\le 1$, unconditionally excluding all such $d$ and $2d$ as composite twists $\ell n$ of every $1$-colour and $2$-colour solution, and excluding at least one of $\{d,2d\}$ from $\{d_0,d_1,d_2,d_3\}$ of every $4$-colour solution.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $r=0$, $d\in\{1,2\}$ already satisfies $s_2(J^d/\Q)=0$ (Theorem~\ref{thm:smith-hypotheses}(3)). Assume $r\ge 1$ and write $d_{\mathrm{odd}}:=q_1\cdots q_r$, $S:=\{\infty,2,q_1,\dots,q_r\}$. The étale algebra of~$f$ is $A=\Q[x]/(f)\cong\Q^3\times K_2$ ($K_2=\Q(\sqrt 2)$, PID with units $\langle-1,1+\sqrt 2\rangle$). Since every $q_j\equiv 3\pmod 8$ has $\leg{2}{q_j}=-1$, every $q_j$ is \emph{inert} in $K_2$, so $\Q(S,2)=\langle-1,2,q_1,\dots,q_r\rangle$ and $K_2(S,2)=\langle-1,\sqrt 2,1+\sqrt 2,q_1,\dots,q_r\rangle$. Under Schaefer's $2$-descent map $\delta:J^d(\Q)/2J^d(\Q)\hookrightarrow\ker(N:A(S,2)\to\Q(S,2))$, the three rational $2$-torsion generators $e_1,e_2,e_3$ map to
+\[
+\delta(e_1)=\bigl(1,-d,d,d(1-\sqrt 2)\bigr),\quad
+\delta(e_2)=\bigl(d,1,2d,d(2-\sqrt 2)\bigr),\quad
+\delta(e_3)=\bigl(-d,-2d,-1,-d\sqrt 2\bigr).
+\]
+At each inert prime $q_j\equiv 3\pmod 8$, $J^d(\Q_{q_j})[2]=J^d(\Q)[2]$ has order~$8$, so Tate's local Euler characteristic formula gives $\operatorname{im}(\delta_{q_j})=\delta_{q_j}(J^d(\Q)[2])$. Moreover, in $K_{2,q_j}^\times/K_{2,q_j}^{\times 2}$ (the unramified quadratic extension of $\Q_{q_j}$), every rational unit $-1,2,q_i$ ($i\ne j$) is a square, and $\Nm(\sqrt 2)=-2$ has $\leg{-2}{q_j}=+1$, so $\sqrt 2\in K_{2,q_j}^{\times 2}$ while $1-\sqrt 2,2-\sqrt 2\equiv 1+\sqrt 2\notin K_{2,q_j}^{\times 2}$ (norms $-1,2$ are non-squares mod~$q_j$).
+
+Let $\xi=(d_1,d_2,d_3,\alpha)\in\Sel^{(2)}(J^d/\Q)$, with $q_j$-valuations $(v_{1,j},v_{2,j},v_{3,j},v_{\alpha,j})\in\F_2^4$ and global $(1+\sqrt 2)$-exponent $b_{1+\sqrt 2}\in\F_2$ of~$\alpha$. Expressing $\xi\equiv c_1\delta(e_1)+c_2\delta(e_2)+c_3\delta(e_3)$ in $A_{q_j}^\times/A_{q_j}^{\times 2}$ gives
+\[
+v_{1,j}=c_2+c_3,\quad v_{2,j}=c_1+c_3,\quad v_{3,j}=c_1+c_2,\quad v_{\alpha,j}=c_1+c_2+c_3,
+\]
+and the $K_{2,q_j}$-unit condition reads $b_{1+\sqrt 2}=c_1+c_2=v_{3,j}$. Hence $v_{3,j}=b_{1+\sqrt 2}$ is \emph{constant} across all $1\le j\le r$. Subtracting $b_{1+\sqrt 2}\delta(e_1)$ normalizes $v_{3,j}=0$ (so $d_3\in\{\pm 1,\pm 2\}$ and $c_1=c_2$), whence $v_{1,j}=v_{2,j}=c_1+c_3$ and $v_{\alpha,j}=c_3$. Since $\delta(e_1+e_2)$ has $3$rd coordinate~$2$ and $\delta(e_3)$ has $3$rd coordinate~$-1$, both non-squares mod $q_j\equiv 3\pmod 8$, the $3$rd-coordinate unit condition forces $(-1)^{c_1+c_3}=\leg{d_3}{q_j}$, which is independent of~$j$ (as $d_3\in\{\pm 1,\pm 2\}$ and $\leg{-1}{q_j}=\leg{2}{q_j}=-1$). Thus $v_{1,j}=v_{2,j}=:x\in\F_2$ is constant across all~$j$. Substituting $d_1=\pm 2^* d_{\mathrm{odd}}^x$ into the $1$st-coordinate unit condition cancels $d_{\mathrm{odd}}^x$ identically against $d^{c_1}(-d)^{c_3}=(-1)^{c_3}2^{\epsilon x}d_{\mathrm{odd}}^x$, leaving $\leg{d_1/d_{\mathrm{odd}}^x}{q_j}=(-1)^{c_3+\epsilon x}$, which is again independent of~$j$! Hence $v_{\alpha,j}=c_3$ is also constant across all~$j$ (machine-checked for arbitrary $r\ge 1$ in \texttt{theorem\_all\_3mod8\_valuation\_locking}).
+
+Therefore $\Sel^{(2)}(J^d/\Q)$ lies inside the fixed $10$-dimensional space
+\[
+V_{\mathrm{const}}(d) := \ker\Bigl(N:\langle-1,2,d_{\mathrm{odd}}\rangle^3\times\langle-1,\sqrt 2,1+\sqrt 2,d_{\mathrm{odd}}\rangle\to\langle-1,2,d_{\mathrm{odd}}\rangle\Bigr),
+\]
+and all local conditions at $\infty$, at $2$ (where $d_{\mathrm{odd}}\equiv 3^r\equiv 1$ or $3\pmod 8$), and at any $q_j\equiv 3\pmod 8$ depend exclusively on $(\epsilon,r\bmod 2)\in\{0,1\}^2$. At $v=\infty$, $\operatorname{im}(\delta_\infty)=\langle\delta_\infty(e_1),\delta_\infty(e_3)\rangle$ imposes $s_-( \alpha)=0$ and $\operatorname{sgn}(d_1)=\operatorname{sgn}(d_3)$. At $v=2$, $\dim_{\F_2}(J^d(\Q_2)/2J^d(\Q_2))=5$ is spanned by $\delta_2(e_1),\delta_2(e_2),\delta_2(e_3)$ together with two explicit rational points $x_0\in C^d(\Q_2)$ verified by Hensel's lemma ($df(x_0)=2^{2a}(8m+1)$): $(4,-13)$ for $d=1$, $(-6,23)$ for $d=2$, $(-11,11)$ for $d=3$, and $(-2,-7)$ for $d=6$ (\texttt{theorem\_all\_3mod8\_2adic\_witnesses}). Intersecting $V_{\mathrm{const}}(d)$ with these local subspaces gives cardinality $8=2^3$ ($s_2=0$) for $r$ even and $16=2^4$ ($s_2=1$) for $r$ odd (\texttt{theorem\_all\_3mod8\_selmer\_exact\_rank}), proving~(1). Parts~(2) and~(3) follow immediately from Theorem~\ref{thm:genus2-descent}(3), Theorem~\ref{thm:pi2-locking}(1)--(2), and Theorem~\ref{thm:second-rank2}(2).
+\end{proof}
+
+\begin{remark}[Structural contrast with the thin admissible kernel set $\mathcal A(X)$ on $E_n$]\label{rem:thin-set-contrast}
+The reason Theorem~\ref{thm:100-percent-density} attains unconditional $100\%$ density on $E_{\mathrm{tri}}^{(d)}/\Q(i)$ while the analogous asymptotic problem on the admissible kernel set $\mathcal A(X):=\{1<n\le X\text{ odd sqfree}: p\mid n\implies p\equiv\pm 1\pmod 8\}$ of $E_n/\Q$ remains open is structurally sharp:
+\begin{enumerate}
+\item Candidate side-length twists $\ell=\sfpart(L)$ and composite twists $d=\ell n$ occupy \emph{full natural density~$1$} in the squarefree integers, whereas $\mathcal A(X)$ is a thin density-$0$ subset of size $\sim c_{\mathcal A}X(\log X)^{-1/2}$ cut out by $\operatorname{Frob}_p\in H:=\operatorname{Gal}(\Q(\zeta_8)/\Q(\sqrt 2))$.
+\item Restricted to $H=G_{\Q(\sqrt 2)}$, the congruent-number curve $E_1:y^2=x^3-x$ acquires a rational $4$-torsion point $P_4=(1+\sqrt 2,2+\sqrt 2)\in E_1(\Q(\sqrt 2))[4]$: consequently, $C_{(1,2,2)}$ becomes a universal $2$-Selmer element, both $T_1=\langle(1,0)\rangle$ and $T_2=\langle(-1,0)\rangle$ become extra cofavored submodules (falling squarely into the open exceptional regime noted in~\cite[Remark~3.5]{smith2022b}), and the asymptotic $2$-Selmer rank of $E_n$ shifts from the alternating BKLPR law to the Cohen--Lenstra laws $u=0$ on $n\equiv 7\pmod 8$ ($s_2=2\operatorname{rk}_4\mathrm{Cl}(\Q(\sqrt{-n}))+1$) and $u=-1$ on $n\equiv 1\pmod 8$ ($s_2=2\dim\ker A_n$). Under this random-matrix model, the pure-algebra exclusion $s_2=1$ or $\Lambda_n\not\equiv 1$ of Theorem~\ref{thm:bm-kernels} predicts an asymptotic exclusion fraction of $1-\sum_{m\ge 1}P_0(m)4^{-m}\approx 84.75\%$ on $\mathcal A_7(X)$ and $1-\sum_{m\ge 0}P_{-1}(m)2^{-(2m+1)}\approx 66.20\%$ on $\mathcal A_1(X)$, for a combined $75.47\%$ of mod-$80$ survivors---remarkably close to our empirical $75.43\%$ across all $3{,}903$ mod-$80$ survivors up to $200{,}000$.
+\end{enumerate}
+\end{remark}

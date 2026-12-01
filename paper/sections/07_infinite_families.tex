@@ -1,0 +1,297 @@
+\section{Pure-Algebra Infinite Families, $2$-Selmer Matrix Theory, and Brauer--Manin Obstructions on $E_{\mathrm{tri}}^{(d)}$}\label{sec:infinite-families}
+
+Section~\ref{sec:five-curve} used finite Magma rank computations on $E_{\mathrm{tri}}^{(\ell)}$ to eliminate $40$ individual squarefree parts $\ell\le 200$. We now develop the global arithmetic theory of the twist family $E_{\mathrm{tri}}^{(d)}/\Q(i)$ completely by pure algebra. This establishes:
+\begin{itemize}
+\item a universal $4$-curve $\pi_2$-adic locking theorem valid for \emph{every} $4$-colour kernel $n=m_0m_1m_2m_3<\infty$, together with the exact conjugation isomorphism $\overline{E_{\mathrm{tri}}^{(m)}}\cong E_{\mathrm{tri}}^{(2m)}$;
+\item the exact $2$-isogeny $E_{\mathrm{tri}}^{(d)}\sim_2 E_*^{((1+i)d)}$ to a single rational conductor-$128$ curve $E_*/\Q$, an explicit $\F_2$-matrix description of $\Sel^{(2)}(E_{\mathrm{tri}}^{(d)}/\Q(i))$, and a conceptual proof of the $2$-Selmer parity law for every squarefree integer $d\ge 1$;
+\item a simultaneous second rank-$\ge 2$ theorem ($\rank E_{\mathrm{tri}}^{(\ell n)}(\Q(i))\ge 2$, upgraded to $2$-Selmer rank $\ge 3$ whenever $\ell_{\mathrm{odd}}\equiv\pm 3\pmod 8$) for every $1$-colour and $2$-colour kernel (all primes $n=p$ and all semiprimes $n=pq$), paired with universal cross-reciprocity laws;
+\item \emph{eight} infinite families of unconditional exclusions to infinity proved entirely by hand (six by pure $2$-Selmer $\F_2$-linear algebra plus $\pi_2$-adic parity locking, and two by explicit unramified Brauer--Manin quaternion algebras), eliminating $50\%$ of all prime and twice-prime squarefree parts $\ell\in\{q,2q\}$;
+\item an inductive block-matrix theorem proving that for \emph{every} integer $k\ge 1$, there exist infinitely many squarefree integers $\ell$ with exactly $\omega(\ell)=k$ prime factors that are unconditionally excluded to infinity.
+\end{itemize}
+
+\subsection{Conjugation parity flip, universal $4$-curve $\pi_2$-adic locking, and simultaneous rank $\ge 2$}
+
+Set $K=\Q(i)$, $\OO_K=\Z[i]$, $\pi_2=1+i$, and $K_{\pi_2}=\Q_2(i)$.
+
+\begin{proposition}[Conjugation isomorphism and $\pi_2$-adic duplication law]\label{prop:conj-pi2}
+Let $m\in\Z_{>0}$ be an odd squarefree integer.
+\begin{enumerate}
+\item The map $(X,Y)\mapsto\bigl(2i\,\overline X,\,2(1-i)\,\overline Y\bigr)$ defines an isomorphism of elliptic curves over~$K$ between $\overline{E_{\mathrm{tri}}^{(m)}}$ and $E_{\mathrm{tri}}^{(2m)}$. In particular, $\rank E_{\mathrm{tri}}^{(2m)}(K)=\rank E_{\mathrm{tri}}^{(m)}(K)$, while for every $P\in E_{\mathrm{tri}}^{(m)}(K)\setminus\{O\}$ the corresponding point $P'\in E_{\mathrm{tri}}^{(2m)}(K)$ satisfies
+\begin{equation}\label{eq:pi2-shift}
+v_{\pi_2}\bigl(X(P')\bigr) = v_{\pi_2}\bigl(X(P)\bigr) + 2 \equiv v_{\pi_2}\bigl(X(P)\bigr)+2\pmod 4.
+\end{equation}
+\item On $E_{\mathrm{tri}}^{(m)}: Y^2=X(X-m)(X-mi)$, the duplication formula is $X(2P)=(X^2-im^2)^2/(4Y^2)$. Every point $R\in E_{\mathrm{tri}}^{(m)}(K_{\pi_2})$ satisfies $v_{\pi_2}(X(2R))\le -6$, so $2E_{\mathrm{tri}}^{(m)}(K_{\pi_2})\subset E_3(K_{\pi_2})$.
+\item Over $K_{\pi_2}$, $K_{\pi_2}^\times/K_{\pi_2}^{\times 2}=\langle 1+i, i, 1+2i, 5\rangle\cong\F_2^4$, and the local Kummer image $\operatorname{im}(\delta_{2,\pi_2})\subset(K_{\pi_2}^\times/K_{\pi_2}^{\times 2})^2$ (recording the first two coordinates $(d_1,d_2)$ with $d_3=d_1d_2$) is the $4$-dimensional Lagrangian subspace
+\begin{equation}\label{eq:im-pi2}
+\operatorname{im}\bigl(\delta_{2,\pi_2}(E_{\mathrm{tri}}^{(m)})\bigr) =
+\begin{cases}
+\bigl\langle (i,1),\,(1,1-i),\,(1,5),\,(1+2i,1)\bigr\rangle & \text{if } m\equiv\pm 1\pmod 8,\\
+\bigl\langle (i,1),\,(5,1-i),\,(1,5),\,(1+2i,1)\bigr\rangle & \text{if } m\equiv\pm 3\pmod 8.
+\end{cases}
+\end{equation}
+\item Modulo $\delta_{2,\pi_2}(E_{\mathrm{tri}}^{(m)}[2])=\langle(i,m),(m,1-i)\rangle$, the quotient $E_{\mathrm{tri}}^{(m)}(K_{\pi_2})/\bigl(E_{\mathrm{tri}}^{(m)}[2]+2E_{\mathrm{tri}}^{(m)}(K_{\pi_2})\bigr)\cong\F_2^2$ is parameterized by the two invariants
+\[
+\mathrm{inv}_1 := \mathrm{bit}_{1+2i}(d_1),\qquad
+\mathrm{inv}_2 := \begin{cases}
+\mathrm{bit}_5(d_2) & \text{if } m\equiv\pm 1\pmod 8,\\
+\mathrm{bit}_5(d_2)+\mathrm{bit}_i(d_1)\pmod 2 & \text{if } m\equiv\pm 3\pmod 8.
+\end{cases}
+\]
+Every point $P\in E_{\mathrm{tri}}^{(m)}(K_{\pi_2})$ with $(\mathrm{inv}_1,\mathrm{inv}_2)=(0,1)$ satisfies $v_{\pi_2}(X(2P))=-8\equiv 0\pmod 4$; every point $P$ with $\mathrm{inv}_1=1$ satisfies $v_{\pi_2}(X(2P))=-6\equiv 2\pmod 4$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) If $Y^2=X(X-m)(X-mi)$, conjugating gives $\overline Y^2=\overline X(\overline X-m)(\overline X+mi)$. Setting $X'=2i\overline X$, we have $X'-2m=2i(\overline X+mi)$ and $X'-2mi=2i(\overline X-m)$, so $X'(X'-2m)(X'-2mi)=(2i)^3\overline Y^2=-8i\overline Y^2=(2(1-i)\overline Y)^2$. Since $v_{\pi_2}(2i)=2$,~\eqref{eq:pi2-shift} follows.
+
+(2) The duplication numerator identity is direct algebra (checked in \texttt{InfiniteFamilies.lean}). On $E_{\mathrm{tri}}^{(m)}(K_{\pi_2})$: if $v_{\pi_2}(X)=-2r$ ($r\ge 1$), then $v_{\pi_2}(X^2-im^2)=-4r$ and $v_{\pi_2}(4Y^2)=4-6r$, giving $v_{\pi_2}(X(2R))=-2r-4\le -6$. If $v_{\pi_2}(X)=2s\ge 2$, then $v_{\pi_2}(X^2-im^2)=0$ and $v_{\pi_2}(4Y^2)=4+2s$, giving $v_{\pi_2}(X(2R))=-2s-4\le -6$. If $v_{\pi_2}(X)=0$, then $X\equiv 1\pmod{\pi_2}$ forces $X^2-im^2\equiv 1-i\pmod 2$ (so $v_{\pi_2}(X^2-im^2)=1$), while $X-m=(1+i)u$ with $u\equiv 1\pmod{\pi_2}$ gives $X-mi=(1+i)(u-im)$ with $v_{\pi_2}(X-mi)\ge 2$; since $v_{\pi_2}(X-m)+v_{\pi_2}(X-mi)$ is even, $\max\ge 3$ and $v_{\pi_2}(4Y^2)\ge 8$, yielding $v_{\pi_2}(X(2R))\le 2-8=-6$. Thus $2E_{\mathrm{tri}}^{(m)}(K_{\pi_2})\subset E_3(K_{\pi_2})$.
+
+(3) Since $-1=i^2\in K_{\pi_2}^{\times 2}$ and $1+8\Z_2\subset\Q_2^{\times 2}$, we have $7\equiv 1$ and $3\equiv 5$ in $K_{\pi_2}^\times/K_{\pi_2}^{\times 2}$. Thus over $K_{\pi_2}$, $E_{\mathrm{tri}}^{(m)}$ is isomorphic to $E_{\mathrm{tri}}^{(1)}$ if $m\equiv\pm 1\pmod 8$ and to $E_{\mathrm{tri}}^{(5)}$ if $m\equiv\pm 3\pmod 8$. By Tate's local Euler characteristic formula, $\#(E(K_{\pi_2})/2E(K_{\pi_2}))=\#E[2]\cdot |2|_{K_{\pi_2}}^{-1}=16=2^4$. For both $m\in\{1,5\}$, explicit points $Q_1$ with $X=1/4$ (giving $\delta_2(Q_1)=(1,5,5)$, $v_{\pi_2}(X)=-4$) and $Q_2$ with $X=1-i/2$ (giving $\delta_2(Q_2)=(1+2i,1,1+2i)$, $v_{\pi_2}(X)=-2$; check $X(X-1)(X-i)=(1-8i)/(4(1+i)^2)\in K_{\pi_2}^{\times 2}$ and $X(X-5)(X-5i)=(-199+32i)/(4(1+i)^2)\in K_{\pi_2}^{\times 2}$) combine with $E_{\mathrm{tri}}^{(m)}[2]=\langle(i,m),(m,1-i)\rangle$ to span the $4$-dimensional spaces~\eqref{eq:im-pi2}.
+
+(4) Every point in coset $(0,1)$ has the form $P=Q_1+T+2R$ ($T\in E[2]$); since $2R\in E_3(K_{\pi_2})$ while $Q_1\in E_2\setminus E_3$, $P+T$ has $v_{\pi_2}(t)=2$, hence $v_{\pi_2}(X(2P))=v_{\pi_2}(X(2(P+T)))=-8\equiv 0\pmod 4$. Every point with $\mathrm{inv}_1=1$ has the form $P=Q_2+\varepsilon Q_1+T+2R$; since $Q_2\in E_1\setminus E_2$ while $\varepsilon Q_1+2R\in E_2$, $P+T$ has $v_{\pi_2}(t)=1$, hence $v_{\pi_2}(X(2P))=-6\equiv 2\pmod 4$.
+\end{proof}
+
+\begin{theorem}[Universal $4$-curve $\pi_2$-adic locking and rank-$1$ pair dichotomy]\label{thm:pi2-locking}
+Let $(X,Y,L)$ be any primitive solution to~\eqref{eq:four-distances} normalized with $X$ odd, $4\mid Y$, $8\mid L$ (Lemma~\ref{lem:gaussian-roots}), canonical colours $(m_0,m_1,m_2,m_3)$, kernel $n=m_0m_1m_2m_3$, and $L=\ell k^2$ ($\ell=\sfpart(L)$). Define the four twist parameters
+\[
+d_j := \frac{\ell n}{m_j}\qquad (j=0,1,2,3).
+\]
+\begin{enumerate}
+\item On each of the four curves $E_{\mathrm{tri}}^{(d_j)}(K)$ ($j=0,1,2,3$), the solution produces an infinite-order point $P_j'\in E_{\mathrm{tri}}^{(d_j)}(K)$ satisfying $\delta_{2,\pi_2}(P_j')=(1,1,1)\in(K_{\pi_2}^\times/K_{\pi_2}^{\times 2})^3$ and
+\begin{equation}\label{eq:four-curve-val}
+v_{\pi_2}\bigl(X(P_j')\bigr) = -4v_2(k) \equiv 0\pmod 4.
+\end{equation}
+\item Consequently, if $m\in\Z_{>0}$ is odd squarefree with $\rank E_{\mathrm{tri}}^{(m)}(K)=1$ and generator $G$, then multiplication by any $a\in\Z\setminus\{0\}$ shifts $v_{\pi_2}(X(2aG))$ by $-4v_2(a)\equiv 0\pmod 4$; hence \emph{at least one} (and when $\delta_{2,\pi_2}(G)\notin\delta_{2,\pi_2}(E[2])$, \emph{exactly one}) of $d=m$ and $d=2m$ cannot occur as any of the four parameters $d_0,d_1,d_2,d_3$.
+\item In particular, if $s_2(m):=\dim_{\F_2}\Sel^{(2)}(E_{\mathrm{tri}}^{(m)}/K)-2=1$, then \emph{without locating any global point}:
+\begin{itemize}
+\item if the unique non-trivial coset in $\Sel^{(2)}(E_{\mathrm{tri}}^{(m)}/K)/E[2]$ has $(\mathrm{inv}_1,\mathrm{inv}_2)=(0,1)$, then $d=2m$ is unconditionally excluded from $\{d_0,d_1,d_2,d_3\}$;
+\item if it has $\mathrm{inv}_1=1$, then $d=m$ is unconditionally excluded from $\{d_0,d_1,d_2,d_3\}$.
+\end{itemize}
+For every prime or one-colour kernel ($m_1=m_2=m_3=1$, achievable without disturbing the parity normalization $X$ odd, $4\mid Y$ via horizontal and vertical square reflections), $d_0=\ell$, so every excluded $d$ cannot occur as $\sfpart(L)$ for any kernel $n<\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Set $P_0'=P_0\in E_{\mathrm{tri}}^{(d_0)}(K)$ and $P_3'=P_3\in E_{\mathrm{tri}}^{(d_3)}(K)$ from Theorem~\ref{thm:five-curve}, and apply the conjugation isomorphism $(X,Y)\mapsto(-\overline X,i\overline Y)$ from $E_{\mathrm{tri}}^{(i d)}$ to $E_{\mathrm{tri}}^{(d)}$ to define $P_2'\in E_{\mathrm{tri}}^{(d_2)}(K)$ and $P_1'\in E_{\mathrm{tri}}^{(d_1)}(K)$ with $X$-coordinates
+\begin{align*}
+X(P_3')&=\frac{m_0m_1m_2U_0}{k^2}, & X(P_0')&=-\frac{m_1m_2m_3U_3}{k^2},\\
+X(P_2')&=-\frac{m_0m_1m_3\overline{U_1}}{k^2}, & X(P_1')&=\frac{m_0m_2m_3\overline{U_2}}{k^2}.
+\end{align*}
+Because $X$ is odd and $4\mid Y,L$, each $U_j$ is a $\pi_2$-adic unit, and each $m_j$ is odd; hence $v_{\pi_2}(X(P_j'))=-4v_2(k)\equiv 0\pmod 4$. Moreover, by Lemma~\ref{lem:gaussian-roots}(2) every prime $p\mid n$ satisfies $p\equiv\pm 1\pmod 8$, so every $m_j\equiv\pm 1\pmod 8$ lies in $K_{\pi_2}^{\times 2}$. Direct factorization (verified in \texttt{InfiniteFamilies.lean}) shows that all three coordinates of $\delta_2(P_j')$ belong to $\langle m_0,m_1,m_2,m_3\rangle\cdot K^{\times 2}$, hence vanish in $(K_{\pi_2}^\times/K_{\pi_2}^{\times 2})^3$.
+
+(2)--(3) Suppose $d_j\in\{m,2m\}$ where $\rank E_{\mathrm{tri}}^{(m)}(K)\le 1$. If $\rank=0$, both $m$ and $2m$ are impossible by Theorem~\ref{thm:Etri-torsion}. If $\rank=1$ with generator $G$ whose class in $\Sel^{(2)}/E[2]$ has $(\mathrm{inv}_1,\mathrm{inv}_2)\ne(0,0)$, write $P_j'=aG+T$ ($a\in\Z\setminus\{0\}$, $T\in E[2]$) on $E_{\mathrm{tri}}^{(m)}$ (or pull back via Proposition~\ref{prop:conj-pi2}(1) if $d_j=2m$). Since $\delta_{2,\pi_2}(P_j')=(1,1,1)$ while $\delta_{2,\pi_2}(G)\notin\delta_{2,\pi_2}(E[2])$, the integer $a$ must be even: $a=2b$. In the formal group $E_3(K_{\pi_2})$, $t(2bG)=b\,t(2G)(1+O(\pi_2))$, so $v_{\pi_2}(X(2bG))=v_{\pi_2}(X(2G))-4v_2(b)\equiv v_{\pi_2}(X(2G))\pmod 4$. Proposition~\ref{prop:conj-pi2}(1),(4) now forces $v_{\pi_2}(X(P_j'))\equiv 2\pmod 4$ in the excluded case, contradicting~\eqref{eq:four-curve-val}.
+\end{proof}
+
+\begin{theorem}[Simultaneous second rank-$\ge 2$ theorem and universal cross-reciprocity]\label{thm:second-rank2}
+Let $(X,Y,L)$ be any primitive solution to~\eqref{eq:four-distances} with colours $(m_0,m_1,m_2,m_3)$, kernel $n=m_0m_1m_2m_3$, and $L=\ell k^2$.
+\begin{enumerate}
+\item \emph{Cross-reciprocity modulo~$m_0$ and modulo~$L$:} For every odd prime $p\mid m_0$ with $p\equiv 1\pmod 8$ (and $\pi\mid p$ in $\OO_K$),
+\[
+\leg{m_1\ell}{p}=\leg{m_2\ell}{p}=1,\qquad \left(\frac{(1+i)m_3\ell}{\pi}\right)_2=1;
+\]
+in particular, for every prime or one-colour kernel ($m_1=m_2=m_3=1$), $\leg{\ell}{p}=1$ for every prime $p\equiv 1\pmod 8$ dividing~$n$. Conversely, for every odd prime $q\equiv 1\pmod 4$ dividing~$L$,
+\[
+\leg{m_0}{q}=\leg{m_1}{q}=\leg{m_2}{q}=\leg{m_3}{q};
+\]
+in particular, $\leg{n}{q}=1$ for every prime $q\equiv 1\pmod 4$ dividing~$L$ in any one-colour kernel.
+\item \emph{Simultaneous rank $\ge 2$ on $E_{\mathrm{tri}}^{(\ell n)}$:} Whenever at least two corner colours equal~$1$---in particular for \emph{every} prime kernel $n=p$ and \emph{every} semiprime kernel $n=pq$ of arbitrary size---the curve $E_{\mathrm{tri}}^{(\ell n)}(K)$ simultaneously satisfies
+\[
+\rank E_{\mathrm{tri}}^{(\ell n)}(\Q(i)) \ge 2
+\]
+alongside $\rank E_n(\Q)\ge 2$. Moreover, whenever $\ell_{\mathrm{odd}}\equiv\pm 3\pmod 8$,
+\[
+\dim_{\F_2}\Sel^{(2)}\bigl(E_{\mathrm{tri}}^{(\ell n)}/\Q(i)\bigr)-2 \ge 3.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Subtracting $U_j=U_0-Lc_j$ gives $m_1w_1^2+L=m_0w_0^2$, $m_2w_2^2+iL=m_0w_0^2$, and $m_3w_3^2+(1+i)L=m_0w_0^2$. Reducing modulo any Gaussian prime $\pi\mid p\mid m_0$ ($p\equiv 1\pmod 8$, where $-1,i\in\F_p^{\times 2}$ and $\pi\nmid L$) yields $-m_1\ell,-im_2\ell,-(1+i)m_3\ell\in\F_p^{\times 2}$. Similarly, for any prime $q=\mathfrak q\bar{\mathfrak q}\equiv 1\pmod 4$ dividing~$L$, primitivity $\gcd(X,Y,L)=1$ ensures that at least one prime above~$q$, say $\bar{\mathfrak q}$, does not divide $U_0$; reducing $m_jw_j^2\equiv m_0w_0^2\pmod{\bar{\mathfrak q}}$ gives $\leg{m_j}{q}=\leg{m_0}{q}$ for $j=1,2,3$.
+
+(2) By square reflections preserving $X$ odd and $4\mid Y$, any $1$-colour or $2$-colour kernel reduces to one of three cases:
+\begin{itemize}
+\item \emph{$1$-colour ($m_0=n$, $m_1=m_2=m_3=1$):} $P_3',P_2'\in E_{\mathrm{tri}}^{(\ell n)}(K)$ have Kummer triples $\delta_2(P_3')=(1,n,n)$ and $\delta_2(P_2')=(n,1,n)$.
+\item \emph{Adjacent $2$-colour ($m_0,m_1>1$, $m_2=m_3=1$):} $P_3',P_2'\in E_{\mathrm{tri}}^{(\ell n)}(K)$ have $\delta_2(P_3')=(m_1,m_0,n)$ and $\delta_2(P_2')=(m_0,m_1,n)$.
+\item \emph{Opposite $2$-colour ($m_0,m_3>1$, $m_1=m_2=1$):} $P_2',P_1'\in E_{\mathrm{tri}}^{(\ell n)}(K)$ have $\delta_2(P_2')=(n,m_3,m_0)$ and $\delta_2(P_1')=(n,m_0,m_3)$.
+\end{itemize}
+In all three cases, the two Kummer triples generate a $2$-dimensional subgroup $V\subset(\langle m_0,m_1,m_3\rangle\cdot K^{\times 2}/K^{\times 2})^3$. On the other hand, the $2$-torsion images are
+\[
+\delta_2\bigl(E_{\mathrm{tri}}^{(\ell n)}[2]\bigr)=\bigl\{(1,1,1),\,(i,\ell n,i\ell n),\,(\ell n,1-i,(1-i)\ell n),\,(i\ell n,(1-i)\ell n,1+i)\bigr\},
+\]
+so every non-trivial element contains at least one coordinate in $\{i,1-i,1+i\}$ (modulo $K^{\times 2}$). No odd integer $m\in\Z$ satisfies $im\in K^{\times 2}$ (since $(a+bi)^2=im\cdot c^2$ forces $a=\pm b$ and $2a^2=\pm mc^2$, contradicting $2$-adic valuation parity) or $(1\pm i)m\in K^{\times 2}$ (taking norms gives $2m^2\Nm(b)^2=\Nm(a)^2$). Hence $V\cap\delta_2(E_{\mathrm{tri}}^{(\ell n)}[2])=\{1\}$, proving $\dim_{\F_2}(E_{\mathrm{tri}}^{(\ell n)}(K)/2E_{\mathrm{tri}}^{(\ell n)}(K))-2\ge 2$ and $\rank E_{\mathrm{tri}}^{(\ell n)}(K)\ge 2$ (machine-checked in \texttt{InfiniteFamilies.lean}). Since $n\equiv\pm 1\pmod 8$, $(\ell n)_{\mathrm{odd}}\equiv\pm\ell_{\mathrm{odd}}\pmod 8$; when $\ell_{\mathrm{odd}}\equiv\pm 3\pmod 8$, Theorem~\ref{thm:2isog-parity}(3) below forces $s_2(\ell n)$ to be odd, upgrading $s_2(\ell n)\ge 2$ to $s_2(\ell n)\ge 3$.
+\end{proof}
+
+\subsection{Exact $2$-isogeny, explicit $\F_2$-Selmer matrix, and universal $2$-Selmer parity law}
+
+\begin{theorem}[$2$-isogeny to a conductor-$128$ curve, explicit $\F_2$-Selmer matrix, and parity law]\label{thm:2isog-parity}
+Let $d\in\Z_{>0}$ be an odd squarefree integer, and let $S_{\mathrm{odd}}=\{\mathfrak p_1,\dots,\mathfrak p_m\}$ be the set of distinct prime ideals of $\OO_K$ dividing~$d$ (one for each inert $q\mid d$, two conjugate primes $\pi,\bar\pi$ for each split $p\mid d$), with generators $g_1,\dots,g_m\in\OO_K$.
+\begin{enumerate}
+\item \emph{Exact $2$-isogeny to a rational curve:} The $2$-isogeny $\phi_0:E_{\mathrm{tri}}^{(d)}\to E_0^{(d)}$ with kernel $\langle(0,0)\rangle$ maps $E_{\mathrm{tri}}^{(d)}$ to
+\[
+E_0^{(d)}:\quad Y_0^2 = X_0\bigl(X_0^2+2d(1+i)X_0-2id^2\bigr) \;\cong_K\; E_*^{((1+i)d)},
+\]
+where $E_*/\Q: y^2=U(U^2+2U-1)$ is the rational elliptic curve of conductor~$128$ and $j$-invariant $10976$ (minimal model $y^2=x^3-x^2-2x+2$, analytic rank~$0$).
+\item \emph{Explicit $\F_2$-matrix of $\Sel^{(2)}(E_{\mathrm{tri}}^{(d)}/K)$:} Put $S=S_{\mathrm{odd}}\cup\{(\pi_2)\}$, so $K(S,2)=\langle 1+i,i,g_1,\dots,g_m\rangle\cong\F_2^{m+2}$. At every odd prime $\mathfrak p_k\in S_{\mathrm{odd}}$, the local Kummer image equals $\delta_{2,\mathfrak p_k}(E_{\mathrm{tri}}^{(d)}[2])$ of order~$4$. Consequently, a pair $(d_1,d_2)\in K(S,2)^2$ (with $d_3=d_1d_2$) lies in $\Sel^{(2)}(E_{\mathrm{tri}}^{(d)}/K)$ if and only if:
+\begin{itemize}
+\item at each $\mathfrak p_k\in S_{\mathrm{odd}}$ (writing $e_j=v_{\mathfrak p_k}(d_j)\bmod 2$), the two $\F_2$-linear equations
+\begin{equation}\label{eq:odd-selmer-eqs}
+\left(\frac{d_1\,d^{-e_1}i^{-e_2}}{\mathfrak p_k}\right)_2=1,\qquad
+\left(\frac{d_2\,(1-i)^{-e_1}d^{-e_2}}{\mathfrak p_k}\right)_2=1
+\end{equation}
+hold; and
+\item at $\pi_2$, $(d_1,d_2)$ lies in the $4$-dimensional subspace~\eqref{eq:im-pi2} ($4$ $\F_2$-linear equations).
+\end{itemize}
+\item \emph{Universal $2$-Selmer parity law:} For \emph{every} squarefree integer $d\in\Z_{>0}$ (odd or even),
+\begin{equation}\label{eq:parity-law}
+\dim_{\F_2}\Sel^{(2)}\bigl(E_{\mathrm{tri}}^{(d)}/\Q(i)\bigr)-2 \equiv
+\begin{cases}
+0\pmod 2 & \text{if } d_{\mathrm{odd}}\equiv\pm 1\pmod 8,\\
+1\pmod 2 & \text{if } d_{\mathrm{odd}}\equiv\pm 3\pmod 8.
+\end{cases}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The $2$-isogeny $\phi_0$ sends $(X,Y)$ to $X_0=Y^2/X^2=(X-d)(X-di)/X$, $Y_0=Y(X^2-id^2)/X^2$, yielding $E_0^{(d)}$. Substituting $X_0=(1+i)dU$ transforms $X_0(X_0^2+2d(1+i)X_0-2id^2)$ into $((1+i)d)^3U(U^2+2U-1)$, identifying $E_0^{(d)}$ with $E_*^{((1+i)d)}$ (verified in \texttt{InfiniteFamilies.lean} and \texttt{verify\_infinite\_families\_v3.m}).
+
+(2) At every odd prime $\mathfrak p_k\mid d$, since $\mathfrak p_k\nmid 2$, $\#(E_{\mathrm{tri}}^{(d)}(K_{\mathfrak p_k})/2E_{\mathrm{tri}}^{(d)}(K_{\mathfrak p_k}))=\#E_{\mathrm{tri}}^{(d)}[2]=4$. Because $v_{\mathfrak p_k}(d)=1$, all three non-trivial $2$-torsion images $(i,d)$, $(d,1-i)$, and $(id,(1-i)d)$ have non-zero valuation pairs $(0,1),(1,0),(1,1)\in\F_2^2$ at $\mathfrak p_k$, so $\delta_{2,\mathfrak p_k}$ is injective on $E[2]$ and $\operatorname{im}(\delta_{2,\mathfrak p_k})=\delta_{2,\mathfrak p_k}(E[2])$. Dividing $(d_1,d_2)$ by the unique $2$-torsion element $T_1^{e_1}T_0^{e_2}$ matching its $\mathfrak p_k$-valuations reduces membership in $\delta_{2,\mathfrak p_k}(E[2])$ to the unit-square conditions~\eqref{eq:odd-selmer-eqs}. Together with Proposition~\ref{prop:conj-pi2}(3) at $\pi_2$, this characterizes $\Sel^{(2)}(E_{\mathrm{tri}}^{(d)}/K)$ completely. (Cross-checked against Magma's \texttt{TwoSelmerGroup} on all $204$ odd squarefree $d\le 500$ with $0$ mismatches.)
+
+(3) By Proposition~\ref{prop:conj-pi2}(1), replacing $d$ by $2d$ preserves $\dim_{\F_2}\Sel^{(2)}$, so assume $d$ is odd. Following Poonen--Rains~\cite[Proposition~4.9 and Theorem~4.14]{poonenrains2012}, the local Tate pairing on $V_S:=\prod_{v\in S}H^1(K_v,E_{\mathrm{tri}}^{(d)}[2])\cong\prod_{v\in S}(K_v^\times/K_v^{\times 2})^2$ carries a canonical quadratic refinement for which both the global image $L_{\mathrm{glob}}=\operatorname{im}(K(S,2)^2\to V_S)$ and the local Kummer images $L_{\mathrm{loc}}(d)=\prod_{v\in S}L_v(d)$ are maximal isotropic subspaces (Lagrangians), with $\Sel^{(2)}(E_{\mathrm{tri}}^{(d)}/K)=L_{\mathrm{glob}}\cap L_{\mathrm{loc}}(d)$. For any two Lagrangians $L,L'$ of a finite quadratic $\F_2$-space, Mumford's parity relation~\cite[Proposition~2.4]{poonenrains2012} gives
+\[
+\dim_{\F_2}(L_{\mathrm{glob}}\cap L_{\mathrm{loc}}(d)) - \dim_{\F_2}(L_{\mathrm{glob}}\cap L_{\mathrm{loc}}(1))
+\equiv \sum_{v\in S} \dim_{\F_2}\!\left(\frac{L_v(1)}{L_v(1)\cap L_v(d)}\right)\pmod 2.
+\]
+For $d=1$, $S=\{\pi_2\}$ and direct inspection of~\eqref{eq:im-pi2} on $K(\{\pi_2\},2)=\langle 1+i,i\rangle$ gives $\Sel^{(2)}(E_{\mathrm{tri}}^{(1)}/K)=E_{\mathrm{tri}}^{(1)}[2]$, of dimension~$2$. At every odd prime $\mathfrak p_k\mid d$, $L_{\mathfrak p_k}(1)=(\OO_{K_{\mathfrak p_k}}^\times/\OO_{K_{\mathfrak p_k}}^{\times 2})^2$ consists of pairs of even valuation, while every non-trivial element of $L_{\mathfrak p_k}(d)=\delta_{2,\mathfrak p_k}(E[2])$ has at least one odd valuation; hence $L_{\mathfrak p_k}(1)\cap L_{\mathfrak p_k}(d)=\{1\}$ and the local contribution is $\dim L_{\mathfrak p_k}(1)=2\equiv 0\pmod 2$. At $\pi_2$, by~\eqref{eq:im-pi2}, $L_{\pi_2}(d)=L_{\pi_2}(1)$ (contribution~$0$) if $d\equiv\pm 1\pmod 8$, whereas if $d\equiv\pm 3\pmod 8$ the intersection $L_{\pi_2}(1)\cap L_{\pi_2}(5)=\langle(i,1),(1,5),(1+2i,1)\rangle$ has dimension~$3$, giving local contribution $4-3=1\pmod 2$. Summing over $v\in S$ proves~\eqref{eq:parity-law}.
+\end{proof}
+
+\subsection{Six pure $2$-Selmer infinite families and the arbitrary-$\omega(\ell)$ theorem}
+
+\begin{theorem}[Six pure-algebra $2$-Selmer infinite families]\label{thm:six-2selmer}
+None of the following squarefree positive integers $\ell$ can occur as any of the four twist parameters $d_j=\sfpart(L)\cdot n/m_j$ of any solution to~\eqref{eq:four-distances}---and in particular, none can occur as $\sfpart(L)$ for any prime or one-colour kernel $n<\infty$:
+\begin{enumerate}
+\item $\ell=2q$ for every prime $q\equiv 3\pmod 8$ (e.g.\ $\ell=6$, ruling out $L=24k^2$);
+\item $\ell=q$ for every prime $q\equiv 5\pmod 8$ ($5,13,29,37,53,\dots$);
+\item both $\ell=q_3q_5$ and $\ell=2q_3q_5$ for every pair of primes $q_3\equiv 3\pmod 8$, $q_5\equiv 5\pmod 8$ with $\leg{q_3}{q_5}=-1$ (e.g.\ $\ell=15,30$, ruling out $L=120k^2,240k^2$ by pure algebra);
+\item $\ell=2q_5q_7$ for every pair of primes $q_5\equiv 5\pmod 8$, $q_7\equiv 7\pmod 8$ with $\leg{q_5}{q_7}=-1$;
+\item $\ell=2q_1q_3$ for every pair of primes $q_1\equiv 1\pmod 8$, $q_3\equiv 3\pmod 8$ with $\leg{q_1}{q_3}=-1$;
+\item $\ell=q_1q_5$ for every pair of primes $q_1\equiv 1\pmod 8$, $q_5\equiv 5\pmod 8$ with $\leg{q_1}{q_5}=-1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In every case we apply the explicit $\F_2$-system of Theorem~\ref{thm:2isog-parity}(2) to the odd part $m=\ell_{\mathrm{odd}}$, mod out by $E_{\mathrm{tri}}^{(m)}[2]$ by fixing $v_{\mathfrak p}(d_1)=v_{\mathfrak p}(d_2)=0$ at one odd prime $\mathfrak p\mid m$, and invoke Theorem~\ref{thm:pi2-locking}(3). Every $\F_2$-kernel calculation below is additionally machine-verified across all parameter signs in \texttt{InfiniteFamilies.lean} (\texttt{selmer\_F2\_family1}--\texttt{selmer\_F2\_family6}).
+
+\emph{(1) $m=q\equiv 3\pmod 8$:} Fixing $v_q(d_1)=v_q(d_2)=0$ leaves $d_j=i^{a_j}(1+i)^{b_j}$. Since $q$ is inert with $\Nm(i)=1$ and $\leg{\Nm(1+i)}{q}=\leg{2}{q}=-1$, equation~\eqref{eq:odd-selmer-eqs} at $q$ forces $b_1=b_2=0$. At $\pi_2$ ($m\equiv 3\pmod 8$), $d_2=i^{a_2}\in\langle 1-i,5\rangle$ forces $a_2=0$, while $a_1$ is free. Thus $s_2(q)=1$ with unique non-trivial class $(i,1,i)$ having $(\mathrm{inv}_1,\mathrm{inv}_2)=(0,1)$, unconditionally excluding $\ell=2q$.
+
+\emph{(2) $m=q=\pi\bar\pi\equiv 5\pmod 8$:} Write $\pi=a+bi$ with $a$ odd, $b\equiv 2\pmod 4$. Since $q\equiv 5\pmod 8$, $\left(\frac{i}{\pi}\right)_2=\left(\frac{i}{\bar\pi}\right)_2=-1$, $\left(\frac{\bar\pi}{\pi}\right)_2=\leg{2a}{q}=-1$ (as $\leg{a}{q}=\leg{q}{a}=\leg{b^2}{a}=1$), and $\left(\frac{1+i}{\pi}\right)_2=(-1)^\eta=-\left(\frac{1+i}{\bar\pi}\right)_2$ with $\bar\pi\equiv (1+2i)5^\eta\pmod{K_{\pi_2}^{\times 2}}$ ($\eta\in\F_2$). Fixing $v_\pi(d_1)=v_\pi(d_2)=0$ writes $d_j=i^{a_j}(1+i)^{b_j}\bar\pi^{f_j}$. The equations at $\pi$, $\bar\pi$, and $\pi_2$ force $b_1=f_2=0$, $a_2=b_2=\eta f_1$, $a_1=f_1$, leaving $s_2(q)=1$ with unique non-trivial generator $f_1=1$, hence $\mathrm{inv}_1=\mathrm{bit}_{1+2i}(d_1)=f_1=1$, unconditionally excluding $\ell=q$.
+
+\emph{(3) $m=q_3q_5$, $\leg{q_3}{q_5}=-1$:} Write $q_5=\pi\bar\pi$ and fix $v_{q_3}(d_j)=0$, so $d_j=i^{a_j}(1+i)^{b_j}\pi^{c_j}\bar\pi^{f_j}$. At $q_3$, $1+i,\pi,\bar\pi$ are all non-squares in $\F_{q_3^2}$, giving $b_j=c_j+f_j$. At $\pi$ and $\bar\pi$, $d/\pi=q_3\bar\pi$ has symbol $(-1)(-1)=+1$; summing the coord-$1$ equations at $\pi$ and $\bar\pi$ gives $(c_2+f_2)+b_1+(c_1+f_1)=0$, whence $c_2+f_2=0$ and $b_2=0$. Summing the coord-$2$ equations gives $(1+\eta)c_1+\eta f_1=0$. At $\pi_2$ ($m\equiv 7\equiv -1\pmod 8$), $b_1=0$ forces $c_1=f_1$, hence $c_1=f_1=0$; then $b_2=0$ forces $a_2=0$, and the remaining $\pi$ and $\pi_2$ equations force $c_2=f_2=a_1=0$. Thus $s_2(q_3q_5)=0$, giving $\rank E_{\mathrm{tri}}^{(q_3q_5)}(K)=\rank E_{\mathrm{tri}}^{(2q_3q_5)}(K)=0$ and excluding both $q_3q_5$ and $2q_3q_5$.
+
+\emph{(4) $m=q_5q_7$, $\leg{q_5}{q_7}=-1$:} Fixing $v_{q_7}(d_j)=0$, at $q_7\equiv 7\pmod 8$ both $i$ and $1+i$ are squares while $\pi,\bar\pi$ are non-squares, forcing $c_1=f_1$ and $c_2=f_2$. Summing the $\pi,\bar\pi$ equations yields $b_1=0$ and $b_2=c_1$. At $\pi_2$ ($m\equiv 3\pmod 8$), $a_2=b_2=c_1$, which in turn forces $c_2=f_2=0$ and $a_1=c_1$. The unique non-trivial class $(iq_5,1-i)$ has $(\mathrm{inv}_1,\mathrm{inv}_2)=(0,1)$, excluding $\ell=2q_5q_7$.
+
+\emph{(5) $m=q_1q_3$, $\leg{q_1}{q_3}=-1$:} Write $q_1=\pi\bar\pi\equiv 1\pmod 8$ and fix $v_{q_3}(d_j)=0$; at $q_3$, $b_j=c_j+f_j$. At $\pi,\bar\pi$, $i$ and $\bar\pi$ are squares, $q_3$ is a non-square, and $\left(\frac{1+i}{\pi}\right)_2=\left(\frac{1+i}{\bar\pi}\right)_2=(-1)^\eta$. Adding the two coord-$1$ equations gives $c_1+f_1=0\implies b_1=c_1=f_1=0$; adding the two coord-$2$ equations gives $c_2+f_2=0\implies b_2=c_2=f_2=0$. At $\pi_2$ ($m\equiv 3\pmod 8$), $a_2=0$ while $a_1$ is free, giving the unique class $(i,1,i)$ with $(\mathrm{inv}_1,\mathrm{inv}_2)=(0,1)$ and excluding $\ell=2q_1q_3$.
+
+\emph{(6) $m=q_1q_5$, $\leg{q_1}{q_5}=-1$:} Write $q_1=\pi_1\bar\pi_1$ and $q_5=\pi_5\bar\pi_5$, normalized so $\left(\frac{\pi_5}{\pi_1}\right)_2=1$ and $\left(\frac{\bar\pi_5}{\pi_1}\right)_2=-1$, and fix $v_{\pi_1}(d_j)=0$. Write $d_j=i^{a_j}(1+i)^{b_j}\bar\pi_1^{g_j}\pi_5^{c_j}\bar\pi_5^{f_j}$, with $\left(\frac{1+i}{\pi_1}\right)_2=(-1)^{\eta_1}$ (so $\bar\pi_1\equiv 5^{\eta_1}$ in $K_{\pi_2}^\times/K_{\pi_2}^{\times 2}$) and $\left(\frac{1+i}{\pi_5}\right)_2=(-1)^{\eta_5}$ (so $\pi_5\equiv(1+2i)5^{1+\eta_5}$, $\bar\pi_5\equiv(1+2i)5^{\eta_5}$). At $\pi_2$, $b_1=0$; the $\pi_1,\bar\pi_1$ equations then force $f_1=0$, $g_1=c_1$, $f_2=c_2=\eta_1b_2$; summing the $\pi_5,\bar\pi_5$ coord-$2$ equations gives $b_2=(\eta_1+1+\eta_5)c_1$ and $a_2=b_2$, matching the $\pi_2$-condition $\mathrm{bit}_5(d_1)=(\eta_1+1+\eta_5)c_1=b_2$ identically. Hence $s_2(q_1q_5)=1$ with $c_1=1,f_1=0$, giving $\mathrm{inv}_1=c_1+f_1=1$ for all four pairs $(\eta_1,\eta_5)\in\F_2^2$ and unconditionally excluding $\ell=q_1q_5$.
+\end{proof}
+
+\begin{theorem}[Arbitrarily many prime factors $\omega(\ell)=k$]\label{thm:arbitrary-r}
+Let $q_0\equiv 3\pmod 8$ and $q_1=\varpi_1\bar\varpi_1\equiv 5\pmod 8$ be primes with $\leg{q_0}{q_1}=-1$. For any $r\ge 0$, let $p_1,\dots,p_r$ be distinct primes with primary Gaussian factors $p_j=\pi_j\bar\pi_j$ ($\pi_j\equiv 1\pmod 4$) satisfying, for every $1\le j\le r$:
+\begin{enumerate}
+\item $p_j\equiv 1\pmod{16}$ and $p_j=a_j^2+64b_j^2$ (so $\pi_j,\bar\pi_j\in K_{\pi_2}^{\times 2}$ and $\left(\frac{1+i}{\pi_j}\right)_2=1$);
+\item $\leg{p_j}{q_0}=-1$;
+\item $\left(\frac{\pi_j}{\varpi_1}\right)_2=\left(\frac{\pi_j}{\bar\varpi_1}\right)_2=1$;
+\item $\left(\frac{\pi_k}{\pi_j}\right)_2=\left(\frac{\bar\pi_k}{\pi_j}\right)_2=1$ for all $1\le k<j$.
+\end{enumerate}
+Then $d=q_0q_1p_1\cdots p_r$ satisfies $\Sel^{(2)}(E_{\mathrm{tri}}^{(d)}/K)=E_{\mathrm{tri}}^{(d)}[2]$, hence $\rank E_{\mathrm{tri}}^{(d)}(K)=\rank E_{\mathrm{tri}}^{(2d)}(K)=0$, while $d'=q_0p_1\cdots p_r$ satisfies $s_2(d')=1$ with coset $(0,1)$. In particular, for \emph{every} integer $k\ge 1$, there exist infinitely many squarefree integers $\ell$ with $\omega(\ell)=k$ prime factors (a positive Chebotarev density at each step) that can never arise as $\sfpart(L)$ for any prime or one-colour kernel $n<\infty$ (nor as any $d_j=\ell n/m_j$ of any $4$-colour solution).
+\end{theorem}
+
+\begin{proof}
+Mod out by $E_{\mathrm{tri}}^{(d)}[2]$ by fixing $v_{q_0}(d_1)=v_{q_0}(d_2)=0$. For each $1\le j\le r$, condition~(1) implies $\pi_j,\bar\pi_j\equiv\pm 1\pmod 8$ (since $a_j^2\equiv 1\pmod{16}\implies a_j\equiv\pm 1\pmod 8$), so $\pi_j,\bar\pi_j\in K_{\pi_2}^{\times 2}$ contribute zero to the four $\pi_2$-equations, and $\left(\frac{i}{\pi_j}\right)_2=\left(\frac{1+i}{\pi_j}\right)_2=\left(\frac{\bar\pi_j}{\pi_j}\right)_2=1$. By Gaussian quadratic reciprocity (valid with no sign because $\pi_j\equiv 1\pmod 4$) and conditions~(3)--(4), every generator other than $q_0$ is a square modulo $\pi_j$ and $\bar\pi_j$. Meanwhile, by conditions~(2)--(4), $\left(\frac{d/\pi_j}{\pi_j}\right)_2=\leg{q_0}{p_j}=-1$. Thus the four equations~\eqref{eq:odd-selmer-eqs} at $(\pi_j,\bar\pi_j)$ decouple completely and reduce to the $4\times 4$ identity system
+\[
+v_{\pi_j}(d_1)=v_{\bar\pi_j}(d_1)=v_{\pi_j}(d_2)=v_{\bar\pi_j}(d_2)=0\pmod 2.
+\]
+Setting these $4r$ variables to zero reduces the remaining equations identically to the base system for $q_0q_1$ (giving $s_2(d)=0$ by Theorem~\ref{thm:six-2selmer}(3)) or for $q_0$ (giving $s_2(d')=1$, coset $(0,1)$ by Theorem~\ref{thm:six-2selmer}(1)). Because the quadratic extensions $K(\sqrt{q_0})$, $K(\sqrt{\varpi_1})$, $K(\sqrt{\bar\varpi_1})$, $K(\sqrt{\pi_k})$, $K(\sqrt{\bar\pi_k})$ ($k<j$) are ramified at pairwise distinct odd primes and disjoint from $K(\zeta_{16},\sqrt[4]{2})$ (ramified only above~$2$), Chebotarev's density theorem yields infinitely many primes $p_j$ at every step~$j$. (For $q_0=3,q_1=5$, the first two such primes are $p_1=1601$ and $p_2=4289$, verified directly in \texttt{verify\_infinite\_families\_v3.m} to satisfy $s_2(15\cdot 1601)=s_2(15\cdot 1601\cdot 4289)=0$.)
+\end{proof}
+
+\subsection{Explicit Brauer--Manin infinite families and $50\%$ prime exclusion}
+
+\begin{theorem}[Two explicit Brauer--Manin / Cassels--Tate infinite families]\label{thm:brauer-manin}
+Let $q\in\Z_{>0}$ be an odd prime belonging to either of the following two families:
+\begin{enumerate}
+\item $q\equiv 7\pmod{16}$; or
+\item $q=\pi\bar\pi\equiv 1\pmod 8$ with $\left(\frac{1+i}{\pi}\right)_2=-1$ (equivalently, $q\equiv 1\pmod{16}$ with $q=a^2+16b^2$, $b$ odd, or $q\equiv 9\pmod{16}$ with $q=a^2+64b^2$).
+\end{enumerate}
+Then $\dim_{\F_2}\Sel^{(2)}(E_{\mathrm{tri}}^{(q)}/K)-2=2$, and the $2$-descent Cassels--Tate pairing on the quotient $\Sel^{(2)}(E_{\mathrm{tri}}^{(q)}/K)/E_{\mathrm{tri}}^{(q)}[2]\cong\F_2^2$ is non-degenerate, forcing $\Sha(E_{\mathrm{tri}}^{(q)}/K)[2]\cong(\Z/2\Z)^2$ and
+\[
+\rank E_{\mathrm{tri}}^{(q)}(\Q(i)) = \rank E_{\mathrm{tri}}^{(2q)}(\Q(i)) = 0.
+\]
+Consequently, neither $\ell=q$ nor $\ell=2q$ can occur as any twist parameter $d_j=\ell n/m_j$ of any solution to~\eqref{eq:four-distances} (nor as $\sfpart(L)$ for any prime or one-colour kernel $n<\infty$).
+\end{theorem}
+
+\begin{proof}
+\emph{Family~(1): $q\equiv 7\pmod{16}$.} Applying Theorem~\ref{thm:2isog-parity}(2) with $v_q(d_j)=0$, since $i,1+i\in\F_{q^2}^{\times 2}$ and $q\equiv -1\in K_{\pi_2}^{\times 2}$, the $\pi_2$-condition~\eqref{eq:im-pi2} leaves $\Sel^{(2)}(E_{\mathrm{tri}}^{(q)}/K)/E[2]=\langle C_1,C_2\rangle$ with $C_1=(i,1,i)$ and $C_2=(1,1-i,1-i)$. Consider the $2$-covering curve $C_2\subset\mathbf P^3$:
+\[
+Q_{12}':\; z_1^2-(1-i)z_2^2=qz_0^2,\qquad Q_{23}':\; z_3^2-z_2^2=qz_0^2,
+\]
+whose difference is $z_1^2-z_3^2=-iz_2^2$. Hence the hyperplanes $z_1-z_3=0$ and $z_3-z_2=0$ each meet $C_2$ with even multiplicity~$2$ (at half of $\operatorname{div}(z_2)$ and half of $\operatorname{div}(z_0)$, respectively), so $\operatorname{div}((z_1-z_3)/(z_3-z_2))=2D$ is everywhere even on~$C_2$. The quaternion algebra
+\[
+\mathcal A_7 := \left(\frac{z_1-z_3}{z_3-z_2},\; q\right) \in \operatorname{Br}(C_2)[2]
+\]
+is therefore unramified on the entire smooth curve~$C_2$. Under the $E[2]$-translations $T_0:z_1\mapsto -z_1$ and $T_1:z_2\mapsto -z_2$, the function $(z_1-z_3)/(z_3-z_2)$ changes by $i$ and $q$ modulo squares (checked in \texttt{InfiniteFamilies.lean}), and $(i,q)_v=(q,q)_v=1$ at every place~$v$ of~$K$ (since $i\in K_q^{\times 2}$, $q\in K_{\pi_2}^{\times 2}$, and $-1=i^2$). Thus $\operatorname{inv}_v(\mathcal A_7(P_v))$ is locally constant on $C_2(K_v)$ at every place~$v$.
+
+We evaluate $\operatorname{inv}_v(\mathcal A_7)$ at all places: at $v\nmid 2q$, good reduction gives $+1$; at $v=\pi_2$, $q\in K_{\pi_2}^{\times 2}$ gives $+1$. At $v=q$, take the local point $P_q\in C_2(K_q)$ with $z_0=z_2=1$, $z_3=\sqrt{1+q}=1+\frac{q}{2}+O(q^2)$, and $z_1=\sqrt{1-i+q}\equiv\theta\pmod q$, where $\theta=a+bi\in\F_{q^2}$ satisfies $\theta^2=1-i$ (so $a^2-b^2=1$, $2ab=-1$). Then $(z_1-z_3)/(z_3-z_2)\equiv 2(\theta-1)/q\pmod q$, so
+\[
+\operatorname{inv}_q\bigl(\mathcal A_7(P_q)\bigr) = \left(\frac{2(\theta-1)/q}{q}\right)_q = \left(\frac{\theta-1}{q}\right)_{\F_{q^2}} = \leg{\Nm_{\F_{q^2}/\F_q}(\theta-1)}{q}.
+\]
+Setting $r:=\Nm(\theta)=a^2+b^2\in\F_q$, we have $r^2=(a^2-b^2)^2+(2ab)^2=2$ and $2a^2=r+1$, yielding the exact algebraic identity (machine-checked over $\Z$ in \texttt{InfiniteFamilies.lean}):
+\[
+2\,\Nm(\theta)\,\Nm(\theta-1) = 2r(r+1-2a) = (2a-r)^2.
+\]
+Since $\leg{2}{q}=1$, this gives
+\[
+\operatorname{inv}_q\bigl(\mathcal A_7(P_q)\bigr) = \leg{\Nm(\theta)}{q} = \theta^{(q^2-1)/2} = (1-i)^{(q^2-1)/4} = (2i)^{(q^2-1)/8} = (-1)^{(q+1)/8} = -1
+\]
+for every $q\equiv 7\pmod{16}$. Thus $\prod_v\operatorname{inv}_v(\mathcal A_7(P_v))=-1\ne 1$, proving $C_2(K)=\emptyset$ by Hilbert reciprocity. Since the Cassels--Tate pairing on $\Sel^{(2)}(E_{\mathrm{tri}}^{(q)}/K)/E[2]\cong\F_2^2$ is alternating~\cite{cassels1998}, non-vanishing of the Brauer--Manin obstruction on~$C_2$ forces $\langle C_1,C_2\rangle_{\mathrm{CT}}\ne 0$, whence $\rank E_{\mathrm{tri}}^{(q)}(K)=0$.
+
+\emph{Family~(2): $q=\pi\bar\pi\equiv 1\pmod 8$ with $\left(\frac{1+i}{\pi}\right)_2=-1$.} Write $\pi=a+bi$ with $a$ odd and $4\mid b$. The quartic condition $\left(\frac{1+i}{\pi}\right)_2=(-1)^{(q-1)/8}(-1)^{b/4}=-1$ holds precisely when either $q\equiv 1\pmod{16}, b\equiv 4\pmod 8$ ($a\equiv\pm 1\pmod 8$) or $q\equiv 9\pmod{16}, b\equiv 0\pmod 8$ ($a\equiv\pm 3\pmod 8$); in both cases $\pi,\bar\pi\equiv 5\pmod{K_{\pi_2}^{\times 2}}$. Applying Theorem~\ref{thm:2isog-parity}(2) with $v_\pi(d_j)=0$: at $\pi$, $\left(\frac{1+i}{\pi}\right)_2=-1$ forces $b_1=b_2=0$; at $\bar\pi$, $\left(\frac{1-i}{\bar\pi}\right)_2=-1$ forces $v_{\bar\pi}(d_1)=0$; at $\pi_2$, $d_2=i^{a_2}\bar\pi^{f_2}\in\langle 1-i,5\rangle$ forces $a_2=0$. Hence $\Sel^{(2)}(E_{\mathrm{tri}}^{(q)}/K)/E[2]=\langle C_1,C_2\rangle$ with $C_1=(i,1,i)$ and $C_2=(1,\bar\pi,\bar\pi)$.
+
+Consider the $2$-covering curve $C_1\subset\mathbf P^3$:
+\[
+Q_{12}:\; iz_1^2-z_2^2=qz_0^2,\qquad Q_{13}:\; z_1^2-z_3^2=qz_0^2.
+\]
+Since $q\equiv 1\pmod 8$ splits in $\Z[\sqrt 2]$ (a PID with unit $1+\sqrt 2$ of norm~$-1$), there exist integers $n,m\in\Z_{>0}$ ($n$ odd) with $n^2-2m^2=q$; reducing modulo~$8$ gives $2m^2=n^2-q\equiv 0\pmod 8$, so $2\mid m$. Set $v_1:=(1+i)m$ and $v_2:=in$, which satisfy $iv_1^2-v_2^2=n^2-2m^2=q$ and define a global $K$-point $(1,v_1,v_2)$ on $Q_{12}$. Let $L_3(z_0,z_1,z_2):=iv_1z_1-v_2z_2-qz_0$ be the tangent line to $Q_{12}$ at $(1,v_1,v_2)$, and let $L_2:=z_1-z_3$ be the tangent line to $Q_{13}$ at $(0,1,1)$. Both $L_2$ and $L_3$ vanish with multiplicity~$2$ on~$C_1$, so $\operatorname{div}(L_2L_3/z_0^2)$ is everywhere even and
+\[
+\mathcal A_8 := \left(\frac{(z_1-z_3)(iv_1z_1-v_2z_2-qz_0)}{z_0^2},\;\bar\pi\right) \in \operatorname{Br}(C_1)[2]
+\]
+is unramified on~$C_1$. Under $(T_0,T_1,T_2)$, the function $L_2L_3/z_0^2$ multiplies by $(1,iq,q)$ modulo squares (verified in \texttt{InfiniteFamilies.lean}), and $(i,\bar\pi)_v=(q,\bar\pi)_v=1$ at every place~$v$ of~$K$ (since $i,\bar\pi\in K_\pi^{\times 2}$, $i,\pi\in K_{\bar\pi}^{\times 2}$, $q\in K_{\pi_2}^{\times 2}$, and $(i,5)_{\pi_2}=1$). Hence $\operatorname{inv}_v(\mathcal A_8)$ is locally constant on $C_1(K_v)$ for every~$v$:
+\begin{itemize}
+\item At $v\nmid 2q$: since $\gcd(n,m)=1$, $L_3$ is primitive modulo~$v$, so good reduction gives $\operatorname{inv}_v=+1$.
+\item At $v=\pi$: $\bar\pi\in K_\pi^{\times 2}$ gives $\operatorname{inv}_\pi=+1$.
+\item At $v=\pi_2$: take $P_{\pi_2}=(1,0,i\sqrt q,i\sqrt q)\in C_1(K_{\pi_2})$ (valid since $q\in K_{\pi_2}^{\times 2}$). Then $L_2(P_{\pi_2})=-i\sqrt q$ is a unit and $L_3(P_{\pi_2})=\sqrt q(n-\sqrt q)$. Because $(n-\sqrt q)+(n+\sqrt q)=2n$ has $v_2=1$ while $(n-\sqrt q)(n+\sqrt q)=2m^2$ has $v_2=1+2v_2(m)\ge 3$, one factor has $v_2=1$ and the other has $v_2=2v_2(m)$; in either case $v_{\pi_2}(L_3(P_{\pi_2}))=2v_2(n-\sqrt q)$ is \emph{even}. Since $\bar\pi\equiv 5\pmod{K_{\pi_2}^{\times 2}}$ and $(x,5)_{\pi_2}=(-1)^{v_{\pi_2}(x)}$, we obtain $\operatorname{inv}_{\pi_2}(\mathcal A_8)=+1$.
+\item At $v=\bar\pi$: let $r\in\F_{\bar\pi}$ satisfy $r^2=i$ with $v_2\equiv rv_1\pmod{\bar\pi}$, and take $P_{\bar\pi}=(1,1,-r+O(q),\sqrt{1-q})\in C_1(K_{\bar\pi})$. Then $L_2(P_{\bar\pi})=\frac{q}{2}+O(q^2)$ and $L_3(P_{\bar\pi})\equiv iv_1+r(rv_1)=2iv_1\pmod{\bar\pi}$, so $L_2L_3(P_{\bar\pi})=i\pi\bar\pi v_1(1+O(\bar\pi))$. Since $i,\pi,-1\in K_{\bar\pi}^{\times 2}$,
+\[
+\operatorname{inv}_{\bar\pi}\bigl(\mathcal A_8(P_{\bar\pi})\bigr) = (i\pi\bar\pi v_1,\bar\pi)_{\bar\pi} = \left(\frac{v_1}{\bar\pi}\right)_2 = \left(\frac{1+i}{\bar\pi}\right)_2\leg{m}{q}.
+\]
+For every odd prime $\ell\mid m$, $q=n^2-2m^2\equiv n^2\pmod\ell$ gives $\leg{q}{\ell}=1$, and quadratic reciprocity ($q\equiv 1\pmod 8$) yields $\leg{m}{q}=1$. Therefore $\operatorname{inv}_{\bar\pi}(\mathcal A_8)=\left(\frac{1+i}{\bar\pi}\right)_2=-1$.
+\end{itemize}
+Thus $\prod_v\operatorname{inv}_v(\mathcal A_8(P_v))=-1\ne 1$, proving $C_1(K)=\emptyset$, non-degeneracy of the Cassels--Tate pairing on $\Sel^{(2)}/E[2]\cong\F_2^2$, and $\rank E_{\mathrm{tri}}^{(q)}(K)=\rank E_{\mathrm{tri}}^{(2q)}(K)=0$.
+\end{proof}
+
+\begin{corollary}[$50\%$ prime exclusion and enhanced census $\ell\le 200$]\label{cor:50-percent}
+\begin{enumerate}
+\item Theorems~\ref{thm:six-2selmer}(1)--(2) and~\ref{thm:brauer-manin} unconditionally exclude exactly $50\%$ of all prime and twice-prime squarefree parts $\ell\in\{q,2q\}$ ($q$ odd prime) to infinity by pure algebra:
+\begin{itemize}
+\item $q\equiv 3\pmod 8$ (density $1/4$): $\ell=2q$ excluded;
+\item $q\equiv 5\pmod 8$ (density $1/4$): $\ell=q$ excluded;
+\item $q\equiv 7\pmod{16}$ (density $1/8$): both $\ell=q$ and $\ell=2q$ excluded;
+\item $q\equiv 1\pmod 8$, $\left(\frac{1+i}{\pi}\right)_2=-1$ (density $1/8$): both $\ell=q$ and $\ell=2q$ excluded.
+\end{itemize}
+\item Combining the $40$ certified rank-$0$ twists of Theorem~\ref{thm:five-curve}(3) with the $25$ pure $s_2=1$ $\pi_2$-adic parity exclusions of Theorem~\ref{thm:pi2-locking}(3) (requiring zero point searching),
+\begin{align*}
+\ell\in\bigl\{&5,6,13,22,29,37,38,53,61,70,85,86,101,102,\\
+&109,118,134,149,157,166,173,181,182,195,197\bigr\},
+\end{align*}
+and the $4$ rank-$1$ ($s_2=3$) $\pi_2$-adic parity exclusions $\ell\in\{42,138,154,155\}$, a total of $69$ of the $122$ squarefree integers $\ell\le 200$ ($56.6\%$) are unconditionally excluded as $\sfpart(L)$ for all prime and one-colour kernels $n<\infty$ (verified GRH-free in \texttt{magma/verify\_infinite\_families\_v3.m}).
+\end{enumerate}
+\end{corollary}
