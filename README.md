@@ -6,7 +6,8 @@
 Papers, computational verification scripts (Python, PARI/GP, C++17, Magma), and a standalone Lean 4 formalization for Guy's Problem D19: whether there exists a point $(x,y) \in \mathbb{Q}^2$ at positive rational Euclidean distances from all four vertices of the unit square $[0,1]^2$.
 
 **Author:** Yuan Si (`y3si@uwaterloo.ca`, University of Waterloo)  
-**Zenodo Archive:** [10.5281/zenodo.24410303](https://doi.org/10.5281/zenodo.24410303) (Version `22.0.1`: [10.5281/zenodo.24727966](https://doi.org/10.5281/zenodo.24727966))
+**Zenodo Archive:** [10.5281/zenodo.24410303](https://doi.org/10.5281/zenodo.24410303) (Version `22.0.2`)  
+**GitHub Repository:** [SamSi0322/problem-d19-rational-square](https://github.com/SamSi0322/problem-d19-rational-square)
 
 ---
 
@@ -29,7 +30,7 @@ The repository contains three self-contained papers (with LaTeX source, compiled
 4. **Background Monograph** (213 pp.): [PDF](./paper/main.pdf) · [LaTeX Source](./paper/)  
    Combined archive of the Gaussian-field reduction, $p$-adic logarithm laws, Mordell–Weil sieve exclusions up to $n \le 25{,}000$, and earlier material.
 
-Downloadable release bundles and PDFs are also attached to [Releases (`v22.0.1`)](https://github.com/SamSi0322/problem-d19-rational-square/releases).
+Downloadable release bundles and PDFs are also attached to [Releases (`v22.0.2`)](https://github.com/SamSi0322/problem-d19-rational-square/releases).
 
 ---
 
@@ -127,7 +128,7 @@ The `magma/` directory contains 22 GRH-free Magma scripts (`verify_*.m` and `cer
                   Papers, Verification Scripts, and Lean 4 Formalization},
   year         = {2026},
   month        = dec,
-  version      = {22.0.1},
+  version      = {22.0.2},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24410303},
   url          = {https://doi.org/10.5281/zenodo.24410303}
