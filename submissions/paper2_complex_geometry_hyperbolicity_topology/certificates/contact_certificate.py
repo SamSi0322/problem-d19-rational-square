@@ -75,32 +75,92 @@ def main():
     print('Coefficient symmetries: variable swap and simultaneous negation verified.')
     x, y = 1, 2
 
-    def poly(coefficients):
-        return sp.Poly.from_list(list(reversed(coefficients)),t,modulus=p)
+    def trim(c):
+        c = [v % p for v in c]
+        while len(c) > 1 and c[-1] == 0:
+            c.pop()
+        return c
+
+    def deg(a):
+        return -1 if (len(a) == 1 and a[0] == 0) else len(a) - 1
+
+    def padd(a, b):
+        n = max(len(a), len(b))
+        return trim([(a[i] if i < len(a) else 0) + (b[i] if i < len(b) else 0) for i in range(n)])
+
+    def psub(a, b):
+        n = max(len(a), len(b))
+        return trim([(a[i] if i < len(a) else 0) - (b[i] if i < len(b) else 0) for i in range(n)])
+
+    def pmul(a, b):
+        out = [0] * (len(a) + len(b) - 1)
+        for i, x in enumerate(a):
+            for j, y in enumerate(b):
+                out[i + j] = (out[i + j] + x * y) % p
+        return trim(out)
+
+    def pscale(k, a):
+        return trim([(k * v) % p for v in a])
+
+    def pdiff(a):
+        return trim([(i * a[i]) % p for i in range(1, len(a))]) if len(a) > 1 else [0]
+
+    def pmod(a, b):
+        a = list(a)
+        db = deg(b)
+        inv_lb = pow(b[-1], -1, p)
+        while deg(a) >= db:
+            shift = deg(a) - db
+            factor = a[-1] * inv_lb % p
+            for i in range(db + 1):
+                a[shift + i] = (a[shift + i] - factor * b[i]) % p
+            a = trim(a)
+        return a
+
+    def pgcd(a, b):
+        while deg(b) >= 0:
+            a, b = b, pmod(a, b)
+        return pscale(pow(a[-1], -1, p), a) if deg(a) >= 0 else [0]
+
+    def presultant(a, b):
+        if deg(a) < 0 or deg(b) < 0:
+            return 0
+        res = 1
+        while deg(b) > 0:
+            r = pmod(a, b)
+            if deg(r) < 0:
+                return 0
+            if (deg(a) * deg(b)) % 2:
+                res = (-res) % p
+            res = res * pow(b[-1], deg(a) - deg(r), p) % p
+            a, b = b, r
+        return res * pow(b[0], deg(a), p) % p
 
     def row(weight, jets):
-        v, dx, dy = map(poly,jets)
-        t_poly = poly([0,1])
-        return (weight*v - t_poly*v.diff(), v.diff(), dx+t_poly*dy)
+        v, dx, dy = map(trim, jets)
+        dv = pdiff(v)
+        t_poly = [0, 1]
+        return (psub(pscale(weight, v), pmul(t_poly, dv)), dv, padd(dx, pmul(t_poly, dy)))
 
     def det(rows):
-        ans = poly([0])
-        for a,b,c in permutations(range(3)):
+        ans = [0]
+        for a, b, c in permutations(range(3)):
             sign = (-1)**((a>b)+(a>c)+(b>c))
-            ans += sign*rows[0][a]*rows[1][b]*rows[2][c]
+            term = pmul(pmul(rows[0][a], rows[1][b]), rows[2][c])
+            ans = padd(ans, pscale(sign, term))
         return ans
 
-    row2 = row(2,quadratic(x,y))
-    row4 = row(4,values(4,quartics[0],x,y))
-    minors = [det([row2,row4,row(6,values(6,block,x,y))]) for block in sextics]
+    row2 = row(2, quadratic(x, y))
+    row4 = row(4, values(4, quartics[0], x, y))
+    minors = [det([row2, row4, row(6, values(6, block, x, y))]) for block in sextics]
     for j in range(7):
-        for k in range(j+1,7):
-            a,b = minors[j],minors[k]
-            if a.gcd(b).degree()==0 and max(a.degree(),b.degree())==11:
+        for k in range(j+1, 7):
+            a, b = minors[j], minors[k]
+            if deg(pgcd(a, b)) == 0 and max(deg(a), deg(b)) == 11:
                 print(f'p={p}, (u,v)=({x},{y}), quartic index 1, sextic indices {j+1},{k+1}.')
-                print('binary minors, descending t coefficients:',[int(v)%p for v in a.all_coeffs()],[int(v)%p for v in b.all_coeffs()])
-                print(f'degrees = {a.degree()},{b.degree()}, affine gcd = 1')
-                print(f'ordinary univariate resultant modulo {p} = {int(a.resultant(b))%p}')
+                print('binary minors, descending t coefficients:', list(reversed(a)), list(reversed(b)))
+                print(f'degrees = {deg(a)},{deg(b)}, affine gcd = 1')
+                print(f'ordinary univariate resultant modulo {p} = {presultant(a, b)}')
                 return
     raise AssertionError('No pair passed the projective resultant test')
 
