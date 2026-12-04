@@ -25,3 +25,4 @@ import FourCornerV2.DenominatorBoundCorrectedRichelotSmoothCubicsV19
 import FourCornerV2.SingularSexticTriangleOrbifoldFixedSupportV20
 import FourCornerV2.Counting712Topology24DivQOrbitsV21
 import FourCornerV2.PostAuditUpgradesV22
+import FourCornerV2.Adjacent225Deg38SelfMapsRadiusV23

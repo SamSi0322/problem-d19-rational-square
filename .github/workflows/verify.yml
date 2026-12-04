@@ -9,7 +9,7 @@ on:
 
 jobs:
   lean4:
-    name: Lean 4 (27 modules)
+    name: Lean 4 (28 modules)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -35,7 +35,7 @@ jobs:
           ERRS=$(grep -icE 'error:|warning:' /tmp/lean_audit.out || true)
           echo "PRINTED=$PRINTED EXPECTED=$EXPECTED SORRY=$SORRY NATIVE=$NATIVE ERRS=$ERRS"
           test "$PRINTED" -eq "$EXPECTED"
-          test "$PRINTED" -eq 235
+          test "$PRINTED" -eq 240
           test "$SORRY" -eq 0
           test "$NATIVE" -eq 0
           test "$ERRS" -eq 0
@@ -59,6 +59,7 @@ jobs:
         working-directory: submissions/paper1_counting_fixed_support/certificates
         run: |
           set -euo pipefail
+          python3 maps_and_pairs.py
           python3 check_p1a.py
           python3 check_cubic_support.py
           python3 check_smooth_cubic.py
@@ -66,6 +67,8 @@ jobs:
           gp -q -f < edge_midline.gp
           gp -q -f < pairs.gp
           gp -fq -s 2G analytic.gp
+          gp -q -f < adjacent_ranks.gp
+          python3 adjacent_sieve.py
 
       - name: Verify Paper 2 scripts
         working-directory: submissions/paper2_complex_geometry_hyperbolicity_topology/certificates
@@ -73,9 +76,14 @@ jobs:
           set -euo pipefail
           python3 arrangement.py
           python3 check_geometry.py
+          python3 verify_group.py
           python3 check_sym.py
+          python3 higher_symmetric.py --first 7 --last 20 --prime 113 | diff -u higher_symmetric_113.txt -
+          python3 higher_symmetric.py --first 2 --last 20 --prime 257 | diff -u higher_symmetric_257.txt -
           python3 checks.py
           python3 projective_fiber.py
+          python3 contact_certificate.py
+          python3 contact_line.py | gp -q -f | diff -u contact_line_3_7.txt -
           python3 quartic_resultant.py | gp -q -f
           python3 check_sextic_charts.py --quadratic | gp -q -f
           python3 check_sextic_charts.py quartics_integer.txt | gp -q -f
@@ -100,3 +108,25 @@ jobs:
           python3 selmer_census.py
           python3 verify_redei.py
           g++ -O2 -std=c++17 escape_fast.cpp -o /tmp/escape_fast
+
+      - name: Verify Paper 4 scripts
+        working-directory: submissions/paper4_prescribed_radii_hasse_barriers/certificates
+        run: |
+          set -euo pipefail
+          python3 radius_descent.py
+          python3 verify_radius_examples.py
+          python3 check_fixed_radius.py 71 120
+          python3 check_fixed_radius.py 257 360
+          gp -q -f < check_rank.gp
+          gp -q -f < fixed_radius_rank.gp
+          python3 fixed_radius_sieve.py
+          python3 full_descent_223.py
+          gp -q -f < full_descent_223_rank.gp
+          python3 full_descent_3871.py
+          gp -q -f < full_descent_3871_ranks.gp
+          python3 full_descent_3871_sieve.py
+          python3 maps_and_pairs.py
+          python3 verify_finite_place_barrier.py
+          python3 check_norm_coset.py
+          python3 verify_kernel_161.py
+          python3 verify_semiprime_family.py

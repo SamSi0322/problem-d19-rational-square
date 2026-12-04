@@ -1,6 +1,6 @@
 \section{Surface Invariants, Brauer Compatibility, Symmetric Differentials, and the Shifted Kummer Collapse}\label{sec:invariants-symdiff-brauer-kummer}
 
-In this section we compute the invariants of the minimal desingularization $\widetilde{\mathcal S}\to\overline{\mathcal S}_{\mathrm{pq}}$, analyze the Brauer group on the non-proper open locus $\mathcal U$, prove exact vanishing $h^0(\widetilde{\mathcal S},\operatorname{Sym}^m\Omega^1_{\widetilde{\mathcal S}})=0$ ($2\le m\le 6$) together with logarithmic Chern numbers and a boundary-contact bound, and determine the canonical map and shifted-inversion Kummer K3 quotient $\mathcal K_{\mathrm{all}}$.
+In this section we compute the invariants of the minimal desingularization $\widetilde{\mathcal S}\to\overline{\mathcal S}_{\mathrm{pq}}$, analyze the Brauer group on the non-proper open locus $\mathcal U$, prove exact vanishing $h^0(\widetilde{\mathcal S},\operatorname{Sym}^m\Omega^1_{\widetilde{\mathcal S}})=0$ ($1\le m\le 20$) and second-order Green--Griffiths jet vanishing $h^0(\widetilde{\mathcal S},E^{\mathrm{GG}}_{2,m}\Omega^1_{\widetilde{\mathcal S}})=0$ ($1\le m\le 4$) together with logarithmic Chern numbers and a boundary-contact bound, and determine the canonical map and shifted-inversion Kummer K3 quotient $\mathcal K_{\mathrm{all}}$.
 
 \subsection{Surface invariants, finite-subgroup Brauer compatibility, and explicit low-genus curves}\label{ssec:surface-invariants}
 
@@ -52,15 +52,18 @@ Its Jacobian $E_{\mathrm{conf}}: y^2=x(x+1)(x+4)$ has $j=35152/9$ and $\rank E_{
 \end{enumerate}
 \end{remark}
 
-\subsection{Low-degree regular symmetric-differential vanishing, log Chern numbers, and boundary contacts}\label{ssec:symdiff-log-chern}
+\subsection{Symmetric and second-order jet differential vanishing, log Chern numbers, and boundary contacts}\label{ssec:symdiff-log-chern}
 
-\begin{theorem}[Low-degree regular symmetric-differential vanishing, adjunction, and log Chern numbers]\label{thm:symdiff-vanishing-log-chern}
+\begin{theorem}[Regular symmetric and second-order jet differential vanishing, adjunction, and log Chern numbers]\label{thm:symdiff-vanishing-log-chern}
 Let $D_{\mathrm{fib}}\subset\widetilde{\mathcal S}$ denote the reduced simple normal-crossings boundary divisor formed by the $10$ branch-fibre pullbacks ($z\in\{0,1,i,1+i,\infty\}$, $w\in\{0,1,-i,1-i,\infty\}$) together with all $40$ exceptional $(-2)$-curves of $\widetilde{\mathcal S}\to\overline{\mathcal S}_{\mathrm{pq}}$.
 \begin{enumerate}
-\item \emph{(Exact regular symmetric-differential vanishing for $2\le m\le 6$.)}
+\item \emph{(Exact regular symmetric-differential vanishing for $1\le m\le 20$ and second-order jet vanishing for $1\le m\le 4$.)}
 \begin{equation}\label{eq:symdiff-vanish}
-h^0\bigl(\widetilde{\mathcal S},\,\operatorname{Sym}^m\Omega^1_{\widetilde{\mathcal S}}\bigr) \;=\; 0 \qquad (m = 2, 3, 4, 5, 6).
+h^0\bigl(\widetilde{\mathcal S},\,\operatorname{Sym}^m\Omega^1_{\widetilde{\mathcal S}}\bigr) \;=\; 0 \quad (1\le m\le 20),
+\qquad
+h^0\bigl(\widetilde{\mathcal S},\,E^{\mathrm{GG}}_{2,m}\Omega^1_{\widetilde{\mathcal S}}\bigr) \;=\; 0 \quad (1\le m\le 4),
 \end{equation}
+where $E^{\mathrm{GG}}_{2,m}\Omega^1_{\widetilde{\mathcal S}}$ denotes the Green--Griffiths bundle of second-order jet differentials of weighted degree~$m$ (in particular, the Demailly--Semple invariant jet subsheaves $E_{2,m}\Omega^1_{\widetilde{\mathcal S}}$ also have no nonzero global sections for $1\le m\le 4$).
 \item \emph{(Exact adjunction table.)} Smooth strict transforms of the degenerate and low-genus curve families on $\widetilde{\mathcal S}$ satisfy $2g-2=K_{\widetilde{\mathcal S}}\cdot C+C^2$ with the invariants in Table~\ref{tab:surface-adjunction}.
 \item \emph{(Logarithmic Chern numbers.)} The complement $\widetilde{\mathcal S}\setminus D_{\mathrm{fib}}$ is an unramified degree-$16$ cover of $(\mathbf P^1\setminus\{0,1,i,1+i,\infty\})\times(\mathbf P^1\setminus\{0,1,-i,1-i,\infty\})$, yielding
 \begin{equation}\label{eq:log-chern}
@@ -73,11 +76,9 @@ h^0\bigl(\widetilde{\mathcal S},\,\operatorname{Sym}^m\Omega^1_{\widetilde{\math
 
 \begin{table}[ht]
 \centering
-\caption{Exact adjunction invariants of smooth strict transforms on $\widetilde{\mathcal S}$ (left) and low-degree pole-cancellation matrix dimensions and ranks at $p=113,257$ (right).}
+\caption{Exact adjunction invariants of smooth strict transforms on $\widetilde{\mathcal S}$ (top) and full-rank pole-cancellation dimensions for $H^0(\widetilde{\mathcal S},\operatorname{Sym}^m\Omega^1_{\widetilde{\mathcal S}})=0$ certified at $p=113$ and $p=257$ for $1\le m\le 20$ (bottom).}
 \label{tab:surface-adjunction}
 \footnotesize
-\begin{minipage}[t]{0.55\textwidth}
-\centering
 \begin{tabular}{lrrrr}
 \toprule
 Curve family on $\widetilde{\mathcal S}$ & Count & $g$ & $K\cdot C$ & $C^2$ \\
@@ -89,35 +90,46 @@ Diagonal components ($\Q(\sqrt 2)$) & 16 & 0 & 2 & $-4$ \\
 Circumcircle $\mathbf P^1$'s ($\Q(\sqrt 2)$) & 8 & 0 & 2 & $-4$ \\
 \bottomrule
 \end{tabular}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.42\textwidth}
-\centering
-\begin{tabular}{rrrr}
+
+\medskip
+
+\begin{tabular}{rr|rr|rr|rr}
 \toprule
-$m$ & Ambient $G$-inv & Pole rank & $h^0$ \\
+$m$ & $\dim=\mathrm{rank}$ & $m$ & $\dim=\mathrm{rank}$ & $m$ & $\dim=\mathrm{rank}$ & $m$ & $\dim=\mathrm{rank}$ \\
 \midrule
-2 & 9 & 9 & 0 \\
-3 & 0 & 0 & 0 \\
-4 & 40 & 40 & 0 \\
-5 & 32 & 32 & 0 \\
-6 & 120 & 120 & 0 \\
+1 & 0 & 6 & 120 & 11 & 640 & 16 & 2360 \\
+2 & 9 & 7 & 128 & 12 & 968 & 17 & 2688 \\
+3 & 0 & 8 & 280 & 13 & 1120 & 18 & 3400 \\
+4 & 40 & 9 & 320 & 14 & 1560 & 19 & 3840 \\
+5 & 32 & 10 & 552 & 15 & 1792 & 20 & 4712 \\
 \bottomrule
 \end{tabular}
-\end{minipage}
 \end{table}
 
 \begin{proof}
-(1) For a sign character $e=(e_0,\dots,e_3)\in\{0,1\}^4$ and integer $a\ge 0$, set $h_j=\lfloor(a+e_j)/2\rfloor$. A basis of the character-$e$ eigenspace $H^0(C_0,K_{C_0}^{\otimes a})_e$ consists of
+(1) Degree $m=1$ follows from $q(\widetilde{\mathcal S})=0$. For $2\le m\le 20$, take a sign character $e=(e_0,\dots,e_3)\in\{0,1\}^4$ and weight $a\ge 0$, and set $h_j=\lfloor(a+e_j)/2\rfloor$. A basis of the character-$e$ eigenspace $H^0(C_0,K_{C_0}^{\otimes a})_e$ consists of
 \[
 z^i(dz)^a\prod_{j=0}^3 s_j^{e_j}(z-c_j)^{-h_j},
 \qquad
 0\le i\le\left\lfloor\frac{2\sum h_j - 3a - \sum e_j}{2}\right\rfloor,
 \]
-since the normalized valuations at $c_j$ and $\infty$ are $a+e_j-2h_j\ge 0$ and $2\sum h_j-3a-\sum e_j-2i\ge 0$, and eigensections differ by rational functions of~$z$. On $C_0\times\overline{C_0}$, $G$-invariance pairs equal characters in degrees $a$ and $b=m-a$. Because the residual sign group is diagonalizable and preserves the extension conditions, we test each character~$e$ separately; for a fixed~$e$, all $8$ sheets over any of the five corner locations give equivalent conditions by residual signs. At a finite corner set $z=c_j+\xi^2, w=\bar c_j+\eta^2$; at infinity set $z=\xi^{-2}, w=\eta^{-2}$. In the blowup chart $X=\xi^2, S=\eta/\xi$ of the $A_1$-node, each monomial $\xi^r\eta^t(d\xi)^a(d\eta)^b$ contributes
+since the normalized valuations at $c_j$ and $\infty$ are $a+e_j-2h_j\ge 0$ and $2\sum h_j-3a-\sum e_j-2i\ge 0$, and eigensections differ by rational functions of~$z$. Any holomorphic symmetric $m$-differential on $\widetilde{\mathcal S}$ pulls back to a $G$-invariant section on $C_0\times\overline{C_0}$ off the finite node preimages, hence extends holomorphically across $C_0\times\overline{C_0}$ by Hartogs's lemma, pairing equal characters in degrees $a$ and $b=m-a$. Because the residual sign group $(G\times G)/G$ is diagonalizable and preserves regularity on $\widetilde{\mathcal S}$, we test each character~$e$ separately; for a fixed~$e$, all $8$ sheets over any of the five corner locations give equivalent conditions by residual signs. At a finite corner set $z=c_j+\xi^2, w=\bar c_j+\eta^2$; at infinity set $z=\xi^{-2}, w=\eta^{-2}$. In the blowup chart $X=\xi^2, S=\eta/\xi$ of the $A_1$-node, each monomial $\xi^r\eta^t(d\xi)^a(d\eta)^b$ contributes
 \[
 \binom{b}{k}2^{-(m-k)} S^{t+b-k} X^{(r+t+2k-m)/2} \qquad\text{at } (dX)^{m-k}(dS)^k.
 \]
-All negative powers of~$X$ must vanish. Indexing rows by corner, $k$, $r+t+2k-m<0$, and $t+b-k$ (omitting the nonzero factor $2^{-(m-k)}$ and the character's common radical unit) yields matrices over the localized Gaussian integers whose columns are the basis pairs above. Exact computation in \texttt{check\_sym.py} at both $p=113$ and $p=257$ (where all branch differences are units) produces full column ranks $(9,9), (0,0), (40,40), (32,32), (120,120)$ for $m=2,\dots,6$, forcing full rank in characteristic~$0$ and $h^0=0$.
+All negative powers of~$X$ must vanish; terms of local order $\ge m$ in either factor never contribute, so expanding each local unit series through its first $\lceil m/2\rceil$ even powers yields every required obstruction. Indexing rows by corner, $k$, $r+t+2k-m<0$, and $t+b-k$ (omitting the nonzero factor $2^{-(m-k)}$ and each character's common radical unit) yields matrices over the localized Gaussian integers whose columns are the basis pairs above. Exact sparse echelon reduction in \texttt{check\_sym.py} ($2\le m\le 6$) and \texttt{higher\_symmetric.py} ($2\le m\le 20$) at both split primes $p=113$ and $p=257$ (where all branch differences are units) produces full column rank in every character for every $2\le m\le 20$ (totals listed in Table~\ref{tab:surface-adjunction}, reaching ambient dimension and rank $4{,}712$ at $m=20$), forcing full rank in characteristic~$0$ and $h^0(\widetilde{\mathcal S},\operatorname{Sym}^m\Omega^1_{\widetilde{\mathcal S}})=0$.
+
+For second-order Green--Griffiths jets $E^{\mathrm{GG}}_{2,m}\Omega^1_{\widetilde{\mathcal S}}$, filtering by degree $k$ in the acceleration gives associated graded pieces $\operatorname{Sym}^{m-2k}\Omega^1_{\widetilde{\mathcal S}}\otimes\operatorname{Sym}^k\Omega^1_{\widetilde{\mathcal S}}$ ($0\le k\le\lfloor m/2\rfloor$). Degrees $m=1,2$ vanish immediately from $h^0(\Omega^1)=h^0(\operatorname{Sym}^2\Omega^1)=0$. At $m=3$, the acceleration symbol lies in $\Omega^1\otimes\Omega^1=\operatorname{Sym}^2\Omega^1\oplus K_{\widetilde{\mathcal S}}$; since $h^0(\operatorname{Sym}^2\Omega^1)=0$, only a skew symbol in $H^0(\widetilde{\mathcal S},K_{\widetilde{\mathcal S}})$ can lift. Pulling back to $Z=C_0\times\overline{C_0}$ (extending across the finite node preimages by Hartogs), $H^0(Z,K_Z)^G$ is the direct sum of five lines indexed by characters $e$ of weight $|e|\in\{3,4\}$, spanned by $\alpha_e\wedge\beta_e$ where $\alpha_e,\beta_e$ are the matched $1$-forms on $C_0,\overline{C_0}$. Because the ambient $G$-invariant dimension at $m=3$ is already $0$ (Table~\ref{tab:surface-adjunction}), $H^0(Z,\operatorname{Sym}^3\Omega^1_Z)^G=0$, so a weight-$3$ invariant lift with a given skew symbol $\alpha_e\wedge\beta_e$ is unique upstairs and therefore coincides (up to the common symbol normalization) with the Wronskian jet
+\[
+W_e(f) \;=\; \alpha_e(f')\frac{d}{dt}\beta_e(f') - \beta_e(f')\frac{d}{dt}\alpha_e(f').
+\]
+The residual sign group acts on the five lifts $W_e$ by five distinct characters and preserves regularity on $\widetilde{\mathcal S}$, so each $W_e$ may be tested individually. Pick any finite branch corner $j$ with $e_j=1$; then the valuation $1+e_j-2h_j=0$ gives $\alpha_e=f(\xi)\,d\xi$ and $\beta_e=g(\eta)\,d\eta$ with $f,g$ even and $f(0)g(0)\ne 0$. In the nodal resolution chart $X=\xi^2$, $S=\eta/\xi$, substituting $\eta'=S\xi'+\xi S'$ gives
+\[
+\xi'\eta'' - \eta'\xi'' \;=\; \left(\frac{3(X')^2}{4X} - \frac{X''}{2}\right)S' + \frac{X'}{2}S'',
+\]
+while the derivative terms $fg'\xi'(\eta')^2 - gf'(\xi')^2\eta'$ have $f'=O(\xi)$ and $g'=O(\eta)$ and hence contribute regular coefficients to $(X')^2S'$. Thus the $(X')^2S'$-coefficient of $W_e$ has a genuine simple pole at $X=0$ with residue $\frac34 f(0)g(0)\ne 0$, excluding every character and proving $h^0(\widetilde{\mathcal S},E^{\mathrm{GG}}_{2,3}\Omega^1_{\widetilde{\mathcal S}})=0$.
+
+Finally, at $m=4$, the top acceleration piece $\operatorname{Sym}^2\Omega^1$ has no global sections, and the $k=1$ acceleration piece splits as $\operatorname{Sym}^2\Omega^1\otimes\Omega^1\cong\operatorname{Sym}^3\Omega^1\oplus(K_{\widetilde{\mathcal S}}\otimes\Omega^1_{\widetilde{\mathcal S}})$. Here $h^0(\operatorname{Sym}^3\Omega^1)=0$; for $K_{\widetilde{\mathcal S}}\otimes\Omega^1_{\widetilde{\mathcal S}}$, pulling back to $Z$ requires a character $e$ shared by $H^0(C_0,K_{C_0})_e$ and $H^0(\overline{C_0},K_{\overline{C_0}}^{\otimes 2})_e$ (or symmetrically). The first space is nonzero only for $|e|\in\{3,4\}$, whereas at $a=2$ the basis inequality $2i\le 2\sum h_j-6-|e|=2-|e|$ excludes $|e|\ge 3$. Thus $h^0(\widetilde{\mathcal S},K_{\widetilde{\mathcal S}}\otimes\Omega^1_{\widetilde{\mathcal S}})=0$ as well, and the remaining $k=0$ piece $\operatorname{Sym}^4\Omega^1_{\widetilde{\mathcal S}}$ also vanishes, completing the proof of~\eqref{eq:symdiff-vanish}.
 
 (2)--(3) Since $C_0\to\mathbf P^1$ has degree~$16$ branched over $5$ points, $K_{\widetilde{\mathcal S}}$ pulls back from the orbifold $\Q$-divisor $(\tfrac12,\tfrac12)$ on $\mathbf P^1_z\times\mathbf P^1_w$. Each extended-edge or midline component has projection bidegree $(4,4)$ ($K\cdot C=4$; $16$ and $8$ components as the sign equations split into degree $4,4$), each diagonal or circumcircle component has bidegree $(2,2)$ ($K\cdot C=2$), and exceptional curves have bidegree $(0,0)$, yielding Table~\ref{tab:surface-adjunction} via adjunction. For the log Chern numbers, $e(\mathbf P^1\setminus B)=-3$ gives $e(C_0\setminus z^{-1}(B))=-48$, upstairs $e=(-48)^2=2{,}304$, and dividing by $|G|=16$ yields $\bar c_2=144$. Because resolving a corner $A_1$-node is toroidal and log crepant for the full boundary $D_{\mathrm{fib}}$, the log canonical class $K_{\widetilde{\mathcal S}}+D_{\mathrm{fib}}$ pulls back from $\OO(3,3)$ on $\mathbf P^1_z\times\mathbf P^1_w$ (since $K_{\mathbf P^1}+5\text{ pts}\sim\OO(3)$), whose self-intersection is $16\cdot(3,3)^2=16\cdot 18=288=\bar c_1^2$.
 \end{proof}

@@ -1,7 +1,7 @@
 /-
   FourCornerV2/Audit.lean
   Kernel axiom audit: prints `#print axioms` for every headline theorem across
-  all twenty-seven modules of FourCornerV2.
+  all twenty-eight modules of FourCornerV2.
   Verified: ZERO `sorryAx`, ZERO custom axioms, ZERO `Lean.ofReduceBool` (`native_decide`).
 -/
 import FourCornerV2
@@ -414,3 +414,15 @@ open FourCornerV2
 #print axioms pairsums97_mod11_and_radius_sqrt17_2_disk_v22
 #print axioms double8_counterexample_67609_and_mod256_census_v22
 #print axioms nodal_double_cover_count_4_plus_1_and_picard_v22
+
+-- Module 28: Adjacent225Deg38SelfMapsRadiusV23.lean (v23.0.0:
+--            Corrected C_mid -> E_1 & C_edge -> E_edge Birational Maps; Balanced
+--            Mod-3 Exclusion, Elliptic Quotient E_N & N_adj >= 225 Filter; Canonical
+--            Self-Map Laurent Identity & Order-128 Rigidity; Contact-Determinant
+--            Degree-38 Envelope & Sym^m (m<=20) / E_{2,m} (m<=4); and Prescribed-
+--            Radius Forms, 71/120 4-Class Descent, Diagonal Quotient & (3/4, 5/4) Witness)
+#print axioms corrected_midline_and_edge_weierstrass_maps_v23
+#print axioms adjacent_225_norm_law_elliptic_quotient_and_mod3_v23
+#print axioms dominant_self_maps_laurent_identity_and_order128_v23
+#print axioms contact_envelope_deg38_and_symdiff20_v23
+#print axioms prescribed_radius_forms_hasse71_quarter_density_v23

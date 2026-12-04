@@ -1,6 +1,6 @@
 \section{\texorpdfstring{Product-Surface Factorization, Fixed-Kernel Low-Genus Curves, Galois Cohomology, and Quotient Geometry}{Product surfaces, Galois cohomology, and quotient geometry}}\label{sec:product-motive-quotients}
 
-In this section we study the fixed-kernel abelian covers $\widetilde Y_n,\widetilde{\mathcal X}_n\to A_n=\operatorname{Res}_{\Q(i)/\Q}(E_n)$ and classify every complex curve of genus $0$ or $1$ on $\widetilde Y_{n,\C}$; prove the $\ell$-adic decomposition and Galois--Picard ranks $(27,28,47,48)$ of $\widetilde{\mathcal S}$ purely representation-theoretically; classify involutions of the order-$128$ symmetry group $G_{\mathrm{aut}}$ (exhibiting the smooth $\Q$-defined Enriques surface $\mathcal E_{\mathrm{D19}}$, proving that the naive quaternion symbol $(-1,2(u^2-4))$ ramifies at an $A_1$-node, and analyzing the $14$-nodal quartic K3 surface $\mathcal K_{\mathrm{diag}}$); and establish the sign-corrected orbifold quadratic differential $\omega_2$.
+In this section we study the fixed-kernel abelian covers $\widetilde Y_n,\widetilde{\mathcal X}_n\to A_n=\operatorname{Res}_{\Q(i)/\Q}(E_n)$ and classify every complex curve of genus $0$ or $1$ on $\widetilde Y_{n,\C}$; prove the $\ell$-adic decomposition and Galois--Picard ranks $(27,28,47,48)$ of $\widetilde{\mathcal S}$ purely representation-theoretically; classify involutions of the order-$128$ symmetry group $G_{\mathrm{aut}}$ (exhibiting the smooth $\Q$-defined Enriques surface $\mathcal E_{\mathrm{D19}}$, proving that the naive quaternion symbol $(-1,2(u^2-4))$ ramifies at an $A_1$-node, and analyzing the $14$-nodal quartic K3 surface $\mathcal K_{\mathrm{diag}}$) and prove that $G_{\mathrm{aut}}$ exhausts all dominant rational self-maps of $\widetilde{\mathcal S}_\C$; and establish the sign-corrected orbifold quadratic differential $\omega_2$.
 
 \subsection{\texorpdfstring{Product-surface factorization, two-layer covers $\widetilde Y_n,\widetilde{\mathcal X}_n$, and shifted target coset}{Fixed-kernel product surfaces and shifted target coset}}\label{ssec:product-surface-Yn}
 
@@ -175,6 +175,43 @@ whose rational transcendental $\Q_\ell$-subspace is isomorphic to $\operatorname
 (1)--(2) Enumerating the $10$ involution classes of $G_{\mathrm{aut}}$ and their traces on the $5$-dimensional space $H^0(\widetilde{\mathcal S},K)$ (\texttt{check\_geometry.py}) isolates precisely the three $p_g^+=1$ classes. On $\mathcal K_{\mathrm{all}}: w^2=-(s^4-6s^2+1)(t^4-6t^2+1)$, $\bar g$ fixes no Kummer node ($s^4-6s^2+1=0$ has no solution with $s=-1/s$, and $t^4-6t^2+1=0$ has none with $t=1/t$), while the four base fixed points $(s,t)=(\pm i,\pm 1)$ satisfy $w^2=32\ne 0$ and $s^2t^2=-1$, so $\bar g(w)=-w$ swaps the two sheets freely. Hence $\mathcal E_{\mathrm{D19}}$ is a smooth $\Q$-defined Enriques surface, and $g^2=\iota_{\mathrm{all}}$ gives $\Q(\widetilde{\mathcal S})^{\langle g\rangle}=\Q(\mathcal E_{\mathrm{D19}})$.
 
 (3) Eliminating $u=X+Y-L$ and $v=X-Y=(A_2^2-A_1^2)/(2L)$ yields~\eqref{eq:Kdiag-quartic}. Testing all $15$ nonempty subsets of the squared coordinates $[L^2:A_1^2:A_2^2:S^2]$ (\texttt{check\_geometry.py}) certifies in characteristic~$0$ that~\eqref{eq:Kdiag-quartic} has exactly $14$ ordinary double points with nondegenerate transverse Hessians. Under $\tau_{\mathrm{diag}}$, among the five nontrivial $H^{2,0}$-carrying character pieces of Theorem~\ref{thm:motive-S-tilde}, $\tau_{\mathrm{diag}}$ swaps two triple-character copies of $\operatorname{Sym}^2 H^1(E_{128})\otimes\chi_{-2}$ (yielding one invariant copy) while leaving $p_g^+=1$, so all other invariant rational Hodge substructures are algebraic, identifying the transcendental $\Q_\ell$-subspace of $\mathcal K_{\mathrm{diag}}$ with $\operatorname{Sym}^2 H^1(E_{128})\otimes\chi_{-2}$.
+\end{proof}
+
+\begin{theorem}[Dominant rational self-maps of $\widetilde{\mathcal S}_\C$]\label{thm:dominant-self-maps}
+Every dominant rational self-map of the complex signed four-distance surface $\widetilde{\mathcal S}_\C$ is an automorphism belonging to the signed square-symmetry group $G_{\mathrm{aut}}=(\Z/2\Z)^4\rtimes D_4$:
+\[
+\operatorname{DomRat}_\C(\widetilde{\mathcal S},\widetilde{\mathcal S})
+\;=\;
+\operatorname{Bir}_\C(\widetilde{\mathcal S})
+\;=\;
+\operatorname{Aut}_\C(\widetilde{\mathcal S})
+\;=\;
+\operatorname{Aut}_\Q(\widetilde{\mathcal S})
+\;=\;
+(\Z/2\Z)^4\rtimes D_4
+\qquad (\text{order } 128).
+\]
+In particular, $\widetilde{\mathcal S}_\C$ admits no dominant rational endomorphism of degree $>1$, and all $128$ self-maps descend to~$\Q$.
+\end{theorem}
+
+\begin{proof}
+Set $S_1=A_0^2+A_3^2$, $S_2=A_1^2+A_2^2$, $A=A_0^2-A_3^2$, and $B=A_1^2-A_2^2$. Using $A_0^2-A_1^2=(A-B)/2$ and $A_0^2-A_2^2=(A+B)/2$ modulo $Q:=S_1-S_2$, the canonical model $\Sigma\subset\mathbf P^4_{[L:A_0:A_1:A_2:A_3]}$ of Theorem~\ref{thm:kummer-collapse}(1) is defined by
+\[
+Q \;=\; S_1 - S_2 \;=\; 0,
+\qquad
+F \;=\; 4L^4 - 4S_1L^2 + A^2 + B^2 \;=\; 0.
+\]
+Indeed, substituting $x=(1+A_0^2-A_1^2)/2$ and $y=(1+A_0^2-A_2^2)/2$ at $L=1$ recovers the affine four-distance equations identically, and $\Sigma$ is a nodal complete intersection of a quadric and a quartic in $\mathbf P^4$, so $Q$ is the unique quadratic equation of the canonical image.
+
+Let $f:\widetilde{\mathcal S}_\C\dashrightarrow\widetilde{\mathcal S}_\C$ be any dominant rational self-map. Resolving the indeterminacy of $f$ to a smooth surface $W$ with birational projection $p:W\to\widetilde{\mathcal S}_\C$ and dominant morphism $q:W\to\widetilde{\mathcal S}_\C$, birational invariance gives $p^*:H^0(\widetilde{\mathcal S}_\C,K)\xrightarrow{\sim}H^0(W,K)$, while separability of $q$ in characteristic~$0$ implies that $q^*:H^0(\widetilde{\mathcal S}_\C,K)\to H^0(W,K)$ is injective, hence an isomorphism by finite-dimensionality ($p_g=5$). Ratios of canonical forms intertwine $f$ with the induced projective automorphism $\Phi\in\mathrm{PGL}_5(\C)$ stabilizing $\Sigma$; since the canonical map $\phi_{|K|}:\widetilde{\mathcal S}\dashrightarrow\Sigma$ is birational (Theorem~\ref{thm:kummer-collapse}(1)), $\Phi$ uniquely determines~$f$ (which is therefore birational, hence an automorphism of the minimal general-type surface $\widetilde{\mathcal S}_\C$).
+
+Write $v=(A_0,A_1,A_2,A_3)$. Because $\Phi$ stabilizes the unique quadric cone $Q=0$, it preserves its vertex $[1:0:0:0:0]$ and takes the form $(v,L)\mapsto(Mv,\lambda L+\ell(v))$ with $M\in\mathrm{GL}_4(\C)$, $\lambda\in\C^\times$, and $\ell$ linear. Modulo~$Q$, the pullback $F(Mv,\lambda L+\ell(v))$ is a scalar multiple of~$F$. Comparing coefficients of $L^4$ and $L^3$ forces that scalar to be $\lambda^4$ and $\ell=0$. Rescaling so that $\lambda=1$, comparing the $L^2$-coefficient yields $S_1(Mv)\equiv S_1(v)\pmod{Q}$. Since $M$ preserves $Q=S_1-S_2$, it preserves the pencil spanned by $S_1,S_2$, whose unique rank-$2$ members up to scale are $S_1$ and $S_2$; the congruence modulo~$Q$ fixes both scales to~$1$. Thus, up to a possible swap of the two coordinate planes $(A_0,A_3)$ and $(A_1,A_2)$, $M$ acts on each opposite pair by an independent matrix in $O(2,\C)$.
+
+Restrict to the affine locus $S_1=S_2=1$ and set $z=A_0+iA_3$, $w=A_1+iA_2$ (so $z^{-1}=A_0-iA_3$, $w^{-1}=A_1-iA_2$, $2A=z^2+z^{-2}$, $2B=w^2+w^{-2}$). The constant term in~$L$ satisfies the exact Laurent identity
+\[
+4(A^2 + B^2) \;=\; z^4 + z^{-4} + w^4 + w^{-4} + 4.
+\]
+Each $O(2,\C)$ factor acts on its torus coordinate by $z\mapsto\alpha z^{\pm 1}$ ($\alpha\in\C^\times$) and $w\mapsto\beta w^{\pm 1}$ ($\beta\in\C^\times$). Preserving the four distinct monomials $z^4,z^{-4},w^4,w^{-4}$ forces $\alpha^4=\beta^4=1$, i.e.\ $\alpha,\beta\in\{\pm 1,\pm i\}$. These are precisely the signed permutations of each opposite pair together with optional block exchange: $8\cdot 8\cdot 2=128$ matrices, all having entries in $\{0,\pm 1\}\subset\Q$, matching $G_{\mathrm{aut}}=(\Z/2\Z)^4\rtimes D_4$ (independently checked in \texttt{verify\_group.py}).
 \end{proof}
 
 \begin{proposition}[Explicit Enriques model, ramification of $(-1,2(u^2-4))$, and $\Q(i)$ coupling curve]\label{prop:enriques-ramification-coupling}

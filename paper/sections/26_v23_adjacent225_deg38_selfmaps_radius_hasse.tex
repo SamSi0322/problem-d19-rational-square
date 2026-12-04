@@ -1,0 +1,99 @@
+\section{Adjacent Pair Sums ($N_{\mathrm{adj}}\ge 225$), Degree-$38$ Contact Envelope, Dominant Self-Maps, Extended Differential Vanishing, and Prescribed-Radius Hasse Failures (Version~23.0.0)}
+\label{sec:v23-adjacent225-deg38-selfmaps-radius-hasse}
+
+This section records the Version~23.0.0 additions and sharpenings across the four standalone companion manuscripts, independently certified by executable Python and PARI/GP scripts in the companion submission packages and machine-checked in Lean~4 Module~28 (\texttt{Adjacent225\allowbreak Deg38\allowbreak SelfMaps\allowbreak RadiusV23.lean}). All results are unconditional (zero GRH, zero BSD).
+
+\subsection{Corrected Genus-One Maps, Balanced Mod-$3$ Exclusion, and $N_{\mathrm{adj}}\ge 225$}
+\label{subsec:v23-maps-adj225}
+
+\begin{theorem}[Corrected Weierstrass maps, balanced mod-$3$ exclusion, $\Q(\sqrt 2)$-norm law, and $N_{\mathrm{adj}}\ge 225$]
+\label{thm:v23-maps-adj225}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Explicit birational Weierstrass maps for Proposition~\ref{prop:degenerate}.)} On the midline quartic $C_{\mathrm{mid}}: v^2=u^4+4$ ($u=2y-1$), the birational $\Q$-isomorphism to $E_1:Y^2=X^3-X$ sending $(0,-2)\mapsto\OO$ is
+\[
+X=\frac{v+2}{u^2},\qquad Y=\frac{2(v+2)}{u^3},
+\qquad\text{with inverse}\qquad
+u=\frac{2X}{Y},\qquad v=\frac{4X^3}{Y^2}-2
+\]
+(mapping $(0,2)\mapsto(0,0)$ and $\infty_\pm\mapsto(\pm 1,0)$). On the edge quartic $C_{\mathrm{edge}}: h^2=w^4+6w^2+25$ ($w=2x-1$), the birational $\Q$-isomorphism to $E_{\mathrm{edge}}:Y^2=(X+1)(X+2)(X-3)$ sending $\infty_+\mapsto\OO$ is
+\[
+X=\frac{h+w^2+1}{2},\qquad Y=w(X+1),
+\qquad\text{with inverse}\qquad
+w=\frac{Y}{X+1},\qquad h=2X-w^2-1
+\]
+(mapping $\infty_-\mapsto(-1,0)$, $(0,5)\mapsto(3,0)$, and $(0,-5)\mapsto(-2,0)$; verified identically in \texttt{maps\_and\_pairs.py} and Lean~4 Theorem~28.1).
+
+\item \emph{(Balanced three-distance mod-$3$ exclusion.)} For any rational four-distance point $(x,y)=(a/q,b/q)$ with arbitrary independent signs on $R_j=\pm qr_j$ and any three vertices $A,B,C$, no linear relation $c_AR_A+c_BR_B+c_CR_C=0$ holds with $c_A+c_B+c_C=0$ and $c_A,c_B,c_C\in\Z_3^\times$; in particular, no three signed distances form an arithmetic progression.
+
+\item \emph{($\Q(\sqrt 2)$-norm law, density zero, and $N_{\mathrm{adj}}\ge 225$.)} For any adjacent signed combination $t=r_0\pm r_1=A/B$ ($\gcd(A,B)=1$, $B>0$, $t(t^2-1)\ne 0$), every odd prime $p\equiv 3,5\pmod 8$ has even valuation in both $A-B$ and $A+B$, so $t^2-1\in\Nm_{\Q(\sqrt 2)/\Q}(\Q(\sqrt 2)^\times)$. By the Selberg upper-bound sieve (via Williams~\cite{williams1974}), the admissible integers $|t|\le H$ number $O(H/\log H)$ and the admissible rationals $H(t)\le H$ number $O(H^2/\log H)$. Furthermore, any odd integer $N=r_0+r_1$ satisfies $v_2(N^2-1)$ even with odd part $\equiv 7\pmod 8$; combined with Theorem~\ref{thm:v21-24divq-brauer-pairsums-omega4}(3), only $N\in\{48,72,120,168,192\}$ survive below~$225$. Each maps via the rational ellipse $U^2/N^2+V^2/(N^2-1)=1$ to the elliptic quotient $E_N:Y^2=X^3+(k^2-4l)X^2+(2km+4m)X+m^2$ ($h=N^2-1$, $k=4h$, $l=(N^2-5)h$, $m=-16N^2h^2$) of certified rank $(1,2,2,2,1)$ and torsion $\Z/2\Z$ (\texttt{adjacent\_ranks.gp}), where saturation and a mod-$M$ Mordell--Weil sieve ($M\in\{2,6\}$) eliminate every coset (\texttt{adjacent\_sieve.py}), upgrading Theorem~\ref{thm:v21-24divq-brauer-pairsums-omega4}(3) from $N_{\mathrm{adj}}\ge 12$ to $N_{\mathrm{adj}}\ge 225$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is direct polynomial substitution (Lean~4 Theorem~28.1). For~(2), putting $A=(0,0),B=(1,0),C=(0,1)$, $3\mid q$ and $3$ dividing exactly one of $a,b$ forces $c_A\equiv c_B\equiv c_C\not\equiv 0\pmod 3$ and $R_A\equiv R_B\equiv R_C\not\equiv 0\pmod 3$; clearing $(R_B+R_A)(R_C+R_A)$ in $c_B(R_B-R_A)/q+c_C(R_C-R_A)/q=0$ gives $c_B(q-2a)(R_C+R_A)+c_C(q-2b)(R_B+R_A)=0$, impossible modulo~$3$ since $3$ divides exactly one of $q-2a,q-2b$ (Lean~4 Theorem~28.2). For~(3), setting $U=2x-1$ and $V=2y$ yields $(t^2-1)U^2+t^2V^2=t^2(t^2-1)$ together with $(2r_2)^2=(U+1)^2+(V-2)^2$ and $(2r_3)^2=(U-1)^2+(V-2)^2$. At any odd prime $p\equiv 3,5\pmod 8$ dividing $A-B$ or $A+B$ to odd power, $v_p(t^2-1)$ is odd (since $\gcd(A-B,A+B)\mid 2$), whence $v_p(U^2-t^2)$ is odd; this forces $v_p(V)>0$ and $U^2\equiv t^2\equiv 1\pmod p$, so for one sign $(U\pm 1)^2+(V-2)^2\equiv 8\pmod p$, contradicting $2\notin\Q_p^{\times 2}$. Selberg's upper-bound sieve (with Mertens's estimate for $p\equiv 3,5\pmod 8$ via Williams~\cite{williams1974}) yields $O(H/\log H)$ admissible integers and $O(H^2/\log H)$ admissible rationals. For odd integer $N=r_0+r_1$, the same ellipse equation at $p=2$ forces $v_2(N^2-1)$ even with odd part $\equiv 7\pmod 8$; eliminating the sole five survivors $N\in\{48,72,120,168,192\}$ below~$225$ via $E_N$ is certified in \texttt{adjacent\_ranks.gp} and \texttt{adjacent\_sieve.py} (Lean~4 Theorem~28.2).
+\end{proof}
+
+\subsection{Dominant Self-Maps, Extended Differential Vanishing, and the Degree-$38$ Contact Envelope}
+\label{subsec:v23-selfmaps-symdiff20-deg38}
+
+\begin{theorem}[Dominant self-maps, symmetric/jet vanishing on $\widetilde{\mathcal S}$, and degree-$\le 38$ envelope on $Y_{2,2,\C}$]
+\label{thm:v23-geometry-upgrades}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Complete determination of dominant rational self-maps.)} Every dominant rational self-map of $\widetilde{\mathcal S}_\C$ is an automorphism belonging to the order-$128$ signed square-symmetry group $G_{\mathrm{aut}}=(\Z/2\Z)^4\rtimes D_4$, and all $128$ maps descend to~$\Q$:
+\[
+\operatorname{DomRat}_\C(\widetilde{\mathcal S},\widetilde{\mathcal S})
+\;=\;
+\operatorname{Bir}_\C(\widetilde{\mathcal S})
+\;=\;
+\operatorname{Aut}_\Q(\widetilde{\mathcal S})
+\;=\;
+(\Z/2\Z)^4\rtimes D_4.
+\]
+\item \emph{(Extended symmetric and second-order jet differential vanishing on $\widetilde{\mathcal S}$.)} Upgrading Theorem~\ref{thm:channel-B-symdiff}(1) from $m\le 6$ to $m\le 20$ and adding second-order Green--Griffiths jets,
+\[
+h^0\bigl(\widetilde{\mathcal S},\operatorname{Sym}^m\Omega^1_{\widetilde{\mathcal S}}\bigr)=0 \quad (1\le m\le 20),
+\qquad
+h^0\bigl(\widetilde{\mathcal S},E^{\mathrm{GG}}_{2,m}\Omega^1_{\widetilde{\mathcal S}}\bigr)=0 \quad (1\le m\le 4),
+\]
+including the Demailly--Semple invariant jet subsheaves $E_{2,m}\Omega^1_{\widetilde{\mathcal S}}$ ($1\le m\le 4$). Full column rank is certified at both split primes $p=113$ and $p=257$ through ambient dimension $4{,}712$ at $m=20$ (\texttt{higher\_symmetric.py}).
+\item \emph{(Degree-$\le 38$ contact-determinant envelope on $Y_{2,2,\C}$.)} Sharpening the projective first-jet degree-$6{,}248$ bound of Theorem~\ref{thm:strong-ggl-hyperbolicity-v16}, consider the contact determinants
+\[
+D(P_1,P_2,P_3) \;=\; \det\bigl(\partial_S P_i,\; \partial_T P_i,\; S\partial_u P_i+T\partial_v P_i\bigr)
+\;\in\; H^0\bigl(Y_{2,2},\,\operatorname{Sym}^{m_1+m_2+m_3-1}\Omega^1\otimes K_{Y_{2,2}}\bigr)
+\]
+formed from $A=\omega_2$, the first quartic $B$, and the seven sextics $C_1,\dots,C_7$. Their thirty cleared binary resultants have homogeneous greatest common divisor~$G$ of degree $\le 127$ (certified modulo $1009$ along $v=3u+7$ in \texttt{contact\_certificate.py} and \texttt{contact\_line.py}: affine gcd degree $114$ plus infinity order~$13$). Stripping the forced reflection and inertia factors $\Delta_{14}^2 L_\infty^5 (D_+D_-)^{28}$ ($28+5+56=89$) produces an explicit nonzero rational plane form $E_{38}\in\Q[U,V,W]$ of degree at most \emph{$38$} whose zero locus contains the plane image of every genus-$0$ or genus-$1$ curve on $Y_{2,2,\C}$ meeting $U_{2,2}$ (and hence every entire holomorphic curve $\C\to Y_{2,2,\C}$ outside $\Delta_{15}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Any dominant rational self-map induces an isomorphism on $H^0(\widetilde{\mathcal S}_\C,K)$ ($p_g=5$) and thus a projective stabilizer of the birational canonical model $\Sigma=\{S_1=S_2,\; 4L^4-4S_1L^2+A^2+B^2=0\}\subset\mathbf P^4$ ($S_1=A_0^2+A_3^2$, $S_2=A_1^2+A_2^2$, $A=A_0^2-A_3^2$, $B=A_1^2-A_2^2$). Fixing the vertex of the unique quadric cone forces $(v,L)\mapsto(Mv,\lambda L)$, normalizing $\lambda=1$ preserves the unique rank-$2$ pencil members $S_1,S_2$, so $M$ acts by independent elements of $O(2,\C)$ on $(A_0,A_3)$ and $(A_1,A_2)$ (up to swap). On $S_1=S_2=1$, setting $z=A_0+iA_3, w=A_1+iA_2$ gives $4(A^2+B^2)=z^4+z^{-4}+w^4+w^{-4}+4$ (Lean~4 Theorem~28.3), locking both torus scalars to $4$th roots of unity and yielding all $8\cdot 8\cdot 2=128$ signed square symmetries (\texttt{verify\_group.py}).
+
+(2) Sparse character-separated echelon reduction in \texttt{higher\_symmetric.py} at $p=113,257$ certifies full rank for every $2\le m\le 20$ (sum of ambient dimensions $24{,}561$, reaching $4{,}712$ at $m=20$). For $E^{\mathrm{GG}}_{2,m}$, $m=1,2$ follow from $h^0(\Omega^1)=h^0(\operatorname{Sym}^2\Omega^1)=0$; at $m=3$, $H^0(C_0\times\overline{C_0},\operatorname{Sym}^3\Omega^1)^G=0$ forces any lift of a canonical $2$-form $\alpha_e\wedge\beta_e$ ($|e|\in\{3,4\}$) to be the Wronskian jet $W_e$, whose $(X')^2S'$-coefficient in the nodal blowup chart $X=\xi^2, S=\eta/\xi$ has a genuine simple pole of residue $\frac34 f(0)g(0)\ne 0$; at $m=4$, $K_{\widetilde{\mathcal S}}\otimes\Omega^1_{\widetilde{\mathcal S}}$ vanishes because $H^0(C_0,K_{C_0})_e$ requires $|e|\in\{3,4\}$ while $H^0(\overline{C_0},K^{\otimes 2})_e$ requires $2-|e|\ge 0$.
+
+(3) Complete details appear in Paper~2, Theorem~4.6: along any curve of genus $g\le 1$, differentiating $P_i(u,v;u',v')=\text{const}$ yields column dependence of every $D(P_1,P_2,P_3)$, so every binary resultant of two odd-degree determinants ($d,e\in\{11,13,15,17\}$, canonical weight $k=de+d+e$, cleared degree $4k-7\in\{565,885,1285\}$) vanishes along its plane image. Local reflection B\'ezout inequalities give pullback order $\ge 1^2+4=5$ along each branch line (hence cleared order $v\ge 2$ from $2v+1\ge 5$, yielding $\Delta_{14}^2$), order $\ge 5$ along $L_\infty$ (unramified negation reflection), and order $\ge 5^2+4=29$ along each unbranched diagonal $D_\pm$ (since every regular symmetric differential restricts to~$0$ on the rational diagonal lifts, raising the tangential multiplicity to $1+2+2=5$). Dividing $G$ by $\Delta_{14}^2 L_\infty^5 (D_+D_-)^{28}$ gives $\deg E_{38}\le 127-28-5-56=38$ (Lean~4 Theorem~28.4).
+\end{proof}
+
+\subsection{Prescribed-Radius Hasse Failures, Quarter-Density Detection, Finite-Place Barriers, and Infinite Kernel Exclusions}
+\label{subsec:v23-prescribed-radii-hasse-barriers}
+
+\begin{theorem}[Prescribed radii, Hasse failures, finite-place barrier, and arbitrary-rank kernel family]
+\label{thm:v23-paper4-summary}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Dense single-radius genus-$9$ Hasse failures and explicit Brauer--Manin obstruction.)} For $c=A/B\in\Q_{>0}\setminus\{1\}$, the fixed-radius locus $r_0=c$ is a smooth geometrically connected genus-$9$ curve $C_c/\Q$ cut out by $q_j/q_0\in\square$ ($j=1,2,3$; Lean~4 Theorem~28.5). Rational radii $c$ with $C_c(\mathbf A_\Q)\ne\emptyset$ (real point in $(0,1)^2$ for $0<c<\sqrt 2$) and $C_c(\Q)=\emptyset$ are dense in $\R_{>0}$ and infinite in every open subinterval, constructed from the base radius $c=71/120$ ($4$-class descent mod $23, 125$, unramified Brauer class $(-23,t^2+1)\in\operatorname{Br}(C_c)[2]$ with constant invariant sum~$1/2$, and Green--Tao's complexity-$2$ prime-tuple theorem~\cite{greentao2010}; \texttt{radius\_descent.py}, \texttt{verify\_radius\_examples.py}, Lean~4 Theorem~28.5). A rank-$0$ example occurs at $c=257/360$ (\texttt{check\_fixed\_radius.py}, \texttt{check\_rank.gp}).
+
+\item \emph{(Locally soluble genus-$17$ covers failing globally, even with two rank-$2$ quotients.)} At both $c=223/840$ and $c=3871/3960$, the smooth genus-$17$ common-squareclass cover $D_c$ ($q_0,q_1,q_2,q_3\in\square$) has points over $\R$ and every $\Q_p$, yet $C_c(\Q)=D_c(\Q)=\emptyset$: at $223/840$ the diagonal quotient $E^{\mathrm{diag}}_{A,B}:v'^2=u'(u'^2+2Hu'+(A^2-2B^2)^2)$ has rank~$0$ (\texttt{full\_descent\_223.py}, \texttt{full\_descent\_223\_rank.gp}); at $3871/3960$, \emph{both} $E^{\mathrm{adj}}_{A,B}$ and $E^{\mathrm{diag}}_{A,B}$ have rational rank~$2$, yet a coupled mod-$4$ Mordell--Weil sieve over $\{13,17,19,31,37\}$ rules out all $128^2=16{,}384$ coset pairs (\texttt{full\_descent\_3871.py}, \texttt{full\_descent\_3871\_ranks.gp}, \texttt{full\_descent\_3871\_sieve.py}).
+
+\item \emph{(Sharp quarter-density detection and cyclotomic Brauer equivalence for two adjacent distances.)} For any prescribed $r_0=a, r_1=b\in\Q_{>0}$, either a rational completion exists or local solubility fails for a set of primes of lower density $\ge 1/4$ (and relative lower density $\ge 1/4$ among $p\equiv 3\pmod 4$); both bounds are sharp, witnessed by $(3/4,5/4)$ with independent squareclasses $17, 65$ (\texttt{maps\_and\_pairs.py}, Lean~4 Theorem~28.5). Consequently, on $V=\{r_0r_1r_2r_3\ne 0\}$, the subgroup $A\subset\operatorname{Br}(V)$ of cyclic algebras $(\chi,r_0),(\chi,r_1)$ for odd-order $p$-power-conductor characters ($p\equiv 3\pmod 4$) satisfies $V(\mathbf A_\Q)^A\ne\emptyset\iff V(\Q)\ne\emptyset$, whereas single-radius cyclic algebras from $r_0$ alone vanish on $C_{71/120}(\mathbf A_\Q)\ne\emptyset$.
+
+\item \emph{(Finite-place barrier for three rational distances.)} For every finite set of primes~$S$, nonempty open region $\mathcal B\subset\R^2$, and finite set of positive rational squareclasses~$F$, there are infinitely many points in $\mathcal B\cap\Q^2$ (off edges, midlines, and diagonals) with $r_0,r_1,r_2\in\Q_{>0}$ while $r_3^2\in\Q_p^{\times 2}$ for all $p\in S$ and $\sfpart(r_3^2)\notin F$ (pairwise coprime $>1$; proved via good reduction at $11,13$ in \texttt{verify\_finite\_place\_barrier.py}, formal-group finite-index neighborhoods, real density, and Faltings~\cite{faltings1983} on genus-$5$ twists).
+
+\item \emph{(Arbitrary-rank two-prime canonical-kernel obstruction for unbounded $\omega(n)$.)} Every squarefree $n>1$ with $n\equiv 1\pmod 8$ and all prime factors $\equiv\pm 1\pmod 8$ having a prime factor $\ell\equiv 7\pmod 8$ with $\leg{\ell}{11}=-1$ and $\leg{q}{\ell}=\leg{q}{11}=1$ for all $q\mid(n/\ell)$ is unconditionally excluded as a canonical kernel across the entire plane in arbitrary Mordell--Weil rank (forcing contradictory $T_n$-bits $e=0$ at $p=2$ via $4\Z_2[i]$-invariance and $e=1$ at $p=11$ across all $216$ $\F_{121}$-cases in \texttt{check\_norm\_coset.py}, \texttt{verify\_kernel\_161.py}, and \texttt{verify\_semiprime\_family.py}). In particular, this excludes $n=7p$ for all primes $p\equiv 23\pmod{6160}$ and infinite families with arbitrarily many prime factors (adjoining primes $q\equiv 1\pmod{6160}$ to $n=161$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Complete proofs and standalone verification scripts appear in the companion Paper~4 (\texttt{paper4\_prescribed\_radii\_hasse\_barriers/}).
+\end{proof}

@@ -1,6 +1,6 @@
 \section{The Bogomolov-Positive Bidouble Cover \texorpdfstring{$Y_{2,2}$}{Y\_\{2,2\}}, Symmetric Differentials, Low-Genus Containing Curve, and the Hidden Sextic}\label{sec:bogomolov-ggl-Y22}
 
-Passing from $\widetilde{\mathcal S}$ ($c_1^2-c_2+\tfrac58 n_2=-31<0$) to the degree-$4$ bidouble cover $Y_{2,2}\to\widetilde{\mathcal S}$ branched over $B_{\mathrm{edge}}+B_{\mathrm{mid}}$ crosses into the Bogomolov-positive regime $c_1^2>c_2$. We prove its exact Chern numbers and $192$ $(-2)$-curves in characteristic~$0$, certify characteristic-$0$ regularity of explicit symmetric $2$-, $4$-, and $6$-differentials across an exhaustive SNC plane-arrangement resolution, prove $\dim_\C H^0(Y_{2,2},\operatorname{Sym}^2\Omega^1)=1$ across all $64$ characters, prove zero non-degenerate rational curves on $Y_{2,2,\C}$, establish an explicit plane curve of degree at most $6{,}248$ containing the image of every genus-$0$ or genus-$1$ curve on $Y_{2,2,\C}$ outside the degree-$15$ boundary arrangement, and reconcile this with the genus-$17$ pullback of the hidden rational sextic~$D$.
+Passing from $\widetilde{\mathcal S}$ ($c_1^2-c_2+\tfrac58 n_2=-31<0$) to the degree-$4$ bidouble cover $Y_{2,2}\to\widetilde{\mathcal S}$ branched over $B_{\mathrm{edge}}+B_{\mathrm{mid}}$ crosses into the Bogomolov-positive regime $c_1^2>c_2$. We prove its exact Chern numbers and $192$ $(-2)$-curves in characteristic~$0$, certify characteristic-$0$ regularity of explicit symmetric $2$-, $4$-, and $6$-differentials across an exhaustive SNC plane-arrangement resolution, prove $\dim_\C H^0(Y_{2,2},\operatorname{Sym}^2\Omega^1)=1$ across all $64$ characters, prove zero non-degenerate rational curves on $Y_{2,2,\C}$, establish an explicit rational plane form of degree at most $38$ via contact determinants containing the image of every genus-$0$ or genus-$1$ curve on $Y_{2,2,\C}$ outside the degree-$15$ boundary arrangement, and reconcile this with the genus-$17$ pullback of the hidden rational sextic~$D$.
 
 \subsection{\texorpdfstring{Characteristic-$0$ invariants and minimality of $Y_{2,2}\to\widetilde{\mathcal S}$}{The minimal bidouble cover}}\label{ssec:bogomolov-Y22}
 
@@ -98,7 +98,7 @@ Write a character of $(\Z/2\Z)^6$ as $(e_0,\dots,e_3;e_E,e_M)\in\{0,1\}^6$ with 
 Every entry has full column rank except the top-left trivial character $(0;0,0)$, which has rank $137$ (nullity~$1$). Since good-prime specialization gives an upper bound on characteristic-$0$ dimension and $\omega_2$ is nonzero and globally regular in characteristic~$0$ by Lemma~\ref{lem:chart-coverage}, $\dim_\C H^0(Y_{2,2},\operatorname{Sym}^2\Omega^1_{Y_{2,2}})=1$.
 \end{proof}
 
-\subsection{\texorpdfstring{Effective Bogomolov Theorem and explicit degree-$\le 6{,}248$ containing curve on $Y_{2,2,\C}$}{Effective Bogomolov and low-genus containing locus}}\label{ssec:Y22-effective-bogomolov}
+\subsection{\texorpdfstring{Effective Bogomolov Theorem and explicit degree-$\le 38$ containing curve on $Y_{2,2,\C}$}{Effective Bogomolov and low-genus containing locus}}\label{ssec:Y22-effective-bogomolov}
 
 Let $U_{2,2}\subset Y_{2,2,\C}$ denote the finite \'etale open preimage of the plane complement of the degree-$15$ boundary arrangement $\Delta_{15}:=\{L=0\}\cup\{Q_0Q_1Q_2Q_3=0\}\cup\{uv(u^2-\tfrac14)(v^2-\tfrac14)=0\}$.
 
@@ -134,26 +134,73 @@ Neither $2h=5$ nor $2h=-1$ is a component of $S_6=0$. The two squareclasses have
 Thus no rational curve on $Y_{2,2,\C}$ maps into $U_{2,2}\setminus\{u^2=v^2\}$.
 \end{proof}
 
-\begin{theorem}[Explicit degree-$\le 6{,}248$ containing curve for all genus-$0$ and genus-$1$ curves on $Y_{2,2,\C}$]\label{thm:strong-ggl-hyperbolicity}
-Let $V_6\subset H^0(Y_{2,2},\operatorname{Sym}^6\Omega^1_{Y_{2,2}})$ be the $7$-dimensional characteristic-$0$ system spanned by the seven integer tensors in \texttt{sections\_integer.txt} (certified globally regular by Lemma~\ref{lem:chart-coverage}). Then there exists an explicit nonzero plane polynomial $R(u,v)\in\Q[u,v]$ of total degree at most $6{,}248$ such that the plane image of \emph{every} curve of geometric genus $0$ or $1$ on $Y_{2,2,\C}$ meeting $U_{2,2}$ lies in $R(u,v)=0$. In particular:
+\begin{theorem}[Explicit degree-$\le 38$ containing curve for all genus-$0$ and genus-$1$ curves on $Y_{2,2,\C}$]\label{thm:strong-ggl-hyperbolicity}
+Let $A=\omega_2\in H^0(Y_{2,2},\operatorname{Sym}^2\Omega^1)$, let $B\in H^0(Y_{2,2},\operatorname{Sym}^4\Omega^1)$ be the first integer quartic in \texttt{quartics\_integer.txt}, and let $C_1,\dots,C_7\in H^0(Y_{2,2},\operatorname{Sym}^6\Omega^1)$ be the seven integer sextics in \texttt{sections\_integer.txt} (all certified globally regular in characteristic~$0$ by Lemma~\ref{lem:chart-coverage}). Then there exists an explicitly defined nonzero homogeneous plane form $E_{38}\in\Q[U,V,W]$ of degree at most~$38$ such that the plane image of \emph{every} curve of geometric genus $0$ or $1$ on $Y_{2,2,\C}$ meeting $U_{2,2}$ lies in $E_{38}=0$. In particular:
 \begin{enumerate}
-\item the sum of the degrees of all distinct plane image curves of genus-$\le 1$ curves on $Y_{2,2,\C}$ meeting $U_{2,2}$ is at most $6{,}248$;
-\item the inverse image of $\{R=0\}\cup\Delta_{15}$ in $Y_{2,2,\C}$ is a fixed proper Zariski-closed subset of dimension~$1$ containing every rational curve, every elliptic curve, and (by McQuillan~\cite{mcquillan1998} and uniformization) every non-constant entire holomorphic curve $\C\to Y_{2,2,\C}$.
+\item the sum of the degrees of all distinct plane image curves of genus-$\le 1$ curves on $Y_{2,2,\C}$ meeting $U_{2,2}$ is at most~$38$;
+\item the inverse image of $\{E_{38}=0\}\cup\Delta_{15}$ in $Y_{2,2,\C}$ is a fixed proper Zariski-closed subset of dimension~$1$ containing every rational curve, every elliptic curve, and (by McQuillan~\cite{mcquillan1998} and uniformization) every non-constant entire holomorphic curve $\C\to Y_{2,2,\C}$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-On $U_{2,2}$, the projection to $\mathbf P^2\setminus\Delta_{15}$ is finite \'etale. In the common trivialization~\eqref{eq:tensor-ansatz} for $V_6$, write $P_1,\dots,P_7$ for the binary sextics in $[S:T]=[du:dv]$ obtained by clearing $H_6$. Put $Q_x=u(u^2-\tfrac14)$ and $Q_y=v(v^2-\tfrac14)$. By Lemma~\ref{lem:chart-coverage}, the numerator polynomials for $S^6, S^5T, \dots, T^6$ before clearing have plane degree bounds $27,24,27,24,27,24,27$, and their clearing multipliers are $Q_y^3, Q_xQ_y^3, Q_xQ_y^2, Q_x^2Q_y^2, Q_x^2Q_y, Q_x^3Q_y, Q_x^3$ (degrees $9,12,9,12,9,12,9$). Hence every coefficient of every $P_i$ has plane degree at most $36$. Form the $7\times 4$ projective first-jet matrix with rows $(\partial_S P_i, \partial_T P_i, \partial_u P_i, \partial_v P_i)$. Its $35$ maximal $4\times 4$ minors $D_I(u,v;S,T)$ are homogeneous of degree $5+5+6+6=22$ in $(S,T)$ with plane coefficient degrees at most $36+36+35+35=142$.
+We construct $E_{38}$ in four steps via contact determinants (sharpening the baseline projective first-jet resultant of two $4\times 4$ minors of $C_1,\dots,C_7$, which already gives an explicit containing curve of degree at most $6{,}248$, certified in \texttt{projective\_fiber.py}).
 
-At $(u,v)=(1,2)$, set $S=1, T=t$. By Euler's identity $S\partial_S P_i + T\partial_T P_i = 6P_i$, the four columns are equivalent to $(P_i, \partial_u P_i, \partial_v P_i, \partial_t P_i)$. Exact integer polynomial arithmetic in \texttt{projective\_fiber.py} certifies that the primitive gcd in $\Q[t]$ of the two minors $D_{1234}(1,2;1,t)$ and $D_{1235}(1,2;1,t)$ equals~$1$. On the opposite projective tangent chart $[S:T]=[0:1]$ at $(1,2)$, after scaling each section by $4^4$, the minor $D_{1234}$ reduces modulo~$1009$ to $539\not\equiv 0$ (\texttt{projective\_fiber.py}). Therefore the two binary degree-$22$ forms $D_{1234}(1,2;S,T)$ and $D_{1235}(1,2;S,T)$ have no common root on $\mathbf P^1_{[S:T]}$, so their resultant
+\emph{Step 1: Contact determinants.} In affine coordinates $(u,v)$ write $P_i(u,v;S,T)$ for the evaluation of a symmetric $m_i$-differential on $(S,T)$. For any triple $(P_1,P_2,P_3)$ of weights $(m_1,m_2,m_3)$, define
 \[
-R(u,v) \;:=\; \operatorname{Res}_{S,T}\bigl(D_{1234},\, D_{1235}\bigr) \;\in\; \Q[u,v]
+D(P_1,P_2,P_3) \;:=\; \det\bigl(\partial_S P_i,\; \partial_T P_i,\; S\partial_u P_i + T\partial_v P_i\bigr)_{i=1,2,3},
 \]
-is nonzero at $(1,2)$. Because the resultant has bidegree $(22,22)$ in the two coefficient lists, $\deg R \le 22\cdot 142 + 22\cdot 142 = 6{,}248$.
+homogeneous of degree $d=m_1+m_2+m_3-1$ in $(S,T)$. Under a local coordinate change with Jacobian~$J$, the first two columns transform by~$J$ while the third shifts by a linear combination of the first two (coming from second derivatives evaluated twice on $(S,T)$), so $D$ transforms by $\det(J)$ in addition to the binary action of~$J$. Hence $D(P_1,P_2,P_3)$ defines a natural global section in $H^0(Y_{2,2},\operatorname{Sym}^d\Omega^1_{Y_{2,2}}\otimes K_{Y_{2,2}})$.
 
-Now let $\phi:C\to Y_{2,2,\C}$ be a non-constant morphism from a smooth projective curve of genus $g\le 1$ meeting $U_{2,2}$, and let $\widetilde\phi:C\to\mathbf P(\Omega^1_{Y_{2,2}})$ be its tangent lift, with ramification divisor $R_\phi\ge 0$. The tautological bundle $\widetilde\phi^*\OO_{\mathbf P(\Omega^1)}(6)\cong(\Omega^1_C(-R_\phi))^{\otimes 6}$ has degree $6(2g-2-\deg R_\phi)\le 0$. Thus either every section in $V_6$ vanishes identically along $\widetilde\phi(C)$ (in which case Euler's identity forces a linear relation between the first two columns of the $7\times 4$ matrix), or else the induced rational map $\Phi_6\circ\widetilde\phi:C\dashrightarrow\mathbf P^6$ is constant (in which case the differential of $\Phi_6$ kills the nonzero tangent vector to $\widetilde\phi(C)$ at a general point over $U_{2,2}$, again forcing rank $\le 3$). In both cases every $4\times 4$ minor $D_I$ vanishes along $\widetilde\phi(C)$, so $R(u,v)=0$ along the plane image of~$C$.
+Let $\phi:C\to Y_{2,2,\C}$ be a non-constant morphism from a smooth projective curve of genus $g\le 1$ meeting $U_{2,2}$. If $g=0$, $\phi$ annihilates every positive symmetric differential. If $g=1$, choose a local uniformizer integrating a fixed nonzero global $1$-form on~$C$; the pullback of each $P_i$ is then a constant multiple of a power of that $1$-form, so $P_i(u(t),v(t);u'(t),v'(t))$ is constant along the parametrized curve. Differentiating in~$t$ yields in both cases
+\[
+u''\partial_S P_i + v''\partial_T P_i + (S\partial_u + T\partial_v)P_i \;=\; 0,
+\qquad (S,T)=(u',v'),
+\]
+forcing the three columns of $D(P_1,P_2,P_3)$ to be linearly dependent along the lifted tangent at every general point over $U_{2,2}$.
 
-Finally, by McQuillan's theorem~\cite{mcquillan1998} for surfaces of general type with $c_1^2>c_2$, any non-constant entire holomorphic curve $\C\to Y_{2,2,\C}$ has algebraic curve closure; lifting to the normalization gives geometric genus $\le 1$ by uniformization, placing its image in the same closed locus.
+\emph{Step 2: Binary resultants and canonical degrees.} Take two contact determinants $D_1,D_2$ of odd tangent degrees $d,e$ (each in our family has $d,e\in\{11,13,15,17\}$). Under a coordinate change with Jacobian~$J$, their homogeneous binary resultant $R=\operatorname{Res}_{S,T}(D_1,D_2)$ scales by $\det(J)^{de}$ from the binary substitution and by $\det(J)^{d+e}$ from the $K_{Y_{2,2}}$-twists, giving a regular $k$-canonical form on $Y_{2,2}$ of odd weight $k=de+d+e$. Descending to $\mathbf P^2$, the fourteen affine branch lines are the six lines $q(u)q(v)=0$ ($q(x)=x(x^2-\tfrac14)$) and the eight isotropic lines $Q_0Q_1Q_2Q_3=0$, each of generic inertia~$2$, while the generic line at infinity $L_\infty$ is unramified (all radicands have even degree). Along a simple branch line of inertia~$2$, a rational $k$-canonical form of order $s$ downstairs pulls back to order $2s+k$ on $Y_{2,2}$; regularity permits a pole of order at most $(k-1)/2$. Writing $\Delta_{14}$ for the homogenized product of the fourteen affine branch lines, the cleared downstairs form is a global section of
+\[
+K_{\mathbf P^2}^{\otimes k}\!\left(\frac{k-1}{2}\Delta_{14}\right)
+\;\cong\;
+\OO_{\mathbf P^2}\bigl(-3k + 7(k-1)\bigr)
+\;=\;
+\OO_{\mathbf P^2}(4k-7).
+\]
+Putting $H=q(u)q(v)\prod_{j=0}^3 Q_j$ and letting $P_A,P_B,P_{C_i}$ be the polynomial numerators after clearing $H,H^2,H^3$ (locally multiplying a weight-$m$ differential by $h^m$ with $h^2=H$), Euler's identity $S\partial_S P_i + T\partial_T P_i = m_i P_i$ shows that the derivatives of $h$ add a common multiple of the first two columns to the third column of~$D$, so the cleared determinant equals $H^{(m_1+m_2+m_3)/2}D$. Clearing the resultant by $H^{(k-1)/2}$ leaves, up to a nonzero rational constant, the exact affine polynomial
+\[
+R_{4k-7}(u,v) \;=\; \frac{\operatorname{Res}_{S,T}\bigl(D_{\mathrm{clr},1},\,D_{\mathrm{clr},2}\bigr)}{H^{(de+1)/2}},
+\]
+homogenized to degree $4k-7$. For the simplest pair $D(A,B,C_1)$ and $D(A,B,C_2)$ ($d=e=11$, $k=143$, $4k-7=565$, dividing by $H^{61}$), exact arithmetic in \texttt{contact\_certificate.py} verifies that at $(u,v)=(1,2)$ (off all branch lines mod~$1009$) both determinants have nonzero $T^{11}$-coefficients modulo~$1009$ and univariate resultant $579\not\equiv 0\pmod{1009}$, already certifying a nonzero plane curve of degree at most~$565$.
+
+\emph{Step 3: Combining thirty resultants.} Consider the $30$ pairs of triples:
+\begin{itemize}
+\item $(A,B,C_i)$ with $(A,B,C_j)$ for $1\le i<j\le 7$ ($21$ pairs, $d=e=11$, deg~$565$);
+\item $(A,C_1,C_j)$ with $(B,C_j,C_{j+1})$ for $2\le j\le 6$ ($5$ pairs, $(d,e)=(13,15)$, deg~$885$);
+\item $(C_1,C_j,C_{j+1})$ with $(C_j,C_{j+1},C_{j+2})$ for $2\le j\le 5$ ($4$ pairs, $d=e=17$, deg~$1{,}285$).
+\end{itemize}
+Let $G\in\Q[U,V,W]$ be the primitive integral homogeneous greatest common divisor of all nonzero cleared resultants in this family; every geometrically irreducible plane image curve over~$\C$ of a genus-$\le 1$ curve on $Y_{2,2,\C}$ meeting $U_{2,2}$ divides~$G$ (since gcd over~$\Q$ commutes with base change to~$\C$). Restricting to the projective line $v=3u+7$ over $\F_{1009}$ (where the leading coefficient of $H$ is a unit, so Gauss's lemma guarantees divisibility by $H^{(de+1)/2}$ commutes with reduction mod~$1009$), the exact PARI/GP computation emitted by \texttt{contact\_line.py} (\texttt{contact\_line\_3\_7.txt}) checks that every binary determinant retains its exact tangent degree $d,e$ generically on the line and yields:
+\begin{itemize}
+\item after the first $21$ pairs: maximum affine degree $552$, affine gcd degree $174$, homogeneous gcd degree $187$;
+\item after the next $5$ pairs: homogeneous gcd degree $129$;
+\item after the final $4$ pairs: affine gcd degree $114$, common infinity multiplicity $13$, hence homogeneous binary gcd degree $114+13=127$.
+\end{itemize}
+Since at least one restricted resultant is nonzero mod~$1009$, the primitive integral form~$G$ cannot vanish identically on the line mod~$1009$, so $\deg G\le 127$ in characteristic~$0$.
+
+\emph{Step 4: Removing forced reflection and inertia divisors.} Consider a smooth local reflection $(e,h)\mapsto(-e,h)$ fixing every even-weight tensor $F(e,h;a,b)$ under consideration. Along the tangential direction $b=1$, $F(e,h;a,1)$ is even in $(e,a)$, so $\partial_a F\in(e,a)$ and every contact determinant vanishes to order $\ge 1$ in $(e,a)$; if moreover $F(0,h;0,1)\equiv 0$, then $F,\partial_b F=mF-a\partial_a F$, and $a\partial_e F+\partial_h F$ all lie in $(e,a)^2$, raising the determinant order to at least $1+2+2=5$. Along the normal direction $a=1$, $F(e,h;1,b)$ is even in $(e,b)$, so $\partial_b F$ and $\partial_e F+b\partial_h F$ both lie in $(e,b)$, giving determinant order $\ge 2$. Over the local ring of the reflection divisor, the resultant valuation of two primitive binary forms of degrees $d,e\ge 11$ with multiplicities $\ge j\in\{1,5\}$ at the tangential point and $\ge 2$ at the normal point is at least $j^2+4$ by the local B\'ezout inequality; if either form carries a factor $e^{c_i}$, dividing it out adds $ec_1+dc_2$ to the resultant while lowering the intersection bound by at most $(j+2)(c_1+c_2)$, which is strictly compensated since $d,e\ge 11$. Applying this to the three reflection loci:
+\begin{enumerate}
+\item[(a)] \emph{Fourteen branch lines $\Delta_{14}$:} upstairs on $Y_{2,2}$, the inertia involution fixes all pulled-back tensors, forcing pullback order $\ge 1^2+4=5$. If the cleared plane resultant has order~$v$ along a branch line, its $k$-canonical pullback has order $2v+1$ (since $(k-1)/2$ poles were cleared), forcing $2v+1\ge 5$, hence $v\ge 2$ on all $14$ lines ($\Delta_{14}^2$, degree~$28$).
+\item[(b)] \emph{Line at infinity $L_\infty$:} in local coordinates $e=1/u, h=v/u$, simultaneous negation $(u,v)\mapsto(-u,-v)$ acts as $e\mapsto -e$ and preserves all tensors (\texttt{contact\_certificate.py}), while $L_\infty$ is generically unramified, forcing order $\ge 5$ along $L_\infty$ ($L_\infty^5$, degree~$5$).
+\item[(c)] \emph{Diagonals $D_+, D_-$ ($u=\pm v$):} the coordinate-swap reflections $(u,v)\mapsto(\pm v,\pm u)$ fix every tensor in our family (verified in \texttt{contact\_certificate.py}). Over~$\C$, each diagonal already splits into rational curves on $\widetilde{\mathcal S}_\C$, and on $Y_{2,2,\C}$ the midpoint and edge radicands $uv$ and $(u^2-\tfrac14)(v^2-\tfrac14)$ are squares up to constants along $u=\pm v$, so each diagonal lifts to rational curves on $Y_{2,2,\C}$ on which every regular symmetric differential restricts to zero. Hence $F(0,h;0,1)\equiv 0$, giving $j=5$ and order $\ge 5^2+4=29$ along each unbranched diagonal.
+\end{enumerate}
+Therefore $\Delta_{14}^2 L_\infty^5 (D_+D_-)^{28}$ divides $G$ in $\Q[U,V,W]$. Defining the explicit envelope
+\[
+E_{38} \;:=\; \frac{G}{\Delta_{14}^2 L_\infty^5 (D_+D_-)^{28}} \;\in\; \Q[U,V,W],
+\]
+each diagonal $D_\pm$ still divides $E_{38}$ to order at least~$1$, every genus-$\le 1$ image curve meeting $U_{2,2}$ divides $E_{38}$, and
+\[
+\deg E_{38} \;\le\; 127 - 28 - 5 - 56 \;=\; 38.
+\]
+Finally, by McQuillan's theorem~\cite{mcquillan1998} for surfaces of general type with $c_1^2>c_2$, any non-constant entire holomorphic curve $\C\to Y_{2,2,\C}$ has algebraic curve closure; lifting to the normalization gives geometric genus $\le 1$ by uniformization, placing its image in $\{E_{38}=0\}\cup\Delta_{15}$.
 \end{proof}
 
 \begin{remark}[Descent from $Y_{2,2,\C}$ to $\widetilde{\mathcal S}_\C$]\label{rem:Y22-vs-Stilde-descent}

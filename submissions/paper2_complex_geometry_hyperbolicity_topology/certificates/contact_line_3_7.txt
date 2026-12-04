@@ -1,0 +1,4 @@
+mixed group maximum degree = 552, gcd degree = 174, homogeneous gcd = 187
+after additional mixed triples degree = 129
+final affine gcd degree = 114, infinity multiplicity = 13, homogeneous gcd degree = 127
+gcd factors = [x, 12; x + 254, 29; x + 272, 2; x + 333, 2; x + 478, 2; x + 504, 2; x + 505, 2; x + 507, 2; x + 508, 29; x + 629, 2; x + 675, 12; x + 690, 2; x + 727, 2; x + 741, 2; x + 843, 2; x + 990, 2; x^2 + 206*x + 358, 4]
