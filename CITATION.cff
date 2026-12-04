@@ -7,16 +7,16 @@ authors:
     given-names: Yuan
     email: y3si@uwaterloo.ca
     affiliation: University of Waterloo
-version: "22.0.2"
-date-released: "2026-12-01"
-doi: 10.5281/zenodo.24736278
+version: "23.0.0"
+date-released: "2026-12-03"
+doi: 10.5281/zenodo.24811865
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24410303
     description: Zenodo Concept DOI (always resolves to the latest version)
   - type: doi
-    value: 10.5281/zenodo.24736278
-    description: Zenodo Version 22.0.2 DOI
+    value: 10.5281/zenodo.24811865
+    description: Zenodo Version 23.0.0 DOI
 repository-code: "https://github.com/SamSi0322/problem-d19-rational-square"
 license: Apache-2.0
 keywords:
