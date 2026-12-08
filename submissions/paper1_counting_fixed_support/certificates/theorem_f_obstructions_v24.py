@@ -155,7 +155,7 @@ def verify_real_g0_deg_le_4():
     # PARI/GP exact char-0 certificates for ODEs, Type I, Type II(b), Type II(a) Case C
     gp_u4 = r'''
 default(parisize, 250000000);
-t; qv; y; s2; A; s1; p; d; X; Y; s; q; K; Lz; Lw; j0;
+t; eps; qv; y; s2; A; s1; p; d; X; Y; s; q; K; Lz; Lw; j0;
 
 {
 \\ d=4 (2,2,0)-(2,0,2) Laurent ODE:
@@ -192,6 +192,13 @@ check_typeI(P4_poly) = {
   my(F=vector(3, k, subst(e[k+1], A, A_sub)));
   [gcd(polresultant(F[1], F[2], s2), polresultant(F[1], F[3], s2)), F]
 };
+eval_omw_at(t0, zv, dzv, Q2v, Av) = {
+  my(te = t0 + eps + O(eps^2));
+  my(z0 = subst(zv, t, te), dz0 = subst(dzv, t, te), q0 = subst(Q2v, t, te));
+  my(w0 = (1 + Av*(z0^4 - 1)/(q0^2 * dz0^2)) / z0);
+  my(dw0 = polcoef(w0, 1, eps), zc = polcoef(z0, 0, eps), wc = polcoef(w0, 0, eps));
+  (zc*wc - 1) * dw0^2 / (wc^4 - 1) * t0^2
+};
 {
 pB = d^4 + 16*d^3 + 416*d^2 + 2816*d + 3328; dB = Mod(d, pB); bB = dB + 8; cB = (bB^2+dB^2)/16;
 if(poldegree(check_typeI(t^4 + bB*t^3 + cB*t^2 + dB*t + 1)[1], s1) != 0, error("TypeI OrbB"));
@@ -218,9 +225,12 @@ if(poldegree(G1, s1) != 2 || !polisirreducible(G1), error("TypeI Orb1 G1"));
 s1v = Mod(s1, G1); gs2 = gcd(subst(res1[2][1],s1,s1v), subst(res1[2][2],s1,s1v));
 s2v = -polcoef(gs2,0,s2)/polcoef(gs2,1,s2); Q2v = t^2 + s1v*t + s2v;
 zv = 1 + az1*(t^2+pz1*t+1)^2/t^2; dzv = deriv(zv, t);
-Av = lift((Q2v^2*(az1*deriv(P4_O1,t))^2*Mod(1,P4_O1))/(t^4*Mod(1,P4_O1)));
-wv = (1 + Av*(zv^4-1)/(Q2v^2*dzv^2))/zv; omw = (zv*wv-1)*deriv(wv,t)^2/(wv^4-1)*t^2;
-if(subst(omw, t, 2) == subst(omw, t, 3), error("TypeI Orb1 hit"));
+inv_t4 = lift(Mod(t^4, P4_O1)^(-1));
+dP4_sq = lift(Mod((az1*deriv(P4_O1, t))^2, P4_O1));
+Av = ((Q2v^2 % P4_O1) * ((dP4_sq * inv_t4) % P4_O1)) % P4_O1;
+if(poldegree(Av, t) != 0, error("TypeI Orb1 Av not scalar"));
+Av = polcoef(Av, 0, t);
+if(eval_omw_at(2, zv, dzv, Q2v, Av) == eval_omw_at(3, zv, dzv, Q2v, Av), error("TypeI Orb1 hit"));
 print("PASS_TYPE_I");
 }
 
