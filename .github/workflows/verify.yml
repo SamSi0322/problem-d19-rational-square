@@ -9,7 +9,7 @@ on:
 
 jobs:
   lean4:
-    name: Lean 4 (28 modules)
+    name: Lean 4 (29 modules)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -35,7 +35,7 @@ jobs:
           ERRS=$(grep -icE 'error:|warning:' /tmp/lean_audit.out || true)
           echo "PRINTED=$PRINTED EXPECTED=$EXPECTED SORRY=$SORRY NATIVE=$NATIVE ERRS=$ERRS"
           test "$PRINTED" -eq "$EXPECTED"
-          test "$PRINTED" -eq 240
+          test "$PRINTED" -eq 246
           test "$SORRY" -eq 0
           test "$NATIVE" -eq 0
           test "$ERRS" -eq 0
@@ -69,6 +69,7 @@ jobs:
           gp -fq -s 2G analytic.gp
           gp -q -f < adjacent_ranks.gp
           python3 adjacent_sieve.py
+          python3 theorem_f_obstructions_v24.py
 
       - name: Verify Paper 2 scripts
         working-directory: submissions/paper2_complex_geometry_hyperbolicity_topology/certificates
@@ -84,6 +85,7 @@ jobs:
           python3 projective_fiber.py
           python3 contact_certificate.py
           python3 contact_line.py | gp -q -f | diff -u contact_line_3_7.txt -
+          python3 y22_complete_hyperbolicity.py
           python3 quartic_resultant.py | gp -q -f
           python3 check_sextic_charts.py --quadratic | gp -q -f
           python3 check_sextic_charts.py quartics_integer.txt | gp -q -f

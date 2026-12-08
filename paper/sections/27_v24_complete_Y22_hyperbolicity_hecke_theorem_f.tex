@@ -1,0 +1,75 @@
+\section{Complete Strong Green--Griffiths--Lang Hyperbolicity of $Y_{2,2,\C}$, Universal Hecke $(2,4,\infty)$ Rigidity, and Low-Degree / Polynomial-Curve Obstructions (Version~24.0.0)}
+\label{sec:v24-complete-Y22-hecke-theorem-f}
+
+This section records the Version~24.0.0 unconditional breakthroughs across Papers~1 and~2 together with their direct conditional consequences under the standard Bombieri--Lang and Uniform Bombieri--Lang conjectures. Every algebraic elimination, Newton-polygon lower bound, exact characteristic-$0$ division, and congruence calculation is certified by standalone executable Python and PARI/GP scripts in the companion submission packages (\texttt{y22\_complete\_hyperbolicity.py} in Paper~2 and \texttt{theorem\_f\_obstructions\_v24.py} in Paper~1), and all core polynomial, matrix, degree-balance, and parity identities are machine-checked in Lean~4 Module~29 (\texttt{Complete\allowbreak Hyperbolicity\allowbreak Hecke\allowbreak TheoremFV24.lean}).
+
+\subsection{Complete Strong Green--Griffiths--Lang Hyperbolicity of $Y_{2,2,\C}$ ($E_{38}\to\emptyset$)}
+\label{subsec:v24-complete-Y22}
+
+\begin{theorem}[Complete strong Green--Griffiths--Lang hyperbolicity of $Y_{2,2,\C}$]
+\label{thm:v24-complete-Y22}
+On the smooth minimal Bogomolov-positive bidouble cover $Y_{2,2}\to\widetilde{\mathcal S}$ ($c_1^2=736>704=c_2$), let $A=\omega_2$, let $B\in H^0(Y_{2,2},\operatorname{Sym}^4\Omega^1)$ be the first integer quartic, and let $C_1,C_2,C_5\in H^0(Y_{2,2},\operatorname{Sym}^6\Omega^1)$ be the first, second, and fifth integer sextics (all certified globally regular in characteristic~$0$). Forming the four contact determinants
+\begin{align*}
+D_1 &= D(A,B,C_1), & D_2 &= D(A,B,C_5) && (\deg_t=11),\\
+D_3 &= D(A,C_1,C_2), & D_4 &= D(A,C_1,C_5) && (\deg_t=13),
+\end{align*}
+and the primitive homogeneous greatest common divisor $G\in\Q[U,V,W]$ of the three cleared binary resultants $R(D_1,D_2)$, $R(D_1,D_3)$, and $R(D_1,D_4)$:
+\begin{enumerate}
+\item $G$ satisfies the exact characteristic-$0$ degree equality $115\le\deg G\le 115$ and exact factorization
+\[
+G(U,V,W) \;=\; c\cdot\Delta_{12}^2\,(UV)^8\,W^{13}\,(U^2-V^2)^{29}\,(2U^2+2V^2-W^2)^2 \qquad(c\in\Q^\times),
+\]
+where $\Delta_{12}$ is the homogenized product of the $4$ edge lines and $8$ isotropic lines.
+\item Every curve of geometric genus $0$ or $1$ on $Y_{2,2,\C}$, and (by McQuillan~\cite{mcquillan1998} and uniformization) every non-constant entire holomorphic curve $\C\to Y_{2,2,\C}$, maps into $\Delta_{15}\cup\{u^2=v^2\}$. Thus $Y_{2,2,\C}$ contains \emph{zero} non-degenerate rational, elliptic, or entire holomorphic curves (sharpening the degree-$\le 38$ envelope $E_{38}$ of Theorem~\ref{thm:v23-geometry-upgrades}(3) to empty), and $\operatorname{Sp}(Y_{2,2,\C})\subseteq\pi^{-1}(\Delta_{15}\cup\{u^2=v^2\})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Complete proof in Paper~2, Theorem~4.6, certified by \texttt{y22\_complete\_hyperbolicity.py} and Lean~4 Module~29. Restriction to two independent lines and primes ($v=3u+7$ over $\F_{1009}$ and $v=5u+11$ over $\F_{1013}$) yields affine gcd degree $102$ and infinity order~$13$, proving $\deg G\le 115$. Conversely, exact characteristic-$0$ local reflection bounds, $\Q(h)[[e]]$ Newton polygons along the midlines $u=e^2$ (upstairs resultant orders $\ge 27,31,17\implies$ downstairs orders $\ge 13,15,8$) and line at infinity $L_\infty$ (orders $\ge 13,13,13$), and exact $\Q[u,v]$-division along $e=2u^2+2v^2-1$ ($A,C_5,C_2+\frac{606643}{1579}C_1\in(e,S)$ and $B\in(e,S)^2$, giving local B\'ezout orders $\ge 6,2,2$) yield the five coprime factors of total degree $24+58+16+13+4=115\le\deg G$. Finally, the circumcircle $2U^2+2V^2-W^2=0$ pulls back to genus-$3$ curves on $Y_{2,2,\C}$ by Theorem~\ref{thm:Y22-effective-bogomolov-v15}.
+\end{proof}
+
+\subsection{Universal Hecke $(2,4,\infty)$ Rigidity, Real $g=0,d\le 4$ Classification, and Elliptic / Polynomial-Curve Obstructions}
+\label{subsec:v24-hecke-theorem-f}
+
+\begin{theorem}[Universal Hecke $(2,4,\infty)$ rigidity and real genus-$0$ obstructions]
+\label{thm:v24-hecke-g0-deg4}
+In the centered Gaussian coordinates $z=U+iV,w=U-iV$ on $X^{\mathrm{aff}}$ (corners $c\in\mu_4$):
+\begin{enumerate}
+\item \emph{(Universal zero-slack Belyi degree ceiling.)} Every non-degenerate complex curve $C\subset X_\C$ of genus~$g$, Gaussian degree~$d$, and $h$ common poles with zero ramification slack ($b=2d+4-4g-2h>0$) and at least one equal pole order $p_1=q_1$ (automatic over~$\R$ whenever $C$ has a real pole, in particular for every odd~$h$) satisfies
+\[
+d \;\le\; \frac{3}{2}(2g+h-2).
+\]
+In particular, no non-degenerate zero-slack Belyi curve exists over~$\R$ in $(g=0,h=3)$ for $d\ge 2$, $(g=1,h=1)$ over~$\C$ for $d\ge 2$, $(g=0,h=4)$ with a real pole for $d\ge 4$, $(g=0,h=5)$ for $d\ge 5$, or $(g=1,h=2)$ with a real pole for $d\ge 4$.
+\item \emph{(Complete classification of all real genus-$0$ curves of Gaussian degree $d\le 4$.)} Every geometrically irreducible $\R$-defined (in particular $\Q$-defined) genus-$0$ curve $C\subset X_\R$ of Gaussian degree $d\le 4$ (with arbitrary $h_\infty$) projects onto a diagonal, the circumcircle, or the hidden rational sextic~$D$ of Theorem~\ref{thm:v20-rational-sextic} ($d=4,h_\infty=2$, splitting only over $\Q(\sqrt 2)$).
+\item \emph{(Complete exclusion of all real $(g=0,h_\infty=3)$ curves of degree $d\le 6$.)} No non-degenerate $\R$-defined genus-$0$ curve with $h_\infty=3$ has Gaussian degree $d\le 6$ (and for all $d\ge 1$, three-real-pole slack-$1$ curves obey the strict triangle inequality while $p_\infty=2p_1=2p_2$ is excluded). Combined with Gaussian degree parity (Theorem~\ref{thm:v21-singular-elliptic-rational-images}(1)), every hypothetical non-degenerate $\Q$-defined genus-$0$ curve on $X_\Q$ has even Gaussian degree $d\ge 6$ and $h_\infty\ge 3$ (and $d\ge 8$ when $h_\infty=3$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Singular $h_\infty=1$ elliptic curves, complex $(g=1,d\le 4)$ equal-pole curves, and all polynomial parabolas and cubics]
+\label{thm:v24-elliptic-poly-cubics}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Singular genus-$1$ curves with one place at infinity.)} Let $B_0\subset\mathbf A^2_\Q$ be any geometrically integral plane curve---of arbitrary degree, arbitrary singularities, and arbitrary multi-branching at all four corners---whose smooth projective normalization~$B$ has genus $g(B)=1$ and one geometric place at infinity ($h_\infty(B)=1$). Then $B_0(\Q)$ contains only finitely many rational four-distance points. Moreover, no non-degenerate polynomial plane curve $B_0=\{(x(t),y(t)):x,y\in\Q[t]\}$ lifts to $g(C)=0$ on $X_\Q$, and on any non-degenerate $\Q$-defined genus-$0$ curve with $Q_z=Q_w$ one has $M_j\le d-2$ ($0\le j\le 3$).
+\item \emph{(Complex genus-$1$ curves of degree $d\le 4$ with equal pole divisors.)} Every geometrically irreducible complex curve $C\subset X_\C$ of genus $g(C)=1$ and Gaussian degree $d\le 4$ with $\operatorname{div}_\infty(z)=\operatorname{div}_\infty(w)$ is degenerate.
+\item \emph{(All smooth or singular polynomial parabolas and polynomial cubics.)} Every non-degenerate real polynomial plane curve $B_0=\{(x(t),y(t)):x,y\in\R[t]\}$ of degree $m\in\{2,3\}$ (any parabola, or any smooth, cuspidal, or nodal polynomial cubic) lifts only to components of geometric genus $g(C)\ge 2$ on $X_\R$, yielding unconditional finiteness of rational four-distance points over~$\Q$ by Faltings's theorem~\cite{faltings1983}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof summary for Theorems~\ref{thm:v24-hecke-g0-deg4} and~\ref{thm:v24-elliptic-poly-cubics}]
+Complete proofs appear in Paper~1, Theorems~3.5, 3.6, and~6.6, with all finite eliminations certified in exact characteristic~$0$ by the companion script \texttt{theorem\_f\_\allowbreak obstructions\_\allowbreak v24.py} and core algebraic identities machine-checked in Lean~4 Module~29. For Theorem~\ref{thm:v24-hecke-g0-deg4}(1), placing the equal-order cusp at $\infty$ conjugates $H_0$ to $H_1$ by $g_0=\bigl(\begin{smallmatrix}1&\beta\\0&1\end{smallmatrix}\bigr)$ with $\beta=r/m\in\Q$ ($m$ odd); for any odd prime $p\mid m$, $H_0$ lies in an index-$p(p+1)$ congruence subgroup $K(p)\subset\Gamma_0(2)^+$ containing at most two fixed cosets of $J$, forcing $\frac{b}{4d}\le\frac{2}{p(p+1)}\le\frac16$. Theorem~\ref{thm:v24-hecke-g0-deg4}(2)--(3) exhausts all $d\le 4$ real rational pole configurations (via the universal Weierstrass $(X,Y)$ parametrization for $Q_z=Q_w$, Laurent ODEs, $\Q(d)$ and $\Q(\sqrt 2)$ eliminations, and the $300$-case bidegree-$(2,2)$ classification) and all $d\in\{5,6\},h_\infty=3$ pole configurations. Theorem~\ref{thm:v24-elliptic-poly-cubics}(1) uses an odd-$k$ Laurent induction ($\det=4kd^2(d+k)>0$) on the even quadratic differential $\Omega_z=(A_1\wp_B+B_1)(du)^2$ to descend $z,w$ to polynomials $\widetilde z(x),\overline{\widetilde z}(x)$ with at most $s\le 2$ non-real branch places; Theorem~\ref{thm:v24-elliptic-poly-cubics}(2) uses $\Phi_j=\sqrt{(w-c_j^{-1})/(z-c_j)}$ and unique ideals of norms $2,4$ in $\operatorname{End}(E)=\Z[i]$; and Theorem~\ref{thm:v24-elliptic-poly-cubics}(3) forces $s=4$ ($2^{r-1}(s-4)=0$) and rules out all four root configurations of $Q_z(t)$ in characteristic~$0$.
+\end{proof}
+
+\subsection{Conditional Diophantine Consequences under Bombieri--Lang}
+\label{subsec:v24-conditional-chain}
+
+\begin{remark}[Conditional chain under standard Bombieri--Lang / Uniform Bombieri--Lang conjectures]
+\label{rem:v24-conditional-chain}
+Although every theorem above is unconditional, combining our unconditional geometry with the standard Bombieri--Lang, Uniform Bombieri--Lang, and Uniform Mordell conjectures yields five immediate conditional consequences:
+\begin{enumerate}
+\item[\textup{(C1)}] \emph{Complete whole-plane $S$-integral finiteness:} by Theorem~\ref{thm:v20-curvewise-S-integral}, Bombieri--Lang on~$X$ implies finiteness of $\mathcal U(\Q)\cap\Z[S^{-1}]^2$ for \emph{every} finite prime set~$S$, with no restriction on~$g$.
+\item[\textup{(C2)}] \emph{Uniform bound across all canonical kernels~$n$:} by Theorem~\ref{thm:Yn-complete-genus01-classification-v15} ($\operatorname{Sp}(\widetilde Y_{n,\C})\cap\mathcal U_{n,\C}=\emptyset$), Uniform Bombieri--Lang yields an absolute constant~$B_0$, independent of~$n$ and $\rank E_n(\Q)$, such that $\#\mathcal U_n(\Q)\le B_0$ for all~$n\ge 1$.
+\item[\textup{(C3)}] \emph{Uniform bound across all twists of $Y_{2,2}$:} by Theorem~\ref{thm:v24-complete-Y22} (zero non-degenerate exceptional curves), Uniform Bombieri--Lang yields an absolute constant~$B_1$, independent of $(d_1,d_2)$, such that $\#(Y_{2,2}^{(d_1,d_2)}(\Q)\cap U_{2,2})\le B_1$ for all squarefree $(d_1,d_2)$.
+\item[\textup{(C4)}] \emph{Geometric Lang, Zariski non-density, and uniform pencil bounds:} Bombieri--Lang and Uniform Mordell yield finiteness of genus-$\le 1$ curves on $\widetilde{\mathcal S}_\C$, Zariski non-density of $\mathcal U(\Q)$, and uniform absolute bounds across the pencils $C_c$, $C_t$, lines, circles, and fixed-label curves.
+\item[\textup{(C5)}] \emph{Single-gate reduction of whole-plane finiteness of Problem~D19:} under Bombieri--Lang on~$X$, whole-plane finiteness of Problem~D19 is equivalent to the non-existence of a non-degenerate $\Q$-defined curve $C\subset X_\Q$ of genus $g(C)\in\{0,1\}$ with $\#C(\Q)=\infty$. By Theorems~\ref{thm:v19-all-smooth-plane-curves}, \ref{thm:v21-singular-elliptic-rational-images}, \ref{thm:v24-hecke-g0-deg4}, and~\ref{thm:v24-elliptic-poly-cubics}, any hypothetical such curve must be singular and corner-multibranch, with even $d\ge 6, h_\infty\ge 3$ ($d\ge 8$ if $h_\infty=3$) and non-polynomial base when $g(C)=0$, and with $h_\infty(B)\ge 2$ (if $g(B)=1$), non-polynomial-parabola/cubic base, even $d\ge 6$ (if $\operatorname{div}_\infty(z)=\operatorname{div}_\infty(w)$), and positive slack (if $d>\tfrac32 h_\infty$ with a real pole) when $g(C)=1$.
+\end{enumerate}
+\end{remark}

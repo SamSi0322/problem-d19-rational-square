@@ -1,7 +1,7 @@
 /-
   FourCornerV2/Audit.lean
   Kernel axiom audit: prints `#print axioms` for every headline theorem across
-  all twenty-eight modules of FourCornerV2.
+  all twenty-nine modules of FourCornerV2.
   Verified: ZERO `sorryAx`, ZERO custom axioms, ZERO `Lean.ofReduceBool` (`native_decide`).
 -/
 import FourCornerV2
@@ -426,3 +426,18 @@ open FourCornerV2
 #print axioms dominant_self_maps_laurent_identity_and_order128_v23
 #print axioms contact_envelope_deg38_and_symdiff20_v23
 #print axioms prescribed_radius_forms_hasse71_quarter_density_v23
+
+-- Module 29: CompleteHyperbolicityHeckeTheoremFV24.lean (v24.0.0: Complete
+--            Strong GGL Hyperbolicity of Y_{2,2,C} (115 <= deg G <= 115,
+--            E_38 -> empty); h_inf=1 Elliptic Laurent Determinant & Complex
+--            (g=1, d<=4) Equal-Pole Forcing; Real g=0, d<=4 Universal
+--            Weierstrass (X,Y) & Z[sqrt 2] 4x4 Determinants; Universal Hecke
+--            (2,4,inf) Rigidity in Gamma_0(2)^+ mod p^2; Real (g=0, h_inf=3)
+--            Triangle-Inequality & Laurent Contradictions; and Polynomial
+--            Parabola/Cubic (m=2,3) Genus >= 2 P_10 Cascade Identities)
+#print axioms y22_complete_ggl_hyperbolicity_degree_balance_v24
+#print axioms h1_elliptic_laurent_determinant_and_g1_d4_force_v24
+#print axioms real_g0_deg3_and_deg4_weierstrass_XY_identities_v24
+#print axioms hecke_universal_rigidity_gamma02_mod_p2_v24
+#print axioms real_g0_h3_triangle_inequality_and_laurent_contradictions_v24
+#print axioms polynomial_parabola_cubic_genus_ge_2_identities_v24

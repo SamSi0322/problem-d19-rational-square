@@ -7,9 +7,9 @@ authors:
     given-names: Yuan
     email: y3si@uwaterloo.ca
     affiliation: University of Waterloo
-version: "23.0.0"
-date-released: "2026-12-03"
-doi: 10.5281/zenodo.24811865
+version: "24.0.0"
+date-released: "2026-12-08"
+doi: 10.5281/zenodo.24410303
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24410303
