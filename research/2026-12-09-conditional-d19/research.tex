@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,geometry,hyperref}
+\geometry{margin=1in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\sfpart}{\operatorname{sf}}
+\title{Squareclasses, heights and simultaneous descent for the four-corner problem}
+\author{Research note accompanying the v24.0.0 sources}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a point at four rational distances from a unit square, we prove
+a restriction modulo 16 on each of its two opposite pairs of Gaussian
+squarefree labels. On the larger surface where only the product of the four distances is rational, two integer gcds detect exactly which points lift to full solutions. We exhibit a separate failure of each test. We give a whole-plane height bound in terms of the
+smallest of five squarefree integers, conditional on rational $abc$
+and non-density on the signed-distance surface. A single genus-five
+fiber illustrates what simultaneous descent can detect after the two
+separate rank tests and all local tests succeed. The parameter in the
+height bound is unbounded by the argument. The existence of a point
+remains undecided, including under the stated conjectures.
+\end{abstract}
+
+\section{A restriction on both diagonals}
+Take $A=0,B=1,C=1+i,D=i$. A point $z=x+iy$ with rational
+distances $r_j$ has rational coordinates, since
+$2x=1+r_A^2-r_B^2$ and $2y=1+r_A^2-r_D^2$. Write
+$z=(X+iY)/L$ with $L>0$ and $\gcd(X,Y,L)=1$. For a positive integer $a$,
+let $\sfpart(a)$ be the unique positive squarefree factor with $a/\sfpart(a)$
+a square. Write $m_j=\sfpart(\gcd(|X-L\Re j|,|Y-L\Im j|))$,
+with the corner identified with its complex coordinate. A vertex
+has an irrational distance to its opposite. By the primitive Gaussian
+factorization in v24 Paper~1, \S2, after exchanging axes if needed,
+$U_j=X+iY-Lj=m_jw_j^2$ with $w_j\in\Z[i]$. The $m_j$ are odd,
+pairwise coprime and coprime to $L$.
+\begin{theorem}
+Both $m_A m_C$ and $m_B m_D$ are congruent to $1$ or $-1$ modulo $16$.
+In particular the same holds for $n=\prod_jm_j$.
+\end{theorem}
+\begin{proof}
+Put $m=m_B m_D$. The distance between $B,D$ is $\sqrt2$.
+Writing $U_B\overline U_D=m(w_B\overline w_D)^2$ gives
+\[
+ (r_B+r_D)^2-2=\frac{4m}{L^2}\Re(w_B\overline w_D)^2,\qquad
+ 2-(r_D-r_B)^2=\frac{4m}{L^2}\Im(w_B\overline w_D)^2.
+\]
+In these formulas the square is taken after the real or imaginary part.
+Neither left side vanishes. For $t=r_B+r_D$ or $r_D-r_B$,
+put $c=t^2-2$, $s=x+y-1$, and take $v$ to be the complementary
+difference or sum. Then $tv=2(x-y)$, and direct substitution gives
+\[
+ v^2=2-4s^2/c,\qquad
+ (2r_A)^2=t^2+2-4s^2/c+4s,\qquad
+ (2r_C)^2=t^2+2-4s^2/c-4s .
+\]
+If an odd prime $p$ with $(2/p)=-1$ divides the reduced numerator of
+$t$, then $c\equiv-2\pmod p$. For $s$ integral at $p$, the last two
+radicands reduce to $2(s+1)^2$ and $2(s-1)^2$, at least one a nonzero
+nonsquare. For $s$ nonintegral, $v^2/s^2$ reduces to $2$.
+This argument also excludes $t=0$ by taking $p=3$.
+
+Write $t=T/b$ in lowest terms. The two signs yield
+$T^2-2b^2=NK^2$ for $N=+m,-m$, respectively, with $K$ integral by
+squarefreeness. Every odd prime dividing $NK$ satisfies
+$T^2\equiv2b^2\pmod p$ and cannot divide $b$, hence splits in
+$\Q(\sqrt2)$. In particular $m\equiv\pm1\pmod8$.
+Choose the sign such that $N\equiv7\pmod8$. An even $T$ would force
+$v_2(T^2-2b^2)=1$, impossible because $N$ is odd. Thus $T,K$ are odd,
+and all their prime divisors are $\pm1\pmod8$, by the two preceding
+arguments. Consequently $T^2\equiv K^2\equiv1\pmod{16}$. Reducing
+first modulo $8$ forces $b$ odd; reducing modulo $16$ now gives
+$N\equiv-1\pmod{16}$. Rotating the square proves the other case.
+\end{proof}
+
+\section{An exact test on the product of the distances}\label{sec:defect}
+This section applies to a weaker problem on which explicit rational
+points exist. Keep the primitive coordinates and Gaussian vectors
+$U_j$ of Section~1, but require only that $r_C$ and $r_A r_B r_D$
+are rational. Exclude vertices. Put
+\[
+ N_j=U_j\overline U_j,\quad P=\prod_j U_j,\quad
+ R=\sqrt{\prod_j N_j}\in\Z_{>0},\quad
+ T=X^2+Y^2-L(X+Y).
+\]
+Define $n=\sfpart(2(R+\Re P))$ if $R+\Re P>0$, using
+$2(R-\Re P)$ instead if $R+\Re P=0$.
+Then $P/n$ is a square in $\Q(i)$, since
+$(P+R)^2=2(R+\Re P)P$ and
+$(P-R)^2=-2(R-\Re P)P$. In particular this definition agrees
+with the product of the four squarefree labels at a full solution.
+\begin{theorem}
+Suppose $L$ is even. Then $n$ is odd, $\gcd(n,L)=1$, and
+\[
+ \operatorname{lcm}_{j=A,B,C,D}\sfpart(N_j)
+       =\frac{n}{\gcd(n,|T|)}.
+\]
+In particular a point on this weaker locus solves D19 if and only
+if $n\mid T$. This last condition holds automatically when every
+prime of $n$ is inert in $\Q(i)$. At odd $L$ a full solution is
+impossible by parity.
+\end{theorem}
+\begin{proof}
+The integrality of $r_CL$ and the even denominator force $X,Y$ to
+have opposite parity. All $U_j$ are units at $1+i$ and have the
+same class modulo $(2)$. Thus $P\equiv1\pmod{2\Z[i]}$. Every
+dyadic Gaussian unit squares to $1$ modulo $(2)$. If $v_2(n)=1$,
+removing the square $(1+i)^2$ from $n$ would give a unit congruent
+to $i$ modulo $(2)$, impossible. For odd $p\mid L$, at some
+Gaussian prime above $p$ all $U_j$ are units, by primitivity.
+Consequently $p\nmid n$.
+
+Inert primes occur to even order in each $N_j$. At a split odd
+$p\mid L$, one of its Gaussian primes contributes zero to the
+valuation of every $N_j$. At the other, the four valuations of
+$U_j$ coincide below $v_p(L)$, or they all reach $v_p(L)$ and at
+most one exceeds it, since the corner differences are units.
+Their sum is even since $p\nmid n$. Hence all have the same parity.
+The anchor $N_C$ is square, so this parity is even.
+
+At a split odd $p\nmid L$, at most one $U_j$ is divisible by
+each Gaussian prime above $p$. If $p\nmid n$ all these
+valuations are even. If $p\mid n$, each of the two primes selects
+one corner with odd valuation. If it is the same corner, all norm
+valuations are even. Otherwise exactly the two distinct selected
+corners have odd norm valuations. To distinguish the cases, write\!
+ $z=(X+iY)/L$ and use the identity
+\[
+ 4T/L^2=(2z-1-i)(2\bar z-1+i)-2.
+\]
+At the prime in question $z$ reduces to a corner $j$. As $2j-1-i$
+has norm two, the unique possible reduction of $\bar z$ making
+the right side zero is $\bar j$. Thus precisely the mismatched
+pairs give $p\nmid T$. At an inert $p\mid n$, $P$ has odd order
+at $(p)$, so both coordinates reduce to an actual corner and $p\mid T$.
+This proves the formula including $T=0$ with the usual gcd convention.
+For odd $L$, one corner has both displacement coordinates odd,
+so its squared norm is $2\pmod4$.
+\end{proof}
+More explicitly, put $a=\gcd(n,2X-L)$, $b=\gcd(n,2Y-L)$,
+$c=\gcd(n,T+L^2)$. Then
+\[
+ (\sfpart(N_A),\sfpart(N_B),\sfpart(N_C),\sfpart(N_D))
+ =(ab,ac,1,bc).
+\]
+At a mismatched prime the pairs $A,B$ and $A,D$ reduce respectively to
+$(x,y)=(1/2,\pm i/2)$ and $(\pm i/2,1/2)$. The pair $B,D$ reduces
+to $x=y=(1\pm i)/2$ and $T/L^2=-1$. Matched pairs reduce to an
+actual vertex. Thus each of the three gcds collects exactly the primes
+belonging to the indicated pair.
+For example $(X,Y,L)=(57,176,200)$ has
+\[
+ (r_A,r_B,r_C,r_D)=(37/40,\,11\sqrt{17}/40,\,29/40,\,3\sqrt{17}/40).
+\]
+Here $n=561$, $T=-12375$, $\gcd(n,|T|)=33$.
+The quotient is $17$, exactly the common defect in the two
+irrational distances. A point on this weaker surface for which the
+quotient is one and $L$ is even would itself be an explicit solution.
+
+\subsection*{Removing the rational-distance anchor}
+The argument gives a construction test on the larger surface with the
+single equation $R^2=\prod_jN_j$. For a full solution $L$ is even and
+$X,Y$ have opposite parity, so we may impose these two necessary conditions.
+Define $P,R,n,T$ as above, with no individual square assumption. Put
+\[
+ d=\sfpart(\gcd(L,N_A)),\qquad b=n/\gcd(n,|T|).
+\]
+For $s_j=\sfpart(N_j)$ one has the exact identities
+\[
+ \gcd_j s_j=d,\qquad \operatorname{lcm}_j s_j=db,\qquad
+ \prod_j s_j=d^4 b^2.
+\]
+Indeed at an odd split $p\mid L$ write $e=v_p(L)$. The common
+parity found in the proof is that of $\min(e,v_p(N_A))$, since at
+most one of the four Gaussian valuations exceeds $e$ and that
+excess is even. There is no inert or dyadic contribution to $d$.
+Away from $L$, the preceding proof applies with all six unordered
+corner pairs allowed. Precisely the primes of $b$ occur in a
+mismatched pair, each at exactly two corners. Both $d$ and $b$ are
+squarefree and have disjoint supports. This proves the identities.
+In particular,\emph{ any admissible product-square point solves D19
+if and only if $n\mid T$ and $\gcd(L,N_A)$ is a perfect square}.
+This permits an actual construction attempt starting with points
+on the product-square surface, without first finding a rational
+distance to any particular corner.
+
+For instance take $(X,Y,L)=(-9752,-2415,27096)$. Its four norms,
+in order, are
+\[
+ 1129\,(299)^2,\quad 1129\,(1099)^2,\quad
+ 1129\,(1405)^2,\quad 1129\,(925)^2 .
+\]
+Here $n=161=7\cdot23$, both primes are inert in $\Q(i)$, and
+$T=430610761$ is a multiple of $161$. But $\gcd(L,N_A)=1129$.
+Thus all four distances have rational ratios and each retains
+the same irrational factor. The earlier interior example has
+$\gcd(L,N_A)$ a square and $n\nmid T$. Taken together these
+two points exhibit independent failures of the two tests.
+
+\section{All radii and five squareclasses}
+The next statements use the smooth projective signed-distance surface
+of the v24 papers. They invoke its four-fiber corner-incidence theorem,
+Paper~2, \S5. The exceptional midlines and diagonals in that theorem
+are already excluded for rational four-distance points in v24.
+The signed coordinates in formulas at real points are the positive distances.
+\input{notes/vojta/five_kernels_patch.tex}
+
+\section{The common sum of two opposite distances}
+Take $t=r_B+r_D=23/16$ and $c=t^2-2$. The three displayed radicands of
+Section~1 describe a degree-eight multiquadratic cover of the $s$-line.
+Their six finite zeros are simple and distinct and infinity is unramified,
+so its smooth model has genus five. All places of $\Q$ admit points.
+The accompanying local certificate gives exact square witnesses for
+small and bad primes. Good primes $p\ge101$ are covered by
+$p+1-10\sqrt p>0$ and smooth lifting.
+
+For a rational point of this curve away from the boundary, both opposite
+directions give points of
+\[
+ W_t:\quad Y^2=X(X-4c)(X-t^2c).
+\]
+They lie in the class of $H_0=(2c,2c^2)$ modulo $2W_t(\Q)$.
+For instance put $d=x-y$, $\delta=d/r_A$, $\sigma=(1+s)/r_A$ and
+$h=t(s+c/2)/(c r_A)$. Then
+$\delta^2+\sigma^2=2$, $2\delta^2+ch^2=t^2$ and the point on $W_t$
+is $(2c\delta^2,2c^2\delta\sigma h)$. The three differences from the
+roots have the same squareclasses as those of $H_0$. At $C$ replace
+$(d,s,r_A)$ by $(-d,-s,r_C)$. A globally rational zero radius would
+put the point at a vertex and is impossible. At infinity $-1/c$ would
+have to be a real square, also impossible.
+
+Exact descent gives rank one on $W_t$, torsion $(\Z/2)^2$ and $H_0$
+primitive modulo two in the free quotient. The last assertion also
+follows because the class of $2c$ differs from every first descent
+coordinate of a torsion point. Therefore both required images reduce
+in $W_t(\mathbf F_{89})/4W_t(\mathbf F_{89})$ to $H_0$ or $3H_0$.
+The permitted abscissas are $5,21,57$. The other calculation enumerates
+the three radicands at every $s\in\mathbf P^1(\mathbf F_{89})$ and obtains
+14 distinct ordered pairs of abscissas. Each projection meets
+$\{5,21,57\}$, but the set of pairs misses $\{5,21,57\}^2$.
+This proves emptiness of this fiber. The full list, exact rank bounds,
+treatment of reductions to infinity, and two independent finite-field
+implementations are in \texttt{notes/rankpair/}. Both earlier
+opposite-sum elliptic rank tests admit this value of $t$.
+
+There is also a variable-parameter rank obstruction. If $m_B,m_D>1$
+and $m_A m_C>1$, at least one signed width $t=\pm r_B\pm r_D$
+of any full solution forces $\operatorname{rank}W_t(\Q)\ge3$.
+The generic rank over $\Q(t)$ is one. The proof constructs two
+additional descent classes and tracks their valuations at primes
+of the two diagonal products. Its tangent identities, elliptic map,
+specialization and hypotheses are given in
+\texttt{notes/rankpair/confocal\_rank.md}. This implication does
+not apply when the indicated corner labels are trivial.
+
+\section{What would entail a decision?}
+The five-kernel bound holds uniformly in the radius; its right side
+still depends on the point. Weak Bombieri--Lang by itself allows
+isolated rational points as well as points on its exceptional curves.
+On an individual low-genus curve the quadratic cover used above has
+genus at least two, but its twist varies with each squareclass.
+A uniform bound on the size of every twist fiber permits even one
+point on infinitely many different twists.
+
+One can see the distinction in the underlying height argument.
+Normalize a Gaussian M\"obius coordinate
+$t_0=iU_A/U_C=a/b$ with $a,b$ coprime in $\Z[i]$ and
+$H_G=\max(|a|,|b|)$. Every $p\mid n$ reduces the plane point to
+one of the four corners. The values of $t_0$ there are
+$0,\pm1,\infty$, so $p\mid\Im(a\bar b)$.
+At the corner $C$, this means $b\equiv0$ at all primes above $p$;
+at the other corners the denominator is a unit at these primes.
+The corner differences have norm $1$ or $2$ and $p\nmid2L$, so reduction
+and cancellation are legitimate. The imaginary part is nonzero since
+$t_0$ real would put $z$ on
+$x^2+y^2=x+y$, the circumcircle, which has no rational four-distance point
+by v24 Paper~1. Hence $\sqrt n\le H_G$.
+The natural discriminant term for a quadratic lift involving $\sqrt n$
+is at most $\tfrac12\log n+O(1)$. The notes show where
+this same coefficient arises in the upper estimate and explain the
+exceptional curves of the surface inequality. A power saving in the
+ordinary plane height $H$ cannot simply be substituted into a bound
+in $H_G$. A direct attempt to choose an inert prime as a linear polynomial
+in a rational parameter also faces a function-field obstruction.
+If every nonconstant factor of the generic kernel of an anchored
+$\Q(s)$ family remains irreducible over $\Q(i)$, then each individual
+squared distance has constant squareclass in $\Q(s)$. Thus a constant
+irrationality persists in every nonzero regular specialization. The
+valuation argument and its exceptions are in the companion notes.
+Neither the above congruence nor the simultaneous descent gives
+an upper bound on the five-kernel minimum. No numerical search cutoff for
+the full plane follows.
+\medskip
+
+\noindent\textit{Sources.} The base release is
+\href{https://github.com/SamSi0322/problem-d19-rational-square/releases/tag/v24.0.0}{v24.0.0}.
+For the curve consequence of rational $abc$, see M.~van Frankenhuijsen,
+\emph{ABC implies the radicalized Vojta height inequality for curves},
+J. Number Theory 127 (2007), 292--300. The examples and separately
+stated assumptions in the accompanying notes are independent of the
+verification status of the December 2026 announcement.
+\end{document}

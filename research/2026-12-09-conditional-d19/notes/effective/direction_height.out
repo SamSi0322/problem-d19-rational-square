@@ -1,0 +1,4 @@
+A=3 B=4 D=5 degree=6 squarefree=yes coefficient_bound=yes identity=yes
+A=-4 B=3 D=5 degree=6 squarefree=yes coefficient_bound=yes identity=yes
+A=20 B=21 D=29 degree=6 squarefree=yes coefficient_bound=yes identity=yes
+A=-60 B=-11 D=61 degree=6 squarefree=yes coefficient_bound=yes identity=yes

@@ -1,0 +1,31 @@
+# The canonical map of the upper fixed-kernel surface
+
+The lower norm surface Yₙ and its degree-four isogeny pullback 𝓧ₙ in v24 Paper 2, §3 have respective geometric genera 2 and 5. Let X be the signed D19 surface and Σ its canonical (2,4) model. The geometric statements below hold over the algebraic closure of Q for every nonzero n in the packet's family.
+
+**Theorem.** There is no dominant rational map Yₙ→X. The canonical map of 𝓧ₙ is a double cover of Σ. Every dominant rational map 𝓧ₙ→X is this map followed by one of the 128 sign and square symmetries. In particular there are exactly 128 such geometric maps, all of degree two. There is a rational model for each arithmetic twist of this particular double cover, on which all 128 maps are defined over Q. Geometrically the cover of the canonical models is unramified off the 32 affine corner nodes.
+
+**Construction.** Set f(s)=s⁴−6s²+1, A=(s²+1)(t²+1). In the split Segre chart of v24, take the four canonical distance coordinates as st+1, st−1, s+t, s−t. The squared-distance equations reduce exactly to
+
+    w²=−f(s)f(t),     2λ²=A+w.
+
+These equations form the function field of Σ. This also follows by substituting the four coordinates in the canonical quartic F of Paper 2. Over the algebraic closure take u²=f(s), v²=f(t), ζ²=A+iuv. This model Z is birational to 𝓧ₙ. To check the identification, first rescale the congruent-number curves to n=1 over the algebraic closure. In the product of the two elliptic quartics, v24's factorization gives
+
+    A+iuv=(1+i)(s−t)² [(x(P+Q)−i)/(x(P+Q)−1)] [x(P−Q)−i].
+
+For T=(1,0) on y²=x³−x the translation formula is x(R−T)=1+2/(x(R)−1). Hence x(R−T)+i=(1+i)(x(R)−i)/(x(R)−1). After discarding the square factor (s−t)², the radical defining Z becomes the radical of (x(P−Q)−i)(x(P+Q−T)+i). This is precisely the pullback of the defining norm radical by the shifted isogeny in Paper 2. Nonzero constant square factors are harmless over the stated algebraically closed field.
+
+The substitutions w=iuv, λ=ζ/√2 give an inclusion of the function field of Σ in that of Z. Its degree is two, because adjoining u recovers v=w/(iu), and simultaneous negation of u,v fixes s,t,w,λ and is nontrivial. It follows that Z dominates X. The lower Yₙ cannot do so: a dominant map of smooth surfaces in characteristic zero induces an injection on global canonical forms, whereas 5>2. Neither X→Yₙ nor X→𝓧ₙ can be dominant either, since q(X)=0 and both other surfaces have irregularity two.
+
+For any dominant h:Z→X, the pullback on global two-forms after resolving indeterminacy is an isomorphism since both spaces have dimension five. Thus the canonical map of Z is the displayed degree-two map followed by the birational canonical map of X and a projective change of coordinates. Comparing with a second h gives a projective transformation stabilizing Σ. By v24's canonical rigidity theorem its action is one of the 128 symmetries, all over Q. Conversely all of these compositions are distinct and dominant. This proves the geometric classification.
+
+**Branch points.** Simultaneous negation on the product of the two quartics fixes a point only if both are branch points for their degree-two projections to s,t. The four simple roots in each factor are ±1±√2. Infinity is unramified (quartic with leading coefficient one). At every such pair A≠0 and ζ²=A has two distinct roots. These 32 points are smooth upstairs and the involution negates the two transverse local parameters u,v at each. The quotients are ordinary double points. The values of λ are nonzero and substitution in the signed plane equations gives the corners. Equivalently in the coordinates (s,t,λ) the local equation is (2λ²−A)²+f(s)f(t)=0, whose quadratic part is nondegenerate at these points. The normal projective double cover over the abelian surface has only the 16 nodes already calculated in v24, and is finite over the product of the quartics, so every fixed point upstairs must occur over one of the checked 16 pairs. The involution is free elsewhere and its finite quotient is étale there in characteristic zero. This quotient is the canonical model Σ: the canonical class of the normal upper cover is ample as the pullback of the ample half-branch class on the abelian surface, and the finite quotient is unramified in codimension one with canonical singularities (the newly created 32 ordinary double points and the images of paired old nodes). Its canonical divisor is therefore ample and the canonical model is unique. This accounts for the other eight quotient nodes, all lying at infinity since Σ has exactly eight nodes there and the 32 affine ones have already been identified. The branch assertion is for normal canonical models; resolving nodes changes the exceptional divisors.
+
+**Rational models and the whole plane.** For nonzero squarefree signed integer d define Z_d over Q by
+
+    d u²=f(s),       −d v²=f(t),       2λ²=A+d uv.
+
+Map Z_d to Σ by w=d uv. Its base change to the algebraic closure gives the preceding construction by rescaling u,v,λ. The 128 compositions are all defined over Q in these chosen models. This assertion does not presume that a differently presented rational form of 𝓧ₙ is the same Q-form. A rational point of Σ in the chart determines a unique d modulo rational squares, namely [f(s)], and it has exactly two rational lifts on Z_d. Indeed f has no rational roots, and w²=−f(s)f(t) supplies v once one chooses one of the two signs of u. Every four-distance point can use this chart, after a square symmetry if needed: equality of every adjacent pair of positive distances would force the center and distance √2/2; choose an unequal adjacent pair for the first two coordinates. This covers points outside the unit square as well.
+
+A rational point lifted in this way cannot give a second configuration outside its square orbit by applying a different dominant rational map from the *same* fixed cover. Under the v24 fixed-cover hyperbolicity and Bombieri–Lang, the nondegenerate rational lifts on each twist form a finite set. The twist parameter [f(s)] varies with the input. These conclusions do not prohibit the existence of one rational lift on an individual twist.
+
+The script verify_kernel_transfer.py checks the Segre and translation identities and all 32 affine corner substitutions over Q(√2) with exact symbolic arithmetic.

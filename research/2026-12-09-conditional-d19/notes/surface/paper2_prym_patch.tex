@@ -1,0 +1,37 @@
+% Optional insert after section 05 of v24 Paper 2. Uses the existing amsthm environments.
+\subsection{A uniform contact bound from complementary elliptic factors}
+\label{sec:dec09-prym-contacts}
+Work in uncentered coordinates $z=x+iy,w=x-iy$ on the signed distance surface, and let $K=\Q(i)$. Order the four corners $0,1,i,1+i$. Let $C/\Q$ denote the smooth projective normalization of a geometrically integral signed curve whose plane projection is nonconstant and generically affine. Both $z,w$ have the same degree $d$. For a three-element subset $J$ of corners write
+\[
+ f_J=\prod_{c\in J}(z-c),\qquad b_J=\#\{v\in C(\overline{\Q}):\ord_v f_J\text{ is odd}\}.
+\]
+The counts include poles.
+
+\begin{theorem}\label{thm:dec09-prym-contacts}
+For every $J$ one has $b_J\ge6$ if $g(C)=0$ and $b_J\ge4$ if $g(C)=1$. Outside a finite set of signed curve images defined over $\Q$, these bounds improve simultaneously for every $J$ to $10$ and $8$, respectively.
+\end{theorem}
+\begin{proof}
+Fix $J$. Put $E:Y^2=\prod_{c\in J}(X-c)$ and let $E'$ be its conjugate over $K$. They are not $K$-isogenous. Indeed the following point counts at the indicated split primes are obtained by summing $1+\left(\frac{\prod(X-c)}p\right)$ for $X\in\F_p$ and adding the point at infinity:
+\[
+\begin{array}{c|cccc}
+( p, i\bmod p) &012&013&023&123\\\hline
+(5,2)&(8,4)&(4,8)&(4,8)&(8,4)\\
+(13,5)&(16,12)&(12,16)&(12,16)&(16,12).
+\end{array}
+\]
+All reductions have distinct cubic roots. At either prime the two Frobenius traces differ by $4$ up to sign.
+
+Let $D$ be the double cover of $C_K$ obtained by adjoining $Y=\sqrt{f_J}$, and let $B$ be the product of the three signed distances. The maps $\alpha=(z,Y)$ and $\beta=(w,B/Y)$ extend to morphisms to $E,E'$. Geometric splitting would give $f_J=k h^2$ for $k\in K^*$ and $h\in K(C)^*$, by descent of a function with divisor $\tfrac12\operatorname{div} f_J$ (Hilbert 90). Then $C_K$ maps nontrivially to the two common $k$-twists using $h,B/(kh)$. Their Jacobians are nonisogenous over $K$, impossible from a curve of genus at most one. Consequently $D$ is geometrically connected. Both maps are negated by its deck involution $\tau$. Their joint homomorphism on the Jacobian surjects to $E\times E'$ because a proper abelian image mapping onto both would make them $K$-isogenous. The Prym $P=\operatorname{im}(1-\tau)$ still surjects. Thus $m=\dim P=g(C)-1+b_J/2\ge2$, proving the pointwise bounds.
+
+Let $A,A'\subset P$ be the images of the dual elliptic homomorphisms in the Jacobian of $D$, and $Z=A+A'$. The finite group $G=A\cap A'$ is killed by $4$. For each prime $\ell$ take one of the two displayed primes of residue characteristic different from $\ell$. Its Frobenius on the $\ell$-primary part of $G$ satisfies the two characteristic equations on $A,A'$, as these factors are isogenous to $E,E'$ respectively. Subtracting gives $4F=0$ on this group, and $F$ is invertible. In particular $h=\#G\le16$.
+
+The semilinear involution of $K(D)$ extending complex conjugation sends $Y$ to $B/Y$. It exchanges the two embedded elliptic curves, so their canonical theta restrictions have the same degree $a$. This equals the degree of each optimal morphism from $D$ to the dual elliptic quotient over $\overline{\Q}$: the dual of the induced homomorphism on Jacobians is the inclusion of the elliptic subvariety, and the norm identity identifies its restricted polarization with multiplication by the degree. Denote by $L_P,L_Z$ the restrictions of the canonical polarization. The pullback of $L_Z$ to $A\times A'$ is numerically a product of degrees $(a,a)$, as the two factors have no nonzero $K$-homomorphism. Therefore $\chi(L_Z)=a^2/h$. Its polarization kernel, of order $a^4/h^2$, is killed by $a$: a preimage under addition of a point in the kernel lies in the kernel of the pulled-back polarization.
+
+Write $s=\chi(L_P)$. In genus zero $P=\operatorname{Jac}(D)$ and $s=1$. In genus one the branched double cover embeds $\operatorname{Jac}(C)$ by pullback (a nontrivial kernel would force factorization through an \'etale double cover). This elliptic subvariety has theta degree $2$ by the norm identity. Its orthogonal complement under principal polarization is $P$, with polarization kernel of the same order $4$, so $s=2$. For $m=2$ one has $a^2=hs$. For $m=3$ consider $P\xrightarrow{\lambda_{L_P}}P^\vee\to Z^\vee$. The second map has connected kernel. Its kernel is covered by the identity component of the composite kernel, an elliptic curve. Hence the composite kernel has component group of order at most $\#\ker\lambda_{L_P}=s^2$. Its intersection with $Z$ is $\ker\lambda_{L_Z}$; the part lying on the identity component has at most $a^2$ points. Thus $a^4/h^2\le a^2 s^2$ and $a\le16s$. In particular $a\le32$ whenever $2\le m\le3$.
+
+Choose a geometric basepoint $T_0\in D$, and let $H_0$ be the joint map from $D$ to the two optimal dual elliptic quotients, based at zero. Its image is an irreducible curve generating their product; it therefore contains no positive-dimensional coset. In the product principal polarization its degree is at most $2a$, since each coordinate map has degree $a$. Each image point has at most $a$ preimages. The two original maps factor through $H_0$ by a product isogeny and translation by $H(T_0)$, where $H=(\alpha,\beta)$.
+
+Let $e$ denote the omitted corner. Its abscissa on $E$ gives two distinct nonbranch points $\pm Q$, and conjugately $\pm Q'$ on $E'$. The map $\alpha$ has degree $d$ and total ramification $2g(D)-2$. It has at least $2d-4g(D)+4$ simple preimages over $\pm Q$. Indeed each ramified point of index $k\ge2$ consumes at most $2(k-1)$ units of multiplicity in these fibers. At any such simple preimage $z-e$ has odd order; the four signed square relations enforce $w=\bar e$ (a pole of $w$ would have even order by any other corner). Consequently $H$ takes one of the four values $(\pm Q,\pm Q')$. In optimal coordinates the images belong to the preimage under the product isogeny of the divisible hull of $(Q,0),(0,Q'),H(T_0)$, which has rank at most three. The uniform Mordell--Lang theorem of Z.~Gao, T.~Ge and L.~K\"uhne (Thm.~1.1, \href{https://doi.org/10.5802/pmihes.26}{Publ. Math. IH\'ES}) bounds the number of such image points in terms only of $2a$ and the fixed rank bound. Multiplying by $a$ bounds the number of preimages. For $m\le3$ both $a$ and $g(D)=m+g(C)$ are uniformly bounded, so $d$ is uniformly bounded.
+
+The signed projective degree is at most $2d$: the maximum of the two pole divisors of $z,w$ bounds the poles of $x,y$ and each signed distance. On a smooth projective model of the surface, infinitely many bounded-projective-degree images of genus at most one would sweep out the surface. Indeed bounded degree gives a finite-type Hilbert family; stratifying by geometric genus, taking a one-dimensional subfamily and normalizing its generic fiber after finite extension gives a generically finite dominant map from a surface fibered by curves of genus at most one. Its Kodaira dimension is at most one by the easy addition inequality, whereas the square-distance surface has Kodaira dimension two. The bounded-degree Hilbert family may here be taken on the singular embedded model and its total-space map lifted rationally to the smooth model. This proves finiteness for $m\le3$. Taking the union over the four choices of $J$ proves the simultaneous bounds.
+\end{proof}

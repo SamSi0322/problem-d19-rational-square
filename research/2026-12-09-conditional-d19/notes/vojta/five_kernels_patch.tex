@@ -1,0 +1,24 @@
+\subsection*{Height and multiplicity of five complementary squareclasses}
+Let $H=\max(|X|,|Y|,L)$ for a primitive physical point $(X/L,Y/L)$, and write $\ell=\operatorname{sf}(L)$ and $n=\prod_jm_j$ in the Gaussian notation of the preliminaries. The following conditional bounds apply in the entire plane. The weak Bombieri--Lang assumption on a surface means non-density of its rational points.
+\begin{enumerate}
+\item If rational $abc$ holds and weak Bombieri--Lang holds on the smooth signed surface, an absolute constant $M$ satisfies
+\[
+ H\le M\left(\min\{n,\ell n/m_A,\ell n/m_B,\ell n/m_C,\ell n/m_D\}\right)^M .
+\]
+On each fixed nondegenerate signed curve this holds under rational $abc$ alone, with a curve-dependent constant.
+\item Weak Bombieri--Lang for surfaces of general type over $\mathbf Q$ implies an absolute bound on the number of physical points realizing any specified value of any one of the five displayed squareclasses. The same assumption suffices for a uniform bound on the points in the physical open across the bidouble twists of $Y_{2,2}$.
+\end{enumerate}
+For the first assertion, put $z=x+iy$ and let $T$ consist of the four complex corner coordinates and $\infty$. Omit $t$ from $T$ and let $J$ consist of the remaining finite coordinates. Set $f=\prod_{c_j\in J}(z-c_j)$ and $s=\prod_{c_j\in J}r_j$, with positive physical radii. Then $f\bar f=s^2$. The two rational functions $F_\pm=2s\pm(f+\bar f)$ have nonnegative physical values, at least one positive. Over the Gaussian field their ratios to $f$ are squares, since $F_+/f=(1+s/f)^2$ and $F_-/f=-(1-s/f)^2$. Exchanging the axes to make the primitive horizontal leg odd if necessary, the Gaussian factorization gives their positive rational values the squareclass $d_t=n$ for $t=\infty$ and $d_t=\ell n/m_t$ otherwise. A positive rational Gaussian square is a rational square.
+
+Take the smooth normalization $C$ of a nondegenerate signed curve, and use the $F_\pm$ which is not identically zero, removing its finite zero and pole sets. The cover $D$ adjoining $\sqrt F$ ramifies at the reduced divisor $R$ of odd preimages under $z$ of $T\setminus\{t\}$. On its normalization all local degrees above these four values are even. The signed equations force the same parity at the conjugate $w=x-iy$ fibers. The universal four-fiber corner-incidence theorem of Paper~2, \S5 excludes genus zero and one for each component of $D$. Thus when $g(C)\le1$ the cover is geometrically connected and
+\[
+ \deg(2K_C+R)=4g(C)-4+\deg R>0.
+\]
+Let $A$ be the pullback of a plane line. Ordinary rational $abc$, by the marked Belyi map argument, gives $h_{K_C+R}\le N_R^{(1)}+\epsilon h_A+O(1)$ for rational points. At every good prime the parity of the intersection multiplicity $k_p$ with $R$ is the parity of $v_p(d_t)$. Therefore
+\[
+ 2N_R^{(1)}\le h_R+\log d_t+O(1),\qquad
+ h_{2K_C+R}\le\log d_t+2\epsilon h_A+O(1).
+\]
+Comparison of positive-degree heights on $C$ gives the claimed power bound. Faltings treats the curves of larger genus. Weak Bombieri--Lang on the signed surface leaves only finitely many curves and points. Taking the maximum over them and the five omitted values proves (1).
+
+For (2) consider the surface $(D\times D)/\langle(\iota,\iota)\rangle$ for the deck involution on each fixed cover above. It is of general type because the quotient is \'etale in codimension one with at most canonical ordinary double points. Weak Bombieri--Lang confines the images of its rational points in $C\times C$ to one proper closed subset $Z$. For each $d$, the set $S_d$ of base points realizing that squareclass obeys $S_d\times S_d\subset Z$: lifts of any two have ordinates $a\sqrt d,b\sqrt d$ with $a,b\in\mathbf Q$. A proper closed subset of a product of curves contains only finitely many vertical fibers, and its other curve components have uniformly bounded finite fibers over the first factor. This bounds $|S_d|$ independently of $d$. For the bidouble cover use the diagonal elementary-$2$ deck group on pairs lying on one geometric component of its restriction to $C$. Each such component has genus at least two by the complete low-genus classification on $Y_{2,2}$. The group permutes the geometric components transitively, hence their diagonal component-pair quotient descends as one geometrically integral surface over $\mathbf Q$. The deck action on a fixed component is faithful for its stabilizer, and a nontrivial point stabilizer acts locally by simultaneous negation of the two parameters. The quotient again has at most canonical ordinary double points. Radical lifts of two points on one twist may be moved to the same component by the constant abelian deck group while keeping their two Galois actions identical. This supplies the same grid containment and proves (2). These bounds permit finitely many physical points on a fixed twist.

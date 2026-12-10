@@ -1,0 +1,86 @@
+Dyadic norm identity instances 32768
+Signed sum split numerator test over inert residues
+t=23/16  mark=17  bad=[2, 3, 5, 11, 17, 23, 347]
+2 23/32
+3 infinity
+5 3
+7 infinity
+11 infinity
+13 infinity
+17 0
+19 9
+23 infinity
+29 529/256
+31 infinity
+37 17/1024
+41 0
+43 23/16
+47 0
+53 infinity
+59 12
+61 4
+67 256/17
+71 infinity
+73 0
+79 infinity
+83 4
+89 infinity
+97 1
+347 infinity
+26 explicit places; all other finite places good and >=101
+t=47/33  mark=31  bad=[2, 3, 11, 19, 31, 41, 47, 107, 113]
+2 infinity
+3 47/33
+5 infinity
+7 infinity
+11 47/33
+13 2209/1089
+17 0
+19 infinity
+23 2209/1089
+29 14
+31 0
+37 14
+41 infinity
+43 47/33
+47 infinity
+53 6
+59 infinity
+61 1551/31
+67 infinity
+71 infinity
+73 47/33
+79 0
+83 2209/1089
+89 2
+97 infinity
+107 infinity
+113 infinity
+27 explicit places; all other finite places good and >=101
+t=17/11  mark=47  bad=[2, 3, 5, 11, 13, 17, 47, 59]
+2 infinity
+3 infinity
+5 17/11
+7 infinity
+11 17/11
+13 289/121
+17 infinity
+19 9
+23 0
+29 10
+31 0
+37 infinity
+41 0
+43 12
+47 0
+53 infinity
+59 infinity
+61 infinity
+67 289/121
+71 infinity
+73 17/11
+79 infinity
+83 infinity
+89 infinity
+97 infinity
+25 explicit places; all other finite places good and >=101

@@ -1,0 +1,5 @@
+Circumcircle char-0 PASS: A, C5, C2 + (606643/1579)*C1 in (e, S), B in (e, S)^2 (ord_e=1,2,1)
+Newton-polygon char-0 PASS: midline bounds [13, 15, 8] (>= 8), L_inf bounds [13, 13, 13] (>= 13)
+Upper bound mod 1009 (v=3u+7) PASS: aff=102, inf=13, hom=115
+Upper bound mod 1013 (v=5u+11) PASS: aff=102, inf=13, hom=115
+ALL CHECKS PASSED: 115 = 24 + 58 + 16 + 13 + 4 <= deg(G) <= 115 in characteristic 0.
