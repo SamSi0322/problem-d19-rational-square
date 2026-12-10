@@ -1,0 +1,138 @@
+\section*{No genus-zero bisection of the four-square genus-nine fibration}
+
+Let \(z\) be transcendental over \(\mathbb Q\), \(k=2/z\), and \(C_z\) the
+smooth projective normalization of the cover of the \(u\)-line given by
+the square roots of
+\[
+  1+u+k,\quad 1+u-k,\quad
+  1-(1-k^2)/u+k,\quad 1-(1-k^2)/u-k .
+\]
+No smooth projective geometrically integral curve \(B/\mathbb Q\) of
+genus zero with \([\mathbb Q(B):\mathbb Q(z)]=2\) yields a point of
+\(C_z(\mathbb Q(B))\). More generally every genus-zero horizontal
+multisection has even degree at least four.
+
+\paragraph{Branch and boundary points.}
+Put \(K=\mathbb Q(z)\). Over \(u=0,\infty\), one surviving pair of
+regular radicals specializes to \(\sqrt{1+k},\sqrt{1-k}\).
+Their squareclasses are independent in \(K\), by their distinct simple
+zeros \(z=-2,2\). They generate a degree-four field. At each of the
+other four branch values \(u=-1\pm k,1\pm k\), one of the regular
+radicands is identically \(2\), so these points require a constant
+\(\sqrt2\), absent in the function field of a geometrically integral
+curve over \(\mathbb Q\). We henceforth work with a nonbranch point
+and its nonzero finite \(u\).
+
+\paragraph{Valuations.}
+At a place above \(z=0\), if \(v(z)>0\) is odd, then \(v(k)=-v(z)\).
+If \(v(u)\ge v(k)\), at least one of \(1+u\pm k\) has valuation
+\(v(k)\), because their difference is \(2k\). If \(v(u)<v(k)\),
+then \(v(1-(1-k^2)/u)>v(k)\), and both remaining radicands have
+odd valuation. Thus every ramification index above zero is even.
+This also applies to arbitrary-degree nonbranch multisections,
+forcing even degree; at \(u=0,\infty\) the same parity is forced
+by \(1\pm k\). At each place above \(z=2,-2\) the residue field
+contains \(\sqrt2\): when \(v(u)>0\) one of \(1+u\pm k\) reduces
+to \(2\), and when \(v(u)\le0\) one of \(1-(1-k^2)/u\pm k\)
+does so.
+
+\paragraph{Quadratic base change.}
+Write \(t=(z+2)/(z-2)\). A quadratic map from a geometrically integral
+genus-zero curve has exactly two geometric branch points by
+Riemann--Hurwitz. The first is \(t=-1\), above which the unique point
+has residue \(\mathbb Q\). The second is rational by Galois stability,
+and cannot be \(0,\infty\) by the residue obstruction. Denote it by
+\(b\in\mathbb Q\setminus\{0,-1\}\). Hence the field must be
+\[
+ K'=K\big(\sqrt{D(t+1)(t-b)}\big),\qquad D\in\mathbb Q^\times .
+\]
+In fact the residue fields at infinity and zero give
+\([D]=[-Db]=[2]\) in rational squareclasses, so \(-b\) is a
+rational square. We will not need this extra restriction.
+
+\paragraph{Two nontorsion sections.}
+On \(L_t:y^2=x(x+1)(x-t)\) there is a point with
+\([x+1]=[(1+t)/2]\): put \(A=z-2,\ W=zu,\ x=W/A\).
+Then \(x+1=(z/A)(W+A)/z\), and
+\[
+ x(x+1)(x-t)=\left(\frac{zW}{A^2}\right)^2
+             \frac{W+A}{z}\frac{A(W-z-2)}{zW},
+\]
+a square by the chart. The reciprocal construction interchanges
+\(A,z+2\) and gives \([x'+1]=[(1+1/t)/2]\) on \(L_{1/t}\).
+
+Over \(K\), \(L_t\) has rank zero even over \(\overline{\mathbb Q}(t)\):
+its Legendre rational elliptic surface has Kodaira fibres
+\(I_2,I_2,I_2^*\) at \(0,-1,\infty\); by Shioda--Tate their component
+ranks \(1+1+6\) already exhaust the rational surface's Picard number
+ten after adding the zero section and a fibre. Its torsion over \(K\)
+is precisely the four two-torsion points, for example by specialization
+at \(t=71/97\) (torsion group verified by generic_L.gp).
+Specialization is injective on torsion at any good characteristic-zero
+place, since the formal group has no torsion. The same applies with
+parameter \(1/t\).
+
+There is no torsion growth over \(K'/K\) for either curve. Indeed \(b\)
+is a place of good reduction with residue characteristic zero, so
+every torsion division field is unramified there by the finite
+\'etale torsion group scheme. A new torsion point in a quadratic
+extension would generate that entire extension, which is ramified
+there. On the four torsion points, the second squareclasses for \(L_t\)
+are \(1,1+t\), with the derivative used at \(x=-1\). The prescribed
+class differs from \(1+t\) by \(2\), a nonsquare in \(K'\) because
+its constant field is \(\mathbb Q\). Also \((1+t)/2\) is nonsquare
+in \(K'\): it is nonsquare over \(K\) and its quadratic extension
+is unramified at \(b\), whereas \(K'\) ramifies there. The same
+argument works with \(1/t\), since \(b\ne0,-1\). Thus each projected
+point is nontorsion.
+
+\paragraph{Two incompatible singular K3 surfaces.}
+Quadratic eigenspace decomposition of Mordell--Weil groups tensored
+with \(\mathbb Q\) now forces positive geometric rank on the
+\(D(t+1)(t-b)\)-twist of \(L_t\). Its elliptic surface has fibres
+\(I_2^*,I_2^*,I_2,I_0^*\) at \(-1,\infty,0,b\), respectively:
+the odd tame twist exchanges \(I_2,I_2^*\) at \(-1\), produces
+\(I_0^*\) at the good point \(b\), and is even at the other places.
+Its trivial lattice has rank \(2+6+6+1+4=19\). Thus its geometric
+Picard number is at least twenty.
+
+Up to a constant twist this last elliptic surface is birational to
+\[
+ Y^2=x(x+1)(x-t)(t+1)(t-b).
+\]
+Writing \(X=-(x+1)\), \(Z=-(t+1)/(b+1)\) changes its right
+side to
+\[
+ -(b+1)^2 X(X+1)Z(Z+1)(X+\lambda Z),\qquad
+ \lambda=-(1+b).
+\]
+It is therefore geometrically birational to the Ahlgren--Ono--Penniston
+K3 surface \(X_\lambda\). Smooth minimal K3 models agree under
+birational equivalence. Consequently \(X_\lambda\) has geometric
+Picard number twenty. Ahlgren, Ono and Penniston, \emph{Zeta functions
+of an infinite family of K3 surfaces}, Amer. J. Math. 124 (2002),
+353--368, Theorem 1.2, together with their geometric Picard-number
+criterion, give, for \(\lambda\in\mathbb Q\setminus\{0,-1\}\),
+exactly the parameters
+\[
+ {\cal S}=\{1,8,1/8,-4,-1/4,-64,-1/64\}.
+\]
+The exclusions \(\lambda=0,-1\) here follow from \(b\ne-1,0\).
+
+On the reciprocal line \(v=1/t\), the quadratic extension has branch
+points \(v=-1,1/b\); the twist polynomial differs from
+\((v+1)(v-1/b)\) only by a rational constant and the square \(v^{-2}\).
+The same argument therefore requires
+\(\lambda'=-(1+1/b)=-\lambda/(1+\lambda)\in{\cal S}\).
+But this transformation takes the displayed list, in order, to
+\[
+ -1/2,\quad -8/9,\quad -1/9,\quad -4/3,\quad 1/3,\quad
+ -64/63,\quad 1/63 ,
+\]
+a disjoint list. This proves the theorem. The symbolic change of
+variables and the finite last check are reproduced by no_bisection.py.
+
+This result concerns the generic fibration and all of its genus-zero
+degree-two multisections. Individual rational points, rational curves
+of degree at least four, and degree-two covers of positive genus are
+not excluded.

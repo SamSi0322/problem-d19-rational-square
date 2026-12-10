@@ -1,0 +1,127 @@
+\paragraph{The least degree of a multisection is four.}
+Write \(K=\mathbf Q(z)=\mathbf Q(t)\), \(A=z-2,\ B=z+2,\ t=B/A\),
+\(r=(1+t)/2=z/A\), and \(x=w/A\). A multisection is an integral
+horizontal curve over \(\mathbf Q\) in the pencil. Its degree is the
+degree of the corresponding closed point on the smooth projective
+generic fibre. The conclusion concerns arbitrary genera.
+
+We first record the rational Mordell--Weil groups needed here. The
+two characters \(f_1g_2,f_2g_1\) give \(L_t,L_{1/t}\) with abscissae
+\(x,x/t\), respectively. These generic Legendre groups consist precisely
+of their four two-torsion points. Indeed the rational elliptic surface
+\(L_t:y^2=X(X+1)(X-t)\) has fibres \(I_2,I_2,I_2^*\) at
+\(0,-1,\infty\). Their root ranks and the section and fibre exhaust the
+geometric Picard number ten. Apply Shioda--Tate, and then specialize at
+\(t=1\), where the reduction at 3 has four points and a torsion-free
+formal kernel. Specialization at a good characteristic-zero place is
+injective on torsion. The same argument applies after \(t\mapsto1/t\).
+The characters \(f_1g_1,f_2g_2\) give \(E_{AB}\), whose Weierstrass
+abscissae are \(Bw,Aw\) respectively. After dividing by \(AB\) these
+are \(x,x/t\) and the branch roots are \(0,-1,1\). Over
+\(K(\sqrt{AB})\), a rational function field because \(AB=z^2-4\),
+the twist becomes constant. Every map from this projective line to
+\(E_1\) is constant, and anti-invariance forces a two-torsion value.
+
+Finally \(f_3g_3\) gives \(J_t\), the twist by \(-t\) of
+\(Y^2=X(X-1)(X-k^2)\), \(k=(t+1)/(t-1)\).
+The twist class is \(1-k^2\). Geometrically the untwisted fibres are
+\(I_4\) at \(k=0,\infty\) and \(I_2\) at \(k=1,-1\), by the discriminant
+and the change \(X=k^2X',Y=k^3Y'\) at infinity. The twist has
+\(I_4,I_4,I_2^*,I_2^*\). Their Euler numbers total 24, so the minimal
+elliptic surface with section over the projective line is a K3. By
+Shioda--Tate the root ranks \(3+3+6+6\) and the section and fibre exhaust
+its geometric Picard-number bound 20. At \(k=2,t=3\) the specialization
+is \(Y^2=X(X+3)(X+12)\), with good reduction and exactly four points at
+5. Thus \(J_t(K)\) also consists of its four two-torsion points.
+For each elliptic character one can take a rational branch point as
+origin on its degree-two model of the \(w\)-line; the branch points
+then give precisely the full two-torsion.
+
+Suppose a point of the generic fibre is defined over a quadratic
+extension \(L/K\) with involution \(\sigma\), allowing the point also
+to be defined over \(K\). First work away from the six branch values.
+If \(w\in K\), conjugation acts by signs on the two \(f\)-radicals and
+two \(g\)-radicals. If any product of one of the first two with one
+of the last two signs equals \(+1\), the corresponding elliptic quotient
+among the two \(L\)'s and two \(E_{AB}\)'s has a rational nonbranch point.
+Otherwise all four mixed signs are \(-1\), so the product of all four
+is \(+1\) and \(J_t\) has a rational nonbranch point. Both conclusions
+contradict the groups just proved.
+
+Suppose next that \(w\notin K\). In each of the four quotients with
+abscissa \(x\) or \(x/t\), the sum \(P+\sigma P\) is a rational
+two-torsion point. It cannot be the identity since \(\sigma x\ne x\).
+For a cubic with roots \(e,a,b\), translation by \((e,0)\), with either
+sign of \(P\), replaces its abscissa \(X\) by
+\(e+(e-a)(e-b)/(X-e)\). This expression is unchanged by twisting.
+The four following sets must thus each contain \(\sigma x\):
+\[
+\begin{array}{ccc}
+-t/x &(t-x)/(x+1)& t(x+1)/(x-t)\\
+-t/x &t(1-x)/(x+t)&(x+t)/(x-1)\\
+-1/x &(1-x)/(x+1)&(x+1)/(x-1)\\
+-t^2/x &t(t-x)/(x+t)&t(t+x)/(x-t).
+\end{array}
+\]
+There are no vanishing denominators since \(x\notin K\). Put
+\(U=x+\sigma x,\ V=x\sigma x\). An entry
+\((a x+b)/(c x-a)=\sigma x\) gives \(cV-aU=b\). The first row gives
+\(V=-t,\ V+U=t\), or \(V-tU=t\). The second gives \(V=-t,\ V+tU=t\),
+or \(V-U=t\). If \(V\ne-t\), one line from each of the latter two
+alternatives must hold. They have different slopes since \(t\) is
+transcendental, so their intersection is \(U=0,V=t\). But the third
+row requires \(V=-1,\ V+U=1\), or \(V-U=1\), impossible in this case.
+We conclude \(V=-t\); the third row now gives \(U=\pm(1+t)\).
+The fourth row is unnecessary. Finally \(f_1=(x+1)/r\) is a square in
+\(L\), whereas its norm \((1+U+V)/r^2\) is either \(2/r^2\) or
+\(-2t/r^2\), both nonsquares in \(\mathbf Q(t)\). As an independent
+check, \texttt{least\_multisection.py} compares all four projections
+by polynomial gcd in \(\mathbf Q(t)[x]\).
+
+At \(w=0\) or \(\infty\) the point field must contain square roots of
+both \(1-2/z\) and \(1+2/z\), independent squareclasses by their
+simple zeros at \(z=2,-2\). At \(w=-A\) it contains square roots
+of \(2\) and \(4/z\), and at \(w=-B\) roots of \(2\) and \(-4/z\);
+the involution covers \(w=A,B\). Each pair already needs degree four.
+Degree four actually occurs at \(w=0\): over
+\(K_0=K(\sqrt{1-2/z},\sqrt{1+2/z})\) the two unit radicals have roots
+in \(K_0[[w]]\), and \(g_1/g_2\) has constant term one and hence also
+has such a root. The remaining radical has odd pole order one and gives
+a totally ramified quadratic extension of \(K_0((w))\) with unchanged
+residue field. Its place on the smooth curve yields a \(K_0\)-rational
+point on that branch.
+
+The even-ramification obstruction at \(z=0\) excludes every odd degree.
+Together these results give minimum degree exactly four; they do not
+compute the gcd of all point degrees.
+
+In fact the \(K\)-gonality equals four, with infinitely many ordinary
+closed points of that degree. Forget the last two radicals. The first
+two roots \(\alpha,\beta\) satisfy \(\alpha^2-\beta^2=-4/z\);
+\(\alpha+\beta\) parametrizes this conic over \(K\), since
+\(\alpha-\beta=-4/(z(\alpha+\beta))\). Its function field gives the
+degree-four quotient map from \(C_z\) to \(\mathbf P^1_K\), by
+independence of the four radical characters. Choose any ordinary
+\(K\)-point on this quotient away from the images of the six branch
+fibres and the finite branch locus of the map. Its inverse image is
+reduced of degree four. Since there are no closed points of degrees
+one, two or three, it is one closed point of degree four. Its residue
+field is biquadratic, obtained by adjoining the two remaining independent
+roots. Infinitely many ordinary choices exist since \(K\) is infinite.
+Conversely a morphism to \(\mathbf P^1_K\) of degree less than four
+would give an effective divisor of smaller positive degree over \(K\).
+
+The geometric gonality equals four as well. Over an algebraic closure
+of \(K\), the analogous forgetful morphism retaining the last two
+radicals also has degree four and rational target (use the involution
+\(w\leftrightarrow-(z^2-4)/w\)). If a degree-three map existed, its
+function field and that of either degree-four map would generate the whole
+function field, since their indices are coprime. The image in the product
+of the two lines would then have bidegree \(3,4\), hence arithmetic
+genus six, below the geometric genus nine. Likewise an independent map
+of degree two and one of degree four would give genus at most three.
+Thus if a degree-two map existed, each degree-four quotient would factor
+through it: the index of the compositum divides two, and independence
+has just been ruled out. But the two forgetful function fields together
+contain all four radicals and generate the whole function field. This
+excludes degree two; positive genus excludes degree one.

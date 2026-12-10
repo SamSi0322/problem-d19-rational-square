@@ -1,0 +1,27 @@
+# A Jacobi obstruction with a quartic reciprocity formula
+
+Use the established marked-trace reconstruction. For each mark of the same odd squarefree kernel n write h=H/C, k=K/C, rho=A/C, with coprime integral H,K, A²=H²+K², K²−H²=nC² and C>0, A>0. Write the other mark's hypotenuse and denominator B,D. The symmetric square-scale condition is equivalent to Z²=AB+e nCD for one sign e. The primitive-reduction argument shows A,B,C,D odd, gcd(A,nC)=gcd(B,nD)=1, every prime of A or B is 1 mod 4, and every prime of nCD splits 2 (is 1 or 7 mod 8). The gcd statements follow by reducing the Pythagorean and difference equations at a common prime. The splitting of 2 follows from A²=2H² mod p for p dividing nC, where H and A are units.
+
+**Proposition.** Define s(A,C) to be the Jacobi symbol (A/C), with (A/1)=1. A physical pair satisfies
+
+    s(A,C)s(B,D)=(2/A)=(2/B).
+
+When the even leg of each mark is divisible by 8, the right sides are 1. No cross-coprimality is required.
+
+For each odd prime p consider
+
+    L_p=(2C/p)^v_p(A) (B/p)^v_p(D) (A,D)_p
+
+where the final symbol is the quadratic Hilbert symbol, and factors with exponent 0 are omitted. If p divides only A of the pair (A,D), then (n/p)=(2/p), by nC²=−2H² mod p and p=1 mod 4. Also (enCD/p)=1 because the candidate square is a unit at p. Thus L_p=(2CD/p)^v_p(A)=1. If p divides only D, the candidate square implies (AB/p)=1 and L_p=1. If p divides A and D then p=1 mod 8, while C,B,n are units and (n/p)=1. The odd-prime formula gives L_p=(AB,nCD)_p: after expanding this last symbol bilinearly its factors are (A,D)_p, (C/p)^v_p(A), (B/p)^v_p(D). The equation Z²−AB=enCD implies (AB,enCD)_p=1 and −1 is a square here. Primes dividing neither A nor D give 1. At infinity (A,D)=1 by positivity; at 2 it is 1 since A=1 mod 4 and D is odd. Multiplying and using Hilbert reciprocity gives (2/A)(C/A)(B/D)=1. Since A=1 mod 4, quadratic reciprocity yields the assertion, as does exchanging the marks. If the even leg is divisible by 8, write the legs as |u²−v²|, |2uv| with u odd and v divisible by 4. Then A=u²+v²=1 mod 8.
+
+**Cyclotomic evaluation at every conductor prime.** On the residues 1,7,9,15 modulo 16 define the character chi to be positive on 1,15 and negative on 7,9. For every odd prime p dividing nC one has
+
+    (A/p)=chi(p).
+
+This statement includes primes dividing C only to even order. No assumption on dyadic depth is needed. Indeed write A=u²+v² with coprime opposite-parity integers u,v, and k'=u²−v², h'=2uv, the two signed legs. At p|nC, the ratio w=u/v makes sense and k'=±h' implies w²−1=±2w. Hence w=±1±s in the residue field, where s²=2, and A/v²=w²+1=4±2s. The two possible residues have product 8, which is a nonzero square at p. They have the same quadratic character as 2+s since 2 itself is a square. To test that last element, choose a primitive eighth root of unity xi in the algebraic closure with xi+xi⁻¹=s, and a square root eta of xi. Then eta is primitive of order 16, and (eta+eta⁻¹)²=2+s. Over the algebraic closure the two square roots of 2+s are exactly ±(eta+eta⁻¹). Either lies in the residue field exactly when eta^p+eta^(−p)=eta+eta⁻¹, i.e. eta^p is eta or eta⁻¹. This is equivalent to p=±1 modulo 16 and proves the formula.
+
+Consequently s(A,C)=chi(C) for every mark. At every odd prime dividing n or gcd(C,D), both marks have the same hypotenuse character; the candidate condition (AB/p)=1 is then automatic. At a moving conductor p|C not dividing B, the candidate demands (B/p)=chi(p). Multiplying the global Jacobi comparison gives the necessary congruence chi(CD)=(2/A)=(2/B). For two admissible physical dyadic depths at least 3 this reduces to CD=±1 modulo 16. These statements are exact evaluations; there is no established implication that the congruence must fail for all globally admissible marks.
+
+**Loss of information in the product.** With n=161 take (H,K,A,C)=(8,15,17,1) and (37280,47889,60689,2369). These are exact marks. Their symbols are both +1 and their primitive hypotenuses are 1 mod 8. Nevertheless (2·2369/17)=−1, which at 17 rules out either candidate square even before choosing e. The two candidate integer values are 650304 and 1413122. The forced negative candidate is 24²·1129, a local square at 2,3,7,23: 1129 is 1 modulo 8 and modulo 3, and 2 modulo both 7 and 23. Thus even the conjunction with the exact dyadic, ternary, and all kernel-prime scale tests holds for this nonphysical pair. This shows that the single Jacobi comparison loses actual individual local obstructions. No general exclusion from this comparison alone has been established.
+
+**Complementary condition at the hypotenuse primes.** For each mark use the common signed kernel nu congruent to 1 modulo 8. It is common because (u²−v²)²−(2uv)² is 1 modulo 8 when the even leg is divisible by 4, as it is in every primitive Pythagorean triple. For each p|A, one has p=1 modulo 4 and nu C²=8v⁴ modulo p since u²=−v² at p. In particular the class of C in F_p^*/F_p^*² is specified by p and nu, independently of the mark. Indeed the ratio of two such denominators satisfies that its square is a fourth power, and −1 is square at p. If p divides both A and B, then C and D have the same quadratic character, so the necessary moving-prime condition (2CD/p)=1 forces p=1 modulo 8. Thus every prime of gcd(A,B) splits 2. At any p|A with p not dividing D, the same obstruction (2CD/p)=1 is equivalent to nu D²/32 being a fourth power modulo p: use nu D²/32=(D/(2C))²v⁴ and −1 square.

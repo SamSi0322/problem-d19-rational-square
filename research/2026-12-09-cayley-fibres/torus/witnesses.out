@@ -1,0 +1,8 @@
+factor 1 on-curve infinite-order points [[-4626783/8464, 165758689551/778688], [54302161/5041, 212893947120/357911]] rank interval [2, 2] explicit witnesses plus all torsion span size 16
+factor 2 on-curve infinite-order points [[-63/73, 2940/5329]] rank interval [1, 1] explicit witnesses plus all torsion span size 8
+factor 3 on-curve infinite-order points [[4176744873892/4698879903, 236529924717024290/8923172935797]] rank interval [1, 3] explicit witnesses plus all torsion span size 8
+factor 4 on-curve infinite-order points [[104401250/28398241, 33650610900000/11047398519097], [2185562500/28398241, 6928505128187500/11047398519097]] rank interval [2, 2] explicit witnesses plus all torsion span size 16
+factor 5 on-curve infinite-order points [[8356331709738169369/6801911221023632196, 79748640359452082748284123/185748455347387908483589704]] rank interval [1, 1] explicit witnesses plus all torsion span size 8
+factor 6 on-curve infinite-order points [[-82441836685293350088255322445292268147859973025/41304460653664903689979819739404784016106619304, 1316607049563323205036423288987384484213519116575983674015386158730982725/365522907751137271318585108716518668700368751617237851399524370127073088]] rank interval [1, 1] explicit witnesses plus all torsion span size 8
+marked kernel data [7369/71, 2040/71, 7081/71]
+jacobian rank >= 13

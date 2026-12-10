@@ -1,0 +1,50 @@
+\section{Exact index of the generic curve over \(\mathbf Q(z)\)}
+
+\begin{theorem}
+Let \(F=\mathbf Q(z)\). Every finite extension of \(F\) carrying a point on the smooth projective genus-nine curve \(C_z\) has degree divisible by four. There is a closed point of degree four. Thus the arithmetic index of \(C_z/F\) is exactly four. In particular every horizontal multisection defined over \(\mathbf Q\), of any genus, has degree divisible by four.
+\end{theorem}
+
+\begin{proof}
+Take on the generic curve the two functions \(T,U\) defined by
+\(g=zT^2+1/(zT^2)\), \(h=zU^2+1/(zU^2)\) and the specified half-sums of the radical roots. These extend as maps to the projective line. The image in \(\mathbf P^1\times\mathbf P^1\) lies on the bihomogenization of
+\[
+ H=(z^2T^4-z^2T^2+1)(z^2U^4-z^2U^2+1)-(4-z^2)z^2T^2U^2,
+\]
+by the identity \((g-z)(h-z)=4-z^2\). This holds also on the boundary by properness. Put
+\[
+ G=(zT^2+zT+1)(zU^2+zU+1)-z^2TU,\qquad D=(H-G^2)/2.
+\]
+All coefficients of \(D\) are integral. We use the bihomogenizations of \(H,G,D\) of bidegrees \((4,4),(2,2),(4,4)\).
+
+Complete \(F\) at the Gauss valuation extending \(v_2\) and giving the parameter valuation zero with transcendental residue \(Z\). The completion \(K\) has discrete valuation, uniformizer 2 and residue field \(k=\mathbf F_2(Z)\). Let a finite extension \(L/K\) carry a point. Choose integral primitive coordinate pairs for its \(T,U\). Write \(e=v_L(2)\), \(\ell\) for its residue field and \(f=[\ell:k]\). Then \(\bar G=0\). If \(e\) is odd, \(\bar D=0\) as well: if \(D\) were a unit, the valuation of \(G^2=-2D\) would be odd.
+
+In affine notation, the special fibre equation \(\bar G=0\) has the form
+\[
+ (ZTU+1)^2+(ZTU+1)Z(T+U)+Z(T+U)^2=0.
+\]
+It is a union of two curves of bidegree \((1,1)\). Write \(h^2+h=1/Z\). This polynomial is irreducible over \(k\), since a rational function of the form \(b^2+b\) has even pole order at every pole while \(1/Z\) has a simple pole. Over \(k(h)=\mathbf F_2(h)\) the two component equations are \(ZTU+1+hZ(T+U)=0\) and its conjugate. They intersect exactly at \(T=U,\ T^2=1/Z\) on geometric points, as is seen also after bihomogenization. In particular this intersection has purely inseparable residue degree two. At any other point the ratio of the corresponding homogeneous forms for \(ZTU+1\) and \(Z(T+U)\) selects \(h\) or \(h+1\) in \(\ell\). Thus \(2\mid f\) for all residue points.
+
+When \(e\) is odd the intersection is unavailable, since there \(\bar D=Z^2\ne0\) in the finite chart. On a single component put \(Z=1/(h^2+h)\) and use homogeneous parameter \([X:W]\), with \(T=X/W\) and
+\[
+ [U_0:U_1]=[h(X+(h+1)W):X+hW].
+\]
+This parametrization is an isomorphism onto the component since the two linear forms have nonzero determinant. After substituting in the bihomogeneous \(\bar D\) and multiplying by the nonzero scalar \(h^2(h+1)^4\), one obtains the homogenization to degree eight of the following polynomial (the certificate verifies the identities):
+\[
+\begin{split}
+ N(X)={}&(h^2+h)X^8+X^7+(h^2+h)X^5+X^4+(h^4+h^2)X^3\\
+       &+(h^6+h^5+h^4+h^3)X+h^{10}+h^9+h^6+h^5 .
+\end{split}
+\]
+Its leading coefficient excludes a root at infinity. All its irreducible factors over \(\mathbf F_2(h)\) have even degree. Indeed specialize \(h\) to \(a\in\mathbf F_4\), \(a^2+a+1=0\), where the leading coefficient is a unit. The specialized polynomial is
+\[
+ (X^2+X+a)(X^2+X+a+1)(X^2+aX+a)
+ (X^2+(a+1)X+a+1).
+\]
+Each quadratic has no root among \(0,1,a,a+1\). After dividing the generic polynomial by its leading unit, any monic generic factor has integral coefficients at this specialization since the local valuation ring is integrally closed and the roots are integral. Its reduction retains its degree and divides a product of irreducible quadratics. Consequently every closed point on \(\bar D=0\) on a single component has even degree over \(k(h)\). For the conjugate component the same argument uses the other root of the Artin--Schreier polynomial. Thus \(4\mid f\) if \(e\) is odd, and \(4\mid ef\) in all cases.
+
+For each finite extension of \(F\), tensoring with \(K\) yields a product of finite field extensions of \(K\) whose degrees sum to its degree. Each local degree equals its ramification index times its residue degree: the integral closure in each finite extension of a complete discrete valuation field is finite free, and reducing modulo the base uniformizer gives the equality by the valuation filtration. The argument applies also when residue extensions are inseparable. Thus all degrees under consideration are divisible by four.
+
+At \(w=\infty\) on the original genus-nine cover, the two finite radical values have squares \((z+2)/z,(z-2)/z\). Their classes are independent by the simple zeros at \(-2,2\). The ratio of the two polar radicals has limiting square \(1\), with two rational choices of sign. Equivalently, after adjoining the two finite square roots and completing at infinity, the polar radicals give a single ramified quadratic extension without enlarging the residue field. This provides a degree-four point. The assertions about the index and multisections follow.
+\end{proof}
+
+This is an arithmetic function-field result. It does not use a standard conjecture and does not force any one rational specialization \(z=z_0\) to have index four. In particular the use of the transcendental residue \(Z\) is essential to this proof.

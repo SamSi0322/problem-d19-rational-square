@@ -1,0 +1,9 @@
+blowup (0, 1, 0) multiplicity 3 exceptional inertia 3
+blowup (1, -1, 0) multiplicity 3 exceptional inertia 10
+blowup (1, 0, -1) multiplicity 4 exceptional inertia 1
+blowup (1, 0, 1) multiplicity 4 exceptional inertia 2
+blowup (1, 1, 0) multiplicity 3 exceptional inertia 5
+character branch degrees [2, 2, 2, 4, 4, 4, 6, 4, 4, 4, 6, 4, 6, 6, 6]
+SNC crossings: 4 equal and 20 distinct
+chi(O), c2, K^2 = 6 64 8
+line-supported unramified masks: exactly the 16 existing products.

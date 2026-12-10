@@ -1,0 +1,5 @@
+Quotient differential factors: [2*r, r**2 - 1, r**2 + 1]
+f = x**4 - 20*x**3 - 26*x**2 - 20*x + 1 ; (I,J,j) = (-512, -81920, 128) ; disc = -268435456 ; #F3 = 6 ; trace = -2
+f = x**4 - 24*x**2 + 16 ; (I,J,j) = (768, 0, 1728) ; disc = 67108864 ; #F3 = 4 ; trace = 0
+f = x**4 - 16*x**2 - 64 ; (I,J,j) = (-512, 81920, 128) ; disc = -268435456 ; #F3 = 2 ; trace = 2
+The mark satisfies Y^2=X(X-F)(X+F), and X/F is nonconstant.

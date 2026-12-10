@@ -1,0 +1,55 @@
+\subsection{Two congruent-number curves coupling the ordered traces}
+Let $0<a,b<\sqrt2-1$ be a distinct ordered pair, with
+$d(a)=nq_a^2$, $d(b)=nq_b^2$ and $d(T)=T^4-6T^2+1$.
+Take $q_a,q_b>0$ rational. Write $x_0=1+a^2$, $y_0=1+b^2$.
+A physical scale selects one sign $\epsilon$ and gives
+$4s^2=x_0y_0+\epsilon n q_a q_b$. Squaring and using
+$x_0^2-8a^2=nq_a^2$ gives
+\[
+ s^4-4a^2b^2=nT^2,\qquad
+ T=(x_0q_b+\epsilon y_0q_a)/4.
+\]
+The number $T$ is nonzero: equality would force
+$a/(1+a^2)=b/(1+b^2)$, impossible for distinct $a,b$ in this
+interval. Therefore
+$(ns^2,n^2sT)$ is a rational point of nonzero ordinate on
+$Y^2=X^3-(2nab)^2X$.
+The congruent-number family has precisely its four two-torsion points
+as rational torsion. For odd torsion of prime order $l$, choose a good
+prime $p\equiv3\pmod4$, $p\equiv1\pmod l$, and use the group order
+$p+1$. For four-torsion use the full two-descent halving criterion at
+the largest root (the other roots have a negative difference):
+$|2nab|$ and $2|2nab|$ cannot both be squares.
+Applying the same computation after
+$(a,b,s)\mapsto((1-a)/(1+a),(1-b)/(1+b),2s/((1+a)(1+b)))$
+changes the signed kernel to $-n$, since
+$d((1-a)/(1+a))=-4d(a)/(1+a)^4$.
+Hence the positive squarefree representatives of both
+$2nab$ and $2n(1-a^2)(1-b^2)$ are congruent numbers.
+
+For $n=161$, $a=1/4$, $b=80/233$, both reflection ranks are one
+and the negative scale sign is locally square at $2$ and $3$.
+The first new curve has parameter $D=375130=161\cdot2330$.
+Its induced two-cover is
+\[
+ u^2-v^2=2330t^2,\qquad w^2=161(u^2+2330t^2).
+\]
+It is locally soluble everywhere, with Kummer triple $(161,161,1)$
+in the order $X,X-D,X+D$. Pair it with $(46,1,46)$.
+At $23$ the latter is the class of $(D,0)$, and at $2$ it is the
+sum of $(-D,0)$ and a local point of abscissa $-3$. At $5,7,233$
+the number $46$ is locally square, and the good-prime conditions
+are unramified. Cassels' tangent formula consequently applies with
+the product $F=(u-v)(11w-29v-9320t)$: the relevant projected
+conic points are $(u,v,t)=(1,1,0)$ and $(v,w,t)=(29,1771,2)$.
+At $23$ take $w=0,t=1,u\equiv4,v\equiv-3\pmod {23}$;
+both unit roots lift and $F\equiv-1\pmod {23}$.
+At $2$ take $(u,v,w,t)=(r,29,-1771,2)$ with
+$r^2=10161$, $r\equiv7\pmod {16}$. Thus $F/4\equiv3\pmod8$
+and $(46,F)_2=1$. At $5,7,233$ and the real place the symbol is
+trivial; at all other odd primes the good integral congruent-number
+model and integral primitive tangent forms give even valuations.
+The pairing is therefore $-1$. In particular this exact pair of
+marks produces a nonzero class of $\operatorname{Sha}(E_D/\mathbf Q)[2]$.
+Details of the local solubility checks and the good-prime tangent
+calculation are given in \texttt{cassels\_pairing.md}.

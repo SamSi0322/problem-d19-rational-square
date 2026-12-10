@@ -1,0 +1,5 @@
+quadratic coincidence: -t*x - t + x**2 - x
+quadratic coincidence: t*x - t + x**2 + x
+All 81 triples of nonidentity comparisons checked for four quotient maps.
+The two norm numerators for x+1 are 2 and -2*t.
+The good J specialization y^2=x(x+3)(x+12) has 4 points modulo 5.

@@ -1,0 +1,6 @@
+z=7225/948 lambda=9121/5329 reciprocal Legendre twist rank [1, 1]
+full two-descent image [[1, -18242], [1, 1], [2, -237], [2, 4323354], [9121, -2], [9121, 9121], [18242, -2161677], [18242, 474]]
+missing constant class [1, -9121]
+z=5143982761225/9072144 lambda=5144000905513/5143964616937 unconditionally rank-zero L_lambda
+c=5143982761225/5143964616937 with sf(c)=5143964616937 and sf(1+lambda)=10287929233874
+odd branch primes requiring sqrt(2) [23, 193, 1321, 877223, 1531729, 3358297]; c = 1 mod 8

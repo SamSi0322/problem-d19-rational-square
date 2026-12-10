@@ -1,0 +1,37 @@
+z=7225/948 p=2 local=[(0, 3), (0, 5)] remaining=128
+z=7225/948 p=3 local=[(1, 1), (1, 2)] remaining=64
+z=7225/948 p=5 local=[(0, 4)] remaining=32
+z=7225/948 p=7 local=[(0, 6), (1, 1)] remaining=16
+z=7225/948 p=11 local=[(0, 1)] remaining=8
+z=7225/948 p=17 local=[(0, 1)] remaining=0
+z=7225/948 final=[]
+z=37173409/12105960 p=2 local=[(1, 3), (1, 5)] remaining=2048
+z=37173409/12105960 p=3 local=[(1, 1), (1, 2)] remaining=1024
+z=37173409/12105960 p=5 local=[(1, 1), (1, 4)] remaining=512
+z=37173409/12105960 p=7 local=[(0, 6)] remaining=128
+z=37173409/12105960 p=11 local=[(0, 10)] remaining=64
+z=37173409/12105960 p=13 local=[(0, 12)] remaining=16
+z=37173409/12105960 p=23 local=[(0, 1), (1, 1)] remaining=8
+z=37173409/12105960 p=31 local=[(0, 30)] remaining=4
+z=37173409/12105960 p=37 local=[(0, 1)] remaining=0
+z=37173409/12105960 final=[]
+z=62173225/8498076 p=2 local=[(0, 1), (0, 7)] remaining=2048
+z=62173225/8498076 p=3 local=[(1, 1), (1, 2)] remaining=1024
+z=62173225/8498076 p=5 local=[(0, 4)] remaining=256
+z=62173225/8498076 p=7 local=[(0, 6), (1, 1)] remaining=128
+z=62173225/8498076 p=11 local=[(0, 10)] remaining=64
+z=62173225/8498076 p=19 local=[(0, 1)] remaining=16
+z=62173225/8498076 p=23 local=[(0, 1)] remaining=8
+z=62173225/8498076 p=41 local=[(0, 40)] remaining=4
+z=62173225/8498076 p=73 local=[(1, 1), (1, 72)] remaining=2
+z=62173225/8498076 p=89 local=[(1, 1), (1, 88)] remaining=0
+z=62173225/8498076 final=[]
+z=20449/3480 p=2 local=[(1, 3), (1, 5)] remaining=512
+z=20449/3480 p=3 local=[(1, 1), (1, 2)] remaining=256
+z=20449/3480 p=5 local=[(1, 1), (1, 4)] remaining=128
+z=20449/3480 p=7 local=[(0, 1), (1, 6)] remaining=64
+z=20449/3480 p=11 local=[(0, 10)] remaining=16
+z=20449/3480 p=13 local=[(0, 12)] remaining=4
+z=20449/3480 p=23 local=[(0, 22)] remaining=2
+z=20449/3480 final=[-11735430, 23845830]
+z=20449/3480 lift=23845830 real and 10 bad and 182 good primes checked; remaining good primes >1156 by genus 17 Hasse-Weil

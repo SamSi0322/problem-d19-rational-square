@@ -1,0 +1,739 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{1.8em}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\sfq}{\operatorname{sf}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Sh}{\operatorname{Sha}}
+\title{A uniform two-descent test on genus-nine fibres of the four-corner problem}
+\author{Research supplement to Guy D19, version 24}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A point on the four-distance surface forces a prescribed class in each of
+two elliptic Mordell--Weil groups. At $z=7225/948$ both classes are everywhere
+locally soluble, all nine elliptic factors of the fibre have positive rank,
+and its Jacobian has rank at least thirteen. One of the required classes
+gives an explicit nonzero element of a Tate--Shafarevich group and excludes
+the entire projective fibre. In the other direction we construct infinitely
+many pairwise coprime marked kernels for which the genus-nine fibre is
+everywhere locally soluble, one genus-seventeen lift is everywhere locally
+soluble, and both prescribed classes come from rational points. On the total surface, an eight-line branch calculation shows that weak
+Bombieri--Lang makes the parameters carrying rational points a thin set.
+At the dyadic Gauss valuation we prove that the arithmetic index of the
+generic fibre over $\Q(z)$ is exactly four: every closed-point degree is
+divisible by four. Even over algebraically closed constants the least
+extension degree for an ordinary point is four. The conjecture still allows isolated solutions. These results do not decide the existence of a rational point with
+four rational distances.
+\end{abstract}
+
+\section{From the physical scale to a curve}
+Use the rational trace-scale criterion proved in the preceding
+supplement~\cite{prior}. For a positive answer to D19 it is necessary that
+there be $a,b,s\in\Q$ with $0<a,b<\sqrt2-1$ and
+\[
+ F=2s^4-(1+a^2)(1+b^2)s^2+a^2(1-b^2)^2+b^2(1-a^2)^2=0.
+\]
+The converse in that criterion requires $a^4-6a^2+1$ nonsquare.
+The whole-plane reduction is used only in the forward direction here.
+The diagonal gives $s^2=2a^2$ or $(1-a^2)^2/2$, both impossible.
+The constant term ensures $s\ne0$. Set
+\[
+ z=\frac{s^2}{ab},\quad g=\frac ab+\frac ba,\quad h=ab+\frac1{ab},
+ \qquad A=z-2,\quad B=z+2,\quad w=g-z.
+\]
+Direct multiplication gives
+\[
+ F/(ab)^2=2z^2-(g+h)z+gh-4,\qquad
+ w(h-z)=-AB.
+\]
+In the displayed physical interval $g>2$, $h>6$. The quadratic in $z$
+is positive at 2, and its vertex $(g+h)/4$ is greater than 2.
+Hence every physical root is strictly greater than 2. Unless explicitly
+specified we work with rational $z>2$.
+
+Put $k=2/z$ and $t=w/z$, and let $C_z$ be the smooth projective curve whose
+function field adjoins square roots of the following four functions of $t$:
+\begin{equation}
+ 1+t+k,\quad 1+t-k,\quad
+ 1-(1-k^2)/t+k,\quad 1-(1-k^2)/t-k.                 \label{rad}
+\end{equation}
+These functions are $(g\pm2)/z,(h\pm2)/z$. To see that the square scale
+is preserved, set $T=a/s$, $U=s/z$. Then $a/b=zT^2$ and $ab=zU^2$,
+so the roots are $T\pm1/(zT)$ and $U\pm1/(zU)$. Conversely, given
+the four roots over a field of characteristic zero, take their half-sums in
+the indicated pairs. The half-sums $T,U$ are nonzero because the respective
+differences of squares are $4/z$. The reconstructed $s=zU$, $a=zUT$,
+$b=U/T$ then satisfy the quartic on the affine chart. Real inequalities
+and the nonsquare condition are imposed separately. The interchange $T,U$
+acts on the base by $w\mapsto w'=-AB/w$.
+
+\paragraph{Existing four-root pencil and whole-plane return.}
+In fact $C_z$ is exactly Si's previously published $D_{\tau}$ under
+$\tau=k=2/z$, $\ell=t$~\cite[\S\S3,9,11]{si}. The genus, four-root model,
+nine elliptic quotients and its fifth-square descent already occur there.
+The new conclusions here concern the two prescribed global classes, the
+uniform rank bound after normalization, explicit obstructions, and the
+infinite family on which the complete fifth-square test survives.
+Taking signed roots in~\eqref{rad} in order $P,C,B,M$, put
+\[
+ U=(PM-BC)/2,\quad V=(PM+BC)/2,\quad
+ x=(1-U)/2,\quad y=(1-V)/2.
+\]
+Then the signed distances in corner order $00,10,01,11$ are
+$(P-M)/2,(B-C)/2,(B+C)/2,(P+M)/2$.
+Direct expansion of these four squared distance identities is verified in
+\texttt{core/family.py}. In this check one uses $P^2-C^2=B^2-M^2=2k$ and
+$P^2M^2+B^2C^2=2(P^2+M^2-2)$. Consequently any ordinary rational point
+on any nondegenerate $C_z$, including those outside the normalized
+chart, gives a point of the Euclidean plane answering D19. In the reverse
+direction, from distances $r_0,r_1,r_2,r_3$ one takes
+$k=r_0r_3+r_1r_2$, $P=r_0+r_3$, $M=r_3-r_0$, $B=r_1+r_2$,
+$C=r_2-r_1$ and $t=P^2-k-1$ as in~\cite{si}. The earlier trace
+normalization above is what allows the further restriction $z>2$.
+
+The branch points of the elementary abelian degree-sixteen cover of
+$\mathbf P^1_t$ are $0,\infty,\pm(1+k),\pm(1-k)$. Each of the four finite
+nonzero branch points is a simple zero of exactly one radicand, which proves
+geometric independence. Every inertia group has order two. Riemann--Hurwitz
+therefore gives $2g(C_z)-2=-32+6\cdot8=16$. The same calculation applies
+over $\overline{\F}_p$ for every odd $p$ with distinct branch points and
+$p$-adic units $k,1\pm k$. For $z=P/Q$ in lowest terms this holds at
+$p\nmid 2PQ(P-2Q)(P+2Q)$.
+
+If $z^2-4$ is nonsquare, the projective boundary contributes no rational
+point. At $w=0,\infty$ the product of the two finite radicands is
+$(z^2-4)/z^2$. At $w=-A,-B$ the other coordinate is respectively
+$h=2z+2,2z-2$, so one radicand equals 2. The points over $w=A,B$
+are interchanged with these by the involution.
+
+\section{Two prescribed Mordell--Weil classes}
+Let $\lambda=B/A$. For $u=\lambda,\lambda^{-1}$ define
+\[
+ D_u=u(1+u),\qquad r_u=(1+u)/2,\qquad
+ M_u:\quad Y^2=X(X-D_u)(X-D_ur_u).
+\]
+Denote the ordinary full two-descent map by
+$\delta_u(P)=([X],[X-D_u])$ in two copies of $\Q^*/\Q^{*2}$.
+It sends $O$ to $(1,1)$, and replaces a vanishing root difference by the
+product of the two other differences at a two-torsion point. This is an
+injective homomorphism on $M_u(\Q)/2M_u(\Q)$; the same formula works over
+every completion~\cite[Chap.~X, \S1]{silverman}.
+\begin{theorem}\label{class}
+A rational point of $C_z$ off the branch divisor forces
+$([1],[-u])\in\delta_u(M_u(\Q))$ for both $u=\lambda,1/\lambda$.
+The same implication holds over every completion.
+\end{theorem}
+\begin{proof}
+Up to squares in $\Q(w)$, the first pair of radicals and their product
+in the order $g-2,g+2$, divided by $z$, are represented by
+\[
+ f_1=(w+A)/z,\quad f_2=(w+B)/z,\quad f_3=(w+A)(w+B).
+\]
+The other pair, ordered $h+2,h-2$, and their product have representatives
+\[
+ h_1=Bw(w-A)/z,\quad h_2=Aw(w-B)/z,\quad h_3=AB(w-A)(w-B).
+\]
+For $u=\lambda$, put $v=(w+A)/(2A)$, $X=D_uv$. The radicand
+$f_1h_3$ is $(AB/z)(2A)^3 v(v-1)(v-r_u)$, and the constant divided by
+$D_u$ equals $(2A^3/z)^2$. Hence this character gives a point $P$ on $M_u$.
+At an ordinary point the squareclasses of $X$ and $X-D_u$ are $[u]$ and
+$[Aw]$. For the first use $(w+A)/z$ square and $z/A=(1+u)/2$; for the second
+use $B(w-A)/(zw)$ square. The involuted point has coordinates of classes
+$[u],[Aw']$. Subtracting points gives $([1],[-AB])=([1],[-u])$.
+Interchange $A,B$ in the same calculation to obtain the reciprocal assertion.
+For local statements even a point on the branch divisor can be moved to the
+ordinary locus in its real or $p$-adic smooth neighbourhood.
+\end{proof}
+
+For clarity the other factors of the Jacobian can all be written explicitly.
+Let $E_c:Y^2=X^3-c^2X$, $L_u:Y^2=X(X+1)(X-u)$, and $N_u$ the quadratic
+twist by $-u$ of $Y^2=X(X-1)(X-((u+1)/(u-1))^2)$. Then
+\begin{equation}
+\Jac(C_z)\sim_{\Q} E_{AB}^2\times L_\lambda\times L_{1/\lambda}
+\times M_\lambda^2\times M_{1/\lambda}^2\times N_\lambda.\label{decomp}
+\end{equation}
+Indeed the six single-triple characters $f_i,h_j$ have two ramification
+points each. Each of the nine $f_ih_j$ has four and gives genus one. Their
+differentials are in distinct character eigenspaces and span all nine.
+Thus the product of pullbacks is an isogeny. For $f_1h_1,f_2h_2$ use
+$X=Bw,Aw$ respectively. For $f_1h_2,f_2h_1$ use $X=w/A,w/B$ respectively.
+The previous calculation supplies $f_1h_3,f_2h_3$, and the involution
+supplies the transposed copies. For $f_3h_3$, put $x=w/A$ and
+$q=(\lambda+1)/(\lambda-1)$. The curve requires
+$\lambda(x^2-1)(x^2-\lambda^2)$ square. Setting $v=q(x-1)/(x+1)$ gives
+\[
+ \frac{v(v-1)(v-q^2)}{(x^2-1)(x^2-\lambda^2)}
+   =\frac{-4q^2}{(\lambda-1)^2(x+1)^4},
+\]
+as required. None of the factors in this argument is singular for $z>2$.
+
+\section{A fibre with positive rank in all nine factors}
+\begin{theorem}\label{hasse}
+For $z=7225/948$, $C_z(\Q_v)\ne\varnothing$ for every place $v$ and
+$C_z(\Q)=\varnothing$. Its Jacobian has rank at least $13$. More precisely
+$\lambda=9121/5329$ and the class $(1,-9121)$ has nonzero image in
+$\Sh(M_{1/\lambda}/\Q)[2]$.
+\end{theorem}
+\begin{proof}
+Here $\sfq(z^2-4)=9121$, where $\sfq$ denotes signed squarefree part.
+This is a marked kernel: $(\rho,H,K)=(7369,2040,7081)/71$ satisfies
+$K^2-H^2=9121$ and $H^2+K^2=\rho^2$.
+For each prime below $419$ and each bad prime the certificate
+\texttt{local/fibre\_local.py} gives a rational $t$ for which all four
+nonzero radicands have even valuation and square unit part. At 2 the unit
+test is congruence to 1 modulo 8. The bad primes are $2,3,5,7,17,73,79,1303$.
+At every remaining prime, $p+1-18\sqrt p>48$ by $p\ge419$.
+The Hasse--Weil bound on the smooth geometrically connected curve over
+$\F_p$ leaves an ordinary rational point because only $6\cdot8$ geometric
+points lie over the branch divisor. Its four nonzero roots lift by Hensel's
+lemma. At infinity $t=4$ works.
+
+Let $u=1/\lambda$. The algebraic rank upper bound for $M_u$ from the
+PARI full descent is 1. The certificate \texttt{torus/fibre\_classes.gp}
+gives the exact coordinates of a rational point. With the rational
+two-torsion its descent image generates the eight classes
+\[
+\begin{array}{rrrr}
+(1,1),&(1,-18242),&(2,-237),&(2,4323354),\\
+(9121,-2),&(9121,9121),&(18242,-2161677),&(18242,474).
+\end{array}
+\]
+As the rank bound and the size of $M_u[2](\Q)$ give at most eight classes,
+this is the whole image. It omits $(1,-9121)$, ruling out every ordinary
+point by Theorem~\ref{class}. The nonsquare $9121$ also excludes the
+projective boundary as above. On the other hand the class is in each local
+image, so the exact sequence for full two-descent puts its nonzero image in
+$\Sh[2]$. Finally, the script \texttt{torus/witnesses.gp} supplies eight explicit
+rational nontorsion points on the six factors in the order of~\eqref{decomp}.
+In the two cases requiring rank two, their classes with torsion span
+sixteen distinct pairs in full two-descent. This proves rank lower bounds
+$2,1,1,2,1,1$ without a parity assumption. Multiplicities give $4+1+1+4+2+1=13$.
+\end{proof}
+
+The low-height example $z=841/60$ is also everywhere locally soluble.
+Here $\lambda=961/721$. The $L_\lambda$ projection has
+$X=w/A$, so $[X+1]=[z/A]=[721]$. The curve has rank zero and torsion
+precisely its four two-torsion points, on which $[X+1]$ takes the values
+$[1]$ and $[1442]$. At the zero of $X+1$ take the root-difference product.
+The kernel $721$ is marked by $(\rho,H,K)=(73,48,55)$. The same nonsquare
+boundary test proves $C_z(\Q)=\varnothing$.
+
+Every actual solution admits a chart satisfying
+\[\operatorname{rank}\Jac(C_z)(\Q)\ge15.\]
+The chart can change
+$z$ as well as the signs of the marked kernel. We give the central
+independence argument here; the chart transformations, torsion proofs and
+all local valuations appear in \texttt{torus/normalized\_ranks.md}.
+Inverting the parameters separately, or applying the simultaneous change
+$a\mapsto(1-a)/(1+a)$, $b\mapsto(1-b)/(1+b)$ with its indicated scale,
+one obtains $v_3(z)<0$ and $u=\lambda\equiv1\pmod3$. The shared kernel
+gives $[u]=[\pm n]$ with $n>1$ odd squarefree. The two marked traces
+are independent on $E_{AB}$ by the earlier trace theorem. At 3 the
+two $L$ curves have full two-torsion and four points on their good reduction.
+Their nonbranch projections are nontorsion. On $N_\lambda$ the root-halving
+test and the classification of rational cyclic isogeny degrees similarly
+rule out torsion at a nonbranch projection, as detailed in the note.
+
+For either repeated factor write $r=(1+u)/2,D=u(1+u)$, and initially
+$u=B/A$; use the same proof with $A,B$ interchanged. The nontrivial torsion
+classes in the first Kummer coordinate are represented at the three roots
+by $r,D,Dr$. There is no rational four-torsion: halving the zero root
+would require $-Dr$ square, impossible since its dyadic valuation is odd,
+and at the other roots $D$ or $Dr$ is a nonsquare unit at 3. Odd torsion
+contributes the identity modulo two. The class $G=(1,-u)$ is nontorsion
+modulo two: $D,Dr$ are nonsquare modulo 3, and the zero root with class
+$(r,-D)$ could coincide with $G$ only if $r$ and $1+u=2r$ were both
+squares. The two points with coordinates $w,w'$ have first class $[u]$
+and differ by $G$ modulo two. If the rank were at most one, one of these
+classes would be torsion modulo two and the other would equal that torsion
+class times $G$. Since $u\equiv1\pmod3$ and is nonsquare globally, the
+only possible torsion representative is the zero root, forcing $r/u=c^2$.
+For the point with class $(r,-D)G$, write $x=w/B$ (or interchange $w,w'$).
+We obtain $[x]=[D]=[2]$, so $x=2h^2$. Put $p=1/u=2c^2-1$. Its dyadic
+valuation is even, forcing $c\in\Z_2$ and $p$ odd.
+As $z/B=c^2$, the two original radicands require $1+x$ and $1-p/x$
+to be dyadic squares. The former forces $h\in\Z_2$; now $v_2(x)>0$
+is odd and the latter has odd negative valuation. This proves rank at
+least two on each repeated factor. The resulting bound, with multiplicities,
+is $4+1+1+4+4+1=15$. It is a necessary condition and gives no uniform
+upper bound on these ranks.
+
+\section{An infinite family passing both global tests}
+An elementary restriction on the parameter is useful first. Suppose
+$C_z(\Q_p)$ has a point. Move into the ordinary locus and reconstruct
+$T,U$ as above. If $v_p(z)>0$ is odd, then
+$g=zT^2+(zT^2)^{-1}$ and $h=zU^2+(zU^2)^{-1}$ each have negative
+valuation, since both $v_p(zT^2)$ and $v_p(zU^2)$ are odd. It follows that
+$(g-z)(h-z)$ has negative valuation, whereas $4-z^2$ is integral.
+This also proves the assertion at $p=2$. Consequently every everywhere
+locally soluble positive $P/Q$ in lowest terms has square numerator.
+
+\begin{theorem}\label{infinite}
+There are infinitely many rational parameters $z>2$, with $v_3(z)<0$,
+for which
+\begin{enumerate}[nosep]
+\item $n=\sfq(z^2-4)>1$ is genuinely marked, with the distinct $n$
+in the construction pairwise coprime,
+\item $C_z(\Q_v)$ is nonempty at every place, and
+\item the two classes in Theorem~\ref{class} both lie in the respective
+global Mordell--Weil images.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Choose an even positive integer $j\ge26$ divisible by every prime below
+$419$, and put
+\[
+ m=j^2+1,\qquad l=2j,\qquad d=j^2-1,\qquad z=\frac{m^2-l^2}{ml}
+       =\frac{d^2}{ml}.
+\]
+The integers $m,l$ are coprime. We have $z>2$ and $v_3(z)<0$.
+The identity $z^2+4=((m^2+l^2)/(ml))^2$ gives a rational $q$ with
+$1+\lambda^2=2q^2$, namely $q=(m^2+l^2)/(ml(z-2))$.
+On $M_\lambda$ the point $(X,Y)=(\lambda^2,\lambda^2q)$
+has $X-D_\lambda=-\lambda$ and $X-D_\lambda r_\lambda=-\lambda q^2$.
+Use $q/\lambda$ at $1/\lambda$. Thus both required global classes occur.
+
+We prove local solubility on the affine locus. At infinity take $t=4$;
+all four radicands are positive for $0<k<1$.
+For a prime divisor of $ml$, $v_p(z)<0$. At odd such primes take
+$t=p^{-4}$. The first two expressions in~\eqref{rad} are $t$ times
+principal units, and the last two are principal units. At 2 this works
+as well: $l$ is divisible by $4$, so $k=2/z$ is divisible by $8$,
+and all the normalized units are 1 modulo 8. This accounts for all
+primes below $419$.
+
+At an odd $p\mid d$ one has $m\equiv\sigma l\pmod p$ for a sign
+$\sigma\in\{1,-1\}$. Hence $\sigma z$ is a local square. Set $w=2\sigma$.
+The four expressions $(g\pm2)/z,(h\pm2)/z$, up to permutation, are
+\[
+ 1,\quad 1+4\sigma/z,\quad 1-\sigma z/2,\quad
+ 1+4\sigma/z-\sigma z/2 .
+\]
+The second and fourth are $4\sigma/z$ times principal units.
+Thus they are all nonzero local squares.
+
+It remains to treat odd primes dividing $d^2\pm2ml$.
+Neither $m$ nor $l$ vanishes there. From $z^2+4$ square and
+$z\equiv\pm2\pmod p$ we obtain that $8$, hence $2$, is a quadratic
+residue. Choose $\delta\in\{1,-1\}$ so $\delta k\equiv1\pmod p$ and set
+$t=1+\delta k$. Substitution in~\eqref{rad} gives, in some order,
+$2(1+\delta k),2,2\delta k,0$. The three units are squares,
+and the vanishing radicand has a simple zero as a rational function in
+characteristic zero. Locally vary $t$ using this radicand as a coordinate
+and give it a sufficiently small nonzero square value. The other three
+remain squares by openness. All other primes are good and at least $419$,
+so the point count and lift of Theorem~\ref{hasse} apply.
+
+Finally let
+\[
+ G=m^4-6m^2l^2+l^4=j^8-20j^6-26j^4-20j^2+1=n e^2.
+\]
+Then $(\rho,H,K)=(m^2+l^2,2ml,m^2-l^2)/e$ is the required mark:
+$H^2+K^2=\rho^2$ and $K^2-H^2=n$, while $(ml)^2(z^2-4)=G$.
+Put $P=j^4-10j^2-63$. Direct expansion yields
+\[
+ G-P^2=-1280j^2-3968,\qquad
+ G-(P-1)^2=2j^4-1300j^2-4095>0
+\]
+for $j\ge26$. Thus $G$ lies strictly between successive squares.
+Choose each new $j$ also divisible by all earlier kernels. Since
+$G(0)=1$, the next kernel is coprime to all previous ones and is greater
+than one. This induction proves the three claims simultaneously.
+\end{proof}
+
+\paragraph{Generic rank of this family.}
+Over $\Q(j)$ the congruent-number curve $E_G$ has rank exactly one.
+Indeed the genus-three curve $v^2=G(j)$ has three degree-two maps
+whose coordinates and quartics on the targets are
+\[
+\begin{array}{ccl}
+x=j^2& y=v& y^2=x^4-20x^3-26x^2-20x+1,\\
+x=j+1/j & y=v/j^2 & y^2=x^4-24x^2+16,\\
+x=j-1/j & y=v/j^2 & y^2=x^4-16x^2-64.
+\end{array}
+\]
+The differential multipliers $2j,j^2-1,j^2+1$ are independent.
+The three Jacobians split its Jacobian up to rational isogeny. They have
+good reduction at 3 and Frobenius traces $-2,0,2$, respectively.
+Only the middle factor can map nontrivially over $\Q$ to
+$E_1:y^2=x^3-x$ (trace zero). Since $\mathrm{End}_\Q(E_1)=\Z$, the
+rational Hom group to $E_1$ has rank at most one. A point on the twist
+$E_G/\Q(j)$ induces an anti-invariant morphism from $v^2=G(j)$ to $E_1$;
+the kernel of passage to the induced Hom group consists of constant
+two-torsion maps. For the reverse inequality take $R=m^2+l^2$,
+$H=2ml$, $K=m^2-l^2$. The point $(R^2,2RHK)$ induces the nonconstant
+abscissa $R^2/G$ on the constant model. This proves the generic rank
+calculation. The rank can increase after rational specialization. For
+instance at $j=12$, $z=20449/3480$ and the kernel is $369720001$. This particular genus-nine fibre is everywhere locally
+soluble and both prescribed classes are globally realized; the separate
+$L_\lambda$ obstruction excludes it. The supplement gives the exact
+certificates. At $j=6$ the kernel is $712081$, and
+\texttt{core/rank\_jump.gp} proves rank exactly two by two independent
+rational points and an algebraic upper bound.
+
+\paragraph{The fifth square.}
+A rational point of $C_z$ determines the rational squareclass $d=[w]$.
+Away from the primes dividing $2PQ(P-2Q)(P+2Q)$ the valuation of $w$
+is even: if it is negative, look at $(w+A)/z$; if positive, look at
+$B(w-A)/(zw)$. One can exhaust the possible squareclasses and adjoin
+$\sqrt{w/d}$. This unramified double cover of $C_z$ has genus 17.
+Over algebraically closed constants the five branch-squareclasses
+are independent; every character on the base line with odd support
+restricted to the same six points belongs to their span. This follows
+since even subsets of six points form a space of dimension five.
+
+The script \texttt{torus/central\_cover.py} determines all the required
+local squareclasses, by a finite exhaustive subdivision into disks about
+$0,\pm A,\pm B$. It rules out all $d$ at $z=37173409/12105960$ using
+primes up to 37, and at $z=62173225/8498076$ using primes up to 89.
+For both parameters $C_z$ has points everywhere locally and both global
+classes of Theorem~\ref{class} occur. On the other hand, at $z=20449/3480$
+the actual genus-17 lift $d=23845830$ has local points at every place,
+although $C_z(\Q)$ is empty by its $L_\lambda$ obstruction. Beyond the
+ten bad primes and the 182 good primes at most 1156, local solubility
+of this smooth lift follows from $p+1-34\sqrt p>0$. The certificate
+verifies the remaining primes and the real place, including the branch
+disks. All local points here may depend on the place.
+
+
+\begin{theorem}\label{strong}
+In Theorem~\ref{infinite} one may require, in addition, a single global
+squareclass $d_w=[2-z]$ such that $C_{z,d_w}$ of genus 17 has points
+at every completion. In particular both reciprocal elliptic classes
+are globally realized on infinitely many genuinely marked kernels passing
+this entire fifth-square descent.
+\end{theorem}
+\begin{proof}
+Let $v$ be a sufficiently large positive integer divisible by every
+prime at most $1156$. Set
+\[
+ c=\frac{2v}{1+v^2},\quad j=\frac{2c^2}{1+c^2}=\frac ab,\quad
+ m=a^2+b^2,\quad l=2ab,\quad z=\frac{m^2-l^2}{ml},
+\]
+where $a,b$ are positive coprime integers. Here $a$ is even, $b$ is odd,
+$m,l$ are coprime, and $z=(a^2-b^2)^2/(ml)$. As $v\to\infty$ we
+have $j\to0$ and $z\to+\infty$. The identities for $z^2+4$, the two
+reciprocal global points, and the mark in Theorem~\ref{infinite} hold
+with these $m,l$. The positive squarefree part $n$ of
+$m^4-6m^2l^2+l^4$ cannot be 1. Otherwise the nonzero mark would give
+a point of nonzero ordinate on $Y^2=X^3-X$, contradicting Fermat's
+right-triangle theorem (equivalently, 1 is not a congruent number).
+If an odd prime divides $v$ then $a$ vanishes modulo that prime and
+$b$ is a unit, so the integer defining $n$ is a unit. Inductively include
+the previous kernels among the divisors of $v$. The positive kernels
+are then pairwise coprime. We also obtain infinitely many distinct $z$.
+
+In the $t$ coordinate the fifth square condition is $t/(k-1)$ square.
+If $p\mid ml$ then $k$ is small and take $t=-p^4$. Indeed the first
+two radicands are principal units, and the last two, multiplied by $-t$,
+are principal units. The denominator $1-k$ is a principal unit too.
+At 2 they are all units congruent to 1 modulo 8 since $8\mid k$.
+These primes include every prime at most $1156$.
+At the real place take $t<0$ sufficiently close to zero.
+
+For odd $p\mid a^2-b^2$, we claim $z$ is a square in $\Q_p$.
+If $m\equiv l\pmod p$, this follows from $ml\equiv l^2\pmod p$.
+If $m\equiv-l\pmod p$, then $p\mid a+b$ since $m+l=(a+b)^2$. Now
+\[
+ j+1=\frac{(v^2-1)^2+(4v)^2}{(v^2+1)^2+4v^2}.
+\]
+The two summands in the numerator do not vanish simultaneously at any
+odd prime. Hence $-1$ is a square modulo $p$, and $ml\equiv-l^2$
+is again a square unit. Take $w=2$. The four original square conditions
+hold by the numerator-prime formula in Theorem~\ref{infinite}, and the
+fifth value $2/(2-z)$ is a principal unit.
+
+Suppose $p\mid\operatorname{num}(z\mp2)$, with odd $p$ outside the
+preceding cases. Since $z^2+4$ is square, $2$ is square in $\Q_p$.
+For $z\equiv2$ use the branch point $w=-A$: the four radicands are
+$0,4/z,2B/z,2$ in the ordering of Theorem~\ref{class}, and $w/(2-z)=1$.
+For $z\equiv-2$ we also need that $-1$ is a square. The prime then
+divides the numerator, in reduced form, of
+\[
+ B_0(j)=j^4+4j^3-2j^2+4j+1=(j^2+2j-1)^2+4j(2-j),
+ \qquad j(2-j)=\left(\frac{2c}{1+c^2}\right)^2.
+\]
+Indeed $p$ is a unit on $b$ and $ml$, and
+$b^4B_0(j)=m^2-l^2+2ml$. If $c$ has a pole at $p$, then $j\equiv2$
+and $B_0(2)=49$, which cannot vanish at $p>1156$. Otherwise $1+c^2$
+is a unit, since $j$ is integral there. Vanishing of both terms of this
+sum of two squares would force $c=0$ in the residue field, giving $j=0$
+and $B_0(0)=1$. Thus $-1$ is a square. Take $w=A$: the radicands are
+$2A/z,2,0,-4/z$ and $w/(2-z)=-1$. In either case perturb the simple
+zero at this characteristic-zero branch point to a small nonzero square;
+all other roots persist, including the fifth. At remaining primes all
+branch points stay distinct and the fifth twist is a unit. The lift has
+good reduction of genus 17 and $p+1-34\sqrt p>0$. Smooth lifting finishes
+the proof.
+\end{proof}
+
+\section{The total surface and a conditional thin set}
+There is a direct compactification of the entire pencil. Put
+$k=K/H,t=T/H$ on $\mathbf P^2$. In these coordinates the four
+radicands are
+\[
+ (T+H+K)/H,\quad(T+H-K)/H,\quad
+ (H+K)(T-H+K)/(HT),\quad(H-K)(T-H-K)/(HT).
+\]
+Call the smooth resolved cover $S$. Number the eight branch lines from
+zero in the order $H,T,H+K,H-K,T+H+K,T+H-K,T-H+K,T-H-K$.
+Their inertia vectors in the order of the four radicands are
+\[
+ 1111,\quad 0011,\quad 0010,\quad 0001,\quad
+ 1000,\quad 0100,\quad 0010,\quad 0001.
+\]
+The eight lines have seven ordinary double, three triple, and two
+quadruple points. The triple index sets are $023,046,057$ and the
+quadruples are $1247,1356$. Blowing up the five higher intersections
+gives a surface $Y$ with normal crossings branch support: the inertia
+vector at each exceptional curve is the nonzero sum of its incident
+vectors. If $H_0$ is a pulled-back line and $E_1,E_2$ the exceptional
+curves over the quadruples, the log-canonical divisor with coefficient
+one half on every branch curve is
+\[
+ H_0-\tfrac12(E_1+E_2).
+\]
+Indeed an ordinary $r$-fold point contributes $1-r/2+1/2$.
+This divisor has square $1/2$ and is nef: a degree-$d$ plane curve has
+multiplicity at each of the two points at most $d$; exceptional curves
+are checked directly. At an intersection of two branch curves, independent
+inertia gives a smooth normalization and equal inertia gives the local
+form $u^2=xy$ after an \'etale change. These ordinary double points have
+crepant resolutions. The canonical divisor of the resolved degree-sixteen
+cover is therefore nef and big with $K_S^2=8$. In particular $S$ is of
+general type. Resolving the rational map to the $z$-line does not change
+the Kodaira dimension.
+
+This computation also tests a natural extension of fibrewise descent.
+Suppose a further square root is formed from a rational function on
+$\mathbf P^2$ supported modulo squares on the eight branch lines. Over
+algebraically closed constants its exponents $c_0,\ldots,c_7\in\F_2$
+sum to zero. For its pullback to be unramified after resolving the cover,
+each equal-inertia crossing forces the two exponents there to agree:
+in $u^2=xy$ the exceptional valuation is one on both $x$ and $y$.
+The crossings give
+\[
+ c_2=c_6,\quad c_3=c_7,\quad
+ c_1+c_2+c_7=0,\quad c_1+c_3+c_6=0.
+\]
+The exponents at the two quadruple exceptional curves used here are the
+sums of the original incident exponents. Together with even total degree
+these conditions cut the dimension to four. The four original independent
+radicands span that space. Thus this construction adds no geometrically
+nontrivial unramified quadratic cover of the smooth surface. In particular
+adjoining $\sqrt{t}$, which is unramified along the smooth generic genus-nine
+fibre, ramifies on the resolution of the total surface.
+
+
+\paragraph{No genus-zero bisection.}
+There is no geometrically integral genus-zero curve over $\Q$ of degree
+two over the $z$-line on which the generic fibre acquires a point. Here
+is the arithmetic obstruction, with the detailed proof and the boundary
+checks in \texttt{ciani/no\_bisection.tex}. Put $t=(z+2)/(z-2)$ for this
+paragraph. The odd-valuation argument at $z=0$ holds in characteristic
+zero residue fields and forces ramification at $t=-1$. At $z=\pm2$
+one original radicand must reduce to 2: if the base coordinate of
+\eqref{rad} has positive valuation, use the first pair, and otherwise
+use the last pair. Thus each residue field there contains $\sqrt2$.
+Riemann--Hurwitz now forces the quadratic field to be
+$\Q(t)(\sqrt{D(t+1)(t-b)})$, $D\in\Q^*$, $b\in\Q\setminus\{0,-1\}$.
+The two $L$ projections give nontorsion sections. Indeed their generic
+groups over $\Q(t)$ are their rational two-torsion, by Shioda--Tate and
+good specialization. There is no torsion growth at a quadratic extension
+ramified at $b$, a place of good reduction of residue characteristic zero.
+The required classes $[(1+t)/2]$ and $[(1+1/t)/2]$ differ from both
+torsion possibilities, even over this extension.
+
+Each quadratic twist must therefore have positive geometric rank.
+The twist of $L_t$ has two fibres of type $I_2^*$, one $I_2$ and one
+$I_0^*$, so its trivial lattice has rank 19. Its K3 model, up to constant
+twist, is $y^2=X(X+1)Y(Y+1)(X+\mu Y)$ with $\mu=-1-b$.
+Positive rank raises its geometric Picard number to 20. For rational
+$\mu\ne0,-1$, Ahlgren--Ono--Penniston~\cite{aop} give the complete list
+$\{1,8,1/8,-4,-1/4,-64,-1/64\}$ at which this happens. The
+reciprocal projection requires $-\mu/(1+\mu)$ in the same list.
+The image of the list is disjoint from it. For the geometric boundary,
+the four ordinary branch values require the constant $\sqrt2$ and the
+other two require both independent square roots $\sqrt{1\pm2/z}$.
+Thus no boundary point evades the argument. All horizontal multisections
+have even degree by the ramification at zero, so geometrically rational
+ones must have degree at least four.
+
+\begin{theorem}\label{min}
+Even over $K=\overline{\Q}(z)$ the least degree of a finite extension
+over which the generic $C_z$ has a point is four. Degree four is attained
+on the ordinary affine chart. The same minimum holds over $\Q(z)$.
+\end{theorem}
+\begin{proof}
+In this proof put $F=K$, $t=(z+2)/(z-2)$ and $x=w/(z-2)$. Write $(ij)$ for the elliptic character $f_i h_j$. For the four maps $(11),(22),(12),(21)$ in the character decomposition, the coordinate \(x\) on their double-cover models has four branch values \(0,\infty,r,s\), with respectively
+\[
+ (r,s)=(-1,1),\,(-t,t),\,(-1,t),\,(-t,1).
+\]
+The first two targets are the congruent curves \(E_{AB}\). Their generic Mordell--Weil group is exactly their two-torsion: trivialize the quadratic twist on the genus-zero cover \(y^2=z^2-4\); a rational point on the twist corresponds to a morphism to the constant elliptic curve intertwining the involution with negation. It is constant and therefore two-torsion. The other two curves are the reciprocal rational Legendre surfaces \(L_t,L_{1/t}\). The singular fibres \(I_2,I_2,I_2^*\) give trivial lattice rank ten, hence rank zero by Shioda--Tate. At the additive \(I_2^*\) fibre in characteristic zero the identity component is additive and the formal group is torsion-free; the component group has order four. Thus their torsion consists exactly of the four two-torsion points.
+
+We also need this group calculation for \(N_t\), the twist by \(-t\) of the Legendre curve of parameter \(((t+1)/(t-1))^2\). Before twisting, the quadratic base change from the standard Legendre parameter is branched at zero and infinity, producing \(I_4\) at \(t=-1,1\) and \(I_2\) at \(t=0,\infty\). Twisting at \(0,\infty\) turns those two fibres into \(I_2^*\). There are no other bad fibres. The resulting nonisotrivial relatively minimal elliptic surface over \(\mathbf P^1\) has Euler number \(4+4+8+8=24\), holomorphic Euler characteristic two, and no multiple fibres since it has a section. The canonical bundle formula and base genus zero give a K3 surface. Its trivial lattice has rank \(2+3+3+6+6=20\), the maximum geometric Picard number in characteristic zero. Hence its Mordell--Weil rank is zero. The additive-fibre torsion argument above again gives precisely the four rational branch roots.
+
+At \(w=0,\infty\) the residue field contains square roots of \((z-2)/z\) and \((z+2)/z\), independent by the distinct simple zeros at \(z=2,-2\). At \(w=-A\) the regular radicands include \(4/z\) and \(2(z+2)/z\), independent by their valuations at \(z=-2,0\). At \(w=-B\) they include \(-4/z\) and \(2(z-2)/z\); the same argument works at \(z=2,0\). The involution \(w\mapsto-AB/w\) reduces the other two branch values to these. Thus no branch value contributes a point of degree at most two.
+
+Suppose a nonbranch quadratic point has \(x\in F\). Its conjugate differs from it by a fixed element \(\tau\) of the deck group: the four nonzero radicals each change by a sign. Among the characters \(\chi_{11},\chi_{22},\chi_{33}\), at least one takes value \(+1\) on \(\tau\), since \(\chi_{33}=\chi_{11}\chi_{22}\). That elliptic image is rational and nonbranch, contrary to the group calculations for the two congruent factors and \(N_t\). The same proof applies to a rational point by taking all signs positive.
+
+Finally suppose \(x\notin F\) and let \(\sigma\) denote quadratic conjugation. On each of the four first elliptic targets the trace of the projected point is a rational two-torsion point. On a model with branch roots \(0,r,s,\infty\) and infinity as origin, the three nonzero two-torsion translations on the abscissa are
+\[
+ x\longmapsto rs/x,\qquad r(x-s)/(x-r),\qquad s(x-r)/(x-s).
+\]
+These follow from the elliptic addition law after constant-coordinate scaling of the quadratic twist; negation leaves the abscissa unchanged. The zero trace would fix \(x\) and is impossible. Thus one choice from each list must take \(x\) to the common value \(\sigma(x)\). Write \(U=x+\sigma x\) and \(V=x\sigma x\). The Legendre pair
+\((-1,t)\) gives the alternatives
+\(V=-t,\ V+U=t,\ V-tU=t\).
+The pair \((-t,1)\) gives
+\(V=-t,\ V+tU=t,\ V-U=t\).
+These follow by cross-multiplying the three displayed translations.
+If \(V\ne-t\), either remaining line in the first list meets either
+remaining line in the second only at \((U,V)=(0,t)\), since the
+slopes differ. But the first congruent pair \((-1,1)\) requires
+\(V=-1,\ V+U=1\), or \(V-U=1\), which rules out this intersection.
+Thus \(V=-t\) and \(U=\pm(1+t)\).
+The independent symbolic check in \texttt{torus/quadratic\_trace.gp}
+also uses the second congruent quotient and obtains the same two
+quadratics. Hence the only possible quadratic field is obtained by adjoining
+\[
+ \sqrt{t^2+6t+1}=\frac{\sqrt{8(z^2-2)}}{z-2}.
+\]
+This extension is unramified above \(z=0\). But all places of a field carrying a point have even ramification there: if \(v(z)>0\) were odd, each of \(g=zT^2+1/(zT^2)\), \(h=zU^2+1/(zU^2)\) would have strictly negative valuation, by the unequal valuations of the two terms. This contradicts \((g-z)(h-z)=4-z^2\). Here the chart coordinates are nonzero finite at the generic point since the point is outside the six branch fibres. This excludes the last case.
+
+The same valuation argument excludes all odd-degree point fields: at
+every place over $z=0$ the ramification index must be even. At the
+two boundary values $w=0,\infty$ the pair $1\pm2/z$ would already
+have odd valuation. Summing ramification indices times residue degrees
+gives even total degree.
+
+Finally take the base coordinate of~\eqref{rad} to be $1/z^2$. The
+first two radicals are $1\pm1/z$ and the remaining two squared values
+are $5-z^2\pm2/z$. Hence adjoining their square roots gives an ordinary
+point of degree at most four, and the preceding proof forces degree four.
+This also proves sharpness over $\Q(z)$.
+\end{proof}
+The displayed degree-four choice itself gives no nondegenerate rational
+specialization: multiplying its last two roots and then multiplying by $z$
+gives $Y^2=(X-4)(X^2-6X+1)$ with $X=z^2$. The quotient has rank zero
+and a single finite rational point $(4,0)$, as verified by
+\texttt{core/quartic\_example.gp}.
+The same pencil has infinitely many ordinary closed points of degree four.
+Keeping only the first two square roots gives a rational conic (parametrize
+by the sum of those roots) and a map of degree four from the generic curve.
+Away from its branch values and the boundary, any rational point on the
+conic has a reduced degree-four fibre. Theorem~\ref{min} forces this to be
+one closed point, and its residue field is biquadratic. The geometric
+gonality is four as well: the two forgetful rational maps of degree four
+generate the entire function field together. A map of degree three would
+be independent of either of these maps by coprimality, so the image in
+the product of two lines would have arithmetic genus six, contradicting
+genus nine. A map of degree two independent of a forgetful map would
+similarly bound the genus by three. Otherwise both forgetful maps factor
+through the degree-two map, contradicting generation of the function field.
+
+\input{torus/gauss_index.tex}
+\input{torus/gauss_odd_dyadic.tex}
+
+More generally, after any base extension of finite degree $d$, each
+closed-point degree $m$ on the new generic curve satisfies $4\mid dm$
+by the tower law. Its index divides four by pulling back a degree-four
+divisor. In particular every odd-degree change of base preserves index
+four, and a change of degree twice an odd integer still cannot give a
+section. These statements leave open the existence of isolated
+rational points on the original surface.
+
+
+\begin{proposition}
+Assume rational points are not Zariski dense on smooth projective surfaces
+of general type over $\Q$ (the weak Bombieri--Lang conjecture in dimension
+two). The rational parameters $z$ for which $C_z(\Q)$ is nonempty form
+a thin subset of the parameter line, up to finitely many degenerate fibres.
+The same holds in the parameters $j$ and $v$ of Theorems~\ref{infinite} and~\ref{strong}. Under that assumption Theorem~\ref{strong} also gives
+$C_z(\Q)=\varnothing$ for infinitely many pairwise coprime marked kernels.
+\end{proposition}
+\begin{proof}
+Use a smooth projective model fibred over the parameter line.
+Its generic fibre has no rational point: a section of a proper family
+would extend across each smooth specialization, whereas
+Theorem~\ref{hasse} supplies a smooth empty fibre. Over the $j$-line the
+generically connected base-changed surface is also of general type by
+its generically finite separable map to $S$. It has no section either.
+Indeed $j=12$ gives $z=20449/3480$ with $L_\lambda$ having rank zero.
+It has good reduction at 3 with four points, bounding its torsion by four.
+The required squareclass $[X+1]=[(1+\lambda)/2]$ is neither
+of the global torsion classes $1,1+\lambda$ (respectively, the first
+would require $(1+\lambda)/2=20449/13489$ square and the second would
+require 2 square). The nonsquare kernel also excludes the boundary.
+For the $v$-line, take $v=6$. Then $j=288/1513$ and the fibre has good
+reduction at 11 with $z\equiv4$. Checking $t\in\F_{11}^*$ in~\eqref{rad}
+gives no point; above zero and infinity the finite square conditions
+also fail. See \texttt{core/strong\_family.py}. Thus proper specialization
+applies to each family.
+
+By the conjecture the closure of rational points on each model is a
+proper closed subset. Vertical components give only finitely many
+parameters. Any horizontal irreducible curve with a dense set of rational
+points is defined and geometrically irreducible over $\Q$; pass to its
+normalization, discarding finitely many singular points. Its map to the
+base has degree at least two by the absence of sections. These finitely
+many images, and the isolated parameters, are a thin set in Serre's sense.
+Hilbert irreducibility over the integers implies that a thin subset of the
+line misses infinitely many positive integers in every nonconstant
+arithmetic progression~\cite{serre}. At each induction step in
+Theorem~\ref{strong} impose the stated divisibilities and then choose
+$v$ in that progression outside the thin set. This proves the assertion.
+\end{proof}
+The usual rational-point form of Vojta's conjecture with empty boundary
+on the resolved surface implies the non-density hypothesis here: outside
+a proper exceptional set it bounds $h_K$ by $\epsilon h_L+O(1)$ for an
+ample $L$, whereas bigness writes $mK\sim L+E$ after choosing $m>0$ and
+an effective $E$. Away from $E$, choose $\epsilon<1/m$ and apply
+Northcott's theorem. Thinness allows individual rational parameters
+carrying points. In
+particular the conditional theorem does not imply emptiness for D19.
+
+\section{Scope of the conclusion}
+Theorem~\ref{class} rules out the fibre in Theorem~\ref{hasse}, including
+every rational point of its smooth completion. The infinitely many
+parameters in Theorem~\ref{infinite} show why requiring a missing class
+on at least one reciprocal quotient cannot prove emptiness on every
+admissible fibre. They furnish no common rational $t$ in~\eqref{rad}.
+One ordinary rational point would give four rational distances by the
+direct return above. A negative solution still requires excluding every
+possible parameter in a chart known to represent every physical point. The generic rank computation does not control isolated
+rank jumps. Neither an implication from ordinary $abc$ nor a deduction
+of emptiness from Vojta's conjecture has been established. The ambient
+general-type theorem of Corvaja, Turchet and Zannier~\cite{ctz} gives the
+context for conditional non-density; isolated rational points are compatible
+with non-density.
+
+\begin{thebibliography}{9}
+\bibitem{prior} D19 research repository, \emph{A ray modulus of norm nine
+for the D19 descent}, previous supplement, section on the symmetric scale,
+\href{https://github.com/SamSi0322/problem-d19-rational-square/commit/4ae0f5535e5385bab0bbb4e497561a96fdae4501}{commit 4ae0f55}.
+\bibitem{si} Y.~Si, \emph{Arithmetic constraints and covering curves for
+rational distances in a square}, v1.1.0, 2026.
+\href{https://doi.org/10.5281/zenodo.24212887}{doi:10.5281/zenodo.24212887}.
+\bibitem{silverman} J.~H. Silverman, \emph{The Arithmetic of Elliptic
+Curves}, 2nd ed., Springer, 2009.
+\bibitem{pari} The PARI Group, \emph{PARI/GP}, version 2.17.4,
+\href{https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html}{elliptic
+curve routines}. Exact scripts and stdout accompany this supplement.
+\bibitem{aop} S.~Ahlgren, K.~Ono and D.~Penniston, \emph{Zeta functions of
+an infinite family of K3 surfaces}, Amer. J. Math. 124 (2002), 353--368.
+\href{https://doi.org/10.1353/ajm.2002.0007}{doi:10.1353/ajm.2002.0007}.
+\bibitem{serre} J.-P. Serre, \emph{Topics in Galois Theory}, 2nd ed.,
+A K Peters, 2008, Chap.~3.
+\bibitem{ctz} P.~Corvaja, A.~Turchet and U.~Zannier,
+\emph{Rational distances from given rational points in the plane},
+Geom. Dedicata 219 (2025), article 59; \href{https://doi.org/10.1007/s10711-025-01019-0}{doi:10.1007/s10711-025-01019-0}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,6 @@
+D(t)=t*(1+t);
+M(t)=ellinit([0,-D(t)*(1+(1+t)/2),0,D(t)^2*(1+t)/2,0]);
+L(t)=ellinit([0,1-t,0,-t,0]);
+{my(t=103/7,r=73/7,z=2*(t+1)/(t-1),ps=[[-3549456/3568321,-1937383140/6740558369],[-526977936/580279921,-3988733897940/13978363016969]],n=core(numerator(t)*denominator(t)));if(2*r^2!=1+t^2,error("conic"));for(j=1,2,my(u=if(j==1,t,1/t),s=if(j==1,r,r/t),a=ps[j],b=[u^2,u^2*s]);if(!ellisoncurve(L(u),a)||ellorder(L(u),a)!=0||!issquare((a[1]+1)*2/(1+u)),error("marked L"));if(!ellisoncurve(M(u),b)||ellorder(M(u),b)!=0||!issquare(b[1])||!issquare((b[1]-D(u))/(-u)),error("marked M"));print("t=",u,", L marked witness ",a,", M marked witness ",b));my(rr=ellrank(ellinit([-n^2,0]))[1..2]);if(rr!=[2,2],error("congruent rank"));print("z=",z,", n=",n,", congruent rank bounds ",rr);}
+sf(x)=core(numerator(x)*denominator(x));
+{my(n=721,E=ellinit([-n^2,0]),roots=[0,n,-n],G=[[0,0],[n,0],[847,12936],[5329,385440]],H=Set([[1,1]]));for(i=1,#G,my(P=G[i],x=P[1],u=vector(2,j,if(x!=roots[j],sf(x-roots[j]),sf(prod(k=1,3,if(k==j,1,x-roots[k]))))));if(!ellisoncurve(E,P),error("congruent generator"));H=setunion(H,Set(apply(h->[sf(h[1]*u[1]),sf(h[2]*u[2])],H))));if(#H!=16,error("independence"));print("E_721 two explicit free directions, Kummer span size ",#H);}

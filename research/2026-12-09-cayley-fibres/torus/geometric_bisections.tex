@@ -1,0 +1,38 @@
+\section{Absence of quadratic points over the geometric parameter field}
+
+Let \(k=\overline{\mathbf Q}\), \(F=k(z)=k(t)\), \(A=z-2\), \(B=z+2\), \(t=B/A\), \(x=w/A\). No quadratic or degree-one extension of \(F\) carries a point of \(C_z\). This excludes geometric bisections of arbitrary genus. Unlike the arithmetic index calculation at 2, it is unaffected by ramification in the constant field. It gives geometric index two or four; excluding an effective point of degree two alone does not distinguish these alternatives.
+
+For the four elliptic maps \((11),(22),(12),(21)\) in the character decomposition, the coordinate \(x\) on their double-cover models has four branch values \(0,\infty,r,s\), with respectively
+\[
+ (r,s)=(-1,1),\,(-t,t),\,(-1,t),\,(-t,1).
+\]
+The first two targets are the congruent curves \(E_{AB}\). Their generic Mordell--Weil group is exactly their two-torsion: trivialize the quadratic twist on the genus-zero cover \(y^2=z^2-4\); a rational point on the twist corresponds to a morphism to the constant elliptic curve intertwining the involution with negation. It is constant and therefore two-torsion. The other two curves are the reciprocal rational Legendre surfaces \(L_t,L_{1/t}\). The singular fibres \(I_2,I_2,I_2^*\) give trivial lattice rank ten, hence rank zero by Shioda--Tate. At the additive \(I_2^*\) fibre in characteristic zero the identity component is additive and the formal group is torsion-free; the component group has order four. Thus their torsion consists exactly of the four two-torsion points.
+
+We also need this group calculation for \(J_t\), the twist by \(-t\) of the Legendre curve of parameter \(((t+1)/(t-1))^2\). Before twisting, the quadratic base change from the standard Legendre parameter is branched at zero and infinity, producing \(I_4\) at \(t=-1,1\) and \(I_2\) at \(t=0,\infty\). Twisting at \(0,\infty\) turns those two fibres into \(I_2^*\). There are no other bad fibres. The resulting nonisotrivial relatively minimal elliptic surface over \(\mathbf P^1\) has Euler number \(4+4+8+8=24\), holomorphic Euler characteristic two, and no multiple fibres since it has a section. The canonical bundle formula and base genus zero give a K3 surface. Its trivial lattice has rank \(2+3+3+6+6=20\), the maximum geometric Picard number in characteristic zero. Hence its Mordell--Weil rank is zero. The additive-fibre torsion argument above again gives precisely the four rational branch roots.
+
+At \(w=0,\infty\) the residue field contains square roots of \((z-2)/z\) and \((z+2)/z\), independent by the distinct simple zeros at \(z=2,-2\). At \(w=-A\) the regular radicands include \(4/z\) and \(2(z+2)/z\), independent by their valuations at \(z=-2,0\). At \(w=-B\) they include \(-4/z\) and \(2(z-2)/z\); the same argument works at \(z=2,0\). The involution \(w\mapsto-AB/w\) reduces the other two branch values to these. Thus no branch value contributes a point of degree at most two.
+
+Suppose a nonbranch quadratic point has \(x\in F\). Its conjugate differs from it by a fixed element \(\tau\) of the deck group: the four nonzero radicals each change by a sign. Among the characters \(\chi_{11},\chi_{22},\chi_{33}\), at least one takes value \(+1\) on \(\tau\), since \(\chi_{33}=\chi_{11}\chi_{22}\). That elliptic image is rational and nonbranch, contrary to the group calculations for the two congruent factors and \(J_t\). The same proof applies to a rational point by taking all signs positive.
+
+Finally suppose \(x\notin F\) and let \(\sigma\) denote quadratic conjugation. On each of the four first elliptic targets the trace of the projected point is a rational two-torsion point. On a model with branch roots \(0,r,s,\infty\) and infinity as origin, the three nonzero two-torsion translations on the abscissa are
+\[
+ x\longmapsto rs/x,\qquad r(x-s)/(x-r),\qquad s(x-r)/(x-s).
+\]
+These follow from the elliptic addition law after constant-coordinate scaling of the quadratic twist; negation leaves the abscissa unchanged. The zero trace would fix \(x\) and is impossible. Thus one choice from each list must take \(x\) to the common value \(\sigma(x)\). Write \(U=x+\sigma x\) and \(V=x\sigma x\). The Legendre pair
+\((-1,t)\) gives the alternatives
+\(V=-t,\ V+U=t,\ V-tU=t\).
+The pair \((-t,1)\) gives
+\(V=-t,\ V+tU=t,\ V-U=t\).
+These follow by cross-multiplying the three displayed translations.
+If \(V\ne-t\), either remaining line in the first list meets either
+remaining line in the second only at \((U,V)=(0,t)\), since the
+slopes differ. But the first congruent pair \((-1,1)\) requires
+\(V=-1,\ V+U=1\), or \(V-U=1\), which rules out this intersection.
+Thus \(V=-t\) and \(U=\pm(1+t)\).
+The independent symbolic check in \texttt{torus/quadratic\_trace.gp}
+also uses the second congruent quotient and obtains the same two
+quadratics. Hence the only possible quadratic field is obtained by adjoining
+\[
+ \sqrt{t^2+6t+1}=\frac{\sqrt{8(z^2-2)}}{z-2}.
+\]
+This extension is unramified above \(z=0\). But all places of a field carrying a point have even ramification there: if \(v(z)>0\) were odd, each of \(g=zT^2+1/(zT^2)\), \(h=zU^2+1/(zU^2)\) would have strictly negative valuation, by the unequal valuations of the two terms. This contradicts \((g-z)(h-z)=4-z^2\). Here the chart coordinates are nonzero finite at the generic point since the point is outside the six branch fibres. This excludes the last case.

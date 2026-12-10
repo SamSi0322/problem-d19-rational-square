@@ -1,0 +1,13 @@
+roots=[0, -161, -161/16]; rational generators modulo torsion and 2=[[784, 24255]]; full Kummer image size=8
+roots=[0, -161, -1030400/54289]; rational generators modulo torsion and 2=[[-1610000/68121, 509243966000/4142642373]]; full Kummer image size=8
+roots=[0, -161, -10304/625]; rational generators modulo torsion and 2=[[-9016/125, 1866312/3125], [-1449/25, 311052/625]]; full Kummer image size=16
+roots=[0, 375130, -375130]; rational generators modulo torsion and 2=[]; full Kummer image size=4
+roots=[0, 25700430, -25700430]; rational generators modulo torsion and 2=[[-7452908891691750097103430/3919364367331008966841, 274991287604635326686620089375818019203400/245371128280383834757128801545389]]; full Kummer image size=8
+roots=[0, 161, -161]; rational generators modulo torsion and 2=[[-63, 1176], [289, 4080]]; full Kummer image size=16
+roots=[0, 301070, -301070]; rational generators modulo torsion and 2=[[-53412436/841, 1808839644612/24389]]; full Kummer image size=8
+n=161 a=1/4 b=80/233; reflection ranks 1 and 1
+Cayley cross-twists [375130, 25700430]; exact ranks [0, 1]
+scale signs (+,-) at 2 and 3 [[0, 0], [1, 1]]
+n=161 a=1/4 b=8/25; reflection ranks 1 and 2
+Cayley cross-twists [161, 301070]; exact ranks [2, 1]
+scale signs (+,-) at 2 and 3 [[0, 0], [0, 0]]

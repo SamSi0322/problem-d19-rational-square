@@ -1,0 +1,14 @@
+\section{Extension to number fields at an oddly ramified dyadic place}
+\begin{theorem}
+Let \(K_0\) be a number field having a place \(v\) above \(2\) with odd absolute ramification index. The generic curve \(C_z/K_0(z)\) has index exactly four, and every finite extension carrying a point has degree divisible by four.
+\end{theorem}
+\begin{proof}
+Use the bihomogeneous integral model \(H=G^2+2D\) of the preceding section and the Gauss valuation extending \(v\). The completion has residue field \(k=\kappa(v)(Z)\), with \(Z\) transcendental. At a finite extension of relative ramification index \(e\) the valuation of \(2\) is \(e\,v(2)\), with \(v(2)\) odd in the normalized valuation. Hence \(\bar G=0\) always and \(\bar D=0\) whenever \(e\) is odd. The component extension \(h^2+h=1/Z\) is separable quadratic over \(k\) by its simple pole; the intersection \(Z T^2=1,\ T=U\) has purely inseparable degree two since \(Z\) is transcendental. As before, the intersection has \(\bar D=Z^2\ne0\). The residue degree \(f\) is even in all cases. It remains to show that an odd \(e\) forces \(4\mid f\) over the arbitrary finite constant field \(\kappa(v)\).
+The following calculation can replace the octic specialization. On the component with parameter \(h\), in the finite chart put \(S=T+U\), \(R=TU=hS+h^2+h\). Since \(\bar D\) is symmetric in \(T,U\), it can be written in \(S,R\). Substituting gives
+\[
+ (h^6+h^2)\bar D=(S+1)(hS+h+1)\big((h+1)S^2+S+h+1\big).
+\]
+Points with \(T=\infty\) cannot give zero, as the pulled-back octic above has leading coefficient \(h^2+h\); by symmetry this also covers \(U=\infty\). If \(S=1\), then \(R=h^2\). If \(S=(h+1)/h\), then \(R=(h+1)^2\). In either case \(R/S^2=h^2\), and \(y=T/S\) satisfies \(y^2+y=h^2\). Adding \(h\) gives an Artin--Schreier root of \(h\). In the remaining case \(b=(h+1)S\) satisfies \(b^2+b=(h+1)^2\); adding \(h+1\) gives an Artin--Schreier root of \(h+1\). Both \(h\) and \(h+1\) have a simple pole at infinity on the rational \(h\)-line, so neither is of the form \(v^2+v\) in \(k(h)\). Each possibility therefore forces even residue degree over \(k(h)\).
+
+Here \(k(h)=\kappa(v)(h)\), so the simple poles used in the Artin--Schreier argument persist for every \(\kappa(v)\). Thus \(4\mid ef\) for every local factor, and summing their degrees gives divisibility by four globally. As in the preceding section the degree-four point over \(w=\infty\) persists since the two simple zeros at \(z=\pm2\) remain distinct in characteristic zero. This proves the index assertion.
+\end{proof}

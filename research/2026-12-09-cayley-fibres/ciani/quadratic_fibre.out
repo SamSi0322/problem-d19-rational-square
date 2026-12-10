@@ -1,0 +1,5 @@
+equal | -t | t*(t + 1) | t + 1
+-t | equal | t + 1 | t*(t + 1)
+t + 1 | t*(t + 1) | -t | -t
+t*(t + 1) | t + 1 | -t | -t
+PASS product curve, its Weierstrass model, and 14 exceptional discriminants

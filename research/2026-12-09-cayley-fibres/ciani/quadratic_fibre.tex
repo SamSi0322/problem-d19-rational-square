@@ -1,0 +1,139 @@
+\section*{The generic genus-nine fibre has minimum closed-point degree four}
+
+Let \(K=\mathbb Q(z)=\mathbb Q(t)\), \(t=(z+2)/(z-2)\), \(k=2/z\).
+Let \(C/K\) be the smooth projective normalization of the \(u\)-line
+after adjoining square roots of
+\[
+  1+u+k,\quad 1+u-k,\quad 1-(1-k^2)/u+k,\quad 1-(1-k^2)/u-k.
+\]
+Then \(C\) has no point over any quadratic extension of \(K\), whatever
+the genus of that extension's base curve. Its smallest closed-point
+degree is exactly four.
+
+\paragraph{Local constraints.}
+If \(v(z)>0\) is odd at a place of a point field over \(z=0\), let
+\(v(k)=-v(z)\). For nonzero finite \(u\) with \(v(u)\ge v(k)\) one of
+\(1+u\pm k\) has odd valuation since their difference is \(2k\). If
+\(v(u)<v(k)\), then \(v(1-(1-k^2)/u)>v(k)\) and both last radicands
+have odd valuation. At \(u=0,\infty\), a regular pair reduces to
+\(1\pm k\) of odd valuation. Hence every index over \(t=-1\) must be
+even, and every point field has even degree.
+
+At places above \(z=2,-2\), the residue field of a nonbranch point
+field contains \(\sqrt2\). If \(v(u)>0\) one of the first pair reduces
+to \(2\); if \(v(u)\le0\) one of the last pair does. Thus in a
+quadratic point field the places at \(t=0,\infty\) cannot ramify,
+since a totally ramified quadratic place there has residue \(\mathbb Q\).
+
+Above each finite branch \(u=-1\pm k,1\pm k\) one of the surviving
+radicands equals \(2\). A quadratic extension containing \(\sqrt2\)
+is constant and violates the condition at \(t=-1\).
+Above \(u=0,\infty\) the two classes \(1+k,1-k\) are independent in
+\(K^\times/K^{\times2}\) by their distinct simple zeros. These boundary
+points require and have degree four: at infinity the first two
+radicands have the same odd pole and their ratio has residue one.
+After adjoining \(\sqrt{1+k},\sqrt{1-k}\) the last two radicals are
+unramified with rational residue, and the first two generate the
+single ramified quadratic extension of the completed local field
+(obtain their unit square roots by Hensel). Thus a residue field of
+precisely the stated degree occurs. It suffices to exclude nonbranch
+quadratic points.
+
+\paragraph{Two traces.}
+Write \(w=zu,\ A=z-2,\ x=w/A\). A regular point induces points
+\(P=(x,y)\) on \(L_t:y^2=x(x+1)(x-t)\) and \(P'=(x/t,y')\) on
+\(L_{1/t}\). For example
+\[
+ x(x+1)(x-t)=\left(\frac{zw}{A^2}\right)^2
+ \frac{w+A}{z}\frac{A(w-z-2)}{zw}.
+\]
+All denominators and ordinates here are nonzero off the branch.
+
+The group \(L_t(K)\) is precisely its four points of order dividing
+two. The Legendre rational elliptic surface has the three fibres
+\(I_2,I_2,I_2^*\) at \(0,-1,\infty\), whose root lattices have
+ranks \(1,1,6\); adding the zero section and fibre exhausts
+geometric Picard rank ten, so Shioda--Tate gives rank zero.
+Specializing at \(t=71/97\) injects rational torsion into the four
+points there as checked in generic_L.gp (good reduction with
+characteristic-zero residue, hence torsion-free formal group).
+The same statements hold under \(t\mapsto1/t\).
+
+If \(M/K\) were quadratic, with nontrivial automorphism \(\sigma\),
+the traces \(P+\sigma P\) and \(P'+\sigma P'\) would therefore be
+rational two-torsion (including the identity). On the unprimed
+abscissa the four possible formulas for \(\sigma x\) are
+\[
+ x,\quad -t/x,\quad (t-x)/(x+1),\quad t(x+1)/(x-t).
+\]
+From the primed point, using \(x'=x/t\) and multiplying its conjugate
+abscissa by \(t\), the possible formulas are
+\[
+ x,\quad -t/x,\quad t(1-x)/(x+t),\quad (x+t)/(x-1).
+\]
+These follow from \(x(T-P)=x(T+P)\) and the usual translation
+by a root \((e_i,0)\), which sends \(x\) to
+\(e_i+(e_i-e_j)(e_i-e_\ell)/(x-e_i)\).
+
+\paragraph{The two common transformations.}
+If both formulas are the identity (the trace on each factor is zero),
+then \(x,\ yy'\in K\). Multiplying the two curve equations gives
+\[
+   W^2=t(x^2-1)(x^2-t^2),\qquad W=t^2yy'/x\in K .
+\]
+This quartic has only its four branch points over \(K\). Indeed with
+origin \(x=-1\) it has the rational Weierstrass model
+\[
+ V^2=X(X+t(t-1)^2)(X+t(t+1)^2),
+ \quad X=t(1-t^2)(x-1)/(x+1),\
+ V=2t(1-t^2)W/(x+1)^2.
+\]
+The Gu\v{s}i\'c--Tadi\'c specialization criterion (Theorem 1.1,
+arXiv:1409.7189) applies to this nonisotrivial full-two-torsion model.
+All nonconstant factors of products of two root differences are
+among \(t,t-1,t+1\) and the only possible constant prime is \(2\).
+At \(t=12\), no nonempty subset product of \(12,11,13\) nor twice
+its absolute value is square. The specialization has rational rank
+upper bound zero and torsion group \((\mathbb Z/2)^2\), as certified
+in quadratic_rank.gp; the cross-ratio varies with \(t\).
+Hence its generic rational group consists of the branch points.
+All four \(x=\pm1,\pm t\) yield branch values already excluded.
+
+If both conjugate formulas equal \(-t/x\) (the trace on each factor
+is \((0,0)\)), then \(S=x-t/x\in K\). The group law applied to
+\((0,0)-P\) gives \(\sigma y=-t y/x^2\), and similarly for
+\(P'\) with parameter \(1/t\). Thus \(v=y/x,\ v'=y'/x'\) belong
+to \(K\). Their curve equations give
+\[
+ v^2=S+1-t,\qquad t(v')^2=S+t-1,\qquad
+ v^2-t(v')^2=2(1-t).
+\]
+At the \(t\)-adic valuation the two terms on the left have opposite
+valuation parity. Therefore they are integral, \(v\) is a unit and
+\(v(0)^2=2\) in \(\mathbb Q\), impossible.
+
+\paragraph{Fourteen unmatched transformations.}
+Equate any formula from the first list to one from the second in their
+given order. Apart from the two identical entries just handled,
+clearing denominators gives a quadratic polynomial in \(x\).
+The discriminant squareclasses in row and column order are
+\[
+\begin{pmatrix}
+ *&-t&t(t+1)&t+1\\
+ -t&*&t+1&t(t+1)\\
+ t+1&t(t+1)&-t&-t\\
+ t(t+1)&t+1&-t&-t
+\end{pmatrix}.
+\]
+The entries follow directly by expansion and are checked independently
+by quadratic_fibre.py. All the indicated classes are nonsquares in
+\(K\). Their forced quadratic point fields are impossible:
+\(K(\sqrt{-t})\) is unramified above \(t=-1\);
+\(K(\sqrt{t+1})\) ramifies at infinity with rational residue;
+and \(K(\sqrt{t(t+1)})\) ramifies at zero with rational residue.
+This exhausts every possible pair of traces and excludes degree two.
+Together with evenness and the degree-four boundary point, it proves
+the minimum-degree assertion. A degree-four point at the boundary is
+not a physical rational solution. The minimum degree does not by
+itself determine the gcd of all closed-point degrees, nor the
+arithmetic of individual fibres.

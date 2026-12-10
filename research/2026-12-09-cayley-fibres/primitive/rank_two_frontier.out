@@ -1,0 +1,3 @@
+n = 369720001, E[2] dimension = 2, known nontorsion point = [466603201, 6148726378080]
+Cassels rank = 2, descent upper bound = 2, Selmer dimension = 6
+2-infinity Selmer corank = 2 by the proof in pari_rank_bounds.md
