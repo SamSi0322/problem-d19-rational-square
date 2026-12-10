@@ -28,7 +28,29 @@ Define the elliptic curve over $K=\Q(i)$:
 \begin{equation}\label{eq:Etri-def}
 E_{\mathrm{tri}}:\quad y^2 = u(u-1)(u-i) = u^3-(1+i)u^2+iu.
 \end{equation}
-Direct computation gives $j(E_{\mathrm{tri}})=128$, conductor norm $\Nm_{K/\Q}(\mathfrak N_{E_{\mathrm{tri}}})=512$, and no complex multiplication. Its complex conjugate $\overline{E_{\mathrm{tri}}}: y^2=u(u-1)(u+i)$ is not isomorphic to $E_{\mathrm{tri}}$ over~$K$, but satisfies $\overline{E_{\mathrm{tri}}}\cong E_{\mathrm{tri}}^{(i)}$ via $(u,y)\mapsto(iu,\cdot)$; hence $\operatorname{Res}_{K/\Q}(E_{\mathrm{tri}})$ is a $\mathrm{GL}_2$-type abelian surface with real multiplication. For any $d\in K^\times$, write
+Direct computation gives" and
+% ending "abelian surface with real multiplication." Retain "For any ...".
+Direct computation gives $j(E_{\mathrm{tri}})=128$ and conductor norm
+$\Nm_{K/\Q}(\mathfrak N_{E_{\mathrm{tri}}})=512$.
+The curve is non-CM: at the degree-one places $i\equiv 2\pmod{5}$ and
+$i\equiv 5\pmod{13}$ the Frobenius traces are both $-2$, so the two
+ordinary reductions have distinct Frobenius fields $\Q(i)$ and
+$\Q(\sqrt{-3})$. Geometric endomorphisms inject into each reduction,
+ruling out an imaginary quadratic endomorphism algebra.
+The change of abscissa $u\mapsto-iu$ identifies the conjugate cubic
+with the quadratic twist by $i$ (indeed
+$(-iu)(-iu-1)(-iu+i)=i\,u(u-1)(u-i)$).
+Since $i$ is not a square in $K$, the geometric isomorphism from
+$E_{\mathrm{tri}}$ to $\overline E_{\mathrm{tri}}$ is negated by an
+element of $\operatorname{Gal}(\overline K/K)$. It generates their
+geometric Hom group because $E_{\mathrm{tri}}$ is non-CM. Hence
+$\operatorname{Hom}_K(E_{\mathrm{tri}},\overline E_{\mathrm{tri}})=0$.
+The base change of $A=\operatorname{Res}_{K/\Q}E_{\mathrm{tri}}$ to
+$K$ is $E_{\mathrm{tri}}\times\overline E_{\mathrm{tri}}$, with
+endomorphism ring $\Z\oplus\Z$ over $K$. Conjugation interchanges the
+factors, giving $\operatorname{End}_{\Q}(A)=\Z$. In particular $A$ is
+$\Q$-simple by Poincar\'e reducibility.
+For any $d\in K^\times$, write
 \[
 E_{\mathrm{tri}}^{(d)}:\quad d\,y^2 = u(u-1)(u-i) \quad\Longleftrightarrow\quad Y^2 = X(X-d)(X-di)
 \]
@@ -98,7 +120,7 @@ u_0(u_0-1)(u_0-i) &= -\frac{U_1U_2U_3}{L^3} = (\ell m_1m_2m_3)\left(\frac{i\,w_1
 u_2(u_2-1)(u_2-i) &= i\,\frac{U_0U_1U_3}{L^3} = (i\ell m_0m_1m_3)\left(\frac{w_0w_1w_3}{\ell^2 k^3}\right)^2,\\
 u_1(u_1-1)(u_1-i) &= -i\,\frac{U_0U_2U_3}{L^3} = (i\ell m_0m_2m_3)\left(\frac{i\,w_0w_2w_3}{\ell^2 k^3}\right)^2.
 \end{align*}
-Since $u\notin\{0,1,i,1+i,\infty\}$ by Proposition~\ref{prop:degenerate}, none of $P_0,P_1,P_2,P_3$ lies in $E_{\mathrm{tri}}^{(d)}[2]$, so all four have infinite order by Theorem~\ref{thm:Etri-torsion}. Since $\overline{E_{\mathrm{tri}}^{(d)}}\cong E_{\mathrm{tri}}^{(id)}$, the curves $E_{\mathrm{tri}}^{(i\ell m_0m_1m_3)}$ and $E_{\mathrm{tri}}^{(i\ell m_0m_2m_3)}$ have the same $K$-ranks as $E_{\mathrm{tri}}^{(\ell m_0m_1m_3)}$ and $E_{\mathrm{tri}}^{(\ell m_0m_2m_3)}$. Moreover, $24\mid L$ while each $U_j$ is a unit at $p=2$ and $p=3$, so $v_2(u)=-v_2(L)\le -3$ and $v_3(u)=-v_3(L)\le -1$, placing all four points inside the $2$-adic and $3$-adic formal groups.
+Since $u\notin\{0,1,i,1+i,\infty\}$ by Proposition~\ref{prop:degenerate}, none of $P_0,P_1,P_2,P_3$ lies in $E_{\mathrm{tri}}^{(d)}[2]$, so all four have infinite order by Theorem~\ref{thm:Etri-torsion}. Since $\overline{E_{\mathrm{tri}}^{(d)}}\cong E_{\mathrm{tri}}^{(i\bar d)}$, the curves $E_{\mathrm{tri}}^{(i\ell m_0m_1m_3)}$ and $E_{\mathrm{tri}}^{(i\ell m_0m_2m_3)}$ have the same $K$-ranks as $E_{\mathrm{tri}}^{(\ell m_0m_1m_3)}$ and $E_{\mathrm{tri}}^{(\ell m_0m_2m_3)}$. Moreover, $24\mid L$ while each $U_j$ is a unit at $p=2$ and $p=3$, so $v_2(u)=-v_2(L)\le -3$ and $v_3(u)=-v_3(L)\le -1$, placing all four points inside the $2$-adic and $3$-adic formal groups.
 
 (2) When $m_1=m_2=m_3=1$, the curve for $P_0$ is $E_{\mathrm{tri}}^{(\ell)}: Y^2=X(X-\ell)(X-\ell i)$ with $X=\ell u_0=-\ell U_3/L$. The three linear factors are exact squares in $K$:
 \[

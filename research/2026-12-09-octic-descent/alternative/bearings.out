@@ -1,0 +1,4 @@
+quartic x^4 + 4; Jacobian [0, 0, 0, -1, 0]; rank [0, 0]; torsion [2, 2]; all finite abscissas [0]
+quartic x^4 - 2*x^3 + 3*x^2 - 2*x + 2; Jacobian [0, 0, 0, -7, -6]; rank [0, 0]; torsion [2, 2]; all finite abscissas [1/2]
+quartic x^4 + 34*x^2 + 1; Jacobian [0, 1, 0, -24, 36]; rank [0, 0]; torsion [4, 2]; all finite abscissas [0, 1, -1]
+At h=1 and -1 the Gaussian discriminants are -12 and 12, neither square in Q(i).

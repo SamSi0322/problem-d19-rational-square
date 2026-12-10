@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Frob}{\operatorname{Fr}}
+\newcommand{\rk}{\operatorname{rank}}
+\DeclareMathSizes{10}{10}{7}{7}
+\title{A ray modulus of norm nine for the square-distance descent}
+\author{Research supplement to the D19 v24.0.0 packet}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every positive squarefree $n$ prime to $6$, we describe the
+$3$-Selmer group of $E_n:y^2=x^3-n^2x$ by compatible cubic
+characters of an explicit octic field. The modulus is the square
+of the unique prime over three, of absolute norm nine for every $n$.
+The local conductor exponent two is sharp. Frobenius evaluation
+then bounds simultaneous reductions of global points at distinct
+good primes. For $n=50161$ we certify that the joint ternary
+image has dimension two by 33 verified ideal identities. The
+calculation needs neither the class number nor a Mordell--Weil
+basis. We give two necessary positive-rank specializations for
+a four-distance point, together with a mixed rational point passing
+both tests and failing the scale. No assertion of existence or
+nonexistence for the original square follows.
+\end{abstract}
+
+\section{An octic field for all kernels}
+Fix a positive squarefree $n$ prime to $6$. Set $d=-3n$, and write
+$V=E_n[3]$. Choose $\zeta$ of order three and $s=1+2\zeta$,
+so $s^2=-3$. The isomorphism $\phi:E_n\to E_d$ over $\Q(s)$
+is $(x,y)\mapsto(-3x,-3sy)$. To $U\in E_d[3]$ attach the covector
+\[
+ \lambda_U(H)=\log_\zeta e_3(H,\phi^{-1}U).
+\]
+Here $e_3$ is the Weil pairing and $\log_\zeta$ takes values in
+$\F_3$. Conjugation of $\zeta$ changes the logarithm by the same
+sign as conjugation of $\phi$. Thus $U\mapsto\lambda_U$ is a
+Galois-equivariant isomorphism with the ordinary linear dual $V^*$.
+
+Fix $U\ne O$ and set $J=\Q(U)$, $M=J(i)$. Write
+$\pi=y(U)/d$, $v=\pi^2/d$, $u=x(U)/d$. The division polynomial gives
+$3(u^2-1)^2=4$, and $v=u(u^2-1)$ gives $u=v/(3v^2/4-1)$. Therefore
+\[
+ J=\Q(\pi),\qquad \pi^8-24n^2\pi^4-48n^4=0 .
+\]
+This polynomial is Eisenstein at $3$. There is one prime $\mathfrak q$
+over $3$, with residue degree one and ramification index eight.
+The eight points are conjugate. The point $[i]U$ is independent of
+$U$ over $\F_3$ since $-1$ is nonsquare there. Thus $M$ is the full
+splitting field of $E_d[3]$ (the ratio of appropriate ordinates
+recovers $i$). The Weil pairing and $\phi$ give the same splitting
+field for $V$. At $3$, $M/J$ is unramified quadratic since
+$\Q_3(i)/\Q_3$ is unramified and $J_{\mathfrak q}/\Q_3$ totally
+ramified. Hence $[M:\Q]=16$, and the decomposition group at $3$
+is the full Galois group. Write $\mathfrak Q$ for its unique prime
+there.
+
+A character $c$ of $G_J$ gives $c_{\lambda_U}=c|_{G_M}$.
+Transport it by conjugation to $c_\lambda$ for each $\lambda\ne0$,
+and put $c_0=0$. This is well-defined because $G_J$ fixes
+$\lambda_U$ and its action by conjugation preserves the character.
+Call $c$ compatible if $c_{\lambda+\mu}=c_\lambda+c_\mu$ for all
+$\lambda,\mu$. A ray character of $J$ modulo $\mathfrak q^2$
+gives these equalities as character comparisons on
+$\Cl_{\mathfrak Q^2}(M)$ by the conjugate ideal norms.
+\begin{theorem}
+Evaluation identifies $\Sel_3(E_n/\Q)$ with the compatible
+$\F_3$-valued characters of $\Cl_{\mathfrak q^2}(J)$ vanishing
+on all primes over $2n$. The norm of the modulus is $9$.
+The nonzero local Kummer class at $3$ has conductor exponent two.
+\end{theorem}
+\begin{proof}
+A cocycle with values in $V$ restricts on $G_J$ to a character upon
+evaluation against $\lambda_U$, independently of coboundary.
+On $G_M$ its eight evaluations are linear. Conversely for compatible
+characters the map $\lambda\mapsto c_\lambda(h)$ is evaluation
+at a unique $k(h)\in V$ for each $h\in G_M$. These vectors define
+an equivariant homomorphism $G_M\to V$. The first and second
+cohomology of $\mathrm{Gal}(M/\Q)$ with coefficients in $V$ vanish
+by its order. Inflation--restriction extends $k$ uniquely as a
+cohomology class. The resulting character equals the original
+one on $G_J$ because restriction across degree two is injective.
+
+At $p\nmid6n$ both the torsion representation and its field are
+unramified. The local Kummer subgroup is the unramified subgroup:
+tripling is \'etale on the good model, and the two subgroups have
+equal order $\#V/(\Frob_p-1)V$ by reduction. The converse for the
+tested character follows by evaluating on all covectors on inertia.
+At $p\mid n$, $p\ge5$, the curve is a ramified quadratic twist of a
+good curve, with reduction type $I_0^*$ and component group of
+order dividing four. Its connected additive reduction and its formal
+group both have bijective tripling. At $2$, rational $3$-torsion
+would imply $3(x^2-n^2)^2=4n^4$ and thus $\sqrt3\in\Q_2$.
+An open pro-$2$ subgroup and its finite quotient give
+$E_n(\Q_2)/3=0$. At every prime over $2n$ the entire local
+character must therefore vanish. Conversely splitting gives local
+triviality after restriction to $M$ by testing all conjugates,
+and hence before restriction since the degree is prime to three.
+
+At $3$ the good special fiber has four points and trace zero.
+It is supersingular, with multiplication series in $t=-x/y$
+of linear term $3t$, all terms of degrees two through eight
+divisible by $3$, and unit coefficient of $t^9$.
+Reduction and the formal logarithm identify $E_n(\Q_3)/3$ with a
+line, generated by the formal point $R$ of parameter $3$. Normalize
+$v_3(3)=1$. Every solution $3B=R$ reduces to the identity since
+the special fiber has trivial geometric three-torsion.
+Comparison of valuations gives $v_3(t(B))=1/9$: values at least
+$1/8$ give output valuation at least $9/8$, and below that threshold
+the ninth term uniquely minimizes the valuation. The same comparison
+for $3T=O$ gives $v_3(t(T))=1/8$ for all nonzero $T\in V$.
+
+Put $F=M_{\mathfrak Q}$. Then $F(B)/F$ is Galois with Galois group
+a subgroup of the translations by $V$. Since $v_F(t(B))=8/9$, the
+extension is totally ramified of degree nine and the subgroup is all
+of $V$. In the extension's integer valuation $v'$ the values of
+$\pi,t(B),t(T)$ are $9,8,9$ respectively. The element $b=\pi/t(B)$
+is a uniformizer. For $\sigma B=B+T$, $T\ne O$, the integral formal
+addition law gives $v'(t(B+T)-t(B))=9$. Thus
+\[
+ v'(\sigma b-b)=9+9-8-8=2 .
+\]
+The sole lower and upper ramification break is one, so each
+nontrivial character has conductor exponent two. The evaluated
+character is nontrivial on inertia by surjectivity onto $V$.
+The unramified extension $F/J_{\mathfrak q}$ preserves the positive
+conductor exponent.
+
+For sufficiency the involution $\tau$ of $J$ sending $\pi$ to $-\pi$
+negates the covector. Compatibility therefore gives
+$c\circ\tau=-c$ locally by degree-two injectivity on restriction.
+Local reciprocity and $c(-1)=0$ give $c(\pi)=0$. Characters of
+$J_{\mathfrak q}^{\times}$ killing $\pi$ of conductor at most
+$\mathfrak q^2$ form a single line, because the residue units have
+order two and $(1+\mathfrak q)/(1+\mathfrak q^2)\simeq\F_3$.
+The local generator just constructed fills this line. Evaluation
+on the local cohomology is injective by the same conjugation
+argument as globally, since the decomposition group at three is
+full. This proves the exact local condition. Archimedean places
+impose no condition on these odd-order characters.
+\end{proof}
+\begin{corollary}
+The quotient of $\Cl(J)$ by the classes of all primes above $6n$
+has $3$-rank at least $\dim_{\F_3}\Sel_3(E_n/\Q)-1$, hence at
+least $\rk E_n(\Q)-1$.
+\end{corollary}
+Indeed the kernel of localization at $3$ has codimension at most
+one. The corresponding characters are everywhere unramified and
+vanish at all indicated primes. In particular every physical kernel
+satisfying the rank floor of two in the v24 reduction requires a
+nontrivial cubic unramified extension of this octic field with those
+primes split.
+
+\paragraph{An actual trace constraint.}
+Write $M_+=W+\bar W$ and $M_-=[i](W-\bar W)$ for the two rational
+traces of a physical point. The exact $3$-adic logarithm law of v24,
+in its section on local laws (labelled theorem \texttt{thm:main-padic}), implies
+$v_3(\log M_+)\ne v_3(\log M_-)$. All rational logarithms lie in
+$3\mathbf Z_3$. Thus at least one trace is in $3E_n(\Q_3)$:
+otherwise both logarithms have valuation one. Its Kummer character
+comes from the \emph{ordinary} split class group quotient in the
+corollary. This is a constraint on the actual ordered trace pair,
+including the possibility of a zero character. At the level of the
+octic character the condition can be tested by its value at the
+principal ideal $(1+\pi)$, since this unit generates the
+order-three local quotient and global reciprocity changes only the sign.
+
+\section{Computing a joint image without a global basis}
+At good $p\ne3$ the degree-one primes of $J$ label the nonzero
+Frobenius-fixed covectors. For $3B=R\bmod p$, the evaluations are
+$\lambda(\Frob_p B-B)$. These encode exactly $R\bmod 3E_n(\F_p)$
+by finite-field Kummer theory, since the fixed dual space pairs
+perfectly with $V/(\Frob_p-1)V$. This also proves the additivity
+relations used below. For the seven test primes and $n=50161$,
+33 verified fractional ideal identities express the required prime
+ideals in a common list of ideals modulo ray-principal ones.
+No generation statement about this list is needed. The program
+multiplies back the factorizations, checks the principal generator
+as a local unit, and imposes the bad-prime zeroes and local
+covector additivity by linear algebra over $\F_3$.
+\[
+\begin{array}{c|rrrrr}
+\text{last nontrivial prime included}&11&23&61&157&313\\
+\text{joint dimension upper bound}&1&2&2&2&2
+\end{array}
+\]
+Two explicit rational points give independent joint reductions.
+In the final calculation their evaluations are computed by reduced
+Tate pairings and span the certified image. The finite dyadic
+images are bounded using two-descent. Arbitrary prime-to-six shifts
+are allowed independently. Starting with $5184$ records for the two
+shifts and the torsion choice, the seven tests leave
+$2592,1296,360,200,104,96,0$. The note
+\texttt{ternary/finite\_images.md} gives the coordinates,
+descent references and implementation details alongside the programs.
+This recovers the exclusion of this previously settled kernel.
+Appending the local inertia coordinate leaves dimension two. The
+local digit test for the two shifts reduces the four-prime test at
+$11,61,157,313$ to an empty intersection, as independently replayed
+in the companion certificate. The dimension two concerns the
+specified joint reduction map.
+The relations used here need no certified class group and do not
+by themselves compute the global Selmer group.
+
+\section{The scale after specialization}
+For a mixed point $W\in E_n(\Q(i))$ the v24 marked reduction
+requires the rational number $N(x(W)/n-i)/2$ to be a nonzero square.
+Its real and imaginary traces yield the two reflection elliptic curves
+below. Namely for each trace $U$, set $\rho^2=x(U)$, $h^2=(x(U)-n)/2$, $k^2=(x(U)+n)/2$, choosing positive rational roots. The curve is $y^2=x(x+n)(x+nm_U^2)$ for $m_U=h/(\rho+k)$. The function-field rank, simultaneous specialized jump
+criterion, and its proofs are in the reflection supplement.
+A regular mixed counterexample to sufficiency already occurs at
+$n=161$. With $B=(529i,8993(i-1))$, $V=(-63,1176)$ and
+$W=B+V+[i]V$, the parameters are $8/25,80/233$.
+The two ranks are $2,1$ respectively, while
+\[
+ N(x(W)/n-i)/2=29(1360/6329)^2 .
+\]
+Thus both ranks can be positive at a common mixed point with distinct
+parameters. An obstruction using both directions must retain
+information beyond positivity of the two ranks. The proof files also
+construct infinitely many genuinely marked kernels surviving any
+prescribed finite set of good-prime scale tests. They do not show
+survival for all primes with one fixed global point.
+
+\section{Removing the kernel from the last square condition}
+For either trace write the positive marked roots as above. Every
+ordered pair of marked rational points $M_+,M_-$ on a common $E_n$
+is realizable. Indeed choose a seed $B$ with both traces $M_+$.
+The marked two-descent classes coincide, so $M_--M_+=2S$ for a
+rational $S$. Take $W=B-[i]S$. Its four possible torsion translates
+over the same trace pair have the following two scale squareclasses,
+each attained twice:
+\[
+ \left[\frac{\rho_+\rho_-\ \pm n}
+ {(\rho_++k_+)(\rho_-+k_-)}\right].
+\]
+The proof and the exact Galois signs are in
+\texttt{reflection/trace\_scale.md}; the two signs occur even for
+ordered traces of fixed ordinates. Put $a=m_{M_+}$ and $b=m_{M_-}$
+and $d(a)=a^4-6a^2+1$. The inverse construction gives an equivalent
+question on rational numbers: for $0<a,b<\sqrt2-1$ and $d(a)$
+nonsquare, can a rational $s$ satisfy
+\[
+ 2s^4-(1+a^2)(1+b^2)s^2+a^2(1-b^2)^2+b^2(1-a^2)^2=0?
+\]
+The equation forces $d(a)d(b)$ square; their common squareclass
+recovers $n$. At $a=b$ both sign choices have nontrivial squareclass
+$[2]$. The nonsquare qualification is automatic in this interval: if
+$d(a)=q^2$, the reconstructed trace on $E_1$ has nonzero ordinate,
+contradicting Fermat's theorem that one is not a congruent number.
+The open off-diagonal locus remains undecided. In the mixed
+example of this section the two classes are $[29]$ and $[3332338]$.
+The loss of a sign without an arithmetic test would change the decision
+problem. There is an exact dyadic selection: writing $c=\rho_+\rho_-/n$
+(a $2$-adic unit), precisely the sign $-\chi_4(c)$ can survive, with
+$\chi_4(1)=1$ and $\chi_4(3)=-1$ on odd residues modulo four.
+Indeed the denominator has even $2$-adic valuation. For $k$ even,
+$\rho+k$ is odd; for $k$ odd, the identity
+$(\rho+k)(\rho-k)=h^2$ gives odd valuations for both factors,
+one being of valuation one. The parity of $k$ agrees for the two
+traces since $k$ is even exactly at $n\equiv7\pmod8$. Of the two
+numerators exactly one has valuation one. The surviving sign can
+still fail, as quantified in \texttt{reflection/dyadic\_sign.md}.
+
+A further restriction is global in the two parameters. Put
+$P/Q=a(1-b^2)/(b(1-a^2))$ in lowest terms. Every odd prime of
+$P-Q$ or $P+Q$ is $1$ or $7\bmod8$, irrespective of multiplicity.
+The congruence proof, including common cusp reductions, is in
+\texttt{alternative/scale\_prime\_support.md}. These conditions leave
+the existence question open.
+
+\section{Relation to prior work and logical scope}
+The use of torsion-point fields for descent and of class groups for
+CM twists has substantial precedents, including Schaefer--Stoll
+and De--Majumdar--Mondal. Our certificates use specifically the
+octic dual point field, its exact local ray condition and the
+cross-prime evaluation constraints. Corvaja--Turchet--Zannier
+prove the general-type property underlying the geometric approach.
+Weak Bombieri--Lang would imply non-density, and does not rule out
+isolated rational points. Neither an implication from ordinary
+$abc$ nor one from Vojta to the emptiness of the physical open
+has been obtained here. There is no unconditional resolution of
+D19 in these results.
+
+\begin{thebibliography}{9}
+\bibitem{ss} E. Schaefer and M. Stoll, How to do a $p$-descent on an
+elliptic curve, Trans. Amer. Math. Soc. 356 (2004), 1209--1231.
+\bibitem{dmm} D. De, D. Majumdar and S. Mondal, Relative $p$-class
+groups and $p$-Selmer groups, \href{https://arxiv.org/abs/2412.13022}{arXiv:2412.13022},
+doi:10.1016/j.jpaa.2026.108222.
+\bibitem{ctz} P. Corvaja, A. Turchet and U. Zannier, Rational distances
+from given rational points in the plane,
+\href{https://arxiv.org/abs/2403.02030}{arXiv:2403.02030}.
+\bibitem{prior} D19 v24.0.0 and the 9 December scale-descent supplement,
+repository \url{https://github.com/SamSi0322/problem-d19-rational-square}.
+\end{thebibliography}
+\end{document}

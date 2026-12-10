@@ -1,0 +1,7 @@
+time="2026-12-09T22:58:57-05:00" level=warning msg="failed to detect whether running under rosetta, assuming false" error="failed to read sysctl \"sysctl.proc_translated\": operation not permitted"
+time="2026-12-09T22:58:57-05:00" level=warning msg="No instance found. Run `limactl create` to create an instance."
+time="2026-12-09T22:58:57-05:00" level=warning msg="failed to detect whether running under rosetta, assuming false" error="failed to read sysctl \"sysctl.proc_translated\": operation not permitted"
+time="2026-12-09T22:58:57-05:00" level=info msg="Creating an instance `magma` from template:default (Not from template:magma)"
+time="2026-12-09T22:58:57-05:00" level=warning msg="This form is deprecated. Use `limactl create --name=magma template:default` instead"
+time="2026-12-09T22:58:57-05:00" level=info msg="Terminal is not available, proceeding without opening an editor"
+time="2026-12-09T22:58:57-05:00" level=fatal msg="mkdir /Users/yuansi/.lima/magma: operation not permitted"

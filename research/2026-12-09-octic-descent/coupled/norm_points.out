@@ -1,0 +1,4 @@
+s=44/5 n=3458321 norm witness=1/25,0 algebraic rank bounds=[2, 2]
+s=212/5 n=2013222161 norm witness=-432722173/432290125,-25061132/432290125 algebraic rank bounds=[2, 2]
+s=340/11 n=13279449041 norm witness=-464565415/836913682,-3555521/76083062 algebraic rank bounds=[2, 2]
+s=500/11 n=62318514641 norm witness=-84597025/76083062,13602769/836913682 algebraic rank bounds=[2, 2]

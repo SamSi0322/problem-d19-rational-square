@@ -1,0 +1,4 @@
+C: y^2=x^3-13x-18; non-torsion point (17/4,15/8); origin corresponds to s=1.
+Marked and second sections verified; N has eight geometric simple zeros on C.
+Independent residue check through 1000: all kernel-support primes 1 mod 8.
+s=29/21: exact rank [4,4]; n=330881, factors=[409, 809], x(Q) squareclass=-809, marked legs=200,609.

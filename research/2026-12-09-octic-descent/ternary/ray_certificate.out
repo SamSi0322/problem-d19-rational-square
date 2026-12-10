@@ -1,0 +1,10 @@
+bad restrictions 0
+p=11 constraints rank 0, current upper bound 1
+p=23 constraints rank 0, current upper bound 2
+p=61 constraints rank 1, current upper bound 2
+p=157 constraints rank 1, current upper bound 2
+p=313 constraints rank 1, current upper bound 2
+Tested prime ideals: 33. Two independent point evaluations span the certified image.
+One principal ideal (1+pi) adds the inertia test; joint dimension remains 2.
+Formal trace digits on P,Q,seed are [0, 2, 0].
+All ideal identities and local unit identities modulo the square of the prime over 3 verified.

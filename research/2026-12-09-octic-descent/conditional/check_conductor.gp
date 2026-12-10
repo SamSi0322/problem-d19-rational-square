@@ -1,0 +1,11 @@
+K=nfinit(t^2+1);
+ii=Mod(t,t^2+1);
+E=ellinit([0,-(1+ii),0,ii,0],K);
+N=ellglobalred(E)[1];
+Nabs=idealnorm(K,N);
+if(E.j!=128 || Nabs!=512,error("Unexpected invariants"));
+print("j = ",lift(E.j));
+print("conductor norm = ",Nabs);
+f=x*(x-1)*(x-ii); g=x*(x-1)*(x+ii);
+if(subst(g,x,-ii*x)!=ii*f || subst(f,x,1+ii)!=ii-1,error("Gaussian identity"));
+print("conjugation and omitted-abscissa identities verified");

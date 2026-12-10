@@ -1,0 +1,2 @@
+The four character factors have degrees 2, 4, 4, 6.
+At p=7 the genus-two characteristic polynomial is x^4 - 2*x^3 - 2*x^2 - 14*x + 49 and E_1 has x^2 + 7; their gcd is 1.

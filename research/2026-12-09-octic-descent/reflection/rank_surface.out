@@ -1,0 +1,4 @@
+p=5 trace sums [4, -36, 484, -196]; primitive L-polynomial [5*x + 1, 2; 25*x^2 - 6*x + 1, 1]
+  ordinary residual trace 6; geometric discriminant squareclass -1
+p=7 trace sums [-2, -4, 286, -8836]; primitive L-polynomial [7*x - 1, 1; 7*x + 1, 1; 49*x^2 - 2*x + 1, 1]
+  ordinary residual trace 2; geometric discriminant squareclass -3

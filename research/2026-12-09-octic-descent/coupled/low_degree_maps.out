@@ -1,0 +1,2 @@
+mod 3: 16 projective pairs, no zeros, residue counts {1: 12, 2: 4}
+mod 32: 2304 projective pairs, no zeros, residue counts {15: 512, 16: 256, 28: 1024, 31: 512}

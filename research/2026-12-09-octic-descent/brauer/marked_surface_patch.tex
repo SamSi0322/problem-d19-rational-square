@@ -1,0 +1,290 @@
+\subsection*{Projective Brauer bounds and finite descent on the marked scale surface}
+Let $S$ be the smooth proper signed surface and let $X$ be the smooth
+proper marked surface over $A=E_n^2$, where $E_n:y^2=x^3-n^2x$.
+For a regular ratio seed $B\in E_n(\mathbf Q(i))$ put
+$t=x(B+R+[i]S')/n$ for $(R,S')\in A$ and take the double cover
+$w^2=N(t-i)/2$. Denote its resolved projection by $\pi$.
+Write $G_{\mathbf Q}=\operatorname{Gal}(\overline{\mathbf Q}/\mathbf Q)$.
+
+\paragraph{Proposition.} For either $Y=S$ or $Y=X$,
+\[
+ \#\operatorname{Br}(\bar Y)^{G_{\mathbf Q}}\mid 2^{16},
+ \qquad \exp\operatorname{Br}(\bar Y)^{G_{\mathbf Q}}\mid 32 .
+\]
+Moreover $\operatorname{Br}(S)/\operatorname{Br}_0(S)$ is killed by
+$64$, and
+$\operatorname{Br}(X)/(\operatorname{Br}_0(X)+\pi^*\operatorname{Br}_1(A))$
+is killed by $128$. For every $n$ divisible by an odd prime the quotient
+by both natural sources $\pi^*\operatorname{Br}_1(A)+f^*\operatorname{Br}(S)$
+is killed by two, where $f$ is signed reconstruction. This holds at each
+fixed $2$-power level with the source classes of the same bounded order.
+The projection $\pi$ induces isomorphisms of both
+geometric and arithmetic \'etale fundamental groups.
+
+\paragraph{Proof.}
+Over $K=\mathbf Q(i)$ write $c_j=0,1,1+i,i$, $P(z)=\prod(z-c_j)$,
+and form the genus-five curve $C$ on which all four $z-c_j$ are squares.
+The quotient $C\times\bar C$ by the simultaneous signs
+$G_0=(\mathbf Z/2)^4$ gives $S$ birationally. Over $K(\sqrt n)$
+the quotient by the even subgroup $G_+$ gives $X$ birationally.
+Indeed the three marked ratios are generically squares on $A$ by
+the normalized elliptic two-descent homomorphisms and the Gaussian
+norm. Thus the four signed distances $r_j$ can be extracted on $X$,
+giving $X\dashrightarrow S$ of degree two: over the two physical
+coordinates the respective degrees are $4\cdot 4\cdot 2$ and $16$.
+Here the first factor of four is the kernel of $(R,S')\mapsto
+(R+[i]S',R-[i]S')$ and the second comes from two elliptic abscissae.
+For $z=(1+i)t/(t-i)$, $(t^3-t)(z-1-i)^4=(1-i)^2P(z)$.
+Hence $P/n=h^2$ with $h=(z-1-i)^2y(B+R+[i]S')/((1-i)n^2)$.
+Choose signs with $\prod r_j=nh\bar h$. For
+$F=P+\bar P+2\prod r_j$ one has $F/n=(h+\bar h)^2$. On the
+product a root of $F$ is the sum of the two products of four radicals,
+negated exactly by the odd diagonal signs. This proves the quotient
+and twist statements and identifies the deck action.
+
+The only sign subsets carrying $H^1(C)$ are the four triples and
+the full subset, each supplying the $H^1$ of its elliptic quotient.
+For $G_+$ one can match equal subsets or complementary subsets.
+None of their complements carries $H^1$, and the odd twist acts
+trivially on each matching tensor. Thus the two surfaces have the
+same rational transcendental Tate module. Ordinary nodes contribute
+only algebraic classes. The full-subset elliptic quotient has
+Jacobian $E_1$, with complex multiplication by $\mathbf Z[i]$.
+Each triple is a Gaussian quadratic twist of
+$D:y^2=x^3+2x^2+2x$ of norm squareclass $2$: for the triple
+$0,1,i$ the variable change $X=(-1+i)z$ gives multiplier
+$(-1+i)^{-3}$, and rotations preserve its norm class. The conjugate
+tensor is therefore twisted by the character of $2$ on $G_K$.
+The two ordinary reductions of $D$ at $3,5$ have distinct Frobenius
+fields $\mathbf Q(\sqrt{-2})$ and $\mathbf Q(i)$, so $D$ is non-CM.
+
+At $p=5,13$, both split in $K$ with $2$ a nonsquare, the full-subset
+transcendental eigenvalues are $\alpha/\beta,\beta/\alpha$,
+where $\alpha,\beta$ are the eigenvalues for $E_1$.
+Each triple has transcendental eigenvalues
+$-1,-\alpha'/\beta',-\beta'/\alpha'$, where primes indicate $D$.
+The corresponding trace pairs $(a_p(E_1),a_p(D))$ are
+$(-2,-2),(6,-2)$ by direct point count. The determinant of $1-F_p$
+on the geometric Brauer Tate module is consequently
+\[
+ \frac{4p-a_p(E_1)^2}{p}
+ \left(\frac{2a_p(D)^2}{p}\right)^4=\frac{2^{16}}{p^5}.
+\]
+Also $(T+1)(5T^2+6T+5)(5T^2-6T+5)$ annihilates $F_5$ by
+semisimplicity, and takes value $128$ at $1$.
+
+To pass to torsion, $H^3(S(\mathbf C),\mathbf Z)=0$ by simple
+connectivity. For $X$, first consider the two double covers $D_j\to E_n$
+given by the radicals of $x/n\mp i$, each ramified at two points.
+Let $Z$ be the simultaneous-involution quotient of their product.
+A translate of the degree-four isogeny just used pulls $Z$ back to $X$
+after resolving the nodes, over $\mathbf C$. Write $\Gamma_j$ for
+the torus orbifold group with two cone points of order two. It has
+relations $[a_j,b_j]c_jd_j=c_j^2=d_j^2=1$, and its homomorphism to
+$\mathbf Z/2$ defining $D_j$ sends both cone loops to the involution.
+Armstrong's quotient theorem (Proc. Cambridge Philos. Soc. 64
+(1968), 299--301) computes $\pi_1(Z)$ from
+$\Gamma_1\times_{\mathbf Z/2}\Gamma_2$ by killing stabilizers.
+All pairs of inertia conjugates have fixed points. Comparing two
+pairs with the second entry fixed, and conversely, kills all differences
+between conjugates of either cone loop in each factor. Both loops
+therefore become the same central involution $e_j$, and the handles
+commute. The resulting single-factor quotient is $\mathbf Z^2\times
+\mathbf Z/2$, directly by its presentation. The remaining kernel of
+projection to the two torus groups is generated by $(e_1,e_2)$, also
+killed. Resolving the nodes does not affect $\pi_1$ by van Kampen.
+\'Etale base change gives
+$\pi_1(X(\mathbf C))\xrightarrow{\sim}\pi_1(A(\mathbf C))=
+\mathbf Z^4$. The two \'etale assertions follow by comparison and
+the arithmetic fundamental-group exact sequences.
+
+In particular $H^3(X(\mathbf C),\mathbf Z)$ is torsion free.
+Kummer and comparison identify each geometric primary Brauer group
+with its Tate lattice tensored with $\mathbf Q_\ell/\mathbf Z_\ell$.
+For odd $\ell$ choose $p\ne\ell$ among $5,13$ in the determinant.
+For $\ell=2$ the Smith normal form bounds the cardinality by $2^{16}$,
+and the exponent improves via simultaneous distance sign reversal
+$\sigma$. This involution, which negates just the four first-factor
+radicals, is defined over $\mathbf Q$ also on $X$: its conjugate differs
+by the all-ones diagonal in $G_+$ and it commutes with the twist.
+It is positive on the full-character block and negative on the triples.
+For a fixed class $b$ in the Tate space modulo its integral lattice $L$,
+$(1\pm\sigma)b$ lie in their corresponding rational eigenspaces
+modulo their intersections with $L$. The polynomials
+$5T^2+6T+5$ and $(T+1)(5T^2-6T+5)$ apply there and evaluate at
+$1$ to $16,8$. Summing kills $32b$.
+The torsion-free lattice $\operatorname{NS}(\bar S)$ is fixed over
+$\mathbf Q(\zeta_8)$ by the known Picard-rank calculation.
+For $X$ the two fibre directions, the matched algebraic correspondences
+inherited from $S$, and the sixteen exceptional divisors generate its
+rational N\'eron--Severi space. Before twisting, all nodes are fixed
+over $K$ since over infinity each curve's sheets are indexed by ratios
+$\pm1$ of the four radicals. Thus $\operatorname{NS}(\bar X)$ is fixed
+over $\mathbf Q(\zeta_8,\sqrt n)$; it is torsion free by the integral
+topology just computed. For $X$ the sixteen nodes have coordinates $(w,e)$ with $w=u+v$ in
+$\mathbf F_2^4/\langle(1,1,1,1)\rangle$ and
+$e=\operatorname{parity}(u)$ for the two sheet labels $u,v$.
+These classify pairs modulo simultaneous even sign. Conjugation swaps
+$u,v$ in the untwisted model and therefore adds the parity of $w$ to
+$e$. The twist adds the independent $\chi_n$ sign to $e$. Thus the
+node action contributes $8\cdot1+4\chi_n+4\chi_{-n}$ and the full
+rational lattice has character
+$11\cdot1+\chi_{-1}+4\chi_2+4\chi_n+4\chi_{-n}$. Its first
+Galois cohomology is killed by $4$: if the splitting field has degree
+eight take the four-element subgroup generated by simultaneous negation
+of $i,\sqrt2$ and independent negation of $\sqrt n$. Its orbit sum
+lands in the full invariant space, and kills first cohomology by the
+same lattice argument as follows. For degree $\le4$ average the whole
+splitting group.
+For $S$ its rational character is
+$27\cdot 1+\chi_{-1}+20\chi_2$. An element $\gamma$ negating both $i$
+and $\sqrt2$ has $1+\gamma$ mapping the rational space to the
+invariants. With $L=\operatorname{Pic}(\bar S)$ write a first
+cohomology class as an invariant $t$ modulo $L$ in
+$(L\otimes\mathbf Q)/L$. Then $2t$ is represented by the invariant
+rational vector $(1+\gamma)t$, so the class is killed by two.
+
+Finally $\pi^*: \operatorname{Pic}^0(\bar A)\to
+\operatorname{Pic}^0(\bar X)$ is an isomorphism, for instance by the
+isomorphism on integral $H^1$ and Hodge decomposition.
+For $S$, use $\operatorname{Pic}^0=0$. For $X$, an algebraic Brauer
+class mapping to zero in $H^1(\mathbf Q,\operatorname{NS}(\bar X))$
+lifts in $H^1$ from $\operatorname{Pic}^0(\bar A)$ and hence
+from an algebraic Brauer class on $A$, modulo constants, since
+$H^3(\mathbf Q,\mathbf G_m)=0$. This gives the claimed bounds. The same orbit sum of size $r$,
+divided by $r$ and subtracted from a representing vector, puts that
+representative in $r^{-1}L$, modulo $r^{-1}L^G$. The order of the lattice
+$H^1$ therefore divides $r^{\operatorname{rank}L-\operatorname{rank}L^G}$.
+The two arithmetic quotients consequently have orders dividing
+$2^{37},2^{42}$ respectively.
+
+\paragraph{Corollary.}
+For every $M,m\ge1$ infinitely many marked $n$ admit one regular
+adelic point on $X$ surviving simultaneously every finite \'etale
+torsor on $X$ of geometric monodromy exponent dividing $M$ and
+every pullback of $\operatorname{Br}(A)[m]$.
+
+\paragraph{Proof.}
+Use the all-place marked multiplier theorem with multiplier
+$\operatorname{lcm}(M,m^2)$. The elliptic coordinates of the resulting
+local points differ from one global pair $a$ by such local multiples.
+Every finite \'etale torsor is pulled back from $A$ by the fundamental
+group isomorphism. Twist at $a$. After pullback by $t_a\circ[M]$ its
+geometric monodromy is trivial, and the rational point over $0$ gives
+a rational section of the resulting constant cover. This supplies
+local lifts to the same global twist. On the Hochschild--Serre
+filtration of $H^2(A,\mu_m)$ a first $[m]^*$ takes the group into
+$F^1$ and a second takes $F^1$ to constants, since multiplication
+by $m$ kills geometric degrees one and two. Thus the ambient
+$m$-torsion classes at these local pairs evaluate as at $a$.
+Global reciprocity proves the simultaneous assertion. These statements
+concern proper models and ordinary finite descent, without imposing
+additional Brauer conditions on the covering varieties.
+
+\paragraph{Simultaneous signed classes.}
+In this corollary one may require the same adelic point to survive the
+entire pullback of $\operatorname{Br}(S)$ as well. Normalize finite
+representatives modulo constants at the rational smooth boundary point
+$P_*=(1:0:0;1,1,1,1)$. They extend on a smooth proper model away from
+finitely many primes, where their evaluations vanish on every local
+point. At all remaining places they vanish near $P_*$ by local constancy.
+On the marked global parameter curve of the all-place construction,
+its common rational parameter $T$ has local uniformizer $w$, with
+$F=1+O(w^4)$ and $x(W)-iF=8(i-1)w+O(w^2)$ for $W=W_0+2Q$.
+Hence the reconstructed plane coordinate is $1/(8w)+O(1)$ and
+$A=N(t-i)/2=64w^2+O(w^3)$. Its three normalized ratios are rational
+squares in the parameter function field by two-descent on $W_0+2Q$.
+Choose their three roots with value $1$ at $T$ and use the local
+branch $\sqrt A=8w+O(w^2)$. All four signed distances have leading
+term $1/(8w)$ at each prescribed place, so the signed images tend
+to $P_*$. Include the finitely many indicated neighborhoods in the
+simultaneous parameter specialization, alongside all the local
+congruences in the corollary. One uses the marked section at these
+places; all other lifts automatically pair trivially with the signed
+classes. This gives the stated strengthening. Changing signed
+reconstruction permutes the Brauer classes via a rational
+automorphism of $S$.
+
+\paragraph{The quotient by both natural sources.}
+Writing $f:X\dashrightarrow S$ for signed reconstruction, one has
+\[
+ 8\operatorname{Br}(X)\subset
+ \operatorname{Br}_0(X)+\pi^*\operatorname{Br}_1(A)+f^*\operatorname{Br}(S).
+\]
+Indeed the deck involution $\tau$ is an odd simultaneous sign, trivial
+on every matched transcendental tensor. Since $H^3(X,\mathbf Z)$ is
+torsion free, it is trivial on all of $\operatorname{Br}(\bar X)$.
+For any $\beta\in\operatorname{Br}(X)$ the difference
+$\beta-\tau^*\beta$ is algebraic, so its quadruple is ambient modulo
+constants by the lattice calculation. Its sum with its conjugate is
+$f^*\operatorname{Cor}(\beta)$, and the corestriction is unramified
+on $S$ by the valuation residue formula, since properness of $X$
+makes $\beta$ unramified at every valuation above a prime divisor of
+$S$. Four times the sum plus four times the difference gives $8\beta$.
+
+For positive squarefree $n$ with $\sqrt n\notin\mathbf Q(\zeta_8)$
+(in particular, every odd $n>1$), the factor $8$ improves to $4$.
+The splitting-group element $s$ which fixes $\zeta_8$ and negates
+$\sqrt n$ acts on the entire lattice exactly as $\tau$, by twist
+descent. It acts trivially on lattice $H^1$: the splitting group is
+abelian and $s c(g)-c(g)=g c(s)-c(s)$ for any additive cocycle $c$.
+Hence the lattice-cohomology image of $\beta-\tau^*\beta$ is both
+fixed and negated by $\tau$, so is killed by two. Twice this
+difference is ambient modulo constants; twice the sum comes from $S$.
+For algebraic $\beta$ already its difference with its conjugate is
+ambient, giving $2\beta$ in the two sources. For $n=1$ the general
+factor $4$ also follows from the two nontrivial lattice characters
+$\chi_{-1},\chi_2$ and the order-two averaging argument.
+The final real component may moreover be an arbitrary regular plane
+point on the positive sheet. The identity component of $A(\mathbf R)$
+covers $E_n(\mathbf C)$ under $(R,S')\mapsto R+[i]S'$ by the real
+Lie-algebra isomorphism and compactness. Connect the initial image to
+an elliptic preimage of the prescribed plane point by a real path
+avoiding the finitely many excluded points. Lift the path to the same
+component of $A(\mathbf R)$ and take the continuous positive scale.
+The real evaluations stay constant and every multiplication subgroup
+contains the identity component.
+
+\paragraph{Inertia reduces the exponent to two.}
+For every squarefree $n$ divisible by an odd prime, including every
+admissible odd $n>1$, one has the sharper inclusion
+\[
+ 2\operatorname{Br}(X_n)\subset
+ \pi^*\operatorname{Br}_1(A)+f^*\operatorname{Br}(S).
+\]
+For $\beta$ killed by $m=2^k$ the two source classes for $2\beta$
+can be chosen killed by $m$ as well. Work on the minimal smooth
+model, equivalently the resolved even-sign quotient; the product
+quotient has ample canonical class and only nodes, and the
+simultaneous-involution model over $A$ also has nef and big canonical
+class by the product construction and \'{e}tale base change.
+
+For an odd $p\mid n$, the untwisted quotient has good reduction at
+$p$. Over the unramified Gaussian base the branch constants are
+distinct, the curve $C$ is smooth with local coordinate the vanishing
+radical at a finite branch section, and coordinate $1/s_0$ at infinity,
+where the other radical ratios are \'{e}tale units. Away from these
+sections the sign cover is \'{e}tale. The even quotient of the product
+has just the sixteen ordinary nodes above infinity, with simultaneous
+negation of the two parameters. Blowing up their sections gives a
+smooth proper model over the unramified base. Smooth proper base
+change makes inertia act trivially on $H^2(\bar X_1,\mu_m)$, and the
+square-root twist by $n$ then makes some inertia element act exactly
+as $\tau$ on $H^2(\bar X_n,\mu_m)$. The geometric restriction of an
+arithmetic Kummer lift $b$ of $\beta$ is invariant. Consequently
+$b-\tau^*b$ belongs to $F^1H^2(X_n,\mu_m)$.
+
+This filtration subgroup comes from $F^1H^2(A,\mu_m)$. Indeed the
+geometric degree-one modules are isomorphic. At $(1,1)$ the only
+possible differential is the outgoing $d_2$ to $H^3(\mathbf Q,\mu_m)$.
+It vanishes for $A$ because the rational origin injects bottom-row
+terms into total cohomology, and for $X_n$ by naturality. At $(2,0)$
+constants surject. Taking Kummer images gives
+$\beta-\tau^*\beta=\pi^*\gamma$ with $\gamma\in\operatorname{Br}_1(A)[m]$.
+The sum with the conjugate is $f^*\operatorname{Cor}\beta$ and its source
+also has order dividing $m$. For odd $m$ every $\beta$ already has an
+ambient algebraic preimage of order dividing $m$, since the pullback
+kernel is killed by two and constants can be absorbed on $A$.
+Thus on the simultaneous adelic points above, the full pairing with
+$\operatorname{Br}(X_n)[m]$ is killed by two for every fixed $m$,
+and vanishes for odd $m$. A nonzero pairing of order two remains possible.

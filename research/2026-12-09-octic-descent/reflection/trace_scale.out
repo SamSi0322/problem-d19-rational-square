@@ -1,0 +1,3 @@
+Trace scale, torsion sign swap, quartic and diagonal verified symbolically
+n=161 mixed pair [8/25, 80/233] signed classes [-,+]=[3332338, 29]
+Actual four scales [53638400/40056241, 53638400/43573201, 29991042/1745041, 29991042/81884401]; squareclasses [29, 29, 3332338, 3332338]

@@ -1,0 +1,69 @@
+% Drop-in section. Requires amsmath and amssymb.
+\section{A marked obstruction and a simultaneous local limitation}
+
+Put $A=s^2-2s-1$, $B=s^2+2s-1$ and $F=AB$.
+There are infinitely many squarefree marked kernels $n>1$, with
+arbitrarily many prime divisors, for which the signed rows at $3$ and
+$7$ contradict each other. Indeed take $n_0=1471\cdot2351$ and
+consider the Ch\^atelet surface
+\[
+ X^2-21Y^2=F(s)/n_0 .
+\]
+The parameter $44/5$ has the rational lift $(1/25,0)$.
+Keep its local squareclasses, valuations and real sign at
+$2,3,5,7,11,\infty$. At finitely many additional primes splitting in
+$\mathbf Q(\sqrt2,\sqrt{21})$, away from $n_0$, specify a simple
+root of $F$ and then require $v_p(F)=1$. Each new local lift exists
+because the norm is split. The only possible nonconstant Brauer
+generator is $(21,A)$, constant at these split places. The
+Colliot-Thélène--Sansuc--Swinnerton-Dyer approximation theorem on
+the smooth projective Ch\^atelet surface now gives a common rational
+parameter. Thus $n=\operatorname{sf}(F(s))$ has arbitrarily large
+support, and $F(s)=nc^2$ gives the marked triple
+$(2s,s^2-1,s^2+1)/c$. Every $p\mid n$ splits in $\mathbf Q(\sqrt
+{21})$ by the valuation of the norm together with the fixed local data.
+Therefore the Legendre rows $h_3,h_7$ agree, whereas the unchanged
+nonsquare classes at $3,7$ require $h_3\beta=1$ and $h_7\beta=0$.
+The full local details and four explicit algebraic-rank-two
+specializations are in \texttt{coupled/marked\_norm.md}. The
+unconditional rank lower bound for every member of this particular
+excluded family is one.
+
+There is a different infinite family exhibiting a limitation.
+Let $K=\mathbf Q(i)$, $H_v=E_n(\mathbf Q_v)+[i]E_n(\mathbf Q_v)$.
+For any integer $m\ge1$, finite set of primes $S$, and $h\ge1$,
+there are infinitely many distinct marked $n$ of algebraic rank at
+least two with a global marked-coset point $W$ of nonsquare positive
+scale. There are opposite squarefree labels $m_A,m_C$ with
+$n=m_A m_C$, both having at least $h$ prime factors. At every place
+one regular $U_v\in W+mH_v$ realizes all four Gaussian squareclasses
+at the fixed twist $1$. In cyclic order the four nonzero squares
+are $z/m_A,z-1,(z-1-i)/m_C,z-i$, where
+$t=x(U_v)/n$ and $z=(1+i)t/(t-i)$. At $S$ one may take $U_v=W$.
+The conclusion concerns full local translation groups.
+
+For the construction take $w^2=s(s^2+6s-1)$, $D=s^2+6s-1$ and
+\[
+ W_F=(iB^2,(i-1)(s^2+1)B^2)+2(BD,4B^2w).
+\]
+Near the real point $(s,w)=(0,0)$ take the positive squarefree
+parts of $-B,-A$ for $m_A,m_C$. The two descent classes on $E_n$ are
+$i$ and $(i-1)m_A$. It suffices to realize
+$[t-i]=[(i-1)/m_C]$. At any prescribed finite set of primes this
+holds for $W$ itself by the expansion $t-i=8(i-1)w+O(w^2)$ and
+one common arithmetic progression in the elliptic parameter.
+At odd $p\mid n$ it holds by the ramified label identity. At
+remaining large primes use the double cover
+\[
+ Y^2=\frac{m_C}{j-1}\left(\frac{x(W_{\rm red}+[2m]P)}{n}-j\right),
+ \qquad j^2=-1,
+\]
+of the good elliptic reduction in each residue field. Its genus is
+$1+4m^2$, giving a regular residue point by Hasse--Weil, which
+lifts in $W+[2m]E_n(K\otimes\mathbf Q_p)\subset W+mH_p$.
+Fixed squareclasses of $F,A,B$ and of the scale exclude only finitely
+many parameters by Faltings on their ramified covers. Successive
+local restrictions preserve new prime divisors of both labels.
+The ramified identity, independence of the two rational sections,
+squareclass exclusions and all bounds are detailed in
+\texttt{coupled/same\_witness.md} and its cited parameter calculation.

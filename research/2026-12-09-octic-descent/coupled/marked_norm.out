@@ -1,0 +1,6 @@
+base: 44/5 F(s) = 3458321/625 norm point (1/25,0)
+s=44/5 n=3458321 support=(1471, 2351) shared 3/7 row=(0, 1)
+s=212/5 n=2013222161 support=(17, 127, 337, 2767) shared 3/7 row=(1, 0, 0, 0)
+s=340/11 n=13279449041 support=(41, 2999, 107999) shared 3/7 row=(1, 1, 1)
+s=500/11 n=62318514641 support=(238879, 260879) shared 3/7 row=(0, 1)
+simple split prime 193 F root 51 lift of exact valuation one 51

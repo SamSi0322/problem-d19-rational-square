@@ -1,0 +1,20 @@
+must(q,msg)=if(!q,error(msg));
+ii=Mod(z,z^2+1);
+cm(P)=if(#P==1,P,[-P[1],ii*P[2]]);
+conjp(P)=apply(c->subst(lift(c),z,-ii),P);
+qrat(r)=polcoef(lift(r),0,z);
+sroot(u)={my(j);must(issquare(u,&j),"q√");abs(j)};
+labels(U,nn)={my(X=qrat(U[1]));[sroot(X),sroot((X+nn)/2)]};
+sca(W,nn)={my(t=W[1]/nn);qrat((t-ii)*subst(lift(t-ii),z,-ii)/2)};
+{
+my(count=0);
+for(j=1,4,my(dat=[[23,7,161],[103,7,721],[29767,23863,50161],[15463,11287,79009]][j],a=dat[1],b=dat[2],nn=dat[3],d=sroot(a*b/nn),h=(a-b)/(2*d),k=(a+b)/(2*d),rho=sroot((a^2+b^2)/2)/d,E=ellinit([-nn^2,0]),B=[ii*(h+k)^2,(ii-1)*rho*(h+k)^2],P=[rho^2,2*rho*h*k]);
+for(l=-2,2,for(m=-2,2,my(W=elladd(E,B,elladd(E,ellmul(E,P,l),cm(ellmul(E,P,m)))),M=elladd(E,W,conjp(W)),N=cm(ellsub(E,W,conjp(W))),R=labels(M,nn),S=labels(N,nn),D=(R[1]+R[2])*(S[1]+S[2]));
+my(pred=[(R[1]*S[1]+nn)/D,(R[1]*S[1]-nn)/D],rat=vector(4));
+my(ts=[[0],[0,0],[nn,0],[-nn,0]]);
+for(zj=1,4,rat[zj]=sca(elladd(E,W,ts[zj]),nn));
+must(issquare(rat[1]/rat[2])&&issquare(rat[3]/rat[4]),"T0");
+must((issquare(rat[1]/pred[1])&&issquare(rat[3]/pred[2]))||(issquare(rat[1]/pred[2])&&issquare(rat[3]/pred[1])),"squareclasses");count+=4;)));
+print("Verified all ",count," scale values across 4 kernels with 25 trace pairs each.");
+}
+quit

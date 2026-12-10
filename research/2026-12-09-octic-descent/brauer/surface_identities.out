@@ -1,0 +1,5 @@
+Verified Gaussian product, genus-two Prym quotient, and F1=(x-50161)g^2.
+p=5, traces E1,E128=-2,-2, p^5 det(1-F | T(1))=65536
+p=13, traces E1,E128=6,-2, p^5 det(1-F | T(1))=65536
+Verified 16 infinity nodes and their character 8+4 chi_n+4 chi_-n.
+p=5 annihilators at 1: product 128, positive block 16, negative block 8.
