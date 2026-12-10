@@ -2,6 +2,12 @@
 
 Research supplement to the v24.0.0 four-corner rational distance project, 9 December 2026. The main paper is research.pdf; compile research.tex to reproduce it. D19 remains unresolved in this work, both unconditionally and under ordinary abc and the versions of Vojta used here.
 
+## Complete exclusion of the kernel 50161
+
+The whole necessary mixed coset B+R+[i]S, for all R,S in E(Q), is empty of four-distance solutions at n=50161. The seven primes 5, 7, 11, 23, 61, 157 and 313 leave respectively 2592, 1296, 360, 200, 104, 96 and zero of the initial 5184 coefficient classes. Two independent programs certify the sequence. The reduction-image argument only needs saturation at 2, 3 and 5. The necessary coset includes all marked seeds and torsion. See mwodd/ and mwreview/. Earlier component notes record exactly which classes pass each weaker test.
+
+On one everywhere locally soluble genus-three fiber of the same kernel we also give a separate Brauer–Manin obstruction. The explicit quaternion (1085,F1) has Hilbert symbol −1 at 5 and +1 everywhere else. The two proofs of its local table use primitive congruences and independent p-adic residue disks; neither uses a Mordell–Weil rank. See bmcalc/ and bmcheck/. The whole-kernel proof and the genus-three proof apply to different spaces.
+
 ## Results and scopes
 
 For K = Q(i), let E_n have equation y²=x³−n²x, put t=x(W)/n, and write A(W)=N(t−i)/2. On the marked coset three distance ratios are rational. The four physical distances are rational exactly when A(W) is a nonzero rational square away from the explicitly removed boundary. A global n or W in this package is an actual rational ratio candidate unless specified otherwise. A square in every completion at possibly different points does not certify a common global point.
@@ -19,7 +25,7 @@ For K = Q(i), let E_n have equation y²=x³−n²x, put t=x(W)/n, and write A(W)
 
 ## Adversarial checks
 
-The examples separate necessary tests in both directions. The 37 example has a marked point with positive rank. The signed examples can be everywhere locally soluble on the four-radical model over K. On the explicit genus-three example a search over small abscissae could miss rational points, so the proof uses rational torsion and a Wronskian to exhaust them. Branch points, poles and infinity are checked separately. The local doubled-class and global empty-slice statements have distinct domains. The local-class theorem does not assert that full local groups equal the closures of rational points. The genus-five finite-field counterexample is not a lift to a signed family over Q. Vojta estimates and ordinary abc consequences are identified where used; none enters the unconditional certificates.
+The examples separate necessary tests in both directions. The 37 example has a marked point with positive rank. The signed examples can be everywhere locally soluble on the four-radical model over K. On the explicit genus-three example a search over small abscissae could miss rational points, so the proof uses rational torsion and a Wronskian to exhaust them. Branch points, poles and infinity are checked separately. The local doubled-class and global empty-slice statements have distinct domains. The seven-prime theorem uses all seven reductions of the same global group. The local-class theorem does not assert that full local groups equal the closures of rational points. The genus-five finite-field counterexample is not a lift to a signed family over Q. Vojta estimates and ordinary abc consequences are identified where used; none enters the unconditional certificates.
 
 ## Reproduction
 

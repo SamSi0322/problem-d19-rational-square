@@ -1,0 +1,8 @@
+algebraic rank 2; E(Q)_tors=E[2]; Kummer coordinates on P,Q: [[1, 2], [103, 206]]
+seven group orders [8, 8, 12, 24, 72, 180, 288] lcm=1440 prime factors [2, 3, 5]
+l=3 witnesses for [1:0],...,[1:l-1],[0:1]: [11, 23, 11, 11]
+l=5 witnesses for [1:0],...,[1:l-1],[0:1]: [13, 13, 13, 17, 13, 13]
+l=7 witnesses for [1:0],...,[1:l-1],[0:1]: [83, 139, 83, 83, 83, 83, 83, 83]
+l=11 witnesses for [1:0],...,[1:l-1],[0:1]: [43, 43, 43, 43, 43, 43, 43, 43, 43, 43, 131, 43]
+l=13 witnesses for [1:0],...,[1:l-1],[0:1]: [101, 101, 101, 101, 101, 101, 109, 101, 101, 101, 101, 101, 101, 101]
+height numerators H(x(P)/n)=727758529, H(x(Q)/n)=15983212405801; rank-two height bound gives index < 16

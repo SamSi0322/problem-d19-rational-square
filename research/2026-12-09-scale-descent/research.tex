@@ -18,7 +18,8 @@ squarefree kernels and global classes of distance-ratio points for which
 the remaining rational-square scale is attainable in every local
 mixed-translation coset modulo $m$. We also exhibit a genus-three
 scale curve with points over every completion of $\mathbf Q$ and no
-rational point. A dihedral symmetry reduces its rational-point
+rational point, with an explicit Brauer--Manin obstruction. A separate
+seven-prime Mordell--Weil argument rules out the entire kernel $50161$. A dihedral symmetry reduces its rational-point
 calculation to a rank-zero elliptic quotient. Separate simultaneous
 descent tests exclude infinite families of kernels even in the presence
 of marked elliptic points and positive rank. A logarithmic Vojta
@@ -41,7 +42,9 @@ dependence on the same global point at all primes.
 \input{uniform/all_places}
 \input{dihedral/dihedral}
 \input{dihedral/explicit_level}
+\input{bmcalc/horizontal}
 \input{uniform/varying_reflection}
+\input{mwodd/whole_kernel}
 \section{Necessary conditions on whole kernels}
 \input{mod/gaussian_local_patch}
 \subsection*{Shared Selmer coordinates at the small primes}
@@ -93,8 +96,9 @@ scale classes are in \texttt{amplification}.
 
 \section{Scope of the implications}
 For $n=50161$ the local examples and the empty genus-three fiber apply
-to two different choices of parameters; the empty fiber restricts one
-rational direction. Other mixed translates need not belong to it.
+to different choices of parameters. The explicit quaternion obstructs
+one rational direction. The simultaneous Mordell--Weil computation
+also excludes every other mixed translate for this particular kernel.
 An unconditional proof of nonexistence would have to rule out every
 regular rational point with $A(W)$ square for every admissible kernel,
 including isolated points and the mixed directions.

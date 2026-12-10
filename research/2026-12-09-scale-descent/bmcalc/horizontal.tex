@@ -1,0 +1,101 @@
+\subsection*{An explicit Brauer--Manin obstruction for the same scale curve}
+The curve above also admits an elementary proof of emptiness, independent
+of the rank calculation. Set $X=2952u$, $n=50161$, $h=119n$ and put
+\[
+ F_1=(X-h)^2-n\,162^2,\quad F_2=X^2-n\,26815^2,\quad
+ F_3=(X+h)^2-n\,53792^2 .
+\]
+The equations become $v^2=2F_1 F_2,\ w^2=F_1 F_3$. Let
+$\mathcal A=(1085,F_1)$, with $1085=5\cdot7\cdot31$.
+The geometric divisor of $F_1$ on the smooth curve is even:
+at each simple root of $F_1$ the map to the line has ramification
+index two, and the poles come from a quadratic polynomial.
+The residue formula for a quaternion algebra on a regular curve
+therefore shows that $\mathcal A$ extends to its Brauer group.
+
+For every local point, the Hilbert symbol of $\mathcal A$ is $-1$
+at $5$ and $+1$ everywhere else. Here are finite witnesses for the
+completeness of the computation. Write $d$ for the local squareclass
+of $F_1$. On the open chart it is also that of $2F_2$ and $F_3$.
+Consequently the three cleared binary forms $dF_1,2dF_2,dF_3$ must
+simultaneously be squares. In the following table the middle column
+lists the only surviving local squareclasses; supersets would suffice.
+The last column is the maximum exponent needed to reject all other
+classes by reduction modulo $p^k$.
+\[
+\begin{array}{c|c|c}
+p&d&k\\ \hline
+2&1,3,5,7&10\\
+3&1,2&8\\
+5&2&2\\
+7&1&2\\
+31&1&2\\
+41&1,3&4
+\end{array}
+\]
+For each residue modulus the two projective charts are $(s,1)$ and
+$(1,t)$ with $p\mid t$. The square test keeps zero residues. A
+nonzero residue of valuation $a<k$ is square precisely when $a$
+is even and its unit part is square modulo $p$ for odd $p$, or
+$1\bmod 2^{\min(3,k-a)}$ at $2$. The attached program checks all lifts
+of the surviving residues at each stage. The second verifier uses
+local constancy of Hilbert symbols on residue disks directly, on
+the original three quadratics. Both cover all admissible parameters.
+
+Since $1085\equiv5\bmod8$, its quadratic extension at $2$ is
+unramified, so its Hilbert symbol on all odd units is $+1$.
+At $3,41$ its unit class also pairs trivially with units. At
+$5,7,31$ its valuation is one, so the symbol on a unit is its
+quadratic character. This gives exactly the declared negative sign
+at $5$. The constant is a local square at $103,487$, and is positive
+at the real place. Outside these primes the first two binary quadratics
+have resultant supported on $2,3,41,103,487$, and $2$ is a unit.
+If $d$ had odd valuation in a primitive projective pair, the first
+two forms would both vanish in its residue class, contradicting that
+resultant. Thus the symbol is again trivial. At poles or branch points
+the evaluations follow by continuity from the dense regular open
+in the smooth local curve. Its local nonemptiness was proved above.
+A rational point would violate the product formula for Hilbert symbols.
+This proves $C(\mathbf A_{\mathbf Q})^\mathcal A=\varnothing$.
+In particular the displayed class is nonconstant modulo
+$\operatorname{Br}(\mathbf Q)$.
+
+\paragraph{The reusable calculation.}
+Let $C$ more generally be $y^2=a f_1 f_2,\ z^2=b f_1 f_3$ over
+$\mathbf Q$, with nonzero rational $a,b$ and quadratic polynomials
+having six distinct geometric roots. Clear all fixed denominators.
+Include in $S$ the real place, all primes up to $97$, and all primes
+of bad coefficients, leading coefficients, characteristic two,
+twists, discriminants and pairwise resultants. The covers over the
+line use three independent squareclasses $f_1,f_2,f_3$ geometrically,
+by their simple disjoint zeros. The cover obtained by adjoining
+$\sqrt{f_1}$ to $\mathbf Q(C)$ is thus geometrically connected and
+unramified of degree two, and has genus five since $g(C)=3$.
+At any good $p\notin S$, each of its two unit twists has good
+geometrically connected genus-five reduction, by the tame Kummer
+description in integral branch charts. Hence $p+1>10\sqrt p$
+gives points on both twists over $\mathbf Q_p$, which can be moved off
+the branch locus by local smoothness. The possible classes $[f_1]$
+there are exactly the two unit classes.
+
+Assume $C$ has local points everywhere. At each $v\in S$ let $V_v$
+be its nonempty set of local $f_1$-classes, evaluated on the regular
+open; the associated unramified degree-two cover also defines these
+classes continuously on all local points. Put $V=\prod_{v\in S}V_v$.
+Let $H$ be the image in $U=\bigoplus_{v\in S}\mathbf Q_v^\times/
+\mathbf Q_v^{\times2}$ of the global classes supported on $S$.
+For the direct sum of the local Hilbert pairings, $H=H^\perp$.
+Indeed reciprocity makes it isotropic, its localization is injective
+by the real sign and the valuations at its prime generators, and
+$\dim U=2\dim H$ by the local squareclass counts and nondegeneracy.
+Then $V\cap H$ is nonempty exactly when some global twist of this
+unramified cover is everywhere locally soluble. In particular, if
+$V\cap H=\varnothing$, the finite group of classes $(c,f_1)$ for
+$c\in H$ gives a Brauer--Manin obstruction, since each local tuple
+outside $H$ pairs nontrivially with some $c\in H$.
+If $V=v_0+V_0$ is affine over $\mathbf F_2$, a \emph{single} such
+algebra suffices: $v_0\notin H+V_0$ yields
+$c\in(H+V_0)^\perp=H\cap V_0^\perp$ pairing nontrivially with $v_0$.
+This is a criterion for the displayed family of genus-three curves.
+Its application to a variable two-parameter rational-distance surface
+would require additional global information.
