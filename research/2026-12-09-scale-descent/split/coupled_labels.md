@@ -1,0 +1,36 @@
+# Coupling the four corner labels to the rational mixed-shift Selmer classes
+
+Throughout use the cyclic order A=0, B=1, C=1+i, D=i for the corners. In particular C here is vertex 3 in v24's binary numbering. Let n be an admissible canonical kernel and fix any rational marked seed B₀ on E_n with x(B₀)=ik², y(B₀)=(i−1)rho k², v²−u²=n, u²+v²=rho², k=u+v. One can choose v,rho positive. Write W=B₀+R+[i]S and Q=R+S. All point additions except those involving B₀ and [i] are in E_n(Q). The v24 shifted-coset theorem permits this same choice of seed for every radius or point of kernel n. One can see the independence directly: since conjugation on B₀ equals [i], its trace is (1+i)B₀ and lies in the rational Kummer class (1,2). Two marked traces therefore differ by 2P with P rational (changing the sign of a trace does not affect its class). Subtracting (1−i)P from the difference of the seeds gives a point killed by 1+i, hence O or the rational point T₀. The two translated groups coincide.
+
+Write δ₁,δ₂ for the abscissa and abscissa-minus-n Kummer characters, with their usual extensions at 2-torsion. Let m_A,m_B,m_C,m_D be the four squarefree corner labels. The initial Kummer identities in Q(i), explicitly proved in v24 §2, are
+
+    δ₁(W) = [i m_B m_D],     δ₂(W) = [i(1+i) m_A m_B].
+
+Indeed z=(1+i)t/(t−i), t=x(W)/n, gives t=i z/(z−1−i) and t−1=i(1+i)(z−i)/(z−1−i). Substitute the four Gaussian radicals and n=∏m_j. Independent signs here and below may be absorbed in Kummer squareclasses over Q(i).
+
+**Coupling theorem.** In rational squareclasses modulo sign one has
+
+    m_B m_D = |δ₁(Q)|,
+    m_A m_B = |2k(v+rho) δ₂(Q) δ₁(S)|.
+
+Here |δ| denotes the class with positive representative. For the first identity, δ₁(B₀)=[i] and δ₁([i]S)=[δ₁(S)] in Q(i). For the second, ik²−n=(i−1)k(v−iu), and 2(v+rho)(v−iu)=(v+rho−iu)². Thus δ₂(B₀)=[i(1+i)2k(v+rho)]. Further δ₂([i]S)=[δ₁(S)δ₂(S)], by the three-root identity and −1 being a Gaussian square. The identities hold also at torsion by the Kummer homomorphism or its derivative convention. Taking quotients of rational classes introduces only a rational sign: a rational number square in Q(i) is a square or a negative square in Q. This proves both formulas.
+
+To explicitly locate all prime factors of 2k(v+rho), clear the marked Pythagorean triple primitively with odd common denominator c, as in dyadic_scale.md. Write V=cv, U=cu, J=c rho, a=V+U, b=V−U. Both are positive and odd, coprime, with ab=nc². For epsilon=0 (n≡1 mod8), V is the odd positive leg, so J+V is twice a square by the primitive triple formulas. For epsilon=1, V is the even positive leg, and J+V is a square. Hence 2k(v+rho)=2a(V+J)/c² has rational squareclass 2^epsilon a; the odd primes of odd valuation in a are all in n. Define omega_i=v_{p_i}(a) mod2, including primes dividing c or either factor k,v+rho before clearing. No local nonvanishing or unspecified support exclusion is required.
+
+Use the signed Selmer note's A,D and epsilon. For each rational point P, first subtract s(P)T_n where s(P)=v₂(δ₂(P)) mod2, then subtract t(P)T₀ to arrange positive Kummer coordinates. Denote the resulting support vectors by α_P=β_P+γ_P, β_P, with β_P in ker(A+D) and γ_P in ker A. For a full solution s(Q)=epsilon, with the additional 3/11 tests from that note. The original odd support masks of δ₁(P),δ₂(P) are respectively α_P+s(P)1 and β_P+t(P)1 because the two rational torsion pairs are (−1,−n) and (n,2). Let x,y be the two bit-vectors placing each p_i at (0,0),(1,0),(1,1),(0,1) in cyclic corner order. Now x+y is the mask of m_B m_D; 1+y is the mask of m_A m_B. The preceding identities give exactly
+
+    x+y = β_Q + γ_Q + epsilon·1,
+    y   = 1 + omega + β_Q + α_S + (t(Q)+s(S))·1.
+
+Up to adding constant vectors separately to x and y, one must therefore take
+
+    x = omega + γ_Q + α_S,      y = omega + β_Q + α_S,
+    α_S in ker(A+D)+ker A.
+
+Swapping both columns in either coordinate is a geometric symmetry and preserves the necessary Gaussian and diagonal tests. Explicitly each split-prime row in M has row sum zero, each h_ell involved in an alternation obstruction has h_ell·1=0, and sigma·1=0 for admissible n≡±1 mod16, where sigma_i is 1 exactly for p_i≡7,9 mod16. The combined criterion requires both Mx=My=c₀ for the quartic characters c₀, forbids h_ell·x=h_ell·y=1 at ell=5,13,37 when (n/ell)=1, and requires sigma·(β_Q+γ_Q)=0 by the two opposite mod-16 products in v24 §3. These are necessary global conditions. The linear kernels can contain classes coming from nontrivial 2-coverings without rational points.
+
+**A prime progression excluded at every radius.** Every n=71q with q a prime congruent to 631 modulo 187440=16·3·5·11·71 is impossible. This is an infinite family by Dirichlet, since 631 is coprime to the modulus; all such positive q differ from 71. Both factors are 7 modulo 16; both are inert, n is 1 modulo 16, and n is square modulo 5. One has (q/71)=(63/71)=(7/71)=−1 and (71/q)=+1 by reciprocity. In the order (71,q), A has rows (1,1),(0,0), while A+D has rows (0,1),(0,1). Thus β_Q=(b,0), γ_Q=(g,g). At 3, 71 is nonsquare and q is square, so the signed 3-row forces b=1. Since sigma=(1,1), the required sigma·(β_Q+γ_Q)=0 fails. Separately the Gaussian and diagonal systems permit placing both primes at one corner. The signed Selmer system permits β_Q=(1,0),γ_Q=(0,0), since n is square at 11 (both factors are residues). This pair also satisfies any marked-free implications at 5 and 13 described in split_cosets.md. The example q=631 has exact rank two and seed (u,v,rho)=(280,351,449). Another example of diagonal conflict is n=95921 with data in the certificates. No assertion about the ranks or existence of marked seeds for all primes in the progression is required.
+
+**An independent conflict at 5 with a marked rank-two curve.** Let n=5484241=7·31·127·199, in that order, with a=3937=31·127 and b=1393=7·199, c=1. This gives omega=(0,1,1,0) and the rational marked seed (1272,2665,2953). Its rank is exactly two by the accompanying PARI certificate. The Legendre row h₅ is (1,0,1,0). Writing subsets as masks with bit j of weight 2^j beginning with j=0, the rows of A are 10,12,5,12 and those of A+D are 11,14,1,4. Consequently ker(A+D)={0,10}, ker A={0,15}, and their sum consists of 0,5,10,15. The row h₅=5 annihilates the entire sum and satisfies h₅·omega=1. Hence h₅·x=h₅·y=1 for every rational mixed shift. As n is square modulo 5 this is the forbidden alternating signature. Independently the Gaussian tests and the opposite-product condition admit all primes at one corner, and β_Q=γ_Q=0 passes the 2/3/11 tests as well as the projected sigma row. Thus the second Kummer coupling is essential to this particular deduction.
+
+**Scope and surviving input.** The two examples demonstrate deductions beyond the *separate systems explicitly compared here*. They have not been audited against every other exclusion in v24. At n=50161 with the specified marked seed, the coupled Selmer system has survivors: for example the masks β_Q=γ_Q=0, α_S=1, omega=1 produce x=y=0. This statement concerns necessary characters, not an actual square scale or a D19 point. The scripts report all four surviving mask triples and verify the fixed examples without a search cutoff.

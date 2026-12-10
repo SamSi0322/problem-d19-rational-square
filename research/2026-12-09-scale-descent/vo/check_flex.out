@@ -1,0 +1,5 @@
+allowed_orders=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12] geometric_points=408
+p=101 group_size=100 finite_jet_checks=495 zero_determinants=105 nontorsion_witness=False
+p=103 group_size=104 finite_jet_checks=515 zero_determinants=17 nontorsion_witness=True
+p=107 group_size=108 finite_jet_checks=535 zero_determinants=25 nontorsion_witness=True
+p=109 group_size=116 finite_jet_checks=575 zero_determinants=9 nontorsion_witness=True

@@ -1,0 +1,59 @@
+\subsection*{A shared coordinate excludes every kernel in a prime progression}
+The label partition and the Selmer vectors have a common coordinate.
+With the same cyclic labels, write $Q=R+S$, where the marked point is
+$W=B+R+[i]S$. In $\mathbf Q^\times/\mathbf Q^{\times2}$ let
+$\delta_1(Q)$ denote the usual first descent coordinate, with its
+derivative or identity value when needed. Then
+\[
+                   \delta_1(Q)=\pm[m_Bm_D].
+\]
+Indeed $z/(z-1-i)=t/i$. Dividing the two Gaussian corner
+factorizations shows that $[x(W)]=[i m_Bm_D]$ over $K$ since
+$n=m_Am_Bm_Cm_D$. At the marked seed $x(B)=ik^2$.
+Multiplicativity of descent and the fact that $-1$ is square in
+$K$ give the claimed rational class up to sign. The kernel of the
+rational-to-Gaussian squareclass map consists of $[1],[-1]$.
+In the sign-normalization used above, the prime support vector
+of $\delta_1(Q)$ is $\beta+\gamma+\epsilon\mathbf 1$.
+The torsion factor at $T_n$ changes that vector by $\mathbf 1$,
+and the one at $T_0$ has class $[-1]$.
+
+Take any prime $q\equiv631\pmod{187440}$ and $n=71q$.
+Both primes are $7\bmod16$, $n\equiv1\bmod8$, and
+$(q/71)=-1$, $(71/q)=1$ by reciprocity. Indeed $q\bmod71=63$,
+whose character is $(-2/71)=-1$. In the order $(71,q)$ the
+matrices and the row at $3$ are
+\[
+ M=\begin{pmatrix}1&1\\0&0\end{pmatrix},\quad
+ M+D=\begin{pmatrix}0&1\\0&1\end{pmatrix},\quad h_3=(1,0).
+\]
+Here $[n/3]=1$, hence $\beta=(1,0)$, whereas $\gamma$ is either
+$(0,0)$ or $(1,1)$. Thus $\delta_1(Q)$ has exactly one of the two
+primes in its squarefree support. On the other hand $m_Bm_D$ is an
+opposite product, constrained in v24 to be $1$ or $15\bmod16$.
+A product containing exactly one of $71,q$ is $7\bmod16$.
+This excludes the entire progression as physical kernels, without a
+bound on the radius or on the plane coordinates. Infinitely many such
+$q$ exist by Dirichlet. At $q=631$ the marked legs are
+$(u,v,\rho)=(280,351,449)$ and the rank is exactly two. Each of the
+Gaussian local and signed $2,3,11$ systems considered on its own has
+solutions here. For general $q$ the proof does not require a marked
+point or a prescribed rank.
+
+There is also a second shared coordinate. For $k=u+v$ it satisfies
+\[
+ \delta_2(Q)\delta_1(S)
+       =\pm [m_A m_B/(2k(v+\rho))].
+\]
+Indeed $r_D/r_C=(t-1)/(i-1)$, where $r_j=z-c_j$ here denotes the
+Gaussian displacement. At the seed,
+$ik^2-n=(i-1)k(v-iu)$ and
+$(v+\rho-iu)^2=2(v+\rho)(v-iu)$. Under $[i]$ the last two descent
+coordinates are exchanged, up to a sign which is square over $K$.
+We choose $\rho>0$ and a nondegenerate marked seed.
+The full version in \texttt{split} uses both coordinates to rule
+out the marked rank-two kernel $5484241=7\cdot31\cdot127\cdot199$.
+It also checks the competing case $50161$: after enforcing
+the exhibited local and ordered descent conditions, $32$ out of
+$256$ ordered global two-descent classes survive. All require $103$
+and $487$ at the same corner. No surviving class is asserted to lift.

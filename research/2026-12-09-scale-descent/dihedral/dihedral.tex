@@ -1,0 +1,273 @@
+\section{Dihedral symmetry of the rational-scale cover}
+
+Put $K=\mathbf Q(i)$ and $E=E_n:y^2=x^3-n^2x$, where $n>0$.
+Write $T_0=(0,0)$ and $T_\pm=(\pm n,0)$.
+Fix $B\in E(K)$ for which $t_B=x(B)/n$ is finite and the three
+quantities $k_e^2=N_{K/\mathbf Q}(t_B-e/n)/c_e$ are nonzero rational
+squares, with $e=0,n,-n$, $c_0=1$, $c_n=c_{-n}=2$ and $k_e>0$.
+For a variable $P\in E$ put $t=x(B+P)/n$ and $t'=x(\bar B+P)/n$.
+The prime denotes conjugation of the coefficients with $P$ held fixed.
+Let $C$ be the smooth projective normalization obtained by adjoining $w$ with
+\[
+ w^2=f(P)=(t-i)(t'+i)/2.
+\]
+At rational $P$ with $t$ finite and $t\ne i$, a square value of $f$ is
+exactly the remaining scale condition. Indeed $z=(1+i)t/(t-i)$ gives
+$r_A/r_C=|t|$, $r_B/r_C=|t+1|/\sqrt2$,
+$r_D/r_C=|t-1|/\sqrt2$ and $r_C=\sqrt2/|t-i|$ for the four corners
+$0,1,1+i,i$. The three ratios are rational wherever defined. To see this,
+write $P=(X,Y)$ on the generic affine chart, let $\lambda$ be the slope
+of $PB$, and put $\nu_e=Y+\lambda(e-X)$. Substituting the chord in
+the cubic at $x=e$ gives
+$\nu_e^2=(X-e)(x(B)-e)(x(B+P)-e)$. Hence the following are identities
+of rational functions:
+\[
+ L_e=\frac{\nu_e\bar\nu_e}{c_e n^2(X-e)k_e},
+ \qquad L_e^2=\frac{(t-e/n)(t'-e/n)}{c_e}.
+\]
+Equality of rational functions handles exceptional charts by continuation.
+
+\paragraph{Proposition.}
+If $B-\bar B\notin\{T_+,T_-\}$, the curve $C$ has genus three.
+It has a dihedral group of eight automorphisms over $\mathbf Q$, and
+there is a genus-one quotient $G$ over $\mathbf Q$ with
+\[
+ \operatorname{Jac}(C)\ \sim_{\mathbf Q}\
+ E\times\operatorname{Jac}(G)^2 .
+\]
+
+\paragraph{Proof.}
+Over an algebraic closure let $x(T)=ni$. The duplication formula
+$x(2T)=(x(T)^2+n^2)^2/(4y(T)^2)$ gives $2T=T_0$.
+The two factors of $f$ have respective simple zero sets
+$\{T,-T\}-B$ and $\{T',-T'\}-\bar B$ with $x(T')=-ni$.
+These are cosets of $\{O,T_0\}$. The poles of the factors have even
+orders, including poles coincident with zeros of the other factor.
+The two cosets coincide precisely when translating the first pair of
+unshifted zeros by $\bar B-B$ gives the second pair. Every difference
+of their elements is killed by two, and $O,T_0$ both preserve the
+first pair. Translation by either of the two remaining two-torsion
+points sends the normalized abscissa $i$ to $-i$. This proves the
+claimed disjointness criterion and gives four simple branch places
+in the nondegenerate case. Riemann--Hurwitz gives genus three.
+In the degenerate cases the two abscissas obey
+$t'=(t+1)/(t-1)$ or $t'=(1-t)/(t+1)$, giving
+$N(t-1)=2$ or $N(t+1)=2$ at rational $P$. These put $z$ on a midline
+of the square, already excluded for a full point in v24.
+
+Let $\tau$ be the deck involution. On $E$ put $j(P)=P+T_0$,
+$k_\pm(P)=T_\pm-B-\bar B-P$. These maps send $t$ respectively to
+$-1/t$, $(t'+1)/(t'-1)$, $(1-t')/(1+t')$. Direct substitution gives
+$f(jP)=f(P)/L_0^2$ and $f(k_\pm P)=f(P)/L_{\pm n}^2$.
+Lift the three maps by dividing $w$ by the respective $L$.
+For each lift, the product of $L$ with its transform is $+1$ or $-1$
+as a rational function. We can find the sign at generic real $P$:
+$\nu_e\bar\nu_e>0$, so the sign of $L_e$ is that of $X-e$.
+The translation $j$ sends $X$ to $-n^2/X$, giving product $-1$ for
+$L_0$. For $e=-n$, $X+n>0$ on both real components away from the
+endpoints, giving product $+1$. For $e=n$, $X-n$ has constant sign on
+each component and $k_+$ preserves both components. In fact $T_+$ is
+on the identity component and so is $B+\bar B$: the continuous image
+of the connected complex group $E(\mathbf C)$ under $B\mapsto B+\bar B$
+is contained in $E(\mathbf R)^0$. Negation preserves both components.
+Thus the lifted $j$ has square $\tau$ and the two lifted $k$'s
+are involutions. Their product lies above $j$, so has order four.
+They generate the dihedral group of order eight.
+
+Use $k$ for the lift of $k_+$. The reflections $k$ and $\tau k$ are
+conjugate by a lifted rotation, and $k_+$ has four fixed geometric
+base points. It interchanges the two disjoint zero sets described above,
+so all four fixed base points are unramified. In each of their fibers one
+of $k,\tau k$ fixes both points and the other exchanges them. They
+therefore have four fixed points each, giving isomorphic genus-one
+quotients $G=C/\langle k\rangle$ and $G'=C/\langle\tau k\rangle$ over
+$\mathbf Q$. The quotient by the Klein group $\langle k,\tau\rangle$
+is $E/\langle k_+\rangle$ of genus zero. On regular differentials the
+Klein group has zero trivial eigenspace; its three nontrivial character
+spaces are the three lines pulled back from $E,G,G'$. The induced
+homomorphism on Jacobians is consequently an isogeny in characteristic
+zero. This statement allows $G$ to be a torsor.\hfill$\square$
+
+\paragraph{The companion two-isogeny.}
+Let $q_+$ and $q_-$ be the quotient maps by the chosen lifts of $k_+$
+and $k_-$. The fixed-point argument applies to both, so both quotients
+have genus one. The correspondence $u=q_{-*}q_+^*$ is a rational
+isogeny of degree two between their Jacobians. In fact $\tau$ acts by
+minus one on $q_+^*\operatorname{Jac}(C/\langle k_+\rangle)$, since
+quotienting by $\langle k_+,\tau\rangle$ gives genus zero.
+The relation $k_+ k_-=\tau k_- k_+$ implies that $k_-$ sends this
+subvariety into the minus eigenspace for $k_+$. Its image under
+$q_{+*}$ is zero: the image is connected and is killed by two.
+Writing $u^\dagger$ for the dual with the canonical polarizations,
+\[
+ u^\dagger u=q_{+*}(1+k_-)q_+^*=[2].
+\]
+On elliptic curves the composite with the dual is multiplication by the
+degree. This proves the assertion, in particular the presence of a
+rational subgroup of order two on every one of these reflection
+Jacobians. The companion certificate constructs both quotient equations
+and checks the classical modular polynomial $\Phi_2$ at four seeds.
+
+\paragraph{A complete pair of slices at $n=50161$.}
+Take $a=29767$, $b=23863$, $n=50161$,
+$s=\sqrt{(a^2+b^2)/2}$, $m=\sqrt{ab/n}$ and
+\[
+ B=\bigl(ni a/b,\ n^2(1-i)sm/b^2\bigr).
+\]
+These square roots are positive integers. Then $B\in E(K)$ and
+$k_0=a/b$, $k_{\pm n}=s/b$.
+Since $a\ne b$, neither of the midline norm identities holds at $P=O$.
+The curve $C$ for this seed has $C(\mathbf Q)=\varnothing$.
+
+To verify this, put $K_+=T_+-B-\bar B=(X_0,Y_0)$, with $Y_0\ne0$.
+The slope $u$ of the line from $-K_+$ to $P$ is invariant under
+$k_+$; its other intersection point with $E$ is $k_+(P)$.
+For finite $u$, the abscissas of the two points satisfy
+\[
+ X^2+(X_0-u^2)X+u^2X_0+2uY_0+X_0^2-n^2=0.             \tag{*}
+\]
+The invariant $v=w(1+1/L_n)$ squares to a rational function in $u$.
+It changes sign under $\tau$ and is nonzero in the function field:
+$L_n$ is nonconstant since the divisors of $(t-1)(t'-1)$ cannot
+cancel identically in this example (the exact quartic computation
+also verifies this). Thus $v,u$ generate the reflection quotient field.
+After removing a rational-function square, $G$ has the model $V^2=M(u)$
+with the following coefficients in descending order:
+\[
+\begin{split}
+ (&151878188408832,\ -614217517103167488,\ -7641305269011546624,\\
+  &2542209166362893910271200,\ -2570171082659624383449678650).
+\end{split}
+\]
+The accompanying PARI/GP certificate computes in the quadratic algebra
+defined by (*) and checks both $L_n^2$ and the square removed from
+$v^2$. It verifies $M$ squarefree and the leading coefficient
+nonsquare. The minimal Jacobian has Weierstrass coefficients
+\[
+ [1,0,0,-37805987175256765,2829278198158203658221992].
+\]
+The algebraic two-descent rank interval is $[0,0]$ and the rational
+torsion group has invariants $(2,2)$, as checked by \texttt{ellrank}
+and \texttt{elltors}. The upper rank bound is unconditional
+(PARI/GP manual, section \texttt{ellrank}).
+
+For completeness the following extracts every rational point of $G$
+without an abscissa height bound. Let $D$ be the pole divisor of $u$
+on $G$, of degree two. For every $R\in G(\mathbf Q)$, $[2R-D]$
+is rational on its Jacobian and is killed by two. Thus $4R\sim 2D$.
+Riemann--Roch gives the basis $1,u,u^2,V$ of $H^0(G,2D)$.
+At a finite nonbranch point the local parameter is $u-u(R)$. A
+section in this basis must vanish to order four, and the coefficient
+of $V$ cannot be zero. It follows that $d^3V/du^3=0$, equivalently
+\[
+ 4M^2M'''-6MM'M''+3(M')^3=0.
+\]
+The polynomial $M$ handles the finite branch points separately, and
+the nonsquare leading coefficient excludes rational infinity.
+Factoring the two polynomials over $\mathbf Q$ gives just the
+candidate rational abscissas $42067775/20664$ and $102027961/50184$.
+Both give rational $V$. But the discriminant of (*) has respective
+rational squareclasses $-924509$ and $1287605$, neither a square.
+Every rational point upstairs would have mapped to one of these two
+finite abscissas and supplied a rational root of (*), a contradiction.
+
+Finally conjugation followed by $[-i]$ sends $B$ to itself since
+$\bar B=[i]B$. It sends $B+E(\mathbf Q)$ onto $B+[i]E(\mathbf Q)$,
+and sends $t$ to $-\bar t$, preserving $N(t-i)/2$.
+Thus the same exclusion holds on the second entire slice. Both slices
+are also stable under translation by $T_+$, which exchanges the two
+scale tests $N(t-i)/2$ and $N(t+i)/2$ up to the nonzero square
+$L_n^2$. Indeed for $t_+=(t+1)/(t-1)$ one has
+$t_+-i=(1-i)(t+i)/(t-1)$.
+Shifts $B+R+[i]S$ with both $R,S$ moving are a two-parameter problem;
+the calculation does not exhaust them.
+
+\paragraph{A Hasse principle failure for the actual scale.}
+The preceding genus-three curve $C$ has a point over every completion
+of $\mathbf Q$. Write
+\[
+\begin{split}
+ F_1&=8714304u^2-35241914736u+35629542741997,\\
+ F_2&=8714304u^2-36067977370225,\\
+ F_3&=2904768u^2+11747304912u-36504656764741.
+\end{split}
+\]
+In this example $X_0=36067977370225/8714304$ and
+$Y_0=-216596176782942484745/25724625408$.
+One checks $M=2F_1F_2$ and $8714304^2\operatorname{disc}_X(*)=3F_1F_3$.
+Since the involutions defining $G$ and $E$ are distinct and generate
+the Klein group, $C$ is the smooth normalization of
+\[
+ V^2=2F_1F_2,\qquad Z^2=3F_1F_3 .
+\]
+All three of its genus-one Klein quotients have rational points:
+the two reflection quotients are isomorphic and the rational lifts on
+$G$ were given above. The remaining quotient is $E$.
+
+Let $F=F_1F_2F_3$ and
+$S=\{2,3,5,31,41,103,173,487\}$.
+These are precisely the primes dividing
+$\operatorname{disc}(F)\operatorname{lc}(F)$.
+Outside $S$ the six geometric roots stay distinct and finite.
+The normalization has good reduction at each such prime: away from
+the roots the biquadratic cover is \'etale (use $u^{-1}$ at infinity
+and rescale each square root by $u^{-2}$). At a root of $F_2$ or
+$F_3$ one equation is a unit square-root extension and the other is
+tamely ramified at a simple zero. At a root of $F_1$ use the ratio of
+the two square roots for the unit extension. These charts, after an
+unramified base extension separating the roots if needed, give smooth
+reduction, geometrically connected since the two squareclasses remain
+independent and the residue characteristic is odd. At every good
+$p\ge37$ the bound $p+1-6\sqrt p>0$ and Hensel's lemma give a local
+point. At all other finite primes the following rational values of $u$
+give two nonzero local squares, as checked by valuations and unit parts:
+\[
+\begin{array}{c|rrrrrrrr}
+p&2&3&5&7&11&13&17&19\\ \hline
+u&-7/8&1/3&0&0&-52&0&0&0\\[2pt]
+p&23&29&31&41&103&173&487&\\ \hline
+u&-2&3&0&-1/41&0&0&0&
+\end{array}
+\]
+Over $\mathbf R$ both quartics have positive leading coefficient.
+Consequently $C(\mathbf Q_v)\ne\varnothing$ for every $v$ while
+$C(\mathbf Q)=\varnothing$. An arbitrary finite set of placewise
+solubility checks, even all such checks together, admits this slice.
+
+The first reflection Jacobian $J$ also has
+$\mathrm{Sha}(J)[2^\infty]\cong (\mathbf Z/2)^2$ unconditionally.
+Specifically, PARI returns $(r_1,r_2,s)=(0,0,2)$, where its documented
+two-descent gives $r_2=\dim\mathrm{Sel}_2(J)-\dim J[2](\mathbf Q)-s$
+and $s=\dim(\mathrm{Sha}(J)[2]/2\mathrm{Sha}(J)[4])$.
+Thus $\dim\mathrm{Sel}_2(J)=4$.
+The Kummer exact sequence and the known rank zero give
+$\dim\mathrm{Sha}(J)[2]=2$, whence $2\mathrm{Sha}(J)[4]=0$.
+An element of any finite two-power order at least four would give an
+element of order four, which the latter equality forbids.
+The reflection quartic itself has rational points, so its torsor class
+in this group is trivial.
+
+\paragraph{An adelic two-power descent obstruction.}
+Let $q:C\to G$ be the first reflection quotient and identify $G$ with
+$J$ by translating one of the four rational points of $G$ to the origin.
+The two discriminant classes at their abscissas are $3$ and $5$
+modulo $8$, so none of the four points belongs to $q(C(\mathbf Q_2))$.
+The minimal model for $J$ has good reduction at $2$ with four points
+on its special fiber (reduce its displayed Weierstrass equation).
+Consequently $J(\mathbf Q_2)$ is a finitely generated pro-$2$ group
+by the filtration of its formal group. The subgroups $2^hJ(\mathbf Q_2)$
+therefore shrink to zero. The local image of the projective curve is
+compact and disjoint from the finite set $J(\mathbf Q)$, so for some
+finite $h$ its reduction modulo $2^hJ(\mathbf Q_2)$ is disjoint from
+the image of $J(\mathbf Q)$ as well.
+
+The natural transition from the $2^{h+1}$-Selmer group to the
+$2^h$-Selmer group acts on the corresponding $\mathrm{Sha}$ groups
+by multiplication by two. It has zero image on $\mathrm{Sha}$ here,
+by the preceding computation. The Selmer exact sequence therefore
+puts every such transition class in $J(\mathbf Q)/2^hJ(\mathbf Q)$.
+Its localization at $2$ cannot come from a point of $C(\mathbf Q_2)$.
+Thus the pullback of elliptic $2^{h+1}$-descent through $q$ obstructs
+the adelic points on $C$ at a finite level, even though each separate
+completion has points. This argument establishes existence of a finite
+level without computing its minimum.

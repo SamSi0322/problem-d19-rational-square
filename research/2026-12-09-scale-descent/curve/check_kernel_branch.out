@@ -1,0 +1,4 @@
+m=1 mod 3: #E(F3)=4, #E(F9)=16, n*i is a nonbranch abscissa
+m=2 mod 3: #E(F3)=4, #E(F9)=16, n*i is a nonbranch abscissa
+Integral plane residues excluded: 9/9; smooth genus-two count would be 22 > 20
+Genus-three good reduction: all seven complementary elliptic traces excluded with no rational branch

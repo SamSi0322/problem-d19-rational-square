@@ -1,0 +1,4 @@
+n=50161; seed has rational ratios and passes the dyadic scale test
+p=29; eps=1; two contact depths [1, 2]; odd norm valuation 3
+p=97; eps=-1; two contact depths [1, 2]; odd norm valuation 3
+M=848631306010625; L=327680; Gaussian multiplier=38*x - 37

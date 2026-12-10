@@ -1,0 +1,17 @@
+n= 44801 primes= (71, 631) a,b,m,rho*m= (631, 71, 1, 449)
+ omega= 2 A= [3, 0] A+D= [2, 2] sigma= 3 h5= 0
+ signed beta= [1] signed gamma= [0, 3] possible alpha_S= [0, 1, 2, 3]
+ separate tests= True coupled projective mask triples= 0
+n= 95921 primes= (7, 71, 193) a,b,m,rho*m= (497, 193, 1, 377)
+ omega= 3 A= [0, 5, 6] A+D= [1, 7, 6] sigma= 3 h5= 5
+ signed beta= [6] signed gamma= [0, 7] possible alpha_S= [0, 1, 6, 7]
+ separate tests= True coupled projective mask triples= 0
+n= 5484241 primes= (7, 31, 127, 199) a,b,m,rho*m= (3937, 1393, 1, 2953)
+ omega= 6 A= [10, 12, 5, 12] A+D= [11, 14, 1, 4] sigma= 9 h5= 5
+ signed beta= [0, 10] signed gamma= [0, 15] possible alpha_S= [0, 5, 10, 15]
+ separate tests= True coupled projective mask triples= 0
+n= 50161 primes= (103, 487) a,b,m,rho*m= (29767, 23863, 119, 26977)
+ omega= 1 A= [3, 0] A+D= [2, 2] sigma= 3 h5= 3
+ signed beta= [0, 1] signed gamma= [0, 3] possible alpha_S= [0, 1, 2, 3]
+ separate tests= True coupled projective mask triples= 4
+71*q progression: q = 631 mod 187440

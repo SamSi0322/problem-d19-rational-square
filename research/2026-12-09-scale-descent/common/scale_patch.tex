@@ -1,0 +1,72 @@
+\subsection*{The remaining scale on translated CM elliptic curves}
+Let $K=\mathbf Q(i)$, $E_n:y^2=x^3-n^2x$, and
+$t=x(W)/n$ for $W\in E_n(K)$. At $t\ne i,\infty$ put
+$d=\operatorname{sf}(N_{K/\mathbf Q}(t-i)/2)$ and
+$d_0=d/\gcd(d,2n)$. On the target coset a rational scale requires $d=1$.
+
+Let $Z$ be the smooth Kummer K3 surface of
+$A=\operatorname{Res}_{K/\mathbf Q}(E_1)$. Assume the truncated
+logarithmic Vojta conjecture for rational points on $Z$ with boundary
+$D$ given on the two geometric factors by $x_1=i$ or $x_2=-i$.
+For every $\epsilon>0$ outside one fixed proper closed set, simultaneously
+for all positive squarefree $n$,
+\[
+ (2-\epsilon)h(t)-O_\epsilon(1)\le\log d_0\le 2h(t)+O(1).
+\]
+Indeed the two points on each elliptic factor above the respective
+abscissa have order four and are exchanged by negation. The four
+translates upstairs avoid $A[2]$. Downstairs $D$ comprises two smooth
+geometric elliptic curves meeting transversely at two points. Its height
+at the rational Kummer image of $W$ is $2h(t)+O(1)$, and it is big by
+pullback to the product. The rationality follows by scaling each twist
+coordinate pair to $(x/n,y/(n\sqrt n))$; the quadratic conjugation acts
+by simultaneous negation. The function
+$(x_1-i)(x_2+i)/2$ has odd part of its divisor equal to $D$ near $D$.
+Other possible odd components over nodes are disjoint from $D$.
+Hence at good primes the parity of positive intersection multiplicity
+with $D$ equals that of $v_p(d)$. No odd $p\mid n$ can meet $D$, since
+$(t^3-t)/n$ is square over $K$, forcing $t$ to reduce to $0,1,-1$ or
+$\infty$ at such primes. Thus $2N_D^{(1)}\le h_D+\log d_0+O(1)$.
+The stated lower bound follows from Vojta and $K_Z=0$.
+For $t=a/b$ in lowest Gaussian terms, $d_0\mid N(a-ib)$ since every
+pole away from $2n$ has even valuation, proving the upper bound.
+
+On a fixed slice $W=B+[\alpha]P$, with $B\in E_n(K)$,
+$0\ne\alpha\in\mathbf Z[i]$, and $P\in E_n(\mathbf Q)$, let
+$M=N(\alpha)$ and $G=N(\gcd(\alpha,\bar\alpha))$.
+The two sets of zeros of the norm in the elliptic parameter are cosets
+of $\ker[(1+i)\alpha]$ and $\ker[(1+i)\bar\alpha]$.
+Indeed over $x=ni$ and $x=-ni$ the respective point pairs
+differ by $(0,0)$, the generator of $\ker[1+i]$. The zeros in each
+are simple; all poles are even. The two cosets meet in zero or $2G$
+points by Gaussian B\'ezout. Their symmetric difference has size
+$r=4M$ or $4(M-G)$. When $r>0$, the scale cover has genus
+$1+r/2$, so Faltings gives finiteness for bounded $d$ on the slice.
+Under rational $abc$ one has the exact limit
+\[
+ \frac{\log d}{h(t)}\longrightarrow\frac r{2M}
+ \qquad\text{as }h(t)\longrightarrow\infty.
+\]
+For the reduced odd divisor $R$ on the elliptic parameter, the
+curve consequence of rational $abc$ gives
+$h_R\le N_R^{(1)}+\epsilon h_{\mathcal O}+O(1)$, where $h_{\mathcal O}$
+is a height for the elliptic origin. Good-prime parity bounds the
+truncated count as above, and $\log d\le h_R+O(1)$ in the other
+direction. Degree comparison gives the displayed ratio.
+Whenever $M>G$, $\alpha/\gcd(\alpha,\bar\alpha)$ can only have primes
+above odd split rational primes, hence $M/G\ge5$. Thus every positive
+coefficient is at least $8/5$. When $r=0$, $\alpha$ and $\bar\alpha$
+are associates and conjugating $W$ is a CM unit action followed by a
+two-torsion translation. Matching the two zero pairs gives
+$\bar t=-t,1/t,(t+1)/(t-1)$ or $(1-t)/(1+t)$, precisely the
+two diagonals and two midlines in the original plane.
+For fixed $n$ the surface estimate and this slice limit together
+give $\log d\ge (8/5-\epsilon)h(t)-O_{n,\epsilon}(1)$ off these lines:
+the pullback exceptional curves on $\operatorname{Res}_{K/\mathbf Q}E_n$
+of genus at least two have finitely many rational points; all remaining
+infinite components are translates of elliptic subgroups. The isogeny
+$E_n^2\to\operatorname{Res}_{K/\mathbf Q}E_n$, $(P,Q)\mapsto P+[i]Q$,
+makes their rational points a finite union of slices of the indicated kind.
+The coefficient $8/5$ occurs at $n=161$ with $B=[-1+2i](529i,8993(1-i))$
+and $\alpha=1+3i$, where $r=32$ and $M=10$. The exceptional-curve
+constant varies with $n$, and the bound permits isolated points with $d=1$.

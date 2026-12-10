@@ -1,0 +1,4 @@
+u=42067775/20664 for every formal depth k >= 3: v2(u(P)-u) = k+1; Delta(u(P))/Delta(u) = 1 mod 8
+u=102027961/50184 for every formal depth k >= 3: v2(u(P)-u) = k+1; Delta(u(P))/Delta(u) = 1 mod 8
+two root differences above x=451064432 have even valuations and unit 1 mod 8
+a sufficient Selmer level for the pullback obstruction is 4

@@ -1,0 +1,40 @@
+p=3 cosets=16 min=0 no_affine_witness=12 no_witness_or_boundary=4 locally_empty=8
+  kernel=1 seed_reductions=2 allowed_rows=9,6,6,9, common_rows=9,6,6,9,
+  kernel=-1 seed_reductions=2 allowed_rows=10,5,10,5, common_rows=10,5,10,5,
+p=7 cosets=16 min=0 no_affine_witness=4 no_witness_or_boundary=2 locally_empty=2
+  kernel=1 seed_reductions=4 allowed_rows=9,6,6,9, common_rows=9,6,6,9,
+  kernel=-1 seed_reductions=4 allowed_rows=5,10,5,10, common_rows=5,10,5,10,
+p=11 cosets=16 min=0 no_affine_witness=2 no_witness_or_boundary=0 locally_empty=2
+  kernel=1 seed_reductions=6 allowed_rows=9,6,6,9, common_rows=9,6,6,9,
+  kernel=-1 seed_reductions=6 allowed_rows=10,5,10,5, common_rows=10,5,10,5,
+p=19 cosets=16 min=8 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=23 cosets=16 min=16 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=31 cosets=16 min=32 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=43 cosets=16 min=48 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=47 cosets=16 min=64 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=59 cosets=16 min=100 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=67 cosets=16 min=128 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=71 cosets=16 min=144 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=79 cosets=16 min=192 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=83 cosets=16 min=184 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=103 cosets=16 min=336 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=107 cosets=16 min=336 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=127 cosets=16 min=480 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=131 cosets=16 min=496 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=139 cosets=16 min=560 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=151 cosets=16 min=720 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=163 cosets=16 min=800 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=167 cosets=16 min=832 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=179 cosets=16 min=952 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=191 cosets=16 min=1120 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=199 cosets=16 min=1248 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=211 cosets=16 min=1364 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=223 cosets=16 min=1568 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=227 cosets=16 min=1552 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=239 cosets=16 min=1728 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=251 cosets=16 min=1924 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=263 cosets=16 min=2160 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=271 cosets=16 min=2304 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=283 cosets=16 min=2424 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=307 cosets=16 min=2856 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0
+p=311 cosets=16 min=2944 no_affine_witness=0 no_witness_or_boundary=0 locally_empty=0

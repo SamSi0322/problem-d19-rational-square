@@ -1,0 +1,55 @@
+\subsection*{The reflection Jacobian varies in the mixed direction}
+The two excluded lines of Mordell--Weil parameters suggest varying the
+imaginary translation $[i]S$ and applying the same rank-zero certificate
+fiberwise. There is a geometric obstruction to transferring the very
+same Jacobian along these fibers. Over $\overline{\mathbf Q}$ the family
+of reflection Jacobians has nonconstant $j$ for every $n\ne0$.
+
+Indeed translate the horizontal parameter by $B+[i]S$, and call the new
+variable $U$. The two normalized abscissae are then $x(U)/n$ and
+$x(U-\Delta)/n$, with $\Delta=B-\bar B+[2i]S$.
+The parameter map $S\mapsto\Delta$ is surjective and \'etale in
+characteristic zero. For $\Delta=T_+$, the two zero pairs of
+\[
+ f_\Delta=(x(U)/n-i)(x(U-\Delta)/n+i)/2
+\]
+coincide. Writing $t=x(U)/n$ and using $t(U-T_+)=(t+1)/(t-1)$
+gives $f_{T_+}=(1+i)(t-i)^2/(2(t-1))$.
+The normalized special fiber is therefore the unramified connected double
+cover of $E_n$ defined by adjoining $\sqrt{t-1}$. It is connected because
+$\operatorname{div}(t-1)=2(T_+)-2(O)$, and the degree-zero divisor
+$(T_+)-(O)$ represents the nonzero point $T_+$.
+
+There are precisely two ordinary nodes on the special fiber. At each zero
+one branch section is constant and the other is a translate of the
+parameter $\Delta$, so they meet transversely. With the square denominator
+removed the equation is locally a unit times $Y^2=u(u-s)$ up to rescaling
+by a unit; here $s$ is a parameter on the base. At the two distinct
+double poles a square denominator gives an \'etale cover of a smooth
+chart. All other points are smooth. A regular semistable resolution
+inserts rational chains at the two nodes, preserving the first Betti
+number two of the dual graph. Consequently the Jacobian has toric
+rank two there, which remains two after finite base extension. This is
+the generalized-Jacobian description for a nodal curve, obtained
+by gluing line bundles on the normalization with one multiplicative
+parameter for each independent cycle of its dual graph.
+
+The generic dihedral isogeny decomposes this Jacobian as the constant
+$E_n$ and two copies of one reflection Jacobian, after a finite
+extension if needed to define the lifts. Over the geometric generic
+field the half-divisor of $(t(U)-e)(t(U-\Delta)-e)$, for
+$e=0,\pm1$, is $(T)+(\Delta+T)-(O)-(\Delta)$ with $T=(ne,0)$;
+its group sum is zero. Thus this product becomes square after a
+finite constant extension. Equivalently the preceding reflection
+identities for $B+[i]S$ apply generically: the normalized initial
+ratios are rational-function squares by the chord identity applied
+to the imaginary shift, and the signs of the order relations are
+constant on the connected parameter curve, as checked on real
+parameters where the lifts are defined. A constant-$j$ elliptic curve
+in characteristic zero acquires good reduction after a finite extension
+of a geometric local field. If the reflection $j$ were constant, all
+three factors would have potentially good reduction, and so would every
+isogenous abelian variety, by the good reduction criterion on a prime-to-residue-characteristic Tate module. This contradicts toric rank two.
+In particular the quotient family is not isogenous to a fixed elliptic
+curve after finite extension. The argument computes a degeneration; it
+does not imply any distribution for the ranks of its rational fibers.

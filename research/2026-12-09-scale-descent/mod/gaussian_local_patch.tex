@@ -1,0 +1,81 @@
+\subsection*{The complete local obstruction on the four Gaussian radical curves}
+Use the geometric cyclic order $(A,B,C,D)=(0,1,1+i,i)$ and $K=\mathbf Q(i)$.
+For pairwise coprime positive odd squarefree labels $m_j$, let $n=\prod_jm_j$.
+For each positive squarefree $\ell$ coprime to $n$, let $C_{m,\ell}$ be the
+smooth projective $K$-curve obtained by adjoining
+$\sqrt{\ell(z-c_j)/m_j}$, for all four $j$, to $K(z)$.
+Every physical solution gives a point on such a curve by Gaussian
+normalization.
+
+\paragraph{The local criterion.}
+Some $\ell$ makes $C_{m,\ell}$ everywhere locally soluble over $K$ if and only if:
+\begin{enumerate}
+\item Every $p\mid n$ satisfies $p\equiv\pm1\pmod 8$.
+\item At $p\mid m_j$ with $p\equiv1\pmod8$, let $h,v$ be the neighbors
+of $j$ and $o$ its opposite. Then
+\[
+ \left(\frac{m_h}{p}\right)=\left(\frac{m_v}{p}\right),\qquad
+ \left(\frac{m_o}{p}\right)=\left(\frac{m_h}{p}\right)\chi(p),
+ \qquad \chi(p)=\left(\frac{1+i}{\mathfrak p}\right)_2 .
+\]
+\item At $5$ the four quadratic characters of the labels are all equal or
+have two adjacent plus signs and two adjacent minus signs. At $13$ and $37$
+the four characters do not alternate in cyclic order.
+\end{enumerate}
+For a specified $\ell$, require also $(\ell/p)=(m_h/p)$ at the primes in
+item~2, and equal characters of all four labels at every split odd
+$p\mid\ell$.
+
+\emph{Proof.}
+At a prime above odd $p\mid m_j$ exactly one prescribed valuation parity
+is odd. Consequently $z$ is integral and reduces to $c_j$. The three
+remaining radicands must have square unit residues. Conversely these
+conditions suffice by taking $z=c_j+(m_j/\ell)u^2$ with $u$ sufficiently
+small. For inert $p$ the square tests in $\mathbf F_{p^2}$ are square
+tests on the norms of the corner differences in $\mathbf F_p$, and only
+the opposite norm $2$ gives a restriction. At split $p$ the two opposite
+characters have product $(2/p)$, which must be $1$. The adjacent
+differences are then squares and the opposite differences have character
+$\chi(p)$ in both completions, proving item~2. At odd $p\mid\ell$
+all four prescribed valuations are odd, forcing a pole. Such a pole exists
+exactly when the four label squareclasses agree locally. At $1+i$ all
+the $m_j$ are squares, since $m_j\equiv\pm1\pmod8$ and $-1$ is a
+$K$-square. A sufficiently large pole in the prescribed class suffices.
+
+At good odd places the degree-$16$ cover is smooth, with five distinct
+branch values of inertia two, hence genus five. This follows by the
+simple zeros of the four factors and their common odd pole at infinity.
+The local normalization at a branch after strict henselization is
+obtained by taking the square root of a local parameter.
+At inert good places the uniform local classes give a point above infinity.
+At good split $p\ge101$ smooth lifting and $p+1>10\sqrt p$ suffice.
+For the remaining split primes choose both roots of $-1$ in $\mathbf F_p$,
+one at a time. Check all $z\in\mathbf F_p$ for the prescribed characters
+of the nonzero $z-c_j$, admitting infinity exactly when the labels have
+uniform character. Branch zeros give smooth residue points too. The
+numbers of allowed signatures at $5,13,17,29,37,41,53,61,73,89,97$ are
+$6,14,16,16,14,16,16,16,16,16,16$. For either common sign the missing
+vectors are exactly those in item~3, as verified by
+\texttt{local\_profiles.py}. To realize the needed $(\ell/p)$, choose
+one auxiliary rational prime $\ell\equiv3\pmod4$ with the prescribed
+characters by CRT and Dirichlet, avoiding the small and support primes.
+It adds an inert prime at which all the rational unit labels have square
+residues. This proves sufficiency. Smooth local points can be moved off
+the five branch fibers.
+
+\paragraph{An all-color obstruction.}
+Suppose $p,q$ are distinct primes $1\pmod8$ with
+$\chi(p)=\chi(q)=(p/q)=-1$ and $(p/37)=(q/37)=-1$.
+Then $pq$ cannot be a physical kernel. Indeed at $p$, placing both primes
+at the same vertex, or at adjacent vertices, violates item~2. Opposite
+vertices give the forbidden alternating pattern at $37$. For
+$n=143201=89\cdot1609$ the opposite assignment with $\ell=1$ passes
+every other local test and both opposite mod-$16$ tests. The curve
+$E_n:y^2=x^3-n^2x$ has algebraic rank two and an actual marked point:
+the square roots of $x,(x-n)/2,(x+n)/2$ are respectively
+$14232255761,7194555880,12279880689$ divided by $26297761$.
+Both witnesses and the exact descent bounds are in
+\texttt{semiprime37.gp}. The full companion proof gives arbitrary
+numbers of prime factors with this obstruction and pure $2$-Selmer
+rank $2\omega(n)-2$, as well as the partition-free linear decision
+procedure.

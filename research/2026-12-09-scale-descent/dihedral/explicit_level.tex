@@ -1,0 +1,62 @@
+\paragraph{Level four suffices.}
+Here is an effective refinement for the same curve. Write
+$J_k\subset J(\mathbf Q_2)$ for its formal subgroup of depth $k$ in
+the displayed minimal model, so for $H\ne O$ of exact formal depth $k$
+its coordinates have valuations $-2k,-3k$. We first verify that for
+each of the four rational points $R$ of $G$, the neighborhood $R+J_3$
+contains no images of $C(\mathbf Q_2)$.
+
+Write $u_0=u(R)$, $U=u-u_0$, and
+$M(u_0+U)=aU^4+bU^3+cU^2+dU+e^2$ with $e=V(R)\ne0$.
+With $R$ taken as origin, the quartic is birational to the cubic
+\[
+ \eta^2=\xi^3+c\xi^2+(bd-4e^2a)\xi+e^2b^2+ad^2-4ae^2c .
+\]
+Indeed put $\xi=(2e(V+e)+dU)/U^2$; completing the square after
+substitution gives
+\[
+ U=\frac{2e\eta+d\xi+2e^2 b}{\xi^2-4e^2a}.
+\]
+Both transformations are invertible in the function field and $R$ maps
+to the origin. Let $(C,r,s,t)$ be the change from minimal coordinates
+$(x_m,y_m)$, so $\xi=C^2x_m+r$ and
+$\eta=C^3y_m+s C^2x_m+t$. The accompanying certificate evaluates
+exact rational valuations for both rational $u_0$. Write $v=v_2$,
+$A=2v(C)-2k$ and $B=3v(C)-3k$. At $k=3$ the following strict
+inequalities hold, and each persists for $k>3$ by its slope in $k$:
+\[
+\begin{split}
+ A&<v(r),\qquad B<\min(v(s)+A,v(t)),\\
+ 2A&<v(4e^2a),\qquad v(2e)+B<\min(v(d)+A,v(2e^2b)).
+\end{split}
+\]
+They give $v(U)=k+v(2e)-v(C)=k+1$. Reversing the sign of $e$ does not
+change any valuation or the cubic. If $\Delta$ denotes the
+discriminant of (*), the coefficients
+$w_j=[U^j]\Delta(u_0+U)$ satisfy
+$v(w_j)+4j-v(w_0)\ge3$ for $1\le j\le4$, also exactly verified.
+Hence $\Delta(u_0+U)/\Delta(u_0)\equiv1\pmod{8}$ at all such points.
+The discriminant retains its nonsquare class on $R+J_3$. An origin
+change by a rational point in this calculation can only modify the
+identification of the Jacobian by an origin-preserving isomorphism,
+which preserves the good-reduction formal filtration.
+
+Next, in the cubic model obtained by $X=4x_m$, $Y=8y_m+4x_m$, the
+three roots $e_1,e_2,e_3$ are $451064432,447001391,-898065824$.
+Both $e_1-e_2$ and $e_1-e_3$ have even valuation and odd unit part
+$1\bmod8$. Write their square roots in $\mathbf Q_2$ as $h,l$.
+The point $(e_1+hl,hl(h+l))$ doubles to $(e_1,0)$ by the tangent
+formula. Together with the rational two-torsion it generates a
+subgroup $H_0$ of order eight. The quotient $J(\mathbf Q_2)/J_2$
+has order eight, since the special fiber has order four and
+$|J_1/J_2|=2$. The formal logarithm is injective at depth two;
+therefore $H_0$ maps bijectively to that quotient. We obtain
+\[
+ 2J(\mathbf Q_2)\ \subset\ J(\mathbf Q)[2]+J_3
+\]
+since $2H_0\subset J(\mathbf Q)[2]$ and the formal doubling series
+maps $J_2$ to $J_3$. This proves that $q(C(\mathbf Q_2))$ avoids
+$J(\mathbf Q)+2J(\mathbf Q_2)$. The $4$-Selmer group maps into
+$J(\mathbf Q)/2J(\mathbf Q)$ in the $2$-Selmer group, by the
+computed exponent of the two-primary Tate--Shafarevich group.
+Hence the pullback of $4$-descent already gives an adelic obstruction.

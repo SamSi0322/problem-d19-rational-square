@@ -1,0 +1,10 @@
+N_C(H) numerator factors (degree,multiplicity) = (1,2),(2,4),(18,1),(18,1).
+At T, F=1 and H/w^2 tends to 64.
+N_C(H) denominator has one irreducible degree-16 factor squared.
+H zeros: 36 simple, T of order 2, four points over B=0 of order 2.
+H poles: infinity of order 14, 16 points over G=0 of order 2.
+Branch counts for F, H, H/F, sA, sB = 8, 36, 44, 4, 4.
+Twist genera for F, H, H/F, sA, sB = 5, 19, 23, 3, 3.
+G = s**16 + 16*s**15 + 424*s**14 + 6224*s**13 + 43868*s**12 + 148624*s**11 + 214680*s**10 - 5040*s**9 - 210490*s**8 + 5040*s**7 + 214680*s**6 - 148624*s**5 + 43868*s**4 - 6224*s**3 + 424*s**2 - 16*s + 1
+P = s**18 + 16*s**17 + 104*s**16 + 336*s**15 - 292*s**14 - 7280*s**13 - 16872*s**12 + 36176*s**11 + 180038*s**10 - 126288*s**9 - 277608*s**8 + 228976*s**7 + 69084*s**6 - 111440*s**5 + 52776*s**4 - 19728*s**3 + 5249*s**2 - 768*s + 64
+Q = 64*s**18 + 768*s**17 + 5249*s**16 + 19728*s**15 + 52776*s**14 + 111440*s**13 + 69084*s**12 - 228976*s**11 - 277608*s**10 + 126288*s**9 + 180038*s**8 - 36176*s**7 - 16872*s**6 + 7280*s**5 - 292*s**4 - 336*s**3 + 104*s**2 - 16*s + 1

@@ -1,0 +1,5 @@
+n=50161; W=B+Q; both trace directions independent; three square ratios
+good split character primes [13, 17, 53, 73, 89, 101, 109, 113, 149]
+elliptic group orders [20, 20, 68, 68, 100, 104, 104, 128, 164]
+rank 9 for [2,3,5] and both scales at m,m+2,3m
+the same matrix certifies every m congruent to 5 modulo 28995200

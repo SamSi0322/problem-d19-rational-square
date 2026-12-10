@@ -1,0 +1,5 @@
+n=50161: marked depth k=3 and closure depth h=2, eta=1.
+  ordered bits 01 witness multipliers [0, 3]
+  ordered bits 10 witness multipliers [1, 0]
+  ordered bits 11 witness multipliers [1, 1]
+  ordered bits 00 excluded for the entire fixed global classes by the parity identity.

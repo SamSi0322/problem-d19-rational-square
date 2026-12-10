@@ -1,0 +1,16 @@
+n=161 reflection quartic=8192*y^4 - 329728*y^3 - 1401344*y^2 + 186631200*y - 1831318650
+  minimal Jacobian=[1, 0, 0, -130145, 17807712] torsion=[2, 2]
+  algebraic rank interval=[1, 1]
+n=721 reflection quartic=10616832*y^4 - 318947328*y^3 - 8731183104*y^2 + 301923652800*y - 1248580105850
+  minimal Jacobian=[1, 0, 0, -38998905, 86670923625] torsion=[2, 2]
+  algebraic rank interval=[1, 1]
+n=50161 reflection quartic=151878188408832*y^4 - 614217517103167488*y^3 - 7641305269011546624*y^2 + 2542209166362893910271200*y - 2570171082659624383449678650
+  minimal Jacobian=[1, 0, 0, -37805987175256765, 2829278198158203658221992] torsion=[2, 2]
+  algebraic rank interval=[0, 0]
+  rational branch or order-four-contact abscissas=[42067775/20664, 102027961/50184]
+  rational lifts=[42067775/20664, 102027961/50184]; square leading coefficient=0
+  lift to original base at 42067775/20664: discriminant class -924509
+  lift to original base at 102027961/50184: discriminant class 1287605
+n=79009 reflection quartic=38014735491072*y^4 - 135215319072282624*y^3 - 3021586201124983296*y^2 + 438358119401330761500000*y - 389742421242621881126656250
+  minimal Jacobian=[1, 0, 0, -23406554752857655, 1378164056569771168882400] torsion=[2, 2]
+  algebraic rank interval=[1, 1]

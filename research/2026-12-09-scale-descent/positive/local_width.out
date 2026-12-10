@@ -1,0 +1,5 @@
+3 ((1, 0), ['boundary']) ((1, 1), ['nonsquare']) ((-1, 0), ['nonsquare']) ((-1, 1), ['boundary'])
+11 ((1, 0), ['boundary', 'nonsquare', 'square']) ((1, 1), ['nonsquare']) ((-1, 0), ['nonsquare']) ((-1, 1), ['boundary', 'nonsquare', 'square'])
+19 ((1, 0), ['boundary', 'nonsquare', 'square']) ((1, 1), ['nonsquare', 'square']) ((-1, 0), ['nonsquare', 'square']) ((-1, 1), ['boundary', 'nonsquare', 'square'])
+43 ((1, 0), ['boundary', 'nonsquare', 'square']) ((1, 1), ['nonsquare', 'square']) ((-1, 0), ['nonsquare', 'square']) ((-1, 1), ['boundary', 'nonsquare', 'square'])
+59 ((1, 0), ['boundary', 'nonsquare', 'square']) ((1, 1), ['nonsquare', 'square']) ((-1, 0), ['nonsquare', 'square']) ((-1, 1), ['boundary', 'nonsquare', 'square'])

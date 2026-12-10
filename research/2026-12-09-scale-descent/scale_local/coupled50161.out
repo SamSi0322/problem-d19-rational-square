@@ -1,0 +1,14 @@
+p=2: 96 pairs
+p=3: 96 pairs
+p=7: 32 pairs
+p=11: 32 pairs
+p=5: 32 pairs
+p=13: 32 pairs
+p=17: 32 pairs
+p=37: 32 pairs
+p=41: 32 pairs
+prime-label coordinates x=0, y=0: 8 pairs
+prime-label coordinates x=0, y=3: 8 pairs
+prime-label coordinates x=3, y=0: 8 pairs
+prime-label coordinates x=3, y=3: 8 pairs
+In each surviving class both prime factors occupy one corner.

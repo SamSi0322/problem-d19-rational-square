@@ -1,0 +1,13 @@
+n=50161, W=B-3P-3Q+[i](P+3Q)
+p=2 valuation=10 unit residue=1
+p=3 valuation=4 unit residue=1
+p=5 valuation=2 unit residue=4
+p=7 valuation=0 unit residue=2
+p=11 valuation=0 unit residue=3
+p=13 valuation=0 unit residue=4
+p=17 valuation=0 unit residue=1
+p=37 valuation=0 unit residue=25
+p=41 valuation=2 unit residue=16
+p=103 valuation=-2 unit residue=32
+p=487 valuation=-2 unit residue=185
+first obstructing prime=23; valuation=0; unit residue=15

@@ -1,0 +1,127 @@
+\section{Every fixed multiplier leaves infinitely many globally defined classes locally soluble everywhere}
+Let $K=\mathbf Q(i)$, $E_n:y^2=x^3-n^2x$, and
+$G_v=E_n(K\otimes_{\mathbf Q}\mathbf Q_v)$.
+Write $H_v=E_n(\mathbf Q_v)+[i]E_n(\mathbf Q_v)\subseteq G_v$,
+where $[i](x,y)=(-x,iy)$. For a point $U$ write $t=x(U)/n$ and
+\[
+ A(U)=N(t-i)/2,\qquad
+ \mathcal R(U)=(N(t),N(t-1)/2,N(t+1)/2).
+\]
+Here $N$ means the norm from the quadratic algebra at the place in
+question. A point is regular if its abscissa avoids $0,\pm1,\pm i,\infty$
+in normalized coordinates at each factor. For rational points over $K$,
+these exclusions cost no physical four-distance solution. The point
+$z=(1+i)t/(t-i)$ gives the four squared distances
+\[
+    \frac{N(t)}{A},\quad \frac{N(t+1)}{2A},\quad
+    \frac1A,\quad \frac{N(t-1)}{2A}.
+\]
+All of $\mathcal R$ remain squares under translation by $H_v$ when they
+are squares to begin with: apply the two-descent homomorphisms
+$x,x-n,x+n$ and the norm; a rational point and its $[i]$-multiple
+have square norms of these classes, with the usual derivative
+convention at two-torsion.
+
+\begin{theorem}
+For each integer $m\ge1$ there are infinitely many positive squarefree
+$n>1$ and regular $W\in E_n(K)$ with $\operatorname{rank}E_n(\mathbf Q)\ge2$,
+with rational-square $\mathcal R(W)$ and rational nonsquare $A(W)$, such that
+for every place $v$ some regular point in $W+mH_v$ has square $A$ in
+$\mathbf Q_v$. One may in addition demand $A(W)$ itself be square at an
+arbitrarily prescribed finite set of rational primes.
+\end{theorem}
+
+\begin{proof}
+First consider any squarefree odd $n$ all of whose prime factors are
+$\pm1\bmod8$, and any global ratio point $W$ as above.
+If $p\mid n$ is odd, then $t^3-t=n(y(W)/n^2)^2$. At each place above
+$p$ the valuation on the right is odd. At an integral $t$ exactly one
+of $t,t-1,t+1$ has positive valuation, which is odd; at a pole all
+three valuations are equal and odd. At a split $p$ the global squares
+in $\mathcal R(W)$ force the corresponding valuation parities to
+coincide between the two factors. Therefore either there are two poles
+or the same finite residue $e=0,1,-1$ occurs in both. At an inert $p$
+an integral residue is itself one of these three elements of
+$\mathbf F_p$. In the finite cases the norm divided by $2$ has
+residue $(e^2+1)/2$, a nonzero square because $(2/p)=1$. In the
+pole cases $A(W)=N(t)N(1-i/t)/2$ is a square since $N(t)$ is a square,
+the second norm is $1\bmod p$, and $2$ is a square. Thus at the moving
+bad odd primes one may keep $W$ itself.
+
+For large good primes use $2G_p\subset H_p$. Indeed
+$2U=(U+\bar U)+(U-\bar U)$; the first summand is rational and the
+second becomes rational under $[i]$. It suffices to vary a point
+inside $W+[2m]G_p$. The bound $p>(12m^2+12)^2$ will suffice.
+Over a residue factor $k$ of $K$ at $p$, take either square root
+$j$ of $-1$ prescribed by the embedding and a nonzero constant $a$.
+On the elliptic curve over $k$ with variable $P$ put
+\[
+ Y^2=a\left(\frac{x(\widetilde W+[2m]P)}{n}-j\right).
+\]
+The reduction $\widetilde W$ exists by properness. The two points
+of abscissa $nj$ are distinct nonbranch points of the elliptic
+abscissa map, since $(nj)^3-n^2(nj)=-2n^3j\ne0$. Pullback by the
+separable isogeny $[2m]$ gives precisely $8m^2$ simple zeros;
+all poles are even. The geometric double cover is connected and has
+genus $g=1+4m^2$. At most $96m^2$ geometric points lie over the six
+excluded normalized abscissae, by the degree $16m^2$ of the composite
+map to the abscissa line. For $q=\#k\ge p$ the Hasse--Weil lower
+bound $q+1-2g\sqrt q$ exceeds $96m^2$. A regular witness thus exists,
+and its nonzero square residue lifts to a local square by smooth
+lifting on $E_n$ and Hensel's lemma.
+
+At a split prime the two factors may be varied independently in
+$[2m]G_p$. In the first factor choose $a=1$, in the other choose
+$a=2$ with the conjugate value of $j$. Their product gives square
+$A$. At an inert prime take $a$ with quadratic character
+$\chi_{p^2}(a)=(2/p)$. For every unit $b$ in the residue field,
+$\chi_p(N b)=\chi_{p^2}(b)$; hence the chosen witness also has square
+$A$. At infinity $A$ is positive for regular points.
+
+It remains to get a common global $W$ at the small good primes.
+For clarity we include the preceding parameter-family theorem and
+both of its symbolic certificates in the directory named
+\texttt{parameter}. For any finite $S$ that theorem supplies infinitely
+many distinct $n$ of the required support, and regular points of
+rational square ratios with $A(W)$ a local square throughout $S$,
+a rational nonsquare globally, and rank at least two. Its scale
+$N(x-ni)/2$ differs from ours by the square $n^2$. Apply it to
+the prescribed primes together with all $p\le(12m^2+12)^2$.
+At these places take $W$ itself. The preceding two arguments treat
+every remaining prime, including those dividing the varying $n$.
+\end{proof}
+
+The quantifiers concern one global class and independent local choices.
+The theorem also applies to every finite list of multipliers by taking
+their least common multiple. It does not identify the reductions or
+closures of the global subgroup $E_n(\mathbf Q)+[i]E_n(\mathbf Q)$
+with these local subgroups. In particular it gives neither a rational
+point on any of the anchor covers nor a failure of the Hasse principle
+on every such cover.
+
+For $m=2$ the exact good-prime classifications in \texttt{scale\_local}
+and \texttt{split} shorten the set of exceptional good primes to
+$3,5,7,11,13,17,37,41$. The certificate in \texttt{mixed}
+exhibits an everywhere locally soluble class explicitly at
+$n=50161$. Its chosen global representative has unit residue $15$
+at $23$, a nonsquare there. Different representatives in the local
+coset suffice at that prime.
+
+There is an exact converse if the order of quantifiers is reversed.
+For a \emph{fixed} regular rational ratio point $W$, the cosets
+$W+mH_v$ admit a square scale for every $m$ at every place $v$ if and
+only if $A(W)$ is a square in $\mathbf Q$. Indeed any positive rational
+nonsquare $A(W)$ is a quadratic nonresidue at infinitely many good
+rational primes away from its numerator and denominator and the
+boundary reductions, by the quadratic character and Dirichlet's theorem.
+At one such $p$ choose $m$ to be the exponent of $E_n(\mathbf F_p)$.
+Then all elements of $mH_p$ reduce to zero (including the imaginary
+translations). Every point of the coset has the same nonzero nonsquare
+scale residue. In the displayed $50161$ example one can take $p=23$
+and already $m=6$. The finite group has order $24$ by the cancellation of the
+quadratic character sum for the odd cubic at $23\equiv3\bmod4$ and has
+full rational two-torsion, so its exponent divides $12$. The reduction of $6H_{23}$ is therefore contained in the four rational two-torsion points. The four translates have normalized abscissae $12,21,20,8$; their scale residues are $15,14,5,21$, all nonzero nonsquares at $23$ (see the adjacent certificate). Thus even
+this explicit everywhere locally soluble doubled class has a finer
+subclass at the chosen representative that is obstructed. The theorem
+above proves that no fixed multiplier works simultaneously for all
+kernels and all global nonsquare representatives.
