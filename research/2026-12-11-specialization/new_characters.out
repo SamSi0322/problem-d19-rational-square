@@ -1,0 +1,4 @@
+Verified all six extra elliptic characters and both monic coordinate changes.
+Verified the genus-two character, its elliptic quotient, and the branch partition.
+Smooth affine points of the nodal reduction at 3: [(0, 0), (1, 1), (1, 2)]
+Verified the isotropic Gram determinant identity.

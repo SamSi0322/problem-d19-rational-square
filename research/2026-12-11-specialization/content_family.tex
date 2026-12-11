@@ -1,0 +1,77 @@
+\section{Dense failures on the auxiliary pencil with both global classes}
+
+\begin{theorem}
+There is a dense set of $z>2$ with $v_3(z)<0$, $v_2(z)=-2$, for
+which the smooth projective genus-nine fibre has a point at every
+completion and both reciprocal classes of the Cayley supplement
+are represented globally, yet the fibre has no rational point.
+One can choose the marked squarefree kernels pairwise coprime.
+This statement concerns the four square conditions. No common
+fifth class is asserted in this construction.
+\end{theorem}
+
+\begin{proof}
+Let $M$ be divisible by every odd prime below $419$. By Dirichlet
+choose primes $P,Q$ congruent to one modulo $M$ and respectively
+three and seven modulo eight. For positive odd integers $i,j$ put
+$U=P^i>V=Q^j$ and
+\[
+ a=(U+V)/2,\quad b=(U-V)/2,\quad m=a^2+b^2,\quad l=2ab,
+ \quad z=\frac{m^2-l^2}{ml}=\frac{U^2V^2}{ml}.
+\]
+Here $a$ is odd, $v_2(b)=1$, and $a,b$ are coprime. Thus $m,l$
+are coprime, $v_2(ml)=2$, and every odd prime dividing $M$
+divides $l$. As $U/V$ ranges over these ratios it is dense in
+$(1,\infty)$, by irrationality of $\log P/\log Q$ and density of
+irrational rotations modulo one applied to the two odd exponents.
+In any open interval one may take both exponents arbitrarily large.
+The function $4(U/V)^2/((U/V)^4-1)$ runs continuously through
+all positive values. Restrict to $z>2$.
+
+These parameters have
+\[
+ m^4-6m^2l^2+l^4=n e^2,\qquad
+ (\rho,H,K)=(m^2+l^2,2ml,m^2-l^2)/e
+\]
+with $n$ positive squarefree, $H^2+K^2=\rho^2$, $K^2-H^2=n$.
+If $n=1$, the three squares $1,K^2,\rho^2$ have common difference
+$H^2$. The triangle with legs $(\rho+1)/H,(\rho-1)/H$ and
+hypotenuse $2K/H$ then has area one, impossible. Every prime of $M$
+is absent from $n$, so one can recursively include the preceding
+kernels in $M$ while visiting a countable base of intervals.
+
+Put $t=(z+2)/(z-2)$. For $v=t,1/t$ the identity
+$z^2+4=((m^2+l^2)/(ml))^2$ gives $1+v^2=2h_v^2$ for a
+nonzero rational $h_v$. On
+$Y^2=X(X-D)(X-D(1+v)/2)$, $D=v(1+v)$, the point
+$(v^2,v^2h_v)$ gives classes $[X]=1$ and $[X-D]=[-v]$,
+as required.
+
+For local existence use $k=2/z$ and the four functions
+$1+u\pm k$, $1-(1-k^2)/u\pm k$.
+At infinity take $u=4$. At a prime $p\mid ml$ take $u=p^{-4}$.
+After dividing the first pair by $u$, all four units are one
+modulo $p$, and one modulo eight at two. At $p\mid UV$ take the
+sign $\delta$ with $m\equiv\delta l\pmod p$, so $\delta z$ is
+locally square. Put $zu=2\delta$. The four values, up to order, are
+\[
+ 1,\quad 1+4\delta/z,\quad 1-\delta z/2,\quad
+ 1+4\delta/z-\delta z/2 .
+\]
+All are squares by the unit criterion. At an odd prime with
+$z\equiv\pm2$ the square $z^2+4$ shows that two is a square.
+Choose $\delta k\equiv1$ and $u=1+\delta k$. The values are
+$2(1+\delta k),2,2\delta k,0$, the last a simple zero in
+characteristic zero. A small perturbation makes it a nonzero square.
+At all remaining primes the six branch values are distinct with
+unit coefficients, so there is good reduction (the only local
+ramification is tame quadratic over disjoint sections). The bound
+$p+1-18\sqrt p>0$ applies since $p\ge419$. Smooth lifting suffices.
+
+Finally $P,Q$ are three modulo four, so $N(z)$ has no prime divisor
+five modulo eight. The common content theorem excludes every
+ordinary rational point. At $u=0,\infty$ the finite pair would
+force $1-k^2$ square, impossible since its class is $n>1$.
+At $u=\pm(1\pm k)$ one of the other three values is two, also
+impossible. This excludes the entire smooth fibre.
+\end{proof}

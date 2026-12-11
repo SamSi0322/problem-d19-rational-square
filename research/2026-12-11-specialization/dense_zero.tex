@@ -1,0 +1,40 @@
+\paragraph{Allowing valuation zero at primes above three.}
+In fact, in addition to the positive valuations just prescribed, choose
+any disjoint finite set $S_0$ of primes $p\ge5$. One can simultaneously
+require $v_p(B)=0$ at all these primes, still keeping $A$ a unit there.
+In particular these constructions realize every finite pattern of
+denominator valuations allowed by $48\mid B$.
+
+In the previous approximation proof include $S_0$ in the support
+of $M$, but relax the condition $4M\mid n_*$ to divisibility by
+$4M/\prod_{p\in S_0}p$, taking $M$ squarefree. At $p\in S_0$ choose
+$t=n_*/m_*$ so that
+\[
+ a=1-288t^2,\qquad b=t(161t-2)
+\]
+are both units. Then $A,B$ are units since their local formulas
+are $m^2$ times these expressions at $t=n/m$. Thus the residue class
+for $\pi$ remains a unit and the coprimality argument is unchanged:
+the possible common primes $17,31,47$ are still excluded.
+For $p>1600$ one can take $t\equiv1\pmod p$ and use the same norm
+identities. For smaller primes in $S_0$ we specify local points
+directly. Evaluate the four forms with $(A,B)=(a,b)$ and $v=1$,
+which preserves the local square conditions. At $p=5,7$ use the
+following data, with $t$ prescribed modulo $p^3$. The last column
+records valuation and leading unit modulo $p$ in each of the four forms.
+\[
+\begin{array}{c|cc|c}
+p&t&u&\text{valuation and unit pairs}\\ \hline
+5&3&35&(0,1),(0,1),(2,4),(2,1)\\
+7&2&6 &(0,2),(0,1),(2,1),(0,4)
+\end{array}
+\]
+For each of the $247$ primes $11\le p\le1600$ the exact certificate
+\texttt{dense\_zero.py} exhibits $1\le t<p$, $0\le u<p$ with
+$p\nmid ab$ and all four values in
+$\{j^2\bmod p:1\le j<p\}$. The witnesses are listed in
+\texttt{dense\_zero.out}. It suffices to prescribe these $t$ modulo
+$p$. Thus all local square conditions hold by Hensel's lemma.
+At small primes the necessary exclusion of divisors of $A^2-2B^2$
+of character $-1$ now follows directly from the necessary part of the
+local criterion with $d=1$. This preserves the global contradiction.

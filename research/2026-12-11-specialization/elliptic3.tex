@@ -1,0 +1,139 @@
+\section{Elliptic bases with potentially multiplicative reduction}
+
+\begin{theorem}
+Let the normalization $B_0$ of an ordinary signed curve over $\mathbf Q$
+be an elliptic curve of positive rank with potentially multiplicative
+reduction at $3$. If $k$ has degree four, then its Gaussian degree
+$d=\deg z$ is exactly four.
+\end{theorem}
+
+\begin{proof}
+Use the preceding notation and construct the same double cover $D_0$.
+If it splits geometrically, every preimage of a finite corner under
+$z$ has even local degree, since $P$ would be a geometric square.
+The same holds for $w$. This contradicts the genus-one corner-incidence
+theorem of v24 Paper~2 on a nondegenerate signed curve. The excluded
+lines cannot give a signed family with infinitely many rational points.
+Thus the cover is geometrically connected. The canonical-kernel
+independence argument applies again, since a rational parameter exists
+away from the exceptional set. The two elliptic maps generate $E^2$
+in the anti-invariant quotient, and
+$3\le g(D_0)\le 2g(B_0)-1+8/2=5$.
+
+On a semistable model let $\Gamma$ be the geometric dual graph.
+The quotient graph (subdivide inverted edges first) has first Betti
+number one and all component quotients have genus zero. Here are the
+details. The tame quotient of the stable model by $\tau$ is semistable
+up to resolution of nodes: at a node fixed branchwise the quotient
+special fibre still has a node, and at a node with branches exchanged
+the quotient is smooth. These assertions follow by taking invariants
+on the two normalized branches with common constant term. The geometric
+dual graph of the quotient thus agrees with $\Gamma/\tau$ up to
+subdivision and contractible tails. As the generic quotient is
+potentially multiplicative, its semistable model has toric rank one,
+i.e. graph Betti number one, by the semistable Jacobian description
+or the reduction of a Tate curve. Genus one leaves no positive genus
+on its components. Consequently all positive-genus components upstairs
+are fixed by $\tau$ and have rational quotient. Their genera sum to
+at most four. The previous degree and correspondence arguments apply
+without change. If $k$ is nonconstant of degree $m$ on any such
+component quotient, its genus upstairs is at most $m-1$: the
+anti-invariant reduction of $h$ generates the quadratic extension
+given by $h^2=k^2-1$, with at most $2m$ branch points.
+
+Call a component contributing when at least one of $f,g$ is nonconstant
+on it. The previous argument excludes a $\Phi$-fixed contributing
+elliptic component. A sole contributing component of genus two or three
+is excluded by the point counts. A sole contributing component of genus
+four would be hyperelliptic over $\mathbf F_3$, with no rational
+ramification point by the same corner argument. Its Jacobian has a
+quotient with Frobenius polynomial $(X^2+3)^2$. This too is impossible
+by the exact enumeration \texttt{g4check.py}. Indeed the degree-two
+quotient is a genus-zero curve over $\mathbf F_3$, hence a line.
+Infinity cannot be branched, so a model is $y^2=cF(x)$ with $F$
+monic squarefree of degree ten having no root in $\mathbf F_3$.
+Twisting by $c$ preserves the polynomial divisibility in question.
+The script enumerates all $16587$ possible monic polynomials, counts
+points over the first four extensions by quadratic characters, and
+uses Newton identities and the functional equation to recover the
+degree-eight Frobenius polynomial. None has the required factor.
+
+Suppose a $\Phi$-fixed component $H$ of genus at least two contributes
+along with others. A constant $k$ on a contributing fixed component
+would imply a diagonal, impossible over $\mathbf F_3$ by the nonsquare
+$2$. Thus it consumes at least three degrees. The only possible other
+contributors are two exchanged elliptic components with constant $k$,
+and $H$ has genus two. Its two maps are nonconstant by conjugation.
+Their joint Jacobian image has dimension one by the genus-two count.
+After composing with $\pi$, the correspondence for $H$ commutes with
+$[i]$ because all other contributions do. We justify why this cannot
+happen.
+
+Factor the pair on $H$ through its translated elliptic image $T$,
+with first map $\psi:H\to T$ of degree $b\ge2$ and subsequent translated
+isogenies $u_1,u_2:T\to E'$ of equal degree $l$. Write $Z_i=u_i^{-1}(O)$
+as reduced sets. Their cardinalities are equal and even: the two
+composites have equal degree, and their degree is twice that of $f$
+or $g$. More precisely each original map to $E$ factors through
+the normalization of the image of $(f,g)$, also elliptic. We may and
+do take this latter normalization for $T$, so that each $u_i$ has
+the final degree-two separable factor $\pi$. At points above
+$Z_1\mathbin{\triangle} Z_2$ every ramification index of $\psi$
+must be even by signed parity at a pole (the inseparable degrees
+of $u_i$ are odd). Riemann--Hurwitz therefore gives
+\[
+ 2\ge(b/2)\,|Z_1\mathbin{\triangle}Z_2|.
+\]
+If the sets agree, choosing a common origin makes the two isogenies
+differ by an automorphism, since their reduced kernels and inseparable
+degrees agree. This automorphism commutes with $[i]$ by the
+correspondence, so is $[\pm1]$ or $[\pm i]$ by the explicit list
+above. This gives a midline or diagonal, both impossible. If the sets
+differ they must have symmetric difference two. Since intersecting
+cosets of subgroups of order $s$ are either identical or intersect
+in at most $s/2$ points, each set has size two and they intersect.
+Choose the common point as origin. Now $l=2\cdot 3^a$ and
+$u_2u_1^{-1}$ is a quasi-endomorphism of norm one commuting with
+$[i]$. It belongs to $\mathbf Q(i)$, the centralizer of $[i]$ in
+the supersingular quaternion algebra. Multiplication by $l$ makes
+it an integral endomorphism, hence a Gaussian integer. Since $3$ is
+inert and $2$ ramifies in $\mathbf Q(i)$, the only norm-one elements
+of $\mathbf Z[i,1/6]$ are the units of $\mathbf Z[i]$. This again
+gives identical kernels, a contradiction.
+
+It remains to control orbits without fixed contributors. The case
+of four contributing elliptic components is excluded by the following
+graph argument. Here $b_1(\Gamma)=1=b_1(\Gamma/\tau)$ and the fixed
+subgraph of $\tau$ is nonempty. It is connected: a simple path
+between different fixed pieces, with no interior fixed points, would
+give a nonzero anti-invariant cycle by subtracting its translate.
+Equivalently the unique circuit of this unicyclic graph is preserved
+with its orientation and must be fixed pointwise, since the nearest
+point on it to a fixed vertex is fixed. The nearest point retraction
+to the fixed subgraph is then unique and $\Phi$-equivariant, since
+the complement consists of attached trees.
+
+Choose a rational parameter away from the branch divisor and one
+geometric lift to $D_0$. Replace $\Phi$ by $\tau\Phi$ if needed so
+that this lift is fixed. This does not change the permutation of
+positive-genus components, and fixes the signed functions as before.
+Its specialization gives a fixed point of the graph, taking the
+midpoint of an edge if the lift reduces to a node. Retracting gives
+a point fixed by both $\tau$ and this Frobenius. It lies on a common
+fixed vertex or a common fixed edge. A fixed vertex of positive
+genus contributing is excluded. At a noncontributing vertex the maps
+are constant, fixed by the quartic involution, so map to matched
+corners by Frobenius. This would give a constant opposite signed
+distance $\sqrt2$ over $\mathbf F_3$. A fixed edge gives the same
+contradiction at its node: the maps extend over it as contracted
+rational chains have constant image, and the signed roots are regular
+there by normality since their squares are regular at a corner.
+This excludes the four-component case.
+
+A three-cycle of elliptic contributors is impossible by the previous
+$\mathbf F_{27}$ argument. An exchanged pair of genus two would
+have constant $k$ by the degree bound and fails generation by the
+same diagonal-graph argument as before. The only remaining case
+is one exchanged pair of elliptic contributors. The preceding
+analysis of that pair gives $d=4$, as asserted.
+\end{proof}

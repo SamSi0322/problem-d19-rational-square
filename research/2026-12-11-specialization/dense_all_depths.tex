@@ -1,0 +1,99 @@
+\section{Failure of the Hasse principle at every prescribed dyadic depth}
+
+\paragraph{A general necessary condition on a single radius.}
+Suppose $A/B$ in lowest terms is a genuine distance, with
+$A_0/L=A/B$ in the notation of the denominator proof. Then
+\[
+ \sum_{\ell\mid A,\ \ell\equiv7\ (16)} v_\ell(A)\quad\text{odd}
+ \quad\Longrightarrow\quad
+ \begin{cases}
+ \text{some prime }\ell\mid A\text{ is }9\pmod{16},\quad\text{or}\\
+ \text{some prime }\ell\mid A^2-2B^2\text{ is }\pm7\pmod{16}.
+ \end{cases}
+\]
+Indeed $g_0\mid A_0$ and $\gcd(g_0,L)=1$ imply $g_0\mid A$.
+For every prime $\ell\equiv3\pmod4$ dividing $A$ one has
+$v_\ell(g_0)=v_\ell(A_0)=v_\ell(A)$ by anisotropy of the sum of
+two squares modulo $\ell$ and $\gcd(g_0,L)=1$. In the absence of
+the first alternative the odd sum gives $\sigma(m_0)=-1$.
+Every prime $\ell\mid g_3$ is coprime to $L$, and reduction at that
+vertex gives $A^2\equiv2B^2\pmod\ell$. Thus in the absence of the
+second alternative $\sigma(m_3)=1$, contradicting
+$\sigma(m_0m_3)=1$ from the opposite-pair argument.
+
+\begin{theorem}
+For every fixed integer $k\ge3$ there is a dense set of positive
+rational radii $c=A/B$ in lowest terms, $v_2(B)=k$, for which
+$D_{c,1}$ has points over every completion and $C_c(\mathbf Q)$ is
+empty. One such family has $A=1847p$ with $p$ a prime congruent to $15$ modulo
+sixteen. More generally one can prescribe any even number $2r\ge2$
+of distinct prime factors of $A$, one $7$ and the others $15$ modulo
+sixteen, with no repeated factors. Allowing all prime factors to vary, for each $k,r$ one can choose a
+dense sequence with pairwise coprime numerators. The emptiness uses
+the opposite-pair law independently of the bound $16\mid L$.
+\end{theorem}
+\begin{proof}
+We use the same $M$ and the same polynomials
+$A=m^2-288n^2$, $B=n(161n-2m)$. We now require
+\[
+ m\equiv3\pmod8,\quad m\equiv1\pmod M,\quad
+ n\equiv 2^{k-1}M\pmod{2^kM}.
+\]
+Take $n>0$ and $\sqrt{288}<m/n<161/2$.
+We produce a dense set of these slopes with the stated factorizations.
+
+In $\mathcal O=\mathbf Z[\sqrt2]$ use a totally positive $\gamma$
+of norm $Q$ equal to a product of $2r-1$ distinct primes above
+$1600$, one $7$ and the others $15$ modulo sixteen. In particular
+$Q\equiv7\pmod{16}$ and for $r=1$ we can take $\gamma=43+\sqrt2$,
+$Q=1847$. The general choice can avoid any finite list of primes
+by Dirichlet's theorem. Each chosen prime splits in $\mathcal O$,
+which is norm-Euclidean: rounding both coefficients to the nearest
+integers leaves an error of absolute norm at most $1/2$.
+Thus a prime ideal of norm the chosen prime has a generator, and
+multiplying by $-1$ or $1+\sqrt2$ as needed makes it totally positive.
+Take the product of these generators. Choose
+$m_*\equiv3\pmod8$ and $m_*\equiv1\pmod M$. Set $q=12\cdot2^kM$.
+Take prime elements $\pi$ in the residue class
+\[
+ \pi\equiv\gamma^{-1}(m_*+12\cdot2^{k-1}M\sqrt2)\pmod{q\mathcal O}.
+\]
+This is a unit class since neither norm is divisible by any prime of $q$.
+Writing $\gamma\pi=m+12n\sqrt2$ gives precisely the required
+divisibility and congruences (possibly with extra conditions on $m$).
+For any nonempty open subinterval of the stated slope interval,
+the corresponding conditions on $\pi$ define an open cone in the two
+real embeddings, contained in the totally positive quadrant, since
+$\gamma$ is totally positive. This cone contains a bounded open
+rectangle with closure in the cone. By Mitsui's prime number theorem
+for elements, every sufficiently large positive dilation of that
+rectangle contains a prime element in the indicated unit class.
+Indeed for a fixed ideal modulus and unit class, the sum of
+$\log|N\pi|$ on such a dilation by $T$ is a positive constant
+times its area plus $o(T^2)$, by T. Mitsui, \emph{Generalized prime
+number theorem}, Japan. J. Math. 26 (1956), 1--42, in the formulation
+of W. Kai, \emph{Notes on Mitsui's Prime Number Theorem with Siegel
+zeros}, arXiv:2209.11816v3, Theorem 1.2.1. The convex sets here have
+size $O(T)$ and the modulus is fixed for each $k$.
+
+Now $N\pi=A/Q\equiv9/7\equiv15\pmod{16}$. It is positive and
+the norm of a prime ideal in a quadratic field, hence prime or a prime
+square. The latter is impossible by the congruence. Taking a large enough
+dilation avoids every fixed finite set of norms, including the primes
+of $Q$, since the rectangle is bounded away from the axes. Thus $A$
+is a product of $2r$ distinct primes, and $\gcd(m,n)=1$ follows because any
+common prime would have square dividing $A$. The previous proof of
+$\gcd(A,B)=1$ and all four norm identities apply unchanged, since
+only the divisibility $M\mid n$ and the coprimality were needed at
+odd primes. Also $v_2(B)=k$ as $4\mid n$ and $m$ is odd. Thus
+$D_{c,1}$ is everywhere locally soluble. The same real function of
+the slope gives density in $\mathbf R_{>0}$.
+
+Now $A$ has precisely one prime $7$ modulo sixteen and no prime
+$9$ modulo sixteen. No prime of $A^2-2B^2$ is at most $1600$ since
+every such small prime divides $B$. At every larger prime $\ell$ of that
+integer, the fourth norm identity in the previous proof gives
+$\sigma(\ell)=1$. This violates the necessary condition above.
+Finally one can visit a countable basis of real intervals in turn,
+avoiding all primes used in earlier numerators at each step.
+\end{proof}

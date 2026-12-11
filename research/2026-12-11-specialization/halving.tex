@@ -1,0 +1,116 @@
+\section{Explicit halving and rational Kummer coordinates over the kernel field}
+
+Let \(s=\sqrt t\), \(K=\mathbf Q(s)\), \(\Omega=As\),
+and keep the preceding normalized notation, so \(\Omega^2=z^2-4\).
+Suppose a physical point is represented in the chosen chart by
+\(a,b,q\in\mathbf Q^*\), where \(q\) denotes the physical scale,
+\[
+ z=q^2/(ab),\qquad g=a/b+b/a,\quad h=ab+1/(ab),
+ \quad w=g-z,\quad w(h-z)=4-z^2.
+\]
+Put \(x=w/A\), \([c]=[x]\), \(d=c/r\), and use the monic form of the
+twist from the rank-difference calculation,
+\[
+ E:\quad Y^2=X(X-e_1)(X-e_2),\qquad
+ e_1=c(s+1)^2,\quad e_2=-c(s-1)^2.
+\]
+The image of the genus-two point is twice a point in \(E(K)\).
+For suitable signs one half has abscissa
+\[
+ X_*=\frac{2c}{Ab}\left(a-a^{-1}
+              +\frac{(a+a^{-1})z-2(b+b^{-1})}{\Omega}\right).
+\]
+Its full two-descent coordinates are represented by
+\[
+ [X_*]=[d(a^2+2a-1)],\qquad
+ [X_*-e_1]=[d(a^2-(q-1)^2)],\qquad
+ [X_*-e_2]=[d((a+q)^2-1)].
+\]
+These are equalities in \(K^*/K^{*2}\) with rational representatives.
+In particular their rational squareclasses can only be ambiguous by
+multiplication by \([t]\). Every other half also has rational Kummer
+representatives, since the root differences are rational up to squares
+in \(K\).
+
+\paragraph{Proof.}
+The abscissa before halving is \(X=c(x+s)^2/x\). The three root
+differences have squares of the following quantities as their values:
+\[
+ \alpha=\ell(x+s),\quad
+ \beta=\ell s\frac{w(ab-1/(ab))}{z^2-4},\quad
+ \gamma=\ell\frac{a/b-b/a}{A},\qquad \ell^2=c/x.
+\]
+Indeed \(X-e_1=c(x-1)(x-t)/x\) and
+\(X-e_2=c(x+1)(x+t)/x\), and
+\((h^2-4)w^2=(z^2-4)(w-A)(w-B)\).
+The last identity follows from \(w(h-z)=4-z^2\).
+The familiar full two-torsion halving formula gives
+\(X_*=(\alpha+\beta)(\alpha+\gamma)\).
+To verify existence directly, the other two differences at \(X_*\)
+are \((\alpha+\beta)(\beta+\gamma)\) and
+\((\alpha+\gamma)(\beta+\gamma)\).
+Their product with \(X_*\) is a nonzero square since the three roots
+are distinct. At the positive product ordinate
+\((\alpha+\beta)(\alpha+\gamma)(\beta+\gamma)\) the tangent slope
+is \(\alpha+\beta+\gamma\); the doubling formula thus gives abscissa
+\(X\). Negation permits either target sign.
+
+Expanding the expression for \(X_*\) gives the displayed formula.
+Write \(p=a+a^{-1}, u=b+b^{-1}\). Then
+\(2z^2-puz+p^2+u^2-8=0\), so
+\((pz-2u)^2=(z^2-4)(p^2-8)\).
+After dividing each of \(X_*,X_*-e_1,X_*-e_2\) by \(2c/(Ab)\),
+their norms are respectively \(4,4bz/a,4abz\) and their half-traces
+are \(a-a^{-1},a-a^{-1}-bz,a-a^{-1}+bz\). For an element
+\(L+M/\Omega\) of norm \(N^2\), its squareclass is \([2(L+N)]\)
+provided this is nonzero, by expanding \((L+M/\Omega+N)^2\).
+In the first case \(M\ne0\) since \(p^2=8\) is impossible rationally.
+For the other two, a vanishing \(L\pm N\) would require
+\(q^2=(a+\epsilon)^2\) with \(\epsilon=\pm1\). In that event
+substitution gives
+\[
+ 2q^4-(1+a^2)(1+b^2)q^2+a^2(1-b^2)^2+b^2(1-a^2)^2
+   =\big(a^2-\epsilon a b^2+3\epsilon a+1\big)^2.
+\]
+Thus \(b^2=3+\epsilon(a+1/a)\) and
+\((X,Y)=(\epsilon a,\epsilon a b)\) is on
+\(Y^2=X(X^2+3X+1)\).
+This curve has rank zero. Indeed its two-isogenous curve is
+\(Y^2=X(X^2-6X+5)\). The two standard descent images via the
+abscissae have orders at most two each: the first is supported on
+\(\{1,-1\}\) and the second on \(\{1,5\}\) by positivity of its
+nonzero abscissae. For the support assertion, only primes dividing
+the linear coefficient can occur to odd valuation, by taking the
+valuation of the cubic at an abscissa of positive or negative valuation;
+the zero point contributes that linear coefficient itself.
+The standard two-isogeny rank formula gives
+\(2^{\operatorname{rank}+2}\le4\). Good reduction at three has four
+points with torsion-free formal kernel, and the four points
+\(O,(0,0),(-1,\pm1)\) exhaust the rational torsion. The only
+possible nonzero finite abscissa gives \(a=-\epsilon\), hence
+\(q=0\), a contradiction.
+Applying the squareclass formula with \(N=2,2q/a,2q\) and using
+\([c/(Aab)]=[d]\) now proves the assertions.
+
+\paragraph{Support away from the kernel.}
+At an odd prime \(p\nmid n\), each of the three rational representatives
+has even valuation except possibly the last two at primes dividing
+the reduced numerator of \(z\). This assertion is invariant under a
+rational change of representative since \(v_p(t)\) is even.
+Indeed the support restriction gives \([c]=[r2^j]\) times a product
+of primes of \(n\) and a sign. At this prime \(v_p(r)\) is even:
+when \(t\) has negative valuation use \(r=(1+t)/2\), and when
+\(v_p(t+1)>0\) use \(z=2(t+1)/(t-1)\) and the square numerator
+condition. Thus \(v_p(c)\) is even. The quadratic field is split
+or unramified there. Scale by squares to make \(c\) a unit and,
+if \(v_p(t)<0\), divide the roots and abscissae by \(t=s^2\).
+The three integral roots stay distinct modulo primes above \(p\)
+except at \(t\equiv\pm1\). At distinct reduction the three
+differences all have even valuations by the cubic equation.
+At \(t\equiv-1\) only the last two roots collide, so the first
+valuation stays even. Finally at \(t\equiv1\) the prime splits.
+At one prime only \(0,e_1\) collide and at the other only
+\(0,e_2\) collide. The three valuation parities agree at both primes
+since the squareclasses are rational. Hence all three parities vanish.
+In particular the first rational class is supported on \(2n\),
+and the last two on \(2n\) times the numerator of \(z\).

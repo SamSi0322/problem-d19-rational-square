@@ -1,0 +1,8 @@
+Marked kernel 680859585621736561 at z = 849197881/100346220
+Both prescribed reciprocal Kummer classes have global points.
+Genus-17 local checks: 16 bad primes, 177 good primes <= 1156.
+After the six branch-prime conditions: [-680859585621736561, -1049890321, -648505441, -1, 1, 648505441, 1049890321, 680859585621736561]
+After 7 and 11: [-648505441, 1049890321]
+At 37 the tangent product has quadratic character -1
+At 61 the tangent product has quadratic character 1
+Jacobi product = -1

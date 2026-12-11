@@ -1,0 +1,212 @@
+\section{Two signed half-sums with full local logarithmic dimension}
+
+This section uses the signed half-sum parameter of the earlier D19
+monograph, Sections 22--23. The letters $t,z$ are local to this section.
+They represent a pair of half-sums. In particular $z$ here is not the
+parameter of the genus-nine pencil.
+
+Let $a,b,c,d$ denote independently signed rational distances to
+$00,10,01,11$. Write
+\[
+ t=(a+d-b-c)/2,\qquad z=(a+d+b+c)/2,\qquad
+ P=a-d,\quad Q=b-c.
+\]
+Set $s=t^2$ and
+\[
+ D(x)=x^2+s-1,\quad N(x)=(2tx-1)(2-(x-t)^2),\qquad
+ F(u)=(1-4su)(u^2-(4+2s)u+(s-2)^2).
+\]
+Write $C_t$ for the smooth projective curve given by
+$P^2=N(z)/D(z), Q^2=N(-z)/D(z)$, and $J_t$ for the Jacobian
+of $H_t:y^2=N(x)D(x)$. Define
+\[
+ E_t:W^2=uF(u),\qquad E'_t:V^2=F(u),
+\]
+where the origin on $E_t$ is $(0,0)$.
+
+\begin{theorem}
+For every four-corner rational-distance point in the whole plane,
+there exist two distinct signed half-sum parameters $t_1,t_2$ with
+$v_3(t_1)>0>v_3(t_2)$ such that, for each $t=t_1,t_2$,
+\[
+ \operatorname{rank} J_t(\mathbf Q)\ge 2,\qquad
+ \operatorname{rank} E_t(\mathbf Q)\ge1,\qquad
+ \operatorname{rank} E'_t(\mathbf Q)\ge1.
+\]
+More precisely the two forced rational points
+$(z,D(z)P),(-z,D(z)Q)$ of $H_t$, based at infinity, give linearly
+independent abelian logarithms over $\mathbf Q_3$. On each of the two
+genus-six curves $C_t$, the rational points of its Jacobian have open
+closure in the $3$-adic Jacobian. In particular its rank is at least six.
+\end{theorem}
+
+\begin{proof}
+The rational coordinates of a putative point follow from the differences
+of the squared distances. Points on midlines and diagonals are excluded
+by the classical rank-zero cases. On a midline, writing the varying coordinate as $(1+u)/2$ and four times the product of the two distance values as $v$ gives
+$v^2=((1+u)^2+1)((1-u)^2+1)=u^4+4$.
+This yields $Y^2=X^3-X$ by $X=(v+2)/u^2$, $Y=2(v+2)/u^3$
+for $u\ne0$, changing the sign of $v$ if needed. Fermat's
+right-triangle theorem excludes a point of nonzero ordinate. The
+center and every point on an extended diagonal have an irrational
+corner distance since the coordinates are rational. Thus $P,Q$ are
+nonzero for any signs. Also $t,z$ are nonzero, since $a^2+d^2=b^2+c^2$
+would otherwise make the two pairs equal up to sign and permutation,
+forcing a midline. Direct expansion gives
+\[
+ Q^2-P^2=4tz,\qquad
+ D(z)P^2=N(z),\quad D(z)Q^2=N(-z).
+\]
+Indeed $2((z+t)^2+P^2)=(z+t)^2P^2+(z-t)^2Q^2+4$.
+Reduction of $N(\pm z)$ modulo $D(z)$ gives $-(2s-1)^2$, so $D(z)\ne0$.
+
+Write $v=v_3$ and let $-m$ be the smaller coordinate valuation.
+If both coordinates were $3$-integral, a vertex would exist
+whose two coordinate differences are both units, giving a nonsquare
+norm modulo $3$. Hence $m\ge1$ and exactly one coordinate has
+valuation $-m$, since $1+1$ is nonsquare modulo $3$.
+The distances all have valuation $-m$. Choose signs such that
+$3^ma,3^mb,-3^mc,-3^md$ have the same nonzero residue modulo $3$.
+Both $a+d$ and $b+c$ are units: their products with $P,Q$, respectively,
+are the two diagonal differences of squared distances, each of
+valuation $-m$. Consequently one of $t,z$ is a unit and the other
+is divisible by $3$. Negating $b,c$ if necessary, take
+\[
+ v(t_1)=h\ge1,\qquad v(z_1)=0,\qquad v(P)=v(Q)=-m.
+\]
+Then $N(\pm z_1)$ are units, and $v(D(z_1))=2m$.
+Taking instead the signed list $(a,-b,c,-d)$ gives
+$t_2=(P+Q)/2$, $z_2=(P-Q)/2$, $t_2 z_2=-t_1 z_1$.
+Before any sign adjustment the common residue choice gives
+$v(t_2)=-m$ and $v(z_2)=m+h$.
+If $b,c$ were negated in choosing $t_1$, the roles of $P+Q$ and $P-Q$
+may be exchanged. In that case use $(a,b,-c,-d)$ instead, so the same
+valuation conclusions hold.
+
+For either value of $t$ the sextic branch divisor of $H_t$ comprises
+$1/(2t),t\pm\sqrt2,\pm\sqrt{1-s},\infty$, all distinct.
+The two radicals defining $C_t$ have three disjoint simple zeros each
+and three common simple poles counting infinity. Riemann--Hurwitz
+gives genus six. The three quadratic quotients are two copies of $H_t$
+and $V^2=F(z^2)$ since $N(z)N(-z)=F(z^2)$. The last curve maps to
+$E_t,E'_t$ via $u=z^2$, $W=zV$. Their differentials pull back to
+independent multiples of $dz/V,z\,dz/V$. The three sign characters
+are distinct, giving a rational isogeny
+\[
+ \operatorname{Jac}(C_t)\sim J_t^2\times E_t\times E'_t.
+\]
+
+We use the abelian logarithm with coordinates given by integrals
+of regular differentials. On any analytic open disc on the smooth
+projective curve over $\mathbf C_3$, these integrals are computed
+by power-series primitives, even for bad reduction. See Katz,
+Rabinoff and Zureick-Brown, \emph{Uniform bounds for the number of
+rational points on curves of small Mordell--Weil rank},
+arXiv:1504.00694, Definition 3.1 and Lemma 3.23.
+Changing the base point from infinity to a finite Weierstrass point
+does not change the logarithm because their difference is two-torsion.
+
+For $t=t_1$, $f=ND$ has two distinct simple roots $r_+,r_-$ over
+$\mathbf Z_3$ reducing to $z,-z$ modulo $3$, from $D=0$.
+In each disc $y$ is an analytic parameter, with
+$x=r+y^2/f'(r)+O(y^4)$ in $\mathbf Z_3[[y^2]]$ by integral implicit
+inversion. For the basis $dx/(2y),x\,dx/(2y)$ the integral vector
+from $(r,0)$ to $(x,y)$ divided by $y$ is congruent modulo $3$ to
+$(1,r)/f'(r)$ when $v(y)\ge1$. Indeed
+$2j-v_3(2j+1)\ge1$ for $j\ge1$ bounds all remaining terms.
+At the two required points $v(y)=m$, so the two columns are
+independent and the determinant has valuation $2m$.
+
+For $t=t_2$ put $b_0=t^{-2}$, $X=1-2tx$, $Y=y/t^2$. The model becomes
+\[
+ Y^2=X G(b_0 X),\qquad
+ G(S)=\big((1-(b_0-S)/2)^2-2b_0\big)
+       \big(1-b_0+(b_0-S)^2/4\big).
+\]
+Here $G(0)$ is a $3$-adic unit and $v(b_0)=2m$. Write
+$C(L)=\sum_{j\ge1} c_jL^j$ for the compositional inverse of $S G(S)$.
+Then $c_j\in\mathbf Z_3$, $c_1$ a unit, and
+\[
+ X=b_0^{-1}C(b_0Y^2)
+   =\sum_{j\ge1} c_j b_0^{j-1}Y^{2j}
+\]
+parametrizes the analytic open disc $|b_0 X|_3<1$ by
+$|Y|_3<3^m$. Indeed $S\mapsto SG(S)$ is an automorphism of the open
+unit disc by the inverse series, and $Y$ recovers the parameter.
+The center $(0,0)$ is a Weierstrass point. Write $I_0,I_1$ for the
+integrals from that center in the basis $dX/(2Y),X\,dX/(2Y)$.
+With $L=Y^2$, the following are restricted power series on $|L|_3\le1$:
+\[
+ \frac{I_0}{Y}=\sum_{j\ge1}\frac{j c_j b_0^{j-1}}{2j-1}L^{j-1}
+ \equiv c_1\pmod3,\qquad
+ \frac{3I_1}{Y}=\sum_{j\ge2}\frac{3j d_j b_0^{j-2}}{2(2j-1)}L^{j-1}
+ \equiv c_1^2 L\pmod3,
+\]
+where $C(L)^2=\sum_{j\ge2}d_jL^j$. These coefficientwise congruences
+follow from $v(b_0)\ge2$ and $v_3(2j-1)\le\log_3(2j-1)$.
+Consequently $3I_1/I_0$ is $c_1L$ plus three times an integral
+restricted power series in $L$. Its difference at distinct $L,L'$
+has valuation exactly $v(L-L')$, by dividing differences term by term.
+For the two forced points, $X=1\mp 2tz$ are units differing by an
+element of valuation $h$. Their $L=XG(b_0X)$ are also units whose
+difference has valuation $h$, by the unit linear coefficient and
+$3$-divisible higher coefficients. Thus the logarithmic determinant
+has valuation $h-1$. This proves the two independence claims.
+
+It remains to give the elliptic directions. Put
+$B=(2s-1)^2(4s^2-12s+1)$ and $q=(s-2)^2$.
+The models in the following calculations have the form
+$Y^2=X(X^2+AX+B_*)$. For $E_t$ take
+\[
+ X=q(u^{-1}-4s),\quad Y=qW/u^2,\quad
+ A=8sq-4-2s,\quad B_*=qB.
+\]
+The forced point has $u=z^2$, $W=zD(z)PQ$.
+For $t_2$ scale the coordinates by $t^{-6},t^{-9}$, giving an integral
+Weierstrass equation and abscissa of valuation $-2h$. A nonidentity
+point of negative abscissa valuation lies in the torsion-free formal
+group over $3\mathbf Z_3$ (the formal logarithm has unit linear
+term and is an isometry there).
+For $t_1$ the reduction is $Y^2=X(X+1)^2$ and the forced point reduces
+to $(1,\pm1)$. The smooth group consists of these two points, $(0,0)$
+and infinity. Thus the reduction has order four, so a torsion lift
+would have order four by the same formal-group fact. Since
+$A^2-4B_*=32t^2$ is nonsquare over $\mathbf Q$, the double would
+have to be $(0,0)$, requiring $B_*$ square by the duplication formula.
+This would give a point of nonzero ordinate on
+$y^2=x(x^2-12x+4)$ with $x=4s$.
+
+For completeness, this last curve has rank zero by elementary two-isogeny
+descent. Its abscissa classes are positive and supported on $2$.
+Class $2$ requires $w^2=2u^4-12u^2v^2+2v^4$ with coprime integers $u,v$,
+impossible modulo $4$ if their parities differ and modulo $16$ otherwise.
+The dual $y^2=x(x+8)(x+16)$ has at most the four classes
+$\{1,-1,2,-2\}$. The two-isogeny rank formula gives rank zero.
+Good reduction at $3,5$ gives four points at each, bounding rational
+torsion by four. The only nonzero rational two-torsion point is $(0,0)$
+and halving it would require $x=\pm2$, both giving negative right side.
+This excludes the required point.
+
+On $E'_t$ take $X=1-4su$, $Y=4sV$, $A=8s(s+2)-2$, $B_*=B$.
+Use the section $R=(1,4s(2-s))$ in these coordinates. For $t_2$ scale
+by $t^{-4},t^{-6}$ so $A,B_*$ become integral with $B_*$ a unit.
+The section reduces to the smooth point $(0,0)$ and has nonzero
+ordinate, so its double is a nonidentity formal point. For $t_1$ the
+addition law gives
+\[
+ X(3R)=\left(
+ \frac{3s^5-24s^4+71s^3-94s^2+52s-10}
+ {(s-3)(s-1)(s^3-4s^2+4s-2)}\right)^2.
+\]
+It has valuation $-2$, proving the claim in this case as well.
+Finally the local logarithms span the entire Lie algebra of the product
+of the factors. A rational isogeny preserves this assertion, since its
+differential is invertible in characteristic zero and its inverse up to
+multiplication is rational. A subgroup whose logarithms span has open
+closure, by taking sufficiently divisible multiples in a formal
+neighbourhood and then their $\mathbf Z_3$-span.
+\end{proof}
+
+In particular a proposed proof using a rank bound below the genus on one
+of these two selected half-sum fibres must supply that upper bound
+independently. No such uniform bound follows from the generic ranks.

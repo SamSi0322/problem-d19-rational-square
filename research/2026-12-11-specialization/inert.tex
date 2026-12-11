@@ -1,0 +1,36 @@
+\paragraph{Exact local divisibility at inert odd primes.}
+Let \(P\) be the elliptic projection just halved. For every odd rational
+prime \(p\) inert in \(K\), write \(K_p\) for the corresponding
+unramified quadratic extension. Then
+\[
+ P\in4E(K_p)
+ \quad\Longleftrightarrow\quad
+ 4\mid\max\{0,v_p(z)\}.
+\]
+Indeed any rational element of even valuation is a square in \(K_p\),
+since the residue field is \(\mathbf F_{p^2}\).
+For \(v_p(z)\le0\), the preceding support argument and the full
+two-descent criterion make the exhibited half locally divisible by two.
+
+Suppose \(h=v_p(z)>0\). This is even, \(t\equiv-1\bmod p\), and
+\(t\) is a nonsquare unit of \(\mathbf Q_p\). We can scale \(c\)
+by a square to make it a unit. If \(v_p(x)>0\), the classes of
+\(x+1,x+t\) would imply \([t]=1\) locally. If \(v_p(x)<0\),
+the classes of \(x-1,x-t\) would imply the same. At a unit residue
+different from \(\pm1\), comparing the classes of \(x+1,x-t\) and
+then \(x+t,x-1\) forces both \([c]=1\) and \([tc]=1\), again
+impossible. Thus \(x\equiv\pm1\bmod p\), and \(\ell\) is a unit.
+The element \(\alpha=\ell(x+s)\) is a unit because \(s\) reduces
+outside \(\mathbf F_p\). Both \(\beta\) and \(\gamma\) vanish in
+the residue field by their squared formulas. Since \(\beta\) and
+\(\gamma\) are respectively anti-invariant and invariant under conjugation,
+\[
+ N_{K_p/\mathbf Q_p}(\beta+\gamma)=\gamma^2-\beta^2=e_1-e_2=4rc.
+\]
+This forces \(v_p(\beta+\gamma)=h/2\).
+The three valuations in the displayed half's Kummer image are therefore
+\(0,h/2,h/2\). All other halves differ by rational two-torsion over
+\(K\). The torsion Kummer coordinates are products of root differences,
+which have rational squareclass representatives and even valuation here
+since \(h\) is even. Thus every half has the same local Kummer class.
+This proves the equivalence including the converse.

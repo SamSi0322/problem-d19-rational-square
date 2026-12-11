@@ -1,0 +1,130 @@
+\section{An independent reciprocity proof using corner bearings}
+
+This argument uses the notation and the elementary normalization in the
+denominator proof up to and including (R), but uses no marked traces.
+Write
+\[
+ P=C/G^2,\quad h=L/G^2,\quad R_j=A_j/G,\quad d_j=A_j/m_j=N(w_j),
+ \quad K=m_0m_3,\quad J=m_1m_2 .
+\]
+In this section $R_j$ always means a reduced corner distance.
+We prove a reciprocity law for the circumcircle expression:
+\[
+ \sigma(P)=\sigma(KJ).
+\]
+The character $\sigma$ is $+1$ on $\pm1$ and $-1$ on $\pm7$ modulo
+sixteen, on the group supported on odd primes splitting $2$.
+
+First every prime of $P$ splits $2$. Indeed $P$ is odd and
+$\gcd(P,h)=1$, since each $R_j^2-P$ is divisible by $h$ and
+the $R_j$ have no common prime. The identity
+\[
+ U_0\overline{U_1}/G^2=P+hY-ihY
+\]
+and its analogues on the other three edges imply that at $p\mid P$,
+the four squared products of adjacent $R_j$ reduce, in some order, to
+$2h^2$ times $X^2,Y^2,(X-L)^2,(Y-L)^2$. At least one is nonzero.
+
+We recall the elementary opposite-pair fact $\sigma(K)=\sigma(J)=1$.
+For an opposite pair $i,o$ use $t=(A_i\pm A_o)/L=T/B$ in lowest
+terms. Gaussian factorization gives
+$t^2-2=\pm m_i m_o (2z/L)^2$ where $z$ is the real or imaginary part
+of $w_i\overline{w_o}$. Indeed $|U_i-U_o|^2=2L^2$. Consequently
+$T^2-2B^2=\pm m_i m_o Z^2$ with $Z$ integral by squarefreeness.
+The nonzero numerator $T$ is odd by valuation at two, and every odd
+prime of $T$ divides $V$ or $W$ since
+$(A_i+A_o)(A_i-A_o)=\pm2L V$ or $\pm2L W$.
+All primes of $Z$ split $2$ by the same norm equation and coprimality.
+Take the sign for which $\pm m_i m_o\equiv7\pmod8$.
+Then $B$ is odd, $T^2\equiv Z^2\equiv1\pmod{16}$ and
+$\pm m_i m_o\equiv-1\pmod{16}$, as required.
+
+For a prime $p$ splitting $2$ put $F=\mathbf F_p[i]$ with $i^2=-1$,
+interpreting this as the split quadratic algebra when appropriate.
+Its norm-one group is cyclic of order $p-(-1/p)$.
+For a unit $w\in F$ the quadratic character of $w/\bar w$ in that group
+equals $(N(w)/p)$. In the split case this follows from the two
+components and in the field case from $w/\bar w=w^{1-p}$.
+An element of order eight has character $\sigma(p)$ and every
+fourth root of unity has character one.
+
+At odd primes consider the product of quadratic Hilbert symbols
+\[
+ B_p=(2KP,d_0)_p(2JP,d_1)_p .
+\]
+We claim $B_p=1$ away from $P$ and
+$B_p=\sigma(p)^{v_p(P)-v_p(n)}$ on its support, where $n=KJ$.
+Every $p\mid g_k$ divides $P$, as $p\nmid L$ and the reduction
+of the point is the vertex $k$.
+
+\paragraph{Outside the circumcircle support.}
+Let $p\nmid P$. Thus $p\nmid n$. If $p\mid G$, the unit Gaussian
+embedding in the common content calculation makes all four $m_j$
+have the same residue character. Hence $K,J$ are square units there.
+In particular dividing both $d_0,d_1$ by $G$ leaves $B_p$ unchanged.
+The same holds trivially when $G$ is a unit.
+If $p\mid R_j$ for $j=0,1$ and $o$ its opposite, then
+$2P m_jm_o$ is a square unit. Indeed one Gaussian embedding has
+$U_j/G^2$ vanishing modulo $p$ with $\bar U_j$ a unit:
+for $p\mid G$ use the common content calculation and $v_p(A_j)>v_p(G)$,
+and otherwise use $p\nmid g_j$.
+Then $U_o/G^2$ is integral at the same embedding and
+\[
+  2P=(U_j/G^2)\bar U_o+\bar U_j(U_o/G^2)
+      \equiv\bar U_j(U_o/G^2)\pmod p.
+\]
+The two factors have classes $m_j,m_o$ since $G^2$ is a square.
+This gives $B_p=1$.
+
+\paragraph{On the circumcircle away from the vertices.}
+Suppose $p\mid P$ but $p\nmid\prod g_k$. All $R_j$ are units:
+a vanishing one would force the two displacements equal up to sign
+since $h$ is a unit and $R_j^2-P$ equals $h$ times a signed sum of
+those displacements. Their squared norm is zero modulo $p$, forcing
+both to vanish. Now $W_0=w_0\bar w_1/G$ is a Gaussian unit at $p$
+in both components: for $p\mid G$ use the common valuations
+$v_p(A_0)=v_p(A_1)=v_p(G)$ in the two embeddings.
+Its norm is $d_0d_1/G^2$, and
+\[
+ W_0/\bar W_0=\frac{P+hY-ihY}{R_0R_1}
+\]
+reduces to an element of order eight. Therefore
+$(d_0d_1/G^2\,/p)=\sigma(p)$. Since $K,J$ are units with product a
+square modulo $p$ whenever $p\mid G$, the odd-prime Hilbert formula
+gives $B_p=\sigma(p)^{v_p(P)}$.
+
+\paragraph{At a vertex.}
+Let $p\mid g_k$, $t=v_p(g_k)$, $e=v_p(m_k)\equiv t\pmod2$,
+$a=v_p(A_k)\ge t$ and $s=v_p(P)\ge t$. Here $p\nmid GL$.
+At any other corner $j$ the bearing $U_j/A_j=w_j/\bar w_j$ reduces
+to a fourth root of unity for adjacent $j$ and to a primitive eighth
+root for the opposite $j$. Thus $d_j$ is a unit of character $1$ or
+$\sigma(p)$ respectively.
+If $k$ is neither $0$ nor $1$, precisely one of the two tested
+corners is opposite $k$, and its symbol contributes
+$\sigma(p)^{s+e}$, as desired.
+
+Otherwise the other tested corner is adjacent and contributes one.
+Let $o$ be opposite $k$. For $a=t$ the second argument $d_k$
+in $(2m_km_oP,d_k)_p$ has even valuation. If $s=t$ this symbol is
+one. If $s>t$, the two displacements divided by $p^t$ are equal
+up to sign modulo $p$, by the expression for $P$ in corner
+coordinates. Thus the bearing after cancellation is a primitive
+eighth root. Apply the norm-one character formula to
+$w_k/p^{(t-e)/2}$, integral since its square is integral, to get
+$(p^{-(t-e)}d_k\,/p)=\sigma(p)$. This gives $\sigma(p)^{s+e}$.
+Finally for $a>t$, the primitive displacements after division by
+$p^t$ are isotropic modulo $p$, so they are not equal up to sign.
+Consequently $s=t$. Choose the embedding with $U_k/p^t$ vanishing
+and $\bar U_k/p^t$ a unit. Reducing
+$2G^2P/p^t$ then gives $(\bar U_k/p^t)U_o$ of character
+$((m_k/p^e)m_o\,/p)$. Thus $2m_km_oP$ has even valuation and
+square unit part, as required. This proves the local formula.
+
+At infinity both $d_j$ are positive. At two both are odd norms
+congruent to one modulo four, so
+$B_2=(2/d_0)(2/d_1)=1$, since $m_j\equiv\pm1\pmod8$
+and $R_j\equiv\pm1\pmod8$ by (R) applied at every corner.
+Hilbert reciprocity now proves $\sigma(P)=\sigma(KJ)=1$.
+Since $P=R_0^2-h(X+Y)\equiv1-L\pmod{16}$, this rules out
+$L\equiv8\pmod{16}$ and proves $48\mid L$.

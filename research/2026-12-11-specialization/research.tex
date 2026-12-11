@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{2.6em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Jac}{\operatorname{Jac}}
+\title{A denominator theorem and dense failures of the Hasse principle for the four-corner problem}
+\author{D19 research supplement to version 24}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A point of the plane at rational distances from the four vertices of
+a unit square must have primitive coordinate denominator divisible
+by 48. We give two proofs. For every fixed $k\ge4$, a dense set of
+positive prescribed radii of denominator valuation $k$ at two passes
+all local tests on one fixed genus-seventeen twist, although the underlying
+genus-nine curve has no rational point. These examples realize every finite pattern of denominator
+valuations compatible with divisibility by 48. The obstruction
+comes from the two opposite corner contents. We also recover the common distance
+content from two signed product parameters, prove rank and logarithm
+restrictions, and exclude rational multisections attaining the generic
+arithmetic index four in the signed product pencil. None of these
+results excludes all isolated rational points on the surface.
+\end{abstract}
+\setcounter{tocdepth}{1}
+{\small
+\begingroup
+\makeatletter
+\renewcommand{\l@section}{\@dottedtocline{1}{0pt}{2em}}
+\makeatother
+\tableofcontents
+\endgroup}
+\clearpage
+\paragraph{Conventions and dependencies.}
+Coordinates are rational by subtracting squared distances at adjacent
+vertices. Thus the integral normalization below covers the whole plane.
+A squareclass $[a]$ means $a$ modulo nonzero squares. The letters for
+parameters and curves are local to their respective sections.
+The unconditional denominator and actual-radius density proofs require no
+prior D19 theorems or rank computations. The actual-radius pencil is the one in v24 Paper 4
+\cite{v24}. The signed product pencil in the next part is the one
+in \cite{si,cayley}. We use the normalized rank and generic index
+theorems of \cite{cayley} where indicated, and the kernel independence
+result of \cite{scale} in the final geometric arguments.
+\input{elementary}
+\input{circle_reciprocity}
+\input{radius_lift}
+\input{dense_unconditional}
+\input{dense_all_depths}
+\input{dense_approximation}
+\input{dense_zero}
+\input{bridge}
+\input{single_radius}
+\input{vertex_test}
+\input{vertex_positive}
+\input{content_family}
+\input{extra_characters}
+\input{prime_chart}
+\input{infinite_tangent}
+\input{logarithm}
+\input{compositum}
+\input{halving}
+\input{inert}
+\input{signed_log_rank}
+\input{all_signs}
+\input{reduction3}
+\input{elliptic3}
+\input{poles}
+\input{good4}
+\section{What a non-density hypothesis gives}
+\begin{corollary}
+Assume the weak Bombieri--Lang conjecture for a smooth projective
+model of the signed four-distance surface. Then the number of distinct
+$z=2/k$ of multiplicative height at most $H$ admitting ordinary
+rational points is $O(H^{1/4})$.
+\end{corollary}
+\begin{proof}
+The surface is of general type by the branch calculation in
+\cite{cayley}. Outside lower-dimensional exceptional loci its
+rational points are therefore confined to a finite union of curves
+and points. Include the omitted loci in this union. A geometric component not fixed by Galois can contribute rational
+points only at its finite intersection with a distinct conjugate. Singular loci of integral curves are finite.
+On their normalizations, constant parameters contribute only one
+value each. For each remaining component of genus at least two use
+Faltings' theorem. On a genus-one component with a rational point
+choose an origin. The pullback of $\mathcal O(1)$ under the parameter
+map has positive degree. Its logarithmic height bounds the canonical
+height from below up to a positive factor and an additive constant,
+since a sufficiently large tensor power minus the standard symmetric
+ample divisor has positive degree. The Mordell--Weil lattice then gives
+$O((1+\log H)^{r/2})$ points for fixed rank $r$. Finally a genus-zero
+normalization with a rational point is a projective line. Its parameter
+map has degree $d\ge8$ by the preceding rational multisection theorem.
+The usual height identity $h(z)=d h(u)+O(1)$ gives
+$O(H^{2/d})$ rational arguments $u$ by counting coprime pairs.
+The ordinary inverse map of the signed pencil ensures that these
+components account for all the required parameters.
+\end{proof}
+\paragraph{The unresolved assertion.}
+For a complete negative answer it remains necessary to rule out
+every ordinary rational point in the surviving fibres.
+Even non-density and a degree lower bound on every moving rational
+family leave open the existence of a single isolated specialization.
+In particular neither the conditional bound above nor any use of a
+conjectural height inequality in place of non-density proves emptiness.
+The explicit Hasse failures prove insufficiency of a common local
+squareclass, even after imposing any admissible dyadic depth.
+\begin{thebibliography}{9}
+\bibitem{v24} Y.~Si, D19 release v24.0.0,
+\href{https://zenodo.org/records/24987945}{Zenodo 24987945}.
+Paper 1, sections 2, 3 and 6, Paper 2, section 5, and Paper 4.
+\bibitem{si} Y.~Si, \emph{Arithmetic constraints and covering curves for
+rational distances in a square},
+\href{https://doi.org/10.5281/zenodo.24212887}{Zenodo 24212887}.
+\bibitem{scale} \emph{Scale descent supplement},
+\href{https://github.com/SamSi0322/problem-d19-rational-square/commit/4ae0f5535e5385bab0bbb4e497561a96fdae4501}{commit 4ae0f55},
+in particular the canonical-kernel patch.
+\bibitem{cayley} \emph{A uniform two-descent test on genus-nine fibres
+of the four-corner problem},
+\href{https://github.com/SamSi0322/problem-d19-rational-square/commit/beb6d5671ad3d12289228c11c13379bdd2f9be66}{commit beb6d56},
+including \texttt{torus/normalized\_ranks.md}.
+\bibitem{kai} W.~Kai, \emph{Notes on Mitsui's Prime Number Theorem with
+Siegel zeros}, \href{https://arxiv.org/abs/2209.11816}{arXiv:2209.11816},
+Theorem 1.2.1.
+\bibitem{krz} E.~Katz, J.~Rabinoff, D.~Zureick-Brown, \emph{Uniform bounds
+for the number of rational points on curves of small Mordell--Weil rank},
+\href{https://arxiv.org/abs/1504.00694}{arXiv:1504.00694}.
+\bibitem{dm} P.~Deligne and D.~Mumford, \emph{The irreducibility of
+the space of curves of given genus}, Publ. Math. IHES 36 (1969).
+\bibitem{silv} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves},
+2nd ed., Springer, 2009, especially Chapters VII, VIII and X.
+\end{thebibliography}
+\end{document}

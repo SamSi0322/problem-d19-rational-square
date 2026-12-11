@@ -1,0 +1,68 @@
+\subsection*{Recovering corner contents from one radius and its lift}
+
+For a prescribed distance $c=A/B$ in lowest terms at vertex zero,
+the original common denominator need not equal $B$. Nevertheless the
+odd part of the lift class determines its quotient by $B$ modulo squares.
+This gives a finite system of necessary conditions involving all
+four corners.
+
+\begin{proposition}
+Orient the axes so that $X$ is odd, and let $d$ be the positive
+squarefree class of the actual-radius lift there. Write $L=BH$.
+Then $d$ is odd and, writing $d=d_A d_B$ according to prime support
+on $A,B$ respectively, we have
+\[
+ [H]=[d_B],\qquad m_0=\operatorname{sf}(A d_A),\qquad
+ m_1m_2\mid |A^2-B^2|,\quad m_3\mid |A^2-2B^2|.
+\]
+Here $\operatorname{sf}$ is positive squarefree part. Thus once $d$
+is chosen there are finitely many candidate tuples of labels. They
+must be pairwise coprime, supported on primes splitting two and each
+coprime to $B$. The two opposite products have $\sigma=1$.
+
+At every prime $\ell\equiv1\pmod8$ dividing $m_j$, take either
+square root $i$ of $-1$ modulo $\ell$. At the two adjacent labels $k$
+and the opposite label $o$ we further require
+\[
+ \left(\frac{m_k B d_B}{\ell}\right)=1,\qquad
+ \left(\frac{m_o B d_B}{\ell}\right)
+       =\left(\frac{1+i}{\ell}\right).
+\]
+In addition, if $\ell\mid d_B$ then all four
+$(m_j/\ell)$ are equal.
+\end{proposition}
+\begin{proof}
+As $A_0=AH$ and $L=BH$ we have $H=\gcd(A_0,L)$, which is odd.
+For any $\ell\mid H$ with $\ell\nmid B$, the common content
+calculation in the first section gives
+\[
+ 2v_\ell(G)=\min(2v_\ell(A_0),v_\ell(L))=v_\ell(H).
+\]
+Thus $[H]$ is supported on $B$. Now $g_0\mid A$ since $g_0\mid A_0$
+and $g_0$ is coprime to $L$. The formula $[d]=[AH/m_0]$ from the
+transfer theorem proves the assertions on classes. Reduction at an
+adjacent or opposite vertex gives the two divisibilities, since
+$H$ is invertible there. For a split prime of $m_j$ the reduction
+of $U_k$ is $L(c_j-c_k)$ and has class $m_k$ in each embedding.
+The four directions $\pm1,\pm i$ are squares, and each diagonal is a
+multiple of $1+i$ by one of them. The opposite symbol is independent
+of the choice of $i$ since $(1+i)(1-i)=2$. Lastly $\ell\mid d_B$
+implies $\ell\mid H$ and the four Gaussian displacements are equal
+units in one of the two embeddings, giving the last assertion.
+\end{proof}
+
+One can also apply the test without first choosing a horizontal
+orientation. Interchanging coordinates changes the class of the circle
+parameter norm by $[2]$, since $w\mapsto(1+i)\bar w$ induces the
+direction change $w/\bar w\mapsto i\bar w/w$. Hence the odd
+representative used in the proposition always suffices.
+
+Once the labels are fixed, the four simultaneous Gaussian square
+conditions are
+\[
+ \frac{x+iy-c_j}{m_j B d_B}\in\mathbf Q(i)^{*2}\qquad (0\le j\le3).
+\]
+Necessity follows by dividing $U_j=m_jw_j^2$ by $L$.
+Their norms give the distance squares in the reverse direction for
+rational $x,y$. The finite restrictions above do not by themselves
+establish a common rational point on these covers.

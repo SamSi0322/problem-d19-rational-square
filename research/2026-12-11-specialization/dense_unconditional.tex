@@ -1,0 +1,50 @@
+\section{Unconditional density of failures of the Hasse principle}
+
+\begin{theorem}
+The positive rational radii $c=A/B$ in lowest terms, $v_2(B)=3$, for
+which $D_{c,1}$ has a point over every completion but
+$C_c(\mathbf Q)=\varnothing$, are dense in $\mathbf R_{>0}$.
+In particular, both the genus-nine curve and its specified genus-seventeen
+lift violate the Hasse principle in this family.
+\end{theorem}
+\begin{proof}
+Let $M$ be the product of the odd primes at most $1600$. Set
+$n=4M\cdot 3^k$ for $k\ge0$ and choose $m\equiv1\pmod{2M}$ such that
+$\sqrt{288}<m/n<161/2$. Put
+\[
+ A=m^2-288n^2,\qquad B=n(161n-2m).
+\]
+Both are positive, $A$ is odd and $v_2(B)=3$ since $v_2(n)=2$.
+We have $\gcd(m,n)=1$. A common odd prime divisor of $A,B$ could not
+divide $n$ and hence would divide $161^2-4\cdot288=17\cdot31\cdot47$.
+All three divide $n$, so $\gcd(A,B)=1$.
+
+For all primes at most $1600$ the choice $(u:v)=(0:1)$ works since
+$A$ is a unit and $B$ is divisible by the prime, with $8\mid B$ at
+the dyadic place. For larger primes use the local criterion above.
+The identities
+\[
+ A=m^2-2(12n)^2,\qquad
+ A+B=(m-n)^2-2(8n)^2,\qquad A-B=(m+n)^2-2(15n)^2
+\]
+give the required splitting of $2$ at every prime $p>1600$
+dividing $A(A+B)(A-B)$, since such a prime does not divide $n$.
+For $p>1600$ dividing $A^2-2B^2$ put $s=A/B\bmod p$, so $s^2=2$.
+The identity
+\[
+ A-B\sqrt2=(m+n\sqrt2)^2-(2+\sqrt2)n^2(1+8\sqrt2)^2
+\]
+gives $2+s$ square modulo $p$, since $n(1+8s)$ is nonzero there
+by $(1+8s)(1-8s)=-127$. This supplies the final character condition.
+The remaining primes and the real place present no restriction.
+
+A rational point on $C_c$ parametrizes a genuine point of the plane
+since $f_0$ has no rational projective root and the other three forms
+are positive definite. Its primitive coordinates would have common
+denominator $L$ divisible by $16$ by the denominator theorem. Its
+distance from the origin is $A_0/L$ with $A_0$ odd, so reduction
+would give $v_2(B)=v_2(L)\ge4$, impossible. Finally, the available
+slopes $m/n$ have mesh $2M/n\to0$. The continuous positive function
+$(z^2-288)/(161-2z)$ has endpoint limits $0$ and $+\infty$ on
+$(\sqrt{288},161/2)$, proving the assertion.
+\end{proof}

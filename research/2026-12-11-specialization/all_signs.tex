@@ -1,0 +1,110 @@
+\section{All eight elliptic rank jumps and denominator primes}
+
+We retain the preceding signed half-sum notation.
+\begin{theorem}
+For every nonzero rational $t$ one has
+$E_t(\mathbf Q)_{\rm tors}=\{O,(0,0)\}$ in the cubic coordinates.
+For $t\ne\pm1$ the point $R$ on $E'_t$ has infinite order.
+Any actual rational-distance point gives eight distinct signed parameters
+up to overall sign. Each has
+$\operatorname{rank} E_t(\mathbf Q),\operatorname{rank} E'_t(\mathbf Q)\ge1$.
+\end{theorem}
+\begin{proof}
+If $t$ is a $3$-adic unit, the reduced cubic for $E_t$ is
+$Y^2=X(X^2+2X+2)$ with two points over $\mathbf F_3$. Otherwise,
+after the preceding rescaling when $v_3(t)<0$, the reduction is
+$Y^2=X(X+1)^2$, with node at $(-1,0)$ and tangent slopes
+$\pm\sqrt{-1}$. It is nonsplit multiplicative, since $c_4$ is
+a unit and the slopes are nonrational. The smooth group has order four,
+and the component group has at most two rational points by the
+multiplicative case of Tate's algorithm (Frobenius acts by negation
+on the cyclic geometric component group). The formal kernel at $3$
+is torsion-free. Thus in every case torsion is $2$-primary, and the
+non-halving argument of the previous section applies to every $t$.
+For $E'_t$ only the $3$-adic units remain. The displayed formula for
+$X(3R)$ has numerator inside the square congruent to $-2$ at $s=1$
+and denominator divisible by $3$. For $s\ne1$ close to $1$ the other
+factors are units, giving the required nonidentity formal point.
+
+We exclude $t=\pm1$ directly over $\mathbf Q_3$. Then $D(z)=z^2$;
+if $v_3(z)>0$, $N(z)$ is a nonsquare unit. If $z$ is a unit,
+one of $N(\pm z)$ reduces to $2$. If $v_3(z)<0$, the ratio of
+the two numerators reduces to $-1$. Thus both radicands cannot be
+squares. For any remaining sign choice, $u=z^2\ne0$ and
+$W=zD(z)PQ\ne0$, giving a nontorsion point on $E_t$.
+Two different sign rows modulo overall negation giving the same
+absolute half-sum would yield a signed vanishing sum of one, two
+or three distances. The first two cases contradict positivity or
+the midline and diagonal exclusions. Three terms cannot cancel
+since all four distances have equal $2$-adic valuation. To see this,
+some coordinate must have negative valuation by choosing a corner
+with both differences odd if the point is integral at $2$. The
+two coordinate valuations cannot tie at their negative minimum,
+since a sum of two odd unit squares has valuation one. Thus all
+distances have valuation equal to the minimum.
+\end{proof}
+
+\begin{theorem}
+Write the point as $(A/q,B/q)$ with $\gcd(A,B,q)=1$ and $q>0$,
+and let $R_j$ be the positive integer distances after scaling by $q$.
+For each prime $p\mid q$ put $m=v_p(q)$ and $l=v_p(R_0)$.
+Suppose $m>2l$. Choose a row $\epsilon_p$ of signs starting with $+$
+so that $\epsilon_{p,j} R_j/p^l$ all have the same residue modulo
+$p$ for odd $p$, or modulo $4$ for $p=2$.
+Set $t=(\sum_j \epsilon_{p,j} R_j)/(2q)$. Then
+$\operatorname{Jac}(C_t)(\mathbf Q)$ has open closure in
+$\operatorname{Jac}(C_t)(\mathbf Q_p)$.
+In particular, when $\gcd(R_0,q)=1$ the earlier rank-four sign
+matrix theorem gives at least three distinct half-sums of Jacobian
+rank at least six.
+\end{theorem}
+\begin{proof}
+For odd $p$, $R_j^2-R_0^2\equiv0\pmod{p^m}$, so all four valuations
+equal $l$, and the signs exist uniquely. The signed scaled distances
+agree modulo $p^{m-l}$ by factoring differences of squares.
+Use $a,d$ with the prescribed signs and $b,c$ with the opposite
+signs in the preceding notation, so $v_p(t)=l-m$,
+$v_p(P),v_p(Q)\ge-l$. Therefore $v_p(2tz)\ge-2l$.
+For $p=2$ the two coordinate valuations differ by at least two,
+since a gap of one would give a normalized square congruent to
+$5$ modulo $8$. This gap holds for the two differences at each
+corner, so $l=0$ and $m\ge2$. The sign choices modulo four now
+give $v_2(t)=1-m$, and the signed $R_j$ are congruent modulo
+$2^m$ because $R_j^2-R_0^2$ is divisible by $2^{m+1}$.
+Moreover, exactly one coordinate numerator is odd, hence both
+diagonal squared differences have valuation $m+1$ on this
+integral scale. Thus $P,Q$ are units, $v_2(Q^2-P^2)\ge3$ and
+$2tz$ is integral.
+
+In the polar chart $X=1-2tx$, $Y=y/t^2$ of the previous section
+scale $\xi=p^{2l}X$ and $\eta=p^lY$. At the two points $x=\pm z$
+the values of $\xi$ are integral and distinct. Write
+$b_0=t^{-2}$ and $e=b_0/(2p^{2l})$.
+The scaled equation reads
+\[
+ \eta^2=\xi\,G_0(e\xi),\qquad
+ G_0(S)=\big((1-b_0/2+S)^2-2b_0\big)
+         \big(1-b_0+(b_0/2-S)^2\big).
+\]
+For odd $p$, $v_p(e)=2(m-2l)\ge2$, and for $p=2$ we have
+$v_2(e)=2m-3\ge1$. In both cases $G_0$ is integral with unit
+constant term. Thus $\eta$ is integral at both points.
+The same inverse series and open-disc proof applies with $e,\xi,\eta$
+in place of $b_0,X,Y$. For odd $p$ retain the multiplier $3$ on the
+second integral. The coefficient estimates hold because
+$v_p(2j-1)\le\log_3(2j-1)$, with the case $j=3$ in the second
+series checked directly at $p=5$.
+For $p=2$, all $2j-1$ are units and $j d_j/2$ is integral,
+since $d_j$ is even for odd $j$ from the square of the inverse series.
+Consequently $3I_1/I_0$ has unit linear term and all higher coefficients
+in $p\mathbf Z_p$ as a series in $\eta^2$. The two nonzero
+$\eta^2$-values are distinct since $\xi\mapsto\xi G_0(e\xi)$
+preserves distances on $\mathbf Z_p$. This proves independence,
+and both elliptic directions are supplied by the preceding theorem.
+Finally if $\gcd(R_0,q)=1$, all denominator primes qualify.
+The sign matrix with first row $(1,1,1,1)$ and remaining rows
+$\epsilon_p$ has rank four by the counting paper,
+Section 2, three-prime denominator theorem. Hence the denominator
+rows alone contain at least three distinct rows. Their half-sums
+are distinct up to sign by the previous theorem.
+\end{proof}

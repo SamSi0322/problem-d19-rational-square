@@ -1,0 +1,4 @@
+unit A,B mod 3 2 2 affine points [(0, 0)]
+small A,B mod 3 2 1 affine points [(0, 0), (1, 1), (1, 2), (2, 0)]
+pole A,B mod 3 2 1 affine points [(0, 0), (1, 1), (1, 2), (2, 0)]
+Polar disc scaling and the two unit residues at t = 1 verified.

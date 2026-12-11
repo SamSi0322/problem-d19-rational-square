@@ -1,0 +1,7 @@
+t=7: isometric permutation of 9 Z / 3^7 Z.
+t=27409/13489: isometric permutation of 9 Z / 3^7 Z.
+t=-161: isometric permutation of 9 Z / 3^7 Z.
+t=28/19: isometric permutation of 9 Z / 3^7 Z.
+At t=127, c=-1105027, P=(99,928222680), 3R(P-W0) = 124029 modulo 3^12.
+At t=127, c=-1105027, P=(-225,7425781440), 3R(P-W0) = 104022 modulo 3^12.
+The two near-zero divisor classes are independent.

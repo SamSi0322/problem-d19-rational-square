@@ -1,0 +1,28 @@
+\paragraph{A separation example.}
+For $A=353$, $B=3360=2^5\cdot3\cdot5\cdot7$, the preceding
+single-radius implication with odd sum is vacuous, and $D_{c,1}$
+is locally soluble everywhere. Nevertheless $C_c(\mathbf Q)$ is empty.
+Indeed $353$ is prime and
+\[
+ A^2-B^2=-31\cdot47\cdot79\cdot97,\qquad
+ A^2-2B^2=-22454591
+\]
+with the last absolute value prime. The only possible odd twist primes
+are $5$ and $353$. At $31$ their Legendre symbols are $+1,-1$,
+and at $47$ they are $-1,+1$. Thus the necessary local conditions
+give $d=1$ and $m_0=353$. Both choices for $m_3$, namely $1$ and
+$22454591$, are squares modulo $353$. But $B$ is a nonsquare and
+$i=42$ gives $1+i=43$ a square, contradicting the last vertex test.
+
+For comparison $A=359,B=240$ has $D_{c,1}$ locally soluble everywhere
+and is excluded already by the odd-sum test: $359$ is prime,
+$359\equiv7\pmod{16}$ and $A^2-2B^2=13681$ is a prime congruent to
+one modulo sixteen.
+
+For both examples the large-prime criterion applies directly to the
+displayed factors and $359^2-240^2=7\cdot17\cdot599$.
+The certificate \texttt{vertex\_test.py} verifies all factorizations
+and symbols, and finds exact local witnesses at each odd prime up to
+$1600$. The exceptional affine charts are handled by $(u:v)=(481:1)$
+at $13$ and $(1:0)$ at $19$ in the first case, and $(0:1)$ at seven
+in the second. At two and the real place use the general criterion.

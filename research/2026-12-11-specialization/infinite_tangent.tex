@@ -1,0 +1,204 @@
+\section{An infinite family with a fixed failed global lifting class}
+
+The two reciprocal $M$ classes can be realized globally for infinitely
+many distinct marked kernels while the choice $[x]=[-1]$ of the fifth
+square fails globally. We give a family in which the sign obstruction
+can be transported from one specialization by finitely many local
+conditions. It excludes this twist and its involute. Other fifth-square
+classes may occur, and full local solubility of the lift is asserted
+only at the base point of this construction.
+
+\begin{theorem}
+There are infinitely many distinct positive squarefree marked kernels,
+with $z>2$ and $v_3(z)<0$, for which both prescribed reciprocal
+$M$-classes are realized by rational points, while the full Kummer
+triple $(1,b,b)$ on
+\[
+ E:\quad Y^2=X(X+t)(X+t^2),\qquad t=b/a,
+\]
+is absent from the Kummer image of $E(\mathbf Q)/2E(\mathbf Q)$. Here $a=P-2Q,b=P+2Q$
+for $z=P/Q$ in lowest terms with square numerator.
+Consequently neither $[x]=[-1]$ nor $[x]=[t]$ can give an ordinary point.
+The family can be required to have local points on that lift
+simultaneously at any prescribed \emph{finite} set of places.
+\end{theorem}
+
+\begin{proof}
+Fix the constants
+\[
+ u=302817,\quad v=120008,\quad s=2257=37\cdot61,
+ \quad K=2s=67^2+5^2,\quad C=u^2+v^2,\quad D=v^2-u^2.
+\]
+For $j=m/n$ primitive, $n>0$, put
+\[
+ d=m^2-n^2,\quad P=d^2,\quad Q=2mn(m^2+n^2),\qquad
+ a=P-2Q,\quad b=P+2Q .
+\]
+Restrict $j$ to the smooth quartic
+\begin{equation}
+ sW^2=u^2 a+v^2 b,\qquad (m,n,W)_0=(171,10,181788457).
+ \label{eq:tangentfamily}
+\end{equation}
+Here $W$ is homogeneous of weight two. For integral primitive $m,n$,
+$W$ is integral since $s$ is squarefree. We will impose sufficiently
+small real and finite-place neighborhoods of the displayed point,
+in the chart $(j,W/n^2)$. In particular we take $m$ odd, $n$ even,
+$Q$ divisible by $4\cdot3\cdot s$, and $z>2$. Then $P,Q$ are coprime,
+$a,b$ are coprime, positive and odd, and $b\equiv1\pmod8$.
+As before $z^2+4$ is square, so both prescribed $M$-classes are
+realized. The mark comes from the triple
+$((m^2+n^2)^2+(2mn)^2,2Q,P)$ by dividing through by the square
+factor root of $ab$.
+
+There are infinitely many points in every such choice of neighborhoods.
+Indeed the quartic in $j$ on the right is squarefree, so its smooth
+completion is a genus-one curve with a rational point. The map
+\[
+ h=j+1/j,\quad Z=1/(h-2),\qquad
+ Y_0=s(W/n^2)(j-1/j)Z^2/j
+\]
+gives the elliptic curve
+\[
+ Y_0^2=s(4Z+1)\big(C(4Z+1)+4D Z(2Z+1)\big).
+\]
+Its cubic has distinct roots since $D\ne0$ and $C^2+D^2\ne0$.
+Scaling both coordinates by the leading coefficient $32sD$
+makes the cubic monic integral. The base point gives abscissa
+$-9546317585482392000/25921$ in lowest terms. Thus it is nontorsion:
+at any odd denominator prime a torsion point cannot have negative
+abscissa valuation, by the injective formal logarithm on the reduction
+kernel. Changing the ordinate sign on the quartic negates the target point.
+In particular the difference of the base point and its
+ordinate-negative is a rational Jacobian point mapping to twice the
+displayed nontorsion point. This gives an infinite-order translation
+on the source. Multiples of it approach the identity simultaneously
+in the finite product of the specified compact local groups, by
+compactness. Infinitely many translates therefore remain in the
+neighborhoods. The map to $j$ has finite fibres. The octic $ab$
+dehomogenized at $n=1$ is squarefree, so for each fixed squarefree
+kernel the corresponding double cover of the $j$-line has genus three.
+Faltings' theorem gives only finitely many $j$ for each kernel.
+In particular we may discard square kernel and still obtain infinitely
+many distinct kernels.
+
+We use Cassels' full two-descent pairing for elliptic curves with split
+rational two-torsion, in the tangent form of J.~W.~S.~Cassels,
+\emph{Second descents for elliptic curves}, J. reine angew. Math.
+494 (1998), 101--127, also given in S.~Zhang,
+\emph{On a comparison of Cassels pairings of different elliptic curves},
+\S2.1, arXiv:2303.05059.
+Write $\Lambda=(1,b,b)$ and $\Psi=(1,K,K)$.
+Suppose $\Lambda$ is in the global Kummer image. The companion
+$\Psi$ is in the two-Selmer group, as we now check on its two-cover
+\[
+ U^2+tT^2=K V^2,\qquad U^2+t^2T^2=K H^2 .
+\]
+Let $S$ be the set of primes dividing $2\cdot5\cdot67\cdot K u v D$.
+At the base point $ab$ is coprime to these primes; require this
+throughout the neighborhoods. The identities
+\[
+ K W^2=4u^2 d^2+2D b=4v^2d^2-2D a
+\]
+show that $K$ is a square unit at every prime dividing $ab$, so use
+$T=0$ there. At $p\mid s$ take $T=1$ and choose integral $H,V$ with
+$H^2-V^2=t(t-1)/K$, possible by factoring the difference of squares.
+Then $K V^2-t\equiv-1\pmod p$ lifts to a square. At 2 take $U=T=1$
+since $t\equiv1\pmod{16}$ and $s\equiv1\pmod8$. At odd primes
+of $Q$ outside $s$, reduce to $t=1$. For $K$ nonsquare choose $U$
+so $U^2+1$ is nonsquare and nonzero, possible since its quadratic
+character sum is $-1$; this last identity follows by counting
+$(y-U)(y+U)=1$. Both roots then lift with $T=1$.
+For square $K$ use infinity. All remaining odd primes have smooth
+genus-one reduction of the two-cover, by the distinctness of
+$0,-t,-t^2$ and unit coefficients. Hasse and smooth lifting apply.
+The real place is immediate.
+
+We evaluate the pairing with $\Psi$ in the first slot. The tangent
+forms for the two nontrivial entries of $\Lambda$ are
+\[
+ L_1=R_1U-K R_2 V+tT,\qquad
+ L_2=(67U-KH)/5+tT,
+\]
+\[
+ R_1+\sqrt K R_2=
+ \frac{2u d+\sqrt K W}{2v d+\sqrt K W}.
+\]
+Indeed the last ratio has norm $-t$, and
+$(67+\sqrt K)/5$ has norm $-1$, giving the second contact point
+$(67/5,1/5,1/t)$ on the conic in $U,H,T$.
+The third projected conic has a rational point at infinity and
+its tangent is paired with 1. By Cassels' formula the product of
+$(b,L_1L_2)_p$ over all places on off-tangent local points must be
+$+1$ for a global Kummer class $\Lambda$.
+
+At infinity and at primes of $2aQ$ the class of $b$ is trivial.
+For $p\mid a$ use $b\equiv2d^2\pmod p$ and
+$a=(m^2+n^2-2mn)^2-2(2mn)^2$ with $2mn$ a unit.
+At odd $p\mid Q$ use $b\equiv d^2$. At other odd primes outside
+$b$, each conic is smooth with unit diagonal entries. Each projected
+primitive local point is primitive, and a primitive tangent has even
+valuation by the Gram identity of the previous proposition.
+The contribution of the given tangent scalings is therefore
+\[
+ \prod_{p\nmid 2abQ}
+ \left(\frac{b}{p}\right)^{\min(0,v_p(R_1),v_p(R_2))-v_p(5)} .
+\]
+These exponents vanish outside $S$, since the denominator of the norm
+ratio after rationalization is $2Da$. Equivalently include all odd
+$p\in S$ since at primes of $Q$ the symbol is one. The correction
+is locally constant near the base point. The certificate finds it to
+be $-1$, coming from the odd denominator valuation at 1301.
+
+At a prime of $b$ choose the root $\sqrt K\equiv2u d/W\pmod p$,
+which exists by the identity for $KW^2$. Use
+$(U,V,H,T)=(1,-1/\sqrt K,-1/\sqrt K,0)$.
+Both tangents are units, with product reducing to
+\[
+ \frac{2u}{u+v}\frac{67W+2u d}{5W}.
+\]
+The denominator is a unit by construction; the numerator of the
+second factor is a unit since $67^2-K=-25$.
+The total contribution at primes of $b$, including their exponents,
+is the Jacobi symbol
+\[
+ J=\left(\frac{10u(u+v) N W}{b}\right),
+ \qquad N=67W+2u d .
+\]
+We verify that $J$ is locally constant on the specified family, even
+though $b$ acquires new prime divisors. Its constant numerator factors
+and the prime factors of $NW$ in $S$ give locally constant symbols by
+reciprocity. For primes outside $S$ the identity for $KW^2$ gives
+\[
+ b\equiv -2u^2 d^2/D\pmod p\quad(p\mid W),\qquad
+ b\equiv25W^2/(2D)\pmod p\quad(p\mid N).
+\]
+All displayed factors are units at the respective primes because
+$\gcd(b,NW)=1$. Since $b\equiv1\pmod4$, reciprocity changes the
+remaining factors of $J$ into
+\[
+ \left(\frac{-2D}{W_*}\right)
+ \left(\frac{2D}{N_*}\right),
+\]
+where a star indicates absolute value with all factors from $S$
+removed. These symbols depend only on residues modulo $8|D|$.
+For precision, a primitive representative near the base point in
+the local chart differs modulo each sufficiently high prime power
+in $S$ from the base representative by a scaling
+$(m,n,W)\mapsto(\eta m,\eta n,\eta^2 W)$ with $\eta$ a local unit,
+since both pairs $(m,n)$ are primitive. Thus $b$ varies by a fourth
+power modulo that prime power and $N,W$ by squares. The valuations
+of $N,W$ at $S$ are fixed and dividing out their fixed parts changes
+neither comparison, at sufficiently high precision. The real signs
+are fixed as well. This proves the claimed local constancy, as each
+quadratic character is unchanged by the indicated unit squares.
+At the base point $J=+1$ by the four prime factors of $b$, each giving
+$-1$. The full pairing is therefore $-1$, a contradiction.
+
+Finally the base lift is everywhere locally soluble by the preceding
+example. At any finite list of places choose ordinary local points
+there. The original square and fifth-square conditions persist under
+small changes of $j$ by openness of nonzero local squares. Adding
+these neighborhoods in the compactness argument proves the last
+claim. All explicit base signs and polynomial identities are checked
+in \texttt{infinite\_tangent.py}.
+\end{proof}

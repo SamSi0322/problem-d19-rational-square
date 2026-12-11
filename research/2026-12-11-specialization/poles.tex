@@ -1,0 +1,54 @@
+\begin{corollary}
+For an elliptic base of positive rank with potentially multiplicative reduction
+at three as above, a nonconstant $k$ has degree at least eight.
+\end{corollary}
+\begin{proof}
+Suppose now $d=4$. We use the equal-pole exclusion of v24 Paper~1,
+section~6. At any point where $z,w$ have unequal pole orders $p,q$
+(count order zero for a finite value), $k$ has pole order at least
+$|p-q|$. Indeed $kk'$ has pole order $2\max(p,q)$, while the two
+summands of $k'$ have order at most $p+q$. The differences $p-q$
+are even by the signed equations, taking any label with nonzero
+other factor if a coordinate is finite. They sum to zero and are not
+all zero. Since $\deg k=4$ the two polar divisors must have the form
+$D+2P,D+2Q$ with $\deg D=2$ and $P\ne Q$.
+
+Write $T_j$ for the reduced odd part of the zero divisor of $z-c_j$,
+where $c_j$ denotes the centered corner, and $Z_j$ for the remaining
+half, so that the divisor of zeros is $T_j+2Z_j$. The signed
+relations show $T_j$ is also the reduced odd part for $w-\bar c_j$:
+a pole of the other coordinate would have even order by another
+label. Thus $T_j$ is defined over $\mathbf Q$ and its points are
+matched corners. Each has residue field containing $\sqrt2$ by
+the opposite distance. The functions
+\[
+ \phi_j=\frac{r_j}{z-c_j},\qquad
+ \operatorname{div}\phi_j=\bar Z_j-Z_j+P-Q
+\]
+are nonconstant (a constant would put the plane image on a line
+through a corner, excluded in v24 Paper~1). Hence
+$2\le\deg\phi_j\le 1+(4-\deg T_j)/2$ because the base is elliptic.
+Consequently $\deg T_j=0$ or $2$. In the latter case $\phi_j$ has
+degree two with polar divisor $Q+Z_j$ and $T_j$ consists of a
+conjugate pair over $\mathbf Q(\sqrt2)$.
+
+If at least three labels have degree-two $T_j$, choose two opposite
+ones $i,j$ and a third $l$ adjacent to both. At the two points of
+$T_l$ the signed distances $r_i,r_j$ are each $\pm1$ with the same
+respective signs at both points by Galois conjugation. Thus $T_l$
+is a whole fibre of both degree-two maps $\phi_i,\phi_j$. It follows
+that $Q+Z_i\sim Q+Z_j$, impossible because distinct points of an
+elliptic curve are not linearly equivalent. Therefore
+$\sum_j\deg T_j\le4$. These are precisely the branch points of
+the double cover adjoining $\sqrt P$ (here $P$ denotes the quartic
+product in the original notation), since its poles have even order.
+Hence $g(D_0)\le3$.
+
+For a potentially multiplicative base this leaves exactly two units
+of component genus by generation and exactly one graph cycle. The
+same fixed-graph argument used above applies, since it used only
+$b_1(\Gamma)=b_1(\Gamma/\tau)=1$ and absence of fixed contributing
+components. This contradiction eliminates the last case. In particular
+every nonconstant $k$ on such an elliptic family has degree at least
+eight by the index theorem.
+\end{proof}

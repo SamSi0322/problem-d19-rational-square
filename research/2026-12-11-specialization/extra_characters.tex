@@ -1,0 +1,264 @@
+\section{The six further elliptic characters of the fifth-square lift}
+
+Use the notation of the genus-nine pencil, in this section writing
+\[
+ A=z-2,\quad B=z+2,\quad t=B/A,\quad r=(1+t)/2=z/A,\quad x=w/A.
+\]
+The four square requirements, up to ordering, are
+\[
+ f_1=(x+1)/r,\quad f_2=(x+t)/r,\quad
+ f_3=t(x-1)/(rx),\quad f_4=(x-t)/(rx).
+\]
+Let $q$ represent the class of $x$. The fifth-square lift $D_q$
+adjoins $\sqrt{x/q}$ to the four roots. This is the genus-17 lift
+for which $[w]=[Aq]$. The involution $x'=-t/x$ replaces $q$ by
+$q'=-tq$, reverses the four displayed radicands, and induces an
+isomorphism $D_q\simeq D_{q'}$. All points used below are ordinary,
+meaning that $x$ avoids $0,\infty,\pm1,\pm t$.
+
+\begin{theorem}
+If the four-corner problem has a solution, there is a normalized
+parameter $z$ and a class $q$ for which the lift $D_q$ has an ordinary
+rational point and
+\[
+ \operatorname{rank}\operatorname{Jac}(D_q)(\mathbf Q)\ge22.
+\]
+In addition to the rank conditions of the genus-nine pencil, all six
+elliptic curves in the following table, read for both $c=q,q'$, must
+have points of infinite order in the indicated full two-descent classes.
+The model is $Y^2=X(X+\alpha)(X+\beta)$, and the class lists
+$([X],[X+\alpha],[X+\beta])$.
+\[
+\begin{array}{c|ccc|c}
+ j & e_j & \alpha & \beta & \text{class}\\ \hline
+ 0& c & c & ct & (1,cr,cr)\\
+ 1& ct/r & 2ct/r & 2ct & (1,ct,ct)\\
+ t& c/r & 2ct/r & 2c & (1,c,c)
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+For $c=q$ the extra three characters have models
+$y^2=e_j(x-j)(x+1)(x+t)$.
+Their right sides equal $(qr)^2(x/q)f_1 f_2$ times $1,f_3,f_4$
+respectively. Set $X=e_j(x-j),Y=e_jy$.
+The squareclasses of $x,x+1,x+t,x-1,x-t$ are respectively
+$q,r,r,qrt,qr$, giving the table. Use $x'$ for the other three.
+With the two branch triples $\{-1,-t,\infty\}$ and $\{0,1,t\}$ these
+six characters use either all of the first and one of the second
+triple or vice versa. The old nine use two of each. The sole remaining
+positive-genus character is
+\[
+ H:\quad y^2=tq\, x(x^2-1)(x^2-t^2).
+\]
+This follows by multiplying all five defining functions by the square
+$(r^2xq)^2$. The other fifteen nontrivial characters ramify at two
+points each. The differentials pulled back from the character quotients
+are independent across characters, and their dimensions sum to 17.
+Thus their Jacobians give an isogeny decomposition over $\mathbf Q$.
+
+By the previous chart normalization choose $v_3(z)<0$ and $v_3(x)>0$,
+with the genus-nine Jacobian having rank at least 15. Then $t,r\equiv1$
+modulo 3. From $f_4$ the valuation of $x$ is even and its unit part is
+$-1$ modulo 3. Choose $q$ squarefree, so $q\equiv-1$ and
+$q'\equiv1$ modulo 3. Also $v_2(q)=0$. Indeed if $v_2(z)>0$ it is
+even by the numerator argument for the genus-nine pencil, so $t$ is
+a unit and $v_2(r)$ is odd. Then $v_2(x)>0$ contradicts $f_1$ being
+square and $v_2(x)<0$ gives that contradiction for $x'$. When
+$v_2(z)\le0$, both $r,t$ are units, so a negative valuation of $x$
+must be even by $f_1$, and the same applies to $x'$.
+
+All six monic models are integral at 3, with leading multiplier $e_j$
+a unit. For $x'$ of negative valuation all three points reduce to
+infinity, and thus are nontorsion in the formal group over $3\mathbf Z_3$.
+For $x$ of positive valuation and $j=0$, the point reduces to the
+simple root $(0,0)$ and differs from that rational two-torsion point by
+a nonzero formal point. For $j=1,t$ the special cubic is
+$Y^2=X(X+1)^2$, with smooth affine points $(0,0),(1,1),(1,-1)$.
+The projected point reduces to $(1,\pm1)$, hence has order four in
+the smooth group, with double $(0,0)$. If the rational point were
+torsion, twice it would equal $(0,0)$ over $\mathbf Q$, by torsion
+freeness of the formal kernel. Halving that root requires both
+$\alpha,\beta$ square, whereas $v_2(\beta)=1$. Here the formal
+kernel argument uses the reduction map on points reducing to the
+smooth locus of an integral Weierstrass model, where the formal logarithm
+on $3\mathbf Z_3$ is injective.
+
+Finally, over $\mathbf Q(\sqrt t)$ the map from $H$ given by
+\[
+ U=x+t/x,\quad V=y(x+\sqrt t)/x^2,\qquad
+ V^2=tq(U+2\sqrt t)(U^2-(1+t)^2)
+\]
+takes the point at infinity to the origin. Its target is nonsingular
+since $t\ne0,1,-1$. Use an embedding into $\mathbf Q_3$ afforded
+by $t\equiv1\pmod3$. The monic abscissa $tqU$ has negative valuation,
+so the image of the ordinary point is nontorsion by the same formal
+argument. The rational class on $\operatorname{Jac}(H)$ obtained by
+subtracting infinity is therefore nontorsion. Summing the ranks gives
+$15+6+1=22$. The character and map identities are checked by
+\texttt{new\_characters.py}.
+\end{proof}
+
+\section{A tangent reciprocity obstruction after the fifth square}
+
+For the elliptic rows above, a class $(1,L,L)$ requires a common
+ordinary solution of
+\[
+ u^2+\alpha=L v^2,\qquad u^2+\beta=L w^2.
+\]
+For clarity, $w$ in this section is a conic coordinate. We use
+$\alpha,\beta,L\in\mathbf Q^*$ and assume the points below have
+$v w\ne0$. Let $\mathcal B$ be the primes dividing 2 or the numerator
+or denominator of $\alpha\beta L$ or any of its three factors.
+
+\begin{proposition}
+Choose primitive integral tangent points $R,S$ on the respective
+conics $U^2-LV^2+\gamma T^2=0$, for $\gamma=\alpha,\beta$. Let $s>1$
+be squarefree, $s\equiv1\pmod8$, and a square unit at every prime of
+$\mathcal B$. For every $p\mid s$ assume
+\[
+ \alpha\equiv\beta\pmod p,\quad L, -\alpha\text{ are squares modulo }p,
+ \quad R_3 S_3\not\equiv0\pmod p.
+\]
+A necessary condition for a common rational solution is
+\[
+ \prod_{p\mid s}\left(\frac{(R_1-c_p R_2)(S_1-c_p S_2)}p\right)=1,
+ \qquad c_p^2\equiv L\pmod p .
+\]
+The same formula holds for rational tangent points with coordinates
+integral and primitive outside $\mathcal B$, interpreting reduction at
+each $p\mid s$ in that local ring.
+\end{proposition}
+\begin{proof}
+Write $B_\gamma$ for the diagonal form with entries $1,-L,\gamma$,
+and use the same notation for its associated symmetric bilinear form.
+The two tangent evaluations are
+$B_\alpha(R,(u,v,1))$ and $B_\beta(S,(u,w,1))$.
+Choose the signs of $v,w$ to keep the tangents nonzero, which is
+possible since a tangent meets a smooth conic only at the contact point.
+
+At an odd prime outside $\mathcal B$ choose a common primitive
+homogeneous lift of $(u,v,w,1)$. Each projection is primitive by the
+conic equations. Its tangent valuation is even. For an explicit argument,
+given two nonproportional primitive isotropic vectors $R,P$ choose a
+third $H$ on the conic with reduction distinct from either. There are
+$p+1$ smooth residues since the conic has a point, and they lift by
+smoothness. The Gram identity
+\[
+ 2 B(R,P) B(R,H) B(P,H)=\det(B)\det(R,P,H)^2
+\]
+proves evenness because the last two scalar products are units.
+The common scaling of the two projections changes the product by
+a square. Thus the rational tangent product has squareclass supported
+on $\mathcal B$ and sign. Its Jacobi symbol modulo $s$, with even
+valuations removed, is $+1$ by quadratic reciprocity and the hypotheses
+on $s$.
+
+For $p\mid s$ the two projected reductions agree after an optional sign
+change of the second middle coordinate, since $v^2\equiv w^2$ on
+primitive homogeneous representatives. Absorb that sign change in $S$.
+Compare each tangent evaluation with its value at the same local point
+$J=(1,1/\sqrt L,0)$, choosing the indicated root modulo $p$. These
+values are units by the condition on third coordinates. If the common projection reduces to $J$, the two tangent evaluations
+reduce to their values at $J$ times the same nonzero scalar, and the
+product has unchanged squareclass. Otherwise $B(P,J)$ is a unit
+on each conic. The Gram identity applied directly to $R,P,J$ shows
+that the ratio $B(R,P)/B(R,J)$ has squareclass
+$\det(B)/(2B(P,J))$. The latter unit has the same residue in the other
+conic, so the two ratios have square product locally.
+Finally a change in the middle sign of $S$ leaves its character at
+$J$ unchanged, since
+$S_1^2-LS_2^2=-\beta S_3^2$ is a square unit there. The same holds
+for $R$. This proves the displayed criterion, including reductions
+at a tangent contact.
+\end{proof}
+
+\subsection*{An obstruction with a locally soluble genus-17 lift}
+
+Take
+\[
+ m=171^2+10^2,\quad l=2\cdot171\cdot10,\quad
+ z=P/Q=849197881/100346220=(m^2-l^2)/(ml).
+\]
+Set $a=P-2Q=648505441$, $b=P+2Q=1049890321$. Here
+$n=ab=680859585621736561$ is squarefree, with actual mark
+$(\rho,H,K)=(m^2+l^2,2ml,m^2-l^2)$ satisfying
+$H^2+K^2=\rho^2$ and $K^2-H^2=n$.
+As $t=b/a$ and $(1+t^2)/2=((m^2+l^2)/a)^2$, the two prescribed
+reciprocal classes in the genus-nine descent both occur globally,
+by the points with abscissae $t^2$ and $1/t^2$ on their respective
+$M$-curves.
+
+The genus-17 lift with $[x]=[-1]$, or equivalently $[w]=[-A]$ in
+the original pencil, has points at every place. We give the local
+checks to specify exactly which descent is passed. The prime divisors
+of $Q$ see $k=2/z$ small (in $8\mathbf Z_2$ at 2). Take
+$w/z=-p^4$. The first two roots have principal-unit squares as
+radicands; multiplying the last two radicands by $p^4$ gives principal
+units as well. Also $w/(-A)=p^4/(1-k)$ is square. At 2 all of these
+units are 1 modulo 8. At infinity use $w/z<0$ sufficiently close to
+zero. At the odd primes of $P$, $z$ is a square locally and $w=2$
+gives the four square values
+$1,1+4/z,1-z/2,1+4/z-z/2$, while $w/(-A)=2/(2-z)$ is a principal unit.
+At primes of $a$, take $w=-A$, where the four values are
+$0,4/z,2B/z,2$. At primes of $b$, use $w=A$ with values
+$2A/z,2,0,-4/z$. The prime divisors of $a,b$ all split 2,
+and those of $b$ also split $-1$, so the three nonzero values and
+the fifth value $1$ or $-1$ are squares. Perturb the simple zero to a
+small nonzero square in these characteristic-zero fields.
+
+At the 177 remaining good primes up to 1156,
+\texttt{tangent\_example.py} checks the finite-field square conditions
+on the normalization. At finite nonzero $w$ at most one root vanishes,
+simply. At zero and infinity the necessary finite square values are
+$A/z,B/z$. Given these squares, the odd-order radicals at infinity
+have compatible leading coefficients exactly when $[w/z]=1$ in the
+chosen twist, and at zero exactly when $[w/z]=[-1]$.
+At all good odd primes the five squareclasses have the same six
+distinct branch values, with ramification index two. The normalized
+cover is smooth there, locally obtained after an unramified extension by
+adjoining one square root of a local parameter. For larger primes
+$p+1-34\sqrt p>0$ suffices by Hasse--Weil, and smooth points lift.
+
+Now any ordinary rational point has $d=[w/z]$ supported on sign and
+the six primes dividing $n$. Indeed at every other prime $A/z,B/z$
+are units except possibly above $P$. For $p\nmid nP$ the radicands
+$1+w/z\pm2/z$ and $1-(1-4/z^2)/(w/z)\pm2/z$ force even valuation
+of $w/z$ by using the first pair for negative and the last pair for
+positive valuation. This includes 2 since $4\mid Q$. At odd $p\mid P$,
+$A,B$ are units and $v_p(z)$ even; for negative valuation of $w$ use
+$(w+A)/z$, and for positive valuation use $B(w-A)/(zw)$.
+At $p\mid a$ the first radicand gives $d=1$ locally for
+$v_p(w)\le0$, and $A(w-B)/(zw)$ gives $d=[-n]$ locally otherwise.
+Interchange $A,B$ at $p\mid b$. These six tests leave exactly
+$\pm1,\pm a,\pm b,\pm n$, as enumerated in the certificate.
+
+At 7, $z$ has valuation two and is square. A nonunit $w$ would
+require both $2/z$ and $-2/z$ square from one finite pair, impossible.
+For a unit away from $\pm2$ the ratios of the last two radicands
+to the second and first respectively reduce to $2/w$ and $-2/w$,
+again impossible. At $w\equiv-2$ the class of $(w+A)/z$ is
+$[-4/z]$, impossible, so $w\equiv2$ and $d$ is locally square.
+At 11 the finite-field test allows only the nonsquare class of $w/z$.
+Together these leave $d=-a,b$, hence $q=-1,t$. The involution
+interchanges them. The projective boundary is excluded since $n$ and
+2 are nonsquare.
+
+We may therefore use $q=t$ in the first row of the extra table.
+It imposes the conics with $\alpha=t$, $\beta=t^2$ and
+$L=b$ since $tr=bP/a^2$ and $P$ is square.
+Use $s=37\cdot61=2257$ and tangent points
+\[
+\begin{split}
+ R&=(-5786995449352,577965857,-13997989943985),\\
+ S&=(-28311,-1,-15760/t).
+\end{split}
+\]
+Here $s$ is 1 modulo 8 and square at every prime of $ab$,
+and $t\equiv1$ at both primes dividing $s$. The square roots of $b$
+can be taken as 15 and 17 respectively. The two tangent characters
+are $-1,+1$, contradicting the proposition. The script checks every
+integer identity and sign. This proves that the smooth projective
+genus-nine fibre has no rational point, despite the indicated full
+fifth-square lift being everywhere locally soluble. The proof needs
+no rank or parity conjecture.

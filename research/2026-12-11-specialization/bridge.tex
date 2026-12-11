@@ -1,0 +1,121 @@
+\section{Transfer of squareclasses and extraction of common content}
+
+Here we link two different fibrations. In the notation of the
+denominator proof write $x=X/L$, $y=Y/L$, $r_i=\pm A_i/L$, and set
+\[
+ p=r_0r_3,\quad q=r_1r_2,\quad k=p+q,\quad k'=p-q,\quad
+ S=(r_0^2+r_3^2)/2,\quad W_*=1-S.
+\]
+Use $K=m_0m_3$, $J=m_1m_2$, $n=KJ$. For this section a bracket
+denotes a rational squareclass. We have
+\[
+ S^2-p^2=q^2-W_*^2=(x+y-1)^2,\qquad
+ S^2-q^2=p^2-W_*^2=(x-y)^2 .
+\]
+All these squares are nonzero by parity of $X,Y,L$. Also
+\begin{align*}
+ kk'&=-(2x-1)(2y-1),\\
+ (k^2-1)(k'^2-1)&=-4(x-y)^2(x+y-1)^2 .
+\end{align*}
+The midline case in the first identity is impossible by the
+$u^4+4$ argument in the signed half-sum section below.
+Put
+\[
+ z=2/k,\quad t=(1+k)/(1-k),\quad u=2S-1+k',\quad
+ \xi=u/(1-k),\qquad R=(1+t)/2 .
+\]
+This $z$ is an auxiliary parameter. It need not be a distance.
+The four squares on its genus-nine fibre in the order used below are
+\[
+ \frac{\xi+1}{R},\quad\frac{\xi+t}{R},\quad
+ \frac{t(\xi-1)}{R\xi},\quad \frac{\xi-t}{R\xi}.
+\]
+Their roots are respectively $r_2-r_1,r_0+r_3,r_1+r_2,r_3-r_0$,
+up to signs. To see this use
+$u(2S-1-k')=k^2-1$. Conversely if the roots in this order are
+$C_*,P_*,B_*,M_*$, use
+\[
+ (r_0,r_1,r_2,r_3)=\tfrac12(P_*-M_*,B_*-C_*,B_*+C_*,P_*+M_*).
+\]
+Expansion recovers the four distance equations with
+$x=(1-r_1^2+r_0^2)/2$, $y=(1-r_2^2+r_0^2)/2$, and the same $k$.
+Thus any ordinary rational point gives a physical point.
+The cover of the $\xi$-line has degree 16 by the four distinct private
+simple zeros. Its six branch values have inertia two, giving genus nine.
+
+\begin{theorem}
+For any of the sign choices,
+\[
+ [\xi]=[-\operatorname{sgn}(q)J],\qquad
+ [t\xi]=[\operatorname{sgn}(p)K],\qquad
+ [t]=[-\operatorname{sgn}(pq)n].
+\]
+Both unsigned labels are $\pm1$ modulo 16. In the separate
+actual-radius model with the horizontal coordinate chosen odd on
+the integral scale, the twist at corner $j$ is $[A_j/m_j]$.
+\end{theorem}
+\begin{proof}
+Since $(S+p)(S-p)=(q-W_*)(q+W_*)$, one obtains
+$\xi=-(S+p)/(q-W_*)$. Here $2(S+p)=(r_0+r_3)^2$.
+The Gaussian product $U_1\bar U_2/L^2$ is $J$ times a Gaussian rational
+square, with real part $-W_*$ and modulus $|q|$.
+Consequently $[q-W_*]=[2\operatorname{sgn}(q)J]$.
+Next $F=U_0 U_3\overline{U_1U_2}/L^4$ is $n$ times a Gaussian rational
+square, of modulus $|pq|$. Since $U_1U_2-U_0U_3=iL^2$,
+$k^2-1=2\operatorname{Re} F+2pq$ has class
+$[\operatorname{sgn}(pq)n]$. This proves all three identities.
+The congruences follow from the opposite-pair argument above.
+For the last assertion the direction from a corner is
+$w_j^2/N(w_j)$, so in the circle parametrization one may take
+$(v,u)=(\operatorname{Re}w_j,\operatorname{Im}w_j)$.
+Reflection in an axis preserves the norm class, and
+$N(w_j)=A_j/m_j$.
+\end{proof}
+
+When $v_3(L)=h>0$, exactly one of $x,y$ has valuation $-h$,
+by the nonsquare $2$ modulo three. Thus $S$ has valuation $-2h$
+with square unit part, as do $p^2/S$ and $q^2/S$.
+Choose signs with $q/S\equiv1$ and $p/S\equiv-1$ modulo three.
+Then $v_3(k')=-2h$, and the formula for $kk'$ gives $v_3(k)>0$.
+Since $S+p=(x+y-1)^2/(S-p)$ is a unit and $q-W_*$ has
+valuation $-2h$, one has
+\[
+ v_3(\xi)=2h,\qquad [\xi]_3=[-1]_3,\qquad
+ \operatorname{sgn}(q)=(J/3),\qquad
+ \operatorname{sgn}(p)=-(K/3).
+\]
+Here $[\cdot]_3$ denotes the local squareclass, and we used that
+$(q-W_*)/S\equiv2$. In particular the integer $m$ in the logarithm
+test below recovers exactly $v_3(L)$ for this chart.
+
+\begin{theorem}
+Let $z'=2/k'$ and write $N(z)$ for the positive numerator of $|z|$
+in lowest terms. Then
+\[
+ \gcd(N(z),N(z'))=G^2,\qquad
+ \{v_2(z),v_2(z')\}=\{2v_2(L),-v_2(Y-L/2)\}.
+\]
+If $v_2(z)=-2$, then $N(z)$ is divisible by the square of a prime
+congruent to five modulo eight.
+\end{theorem}
+\begin{proof}
+Fix an odd prime $\ell\mid L$, write $e=v_\ell(L)$ and $g=v_\ell(G)$.
+At most one $A_i$ has valuation exceeding $g$, by the common content
+calculation, so
+$\min(v_\ell(k),v_\ell(k'))=2g-2e$.
+If $g>0$ both $X,Y$ are units and the valuation of $kk'$ is $-2e$.
+If $g=0$ the valuation is at least $-2e$. Thus the maximum of the two
+valuations is $-2g$ in the first case and nonnegative in the second.
+Outside $L$ neither $k$ nor $k'$ has a pole.
+At two the minimum is $1-2v_2(L)$ since the sum and difference
+of two odd integers have minimum valuation one. Put $b=v_2(Y-L/2)$.
+Then $b\ge2$ and the product has valuation $2+b-2v_2(L)$.
+This gives the asserted pair, completing the gcd calculation.
+
+If $v_2(z)=-2$, then $v_2(Y)=2$ because $16\mid L$. In $U_0=m_0w_0^2$
+one component of $w_0$ is odd and the other has valuation exactly one.
+Thus $A_0/m_0\equiv5\pmod8$. Since $m_0,A_0/G$ are both $\pm1$
+modulo eight and primes of $G$ are one modulo four, $G\equiv5\pmod8$.
+At least one of its prime factors is five modulo eight. Apply the gcd
+identity.
+\end{proof}

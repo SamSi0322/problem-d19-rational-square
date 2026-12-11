@@ -1,0 +1,265 @@
+\section{A rational multisection of the minimum degree cannot occur}
+
+\begin{theorem}
+On the signed-distance surface, let $k=r_A r_C+r_B r_D$ for cyclic
+corners $A=0,B=1,C=1+i,D=i$, allowing arbitrary signs of the four
+distances. There is no geometrically integral curve over $\mathbf Q$
+with normalization $\mathbf P^1_{\mathbf Q}$, meeting the ordinary
+locus, on which $k$ has degree four. Consequently, on every such curve
+on which $k$ is nonconstant, its degree is at least eight, using the
+index-four theorem over $\mathbf Q(2/k)$.
+\end{theorem}
+
+\begin{proof}
+Write $U_j=x+iy-j$, $z=x+iy-(1+i)/2$, and $w=\bar z$, where
+conjugation fixes the rational functions on the parameter line $B_0$.
+The degree of $z$ and $w$ is denoted by $d$. Put
+\[
+ R=r_Ar_Br_Cr_D,\quad
+ F=U_A U_C\bar U_B\bar U_D,\quad P=\prod_j U_j=z^4+1/4 .
+\]
+Then
+\[
+ k^2-1=F+\bar F+2R=(F+R)^2/F,\qquad
+ P/F=(U_B U_D/(r_Br_D))^2.
+\]
+Thus the double cover $D_0:h^2=k^2-1$ of $B_0$ has the same
+geometric function field as the canonical kernel cover adjoining
+$\sqrt P$. It is geometrically connected, since otherwise $B_0$ would
+map nontrivially to the elliptic curve $Y^2=z^4+1/4$.
+When $\deg k=4$ there are at most eight geometric branch points,
+so $g(D_0)\le3$.
+
+Use on $D_0$ the two maps
+\[
+ f=(z,\sqrt P),\qquad g=(w,\overline{\sqrt P})
+ \quad\hbox{to}\quad E:\ Y^2=Z^4+1/4,
+\]
+where $\sqrt P$ is chosen by the displayed identities over $\mathbf Q(i)$.
+Both have degree $d$ and are exchanged by conjugation. We use the
+canonical-kernel independence result of the scale supplement
+(\texttt{curve/kernel\_branch\_patch.tex}): the induced map on
+Jacobians surjects onto the two elliptic factors. Its hypotheses hold
+since a rational parameter away from the finitely many exceptional
+values gives a full specialization. For clarity, $k^2-1$ differs by
+a square over $\mathbf Q(i)(B_0)$ from the function used there. The
+fractional linear change $T=iU_A/U_C$ has
+$T^3-T=(1-i)^2 P/U_C^4$, so the factors here differ only by
+isomorphisms and translations over the geometric field. In particular
+$g(D_0)\ge2$.
+
+We give details of specialization at $3$. Take a finite Galois extension
+of $\mathbf Q_3$ over which $D_0$ has stable reduction and $i$ is defined.
+Work on the geometric special fibre. Use a lift $\Phi$ of arithmetic
+Frobenius in the local Galois group. It acts semilinearly on the stable
+model by uniqueness, exchanges the two maps, and fixes the involution
+$\tau:h\mapsto-h$. A component fixed by $\Phi$ has a form over
+$\mathbf F_3$ for this descent datum. Indeed over some finite residue
+field a power of $\Phi$ is the standard coefficient Frobenius power,
+so ordinary finite Galois descent applies. The good elliptic curve $E$
+is defined over $\mathbf F_3$ after reduction. We fix the infinity with
+$Y/Z^2=1$ for its origin. On the regular semistable resolution the two
+maps extend after resolving indeterminacies by point blowups. This
+uses elimination of indeterminacy for regular surfaces (Stacks Project,
+\emph{Resolution of Surfaces}, section on factorization of birational
+maps). The rational chains contracted to obtain the stable model and
+all additional exceptional rational curves map constantly. Thus for
+computing the image cycles it suffices to use maps at the generic
+points of the original components, extended to their smooth
+normalizations by properness. In the following a component means
+its smooth normalization.
+
+Each positive-genus component is fixed by $\tau$ and has genus-zero
+quotient. Indeed the quotient of the stable model by $\tau$ is proper
+and flat over the valuation ring (its affine invariant rings are
+torsion free). Taking invariants commutes with reduction because two
+is a unit. Its special fibre is reduced and geometrically connected,
+of arithmetic genus zero by flatness, since the generic quotient
+is the parameter line. Thus every component of the quotient has
+geometric genus zero by the normalization genus formula. An exchanged
+pair of positive-genus components would map birationally onto a
+positive-genus component, impossible.
+
+The following specialization facts will be useful. Degrees of elliptic
+maps add over the components. The correspondence $g_* f^*$ specializes
+to the sum of the component correspondences. These assertions apply
+also after composing both maps with
+\[
+ \pi:E\longrightarrow E':\ V^2=X^3+X/4,\qquad (Z,Y)\mapsto(Z^2,ZY).
+\]
+Indeed the pushforward of the curve by the pair of maps is a divisor
+cycle in the product of the good elliptic schemes, with special cycle
+the sum of the component images counted by degrees. Each surviving component has multiplicity one by semistability. This is compatibility
+of specialization with proper pushforward, or follows by intersecting
+with the divisor of the uniformizer on the source and target (Fulton, \emph{Intersection Theory}, projection formula for a Cartier divisor). Its
+line bundle, restricted to $\{P_0\}\times E'$ and normalized by
+subtracting its restriction at the origin, gives the corresponding
+homomorphism from $E'$ to its dual, compatibly with reduction. The
+same argument uses $E$ for the first pair. In particular the sum for
+$\pi f,\pi g$ must commute with the reduction of
+$[i]:(X,V)\mapsto(-X,iV)$, since the characteristic-zero endomorphisms
+commute with it.
+
+The component maps together still generate the two elliptic factors.
+For example the matrix of compositions of the pushforwards with their
+dual pullbacks on $E^2$ is an isogeny in characteristic zero by
+surjectivity and the principal polarizations. It stays an isogeny on
+reduction (specialize a quasi-inverse after clearing denominators).
+By the preceding specialization statement it is the sum of the
+corresponding component matrices, so the images of the component
+Jacobians together generate $E^2$. Rational components contribute zero.
+
+On an elliptic component $H$ or any positive-genus component where $k$
+is constant (including infinity), variation of one elliptic map forces
+variation of both. To check this, suppose $z$ has nonconstant reduction and
+$w$ has a pole at the component valuation, of order $s>0$. Both
+$r_A r_C,r_B r_D$ have pole order $s$, and
+\[
+ k k'=-(2x-1)(2y-1),\qquad k'=r_A r_C-r_B r_D
+\]
+has pole order $2s$. Thus $k$ has a pole and $h/k$ reduces to $\pm1$,
+impossible since $\tau$ negates it and fixes $H$. If $w$ instead
+reduces to a finite constant, the reduced signed equations imply
+that a nonzero constant multiple of $z-c$ is square for at least
+three distinct centered corners $c$. For the elliptic components used
+below this is impossible because every pole of $z$ has odd order:
+the two poles on $E$ are simple, and a map of elliptic curves in
+characteristic three has uniform ramification index a power of three.
+For a higher-genus component the same conclusion whenever needed
+follows as follows. The constant elliptic image is fixed by
+$(Z,Y)\mapsto(Z,-Y)$ because of $\tau$, so it is a corner.
+At $w$ equal to a corner the reduced $k^2$ is a nonconstant quadratic
+polynomial in $z$ times a nonzero scalar, by retaining the opposite
+pair of distances not containing this corner. Thus $k$ is nonconstant.
+In what follows we need simultaneous variation only on elliptic
+components, on a sole contributing component, and when $k$ is constant.
+In the second case it follows from generation. In the third case the
+quadratic polynomial just found excludes a constant $w$.
+
+Suppose both maps vary on $H$. Their centered coordinates and all
+signed roots reduce to functions on $H/\tau$. If $k$ is constant
+there, the anti-invariant $h$ or $h/k$ forces $k=\pm1$. The identity
+\[
+ (k^2-1)(k'^2-1)=-4(x-y)^2(x+y-1)^2
+\]
+then forces a diagonal. In particular $w=\pm iz$, and the maps
+$\pi f,\pi g$ differ by an automorphism $(X,V)\mapsto(-X,\pm iV)$.
+Their correspondence commutes with $[i]$.
+
+We now classify the possibilities needed on a contributing elliptic
+component $H$. The geometric pole sets of $z,w$ on $H$ coincide:
+each pole order is odd, so at a pole of one function where the other
+is finite one of the signed squares would have odd valuation.
+The degree-two isogeny $\pi$ takes the two poles on $E$ to the origin
+of $E'$. Hence $\pi f,\pi g$ have the same reduced kernel after
+taking any common pole for origin on $H$. Factoring out this common
+separable isogeny, the remaining isogenies are purely inseparable.
+Consequently, up to exchanging $z,w$,
+\[
+ w^2=\epsilon z^{2q}+c,\qquad
+ q=3^a,\quad \epsilon\in\{1,-1\},\quad c\in\{0,i,-i\}.
+\]
+Indeed the map of larger inseparable degree factors through the
+other by the appropriate power of Frobenius and an origin-preserving
+automorphism of $E'$. Its action on $X$ is affine and preserves the
+roots of $X^3+X$, giving exactly the stated list.
+
+If $H$ is fixed by $\Phi$, the degrees are equal, so $q=1$.
+When $c=0$, the image is a midline or diagonal. On a diagonal one
+of the squared distances is twice a nonzero square in the quotient
+function field over $\mathbf F_3$, impossible as that field has
+constant field $\mathbf F_3$. On a midline the two roots of
+$1+y^2,1+(y-1)^2$ would give a nonconstant map from the genus-zero
+quotient to a genus-one curve (the two quadratics have four distinct
+roots). The other midline is identical. Thus $c\ne0$, and conjugating
+the equation gives $\epsilon=1$ since $\bar c=-c$. For
+$u=x-1/2,v=y-1/2$ we get $uv=\pm1$. Put $v=\delta/u$.
+The four squared distances multiplied by $u^2$, in some order, are
+\[
+ (u\pm1)^2(u^2+1),\qquad (u^2\pm u-1)^2.
+\]
+The two members in each pair correspond to opposite corners.
+Hence $u^2+1$ is a square on $H/\tau$ and $k$ equals one of
+$\pm u^2,\pm u^{-2}$. Since $u$ has degree at least two on that
+quotient, $k$ has degree at least four there. Moreover $\pi g$
+is the composite of $\pi f$ with an automorphism inducing
+$X\mapsto X+c$. This automorphism does not commute with $[i]$,
+as is seen on abscissae. The component correspondence is its
+product with the positive degree of $\pi f$, so it too fails to commute.
+
+The total of the degrees of $k$ over all positive-genus component
+quotients is at most four. In fact on $D_0$ it has degree eight,
+and resolving indeterminacies of the map to the line only adds
+nonnegative degrees on other components. Thus one fixed contributing
+elliptic component consumes the entire budget. Every other
+contributing component would have constant $k$ and hence a commuting
+correspondence. This contradicts commutation of the sum. There can be
+no $\Phi$-fixed contributing elliptic component.
+
+We treat a sole contributing component $H$ of genus $j=2$ or $3$.
+It is fixed by $\Phi$ and the two maps on it generate $E^2$. Over
+$\mathbf F_9$ the maps are defined and the elliptic curve is isomorphic
+to $y^2=x^3-x$ by the coordinate change above. Its ninth-power
+Frobenius is $[-3]$ since that cubic has four points over $\mathbf F_3$.
+Thus a dimension-two Frobenius-stable quotient of the Jacobian has
+squared Frobenius $[-3]$ (the maps are exchanged by $\Phi$).
+Its trace over $\mathbf F_3$ is zero and its trace over $\mathbf F_9$
+is $-12$. For $j=2$ this gives $22$ points over $\mathbf F_9$,
+exceeding the bound $20$ from the degree-two quotient. For $j=3$
+let $a$ be the trace on the complementary elliptic factor over
+$\mathbf F_3$. The counts are $4-a$ and $28-a^2$, respectively.
+The bound $20$ forces $a=\pm3$. But a rational fixed point of $\tau$
+would map to a branch point on each quartic, giving conjugate
+coordinates of a single corner and a signed opposite distance
+$\sqrt2\in\mathbf F_3$. This is impossible, so $4-a$ is even.
+This rules out the sole higher-genus contributor.
+
+It remains to consider two contributing elliptic components exchanged
+by $\Phi$. Indeed the sum of the genera is at most three. Apart from
+the stated pair, the sole remaining possibility would be a
+three-component orbit, in which $\Phi^3$
+exchanges the two maps on each component, hence $q=1$. The fixed
+argument over $\mathbf F_{27}$ works verbatim: $2$ is still nonsquare,
+and each component would consume degree at least four. For an exchanged
+pair the degree on each quotient is at most two.
+If the degree is zero the two images are diagonals. The automorphism
+relating $\pi f$ to $\pi g$ on the first component is
+$\gamma=[\pm i]$ and on its conjugate is
+$\Phi(\gamma)^{-1}=\gamma$. Thus both images lie in the same graph,
+contradicting generation, which persists after the isogeny $\pi$.
+
+Suppose the degree is positive. For $q>1$ put $b=\deg(z|_{H/\tau})$
+after orienting the relation so $w$ has degree $qb$. At a pole of
+$z$ of order $e$, the product $kk'$ has pole order $2qe$ and the two
+summands of $k$ have pole order $(q+1)e$. Consequently $k$ has pole
+order at least $(q-1)e$. Thus $(q-1)b\le2$ implies $q=3$ and $b=1$.
+The contributions to the degree of $f$ from this component and its
+conjugate are $1$ and $3$, since $\deg(f|_H)=\deg(z|_{H/\tau})$.
+Therefore $d=4$.
+
+For $q=1,c=0$ the midlines are impossible even geometrically. On
+a diagonal one has either $k=\pm1$ or $k=\pm(2x-1)^2$, with
+$x^2+(x-1)^2$ required to be square. The latter requires $x$ to have
+degree at least two on the genus-zero quotient, so the nonconstant
+$k$ has degree at least four. Finally if $q=1,c\ne0$, work on the
+smooth projective conic $w^2=\epsilon z^2+c$. The functions $z,w$
+have two common simple poles. Since $c^2=-1$, in characteristic three
+\[
+ (z^4+1)(w^4+1)=\epsilon z^2w^2(z^2-\epsilon c)^2.
+\]
+Thus $R$ and $k^2$ are functions on the conic over algebraically
+closed constants. At a common pole the two opposite distance
+products have matching leading terms up to sign. If $k$ has a pole
+there it has order two.
+Indeed $k k'$ has pole order at most two, and one of $k,k'$ has
+pole order two, so the other is regular. Equivalently every pole of
+$k^2$ on the conic has order four. Since $k^2$ is nonconstant and
+has degree at most four on $H/\tau$, the map to the conic has degree
+one. Each component contributes two to the degree of $f$, so again
+$d=4$.
+
+The degree-four Gaussian case is excluded by v24 Paper~1,
+the theorem on real genus-zero curves of Gaussian degree at most
+four. Its diagonal, circumcircle and exceptional sextic cases give
+no ordinary signed rational family. This completes the proof.
+\end{proof}

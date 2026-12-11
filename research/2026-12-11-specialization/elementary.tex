@@ -1,0 +1,212 @@
+\section{An elementary conductor argument for the denominator}
+
+\begin{theorem}
+Suppose a point $(X/L,Y/L)$ of the entire plane is at rational distance
+from all four corners of the unit square, with $X,Y,L$ integers,
+$L>0$ and $\gcd(X,Y,L)=1$. Then $48\mid L$.
+\end{theorem}
+
+\begin{proof}
+Write $U_j=X+iY-Lc_j$ for $c_0=0,c_1=1,c_2=i,c_3=1+i$, and
+$A_j=|U_j|$. These are integers because their squares are integral
+and the distances are rational. None is zero since opposite corners
+are at distance $\sqrt2$. Reduction modulo three forces $3\mid L$,
+as otherwise one can choose both displacements nonzero modulo three, giving a squared distance congruent to two.
+Similarly $L$ is even, since otherwise some corner would have both
+displacements odd. After interchanging the axes we have $X$ odd and
+$Y$ even by primitivity and $A_0^2=X^2+Y^2$. Reducing the squared
+distances modulo eight gives $4\mid Y,L$.
+
+Put
+\[
+ V=X-Y,\quad W=X+Y-L,\quad C=X^2+Y^2-L(X+Y),\quad A=\prod_{j=0}^3 A_j.
+\]
+The first three quantities are odd. We say an odd prime splits 2 if
+2 is a square modulo that prime, equivalently if it is $\pm1$ modulo
+eight. Every prime dividing $V$ splits 2: modulo that prime $A_0^2$ and
+$A_3^2$ reduce to $2X^2$ and $2(X-L)^2$, not both zero. For $W$ use
+$A_1^2,A_2^2$ in the same way. Hence $VW\equiv\pm1\pmod8$.
+Since $VW\equiv1-L\pmod8$ we have $8\mid L$.
+
+For each $j$ let $g_j$ be the positive gcd of the two displacements
+and $m_j$ its positive squarefree part. These $g_j$ are odd and
+pairwise coprime, each coprime to $L$, by primitivity and the corner
+differences. Every prime dividing one of them splits 2 by the opposite
+squared distance. Set $n=\prod m_j$. Primitive Pythagorean
+parametrization gives $U_j=m_j w_j^2$ with $w_j\in\mathbf Z[i]$:
+the divided real displacement is odd, so it is a difference of squares
+and the divided imaginary displacement twice their signed product.
+Absorb $\sqrt{g_j/m_j}$ into $w_j$.
+
+\paragraph{Removing the common content.}
+Put $G=\gcd(A_0,A_1,A_2,A_3)$.
+A prime dividing $G$ divides $L$: otherwise taking differences of the
+four squared distances modulo that odd prime gives $2X=2Y=L$ and hence
+$A_0^2=L^2/2\ne0$, impossible. At an odd prime $p\mid L$, a positive
+valuation of some $A_j$ implies $X^2+Y^2=0$ in the residue field and
+$X,Y$ are both units by primitivity. Thus $p\equiv1\pmod4$.
+One embedding of the Gaussian integers into $\mathbf Z_p$ then gives
+each $U_j$ a positive valuation $2v_p(A_j)$, while the conjugate
+embedding gives units. The difference of any two distinct $U_j$ has
+valuation $v_p(L)$ at either embedding. Consequently
+\[
+ 2v_p(G)=\min(2v_p(A_j),2v_p(A_k))\le v_p(L)\qquad(j\ne k)
+\]
+since at most one valuation can exceed the minimum. Thus $G^2\mid L$.
+
+We first prove
+\[
+ R=A_0/G\equiv\pm1\pmod8.                              \label{eq:odd-R0}\tag{R}
+\]
+In fact every prime of $R+L/G$ splits 2. To see this, fix an odd prime
+$p$ with $2$ nonsquare modulo $p$. If $p\mid L$ then $p\mid L/G$.
+We must have $v_p(A_0)=v_p(G)$: otherwise the above valuation calculation
+gives $2v_p(G)=v_p(L)<2v_p(A_0)$, and
+\[
+ (A_1/A_2)^2\equiv X/Y\pmod p
+\]
+by the squared distance differences. But $X/Y$ is a square root of
+$-1$ and $p\equiv5\pmod8$, so it is not a square.
+Now take $p\nmid L$. If $p\mid R+L/G$ then modulo $p$ the normalized
+coordinates $x=X/L$, $y=Y/L$ satisfy $x^2+y^2=1$, and the two adjacent
+squared distances $2(1-x),2(1-y)$ are squares. Their product is
+$2(1-x-y)^2$, impossible unless $x+y=1$. In this last case $xy=0$ and
+one adjacent squared distance equals 2. This proves the support assertion.
+Since $8\mid L/G$ and the supported primes are $\pm1$ modulo eight,
+(R) follows.
+
+\paragraph{Two marks constructed from the distances.}
+Put
+\[
+ r=\frac{A+L^2VW}{C^2},\qquad t=\frac{A-L^2VW}{C^2}.
+\]
+Then $nr,nt$ are squares and $n(r\pm1),n(t\pm1)$ are twice squares.
+Indeed each product of all four $U_j$, conjugating any subset, is
+$n$ times a Gaussian square and has absolute value $A$. For such a
+product $Z=n(a+ib)^2$, the quantities $A\pm\operatorname{Im}Z$
+are $n(a\pm b)^2$, while $A\pm\operatorname{Re}Z$ are $2na^2,2nb^2$.
+Now use
+\[
+ U_1U_2=U_0U_3+iL^2,\qquad \operatorname{Re}(U_0U_3)=VW,
+\]
+which give $\operatorname{Im}(U_0U_3\overline{U_1U_2})=-L^2VW$.
+Also $U_0\bar U_3=C+iLV$ and $U_1\bar U_2=C+iLW$, so the two
+products with the second factor conjugated or unchanged have real
+parts $C^2\pm L^2VW$. This proves the square assertions.
+
+We have $r,t\ge1$ and they are distinct since $VW\ne0$. Neither
+can equal one: otherwise $n=1$ and the other value $z>1$ gives
+$z=\rho^2$, $z-1=2h^2$, $z+1=2k^2$ for nonzero rationals.
+The right triangle with sides $(z^2-1)/(2\rho hk)$,
+$2z/(2\rho hk)$ and $(z^2+1)/(2\rho hk)$ has area one, contrary
+to Fermat's right-triangle theorem.
+Write $r_1=r,r_2=t$. The square assertions give primitive positive
+integer triples satisfying
+\[
+ R_j^2=H_j^2+K_j^2,\qquad K_j^2-H_j^2=nD_j^2,\qquad
+ n r_j=R_j^2/D_j^2.
+\]
+Indeed the rational triple given by the square roots of
+$n(r_j-1)/2,n(r_j+1)/2,nr_j$ is a rational multiple of a primitive
+triple. The numerator of that multiple in lowest terms has square
+dividing $n$, so it equals one. Each $D_j$ is odd since the legs have
+different parity. Every prime of $nD_j$ splits 2 by
+$R_j^2\equiv2H_j^2$ with nonzero residues. Moreover
+$\gcd(R_j,nD_j)=1$ and every prime of $R_j$ is $1$ modulo four.
+
+\paragraph{Exact removal of the content.}
+Since $V^2+W^2=2C+L^2$, taking norms gives
+\[
+ A^2=(C^2+L^2 V^2)(C^2+L^2 W^2)=C^2(C+L^2)^2+L^4V^2W^2.
+\]
+The integral polynomial with roots $r,-t$ given by
+\[
+ C^2 Z^2-2L^2 VW Z-(C+L^2)^2
+\]
+has positive content $G^4$. Indeed only odd primes dividing $C,L$
+can occur. At each such prime $X,Y$ are units with $(X/Y)^2=-1$
+modulo the prime, so $V,W$ are units. The content has valuation
+$2\min(v_p(C),v_p(L))=4v_p(G)$ because $C=A_0^2-L(X+Y)$ and
+$\min(2v_p(A_0),v_p(L))=2v_p(G)$ by the calculation above.
+Every prime of $G$ occurs since it divides $L,C$.
+By Gauss's lemma the primitive quotient with positive leading
+coefficient equals
+$(nD_1^2 Z-R_1^2)(nD_2^2 Z+R_2^2)$. Comparing leading and constant
+coefficients gives
+\[
+ |C|=G^2 nD_1D_2,\qquad C+L^2=G^2 R_1R_2.
+\]
+Here $C+L^2=(A_0^2+A_3^2)/2>0$. Thus
+\[
+ T=R_1R_2-\operatorname{sgn}(C)nD_1D_2=(L/G)^2.
+\]
+\paragraph{Dyadic depths.}
+On signed integers supported on primes splitting 2 let $\sigma$
+denote the multiplicative character equal to $+1$ on $\pm1$ modulo
+sixteen and $-1$ on $\pm7$ modulo sixteen. It is trivial on signs
+and squares in this group. Write $E_j$ for the even leg, $l_j=v_2(E_j)\ge2$ and $e_j=E_j/R_j$.
+In each primitive triple $4\mid E_j$ by reduction modulo eight.
+The odd leg is $K_j$ when $n\equiv1\pmod8$ and $H_j$ otherwise. Put $c=1-T/(R_1R_2)$, so $c\equiv1\pmod{64}$ and
+$c^2=(1-2e_1^2)(1-2e_2^2)$. Thus
+\[
+ \frac{T}{R_1R_2}\frac{1+c}{2}
+   = e_1^2+e_2^2-2e_1^2e_2^2.
+\]
+The right side has valuation $2\min(l_1,l_2)$ for unequal depths
+and $2l_1+1$ for equal depths. This proves that the depths are distinct
+and that their minimum equals $v_2(L)\ge3$.
+Now $R_j\equiv1\pmod8$ by primitive parametrization, so the right
+side is a dyadic square. A gap of one would give unit part $5$ modulo
+eight, hence $|l_1-l_2|\ge2$.
+
+\paragraph{The two conductors.}
+Write $T=R_1R_2+\varepsilon nD_1D_2$, where
+$\varepsilon=-\operatorname{sgn}(C)$.
+We recall
+the reciprocity argument to include shared primes. At any odd
+$p\mid nD_j$ one has $(R_j/p)=\sigma(p)$ in Legendre notation.
+In fact with primitive parameters $u,v$, one has
+$u/v=\pm1\pm\sqrt2$ modulo $p$ since $(u^2-v^2)^2=4u^2v^2$ there.
+Consequently $R_j/v^2$ reduces to $4\pm2\sqrt2$. The two possible
+symbols are equal and are the symbol of $2+\sqrt2$. Its two possible
+radical forms are obtained by squaring $\zeta+\zeta^{-1}$ and
+$\zeta^3+\zeta^{-3}$ for a primitive sixteenth root $\zeta$.
+Frobenius fixes such a sum exactly for $p\equiv\pm1\pmod{16}$.
+Thus $(D_j/R_j)=(R_j/D_j)=\sigma(D_j)$ by quadratic reciprocity.
+
+Reusing letters locally, write $a=R_1,b=R_2,c=D_1,d=D_2$.
+For a prime $p\mid ad$ set $\alpha=v_p(a)$, $\delta=v_p(d)$ and
+$a_0=a/p^\alpha$, $d_0=d/p^\delta$. Omitting terms with exponent zero, we claim
+\[
+ \left(\frac{2c}{p}\right)^\alpha
+ \left(\frac b p\right)^\delta=
+ \left(\frac{d_0}{p}\right)^\alpha
+ \left(\frac{a_0}{p}\right)^\delta.
+\]
+For $\delta=0$ use $n c^2\equiv2K_1^2\pmod p$ and
+$T\equiv\varepsilon ncd$ with $-1$ a square. For $\alpha=0$
+use $T\equiv ab$. If both exponents are positive, then $-1,2,n$
+are square units at $p$ and $p\nmid bc$. If $\alpha<\delta$ then
+$\alpha$ is even and $a_0b$ is a square modulo $p$ by dividing
+$T$ by $p^\alpha$. If $\delta<\alpha$ then $\delta$ is even and
+$cd_0$ is a square modulo $p$. For equal even exponents the claim
+is immediate. For equal odd exponents cancellation forces
+$a_0 b\equiv-\varepsilon n c d_0\pmod p$, which proves the claim.
+
+Multiplying over $p\mid ad$, the right side is one by quadratic
+reciprocity: every unordered pairing of distinct primes from $a,d$
+occurs in both directions with equal multiplicity, and all primes of
+$a$ are $1$ modulo four. Thus $(2/a)(c/a)(b/d)=1$, yielding
+$\sigma(D_1)\sigma(D_2)=1$ because $a\equiv1\pmod8$.
+Also $(R_1/n)=\sigma(n)$. Quadratic reciprocity and
+$nD_1^2\equiv2K_1^2\pmod{R_1}$ give $(R_1/n)=(2/R_1)=1$.
+
+\paragraph{Conclusion.}
+Since $|C|/G^2=nD_1D_2$, we obtain $\sigma(C/G^2)=1$.
+On the other hand, (R) and oddness of $G,X+Y$ give
+\[
+ C/G^2=(A_0/G)^2-(L/G^2)(X+Y)\equiv 1-L\pmod{16}.
+\]
+For $L\equiv8\pmod{16}$ this would be $9$, with character $-1$.
+This proves $16\mid L$, and hence $48\mid L$.
+\end{proof}

@@ -1,0 +1,166 @@
+\section{A rank-one rigidity test at the bad prime 3}
+
+Put \(A=z-2\), \(B=z+2\), \(t=B/A\), \(r=(1+t)/2\) and \(x=w/A\).
+Assume \(t\in 1+3\mathbf Z_3\) with \(t\ne1,-1\). We choose the genus-17
+lift by prescribing \([x]=[c]\) where \(c\) is a rational 3-adic unit
+with \(c\equiv-1\pmod3\). These are the choices supplied by the
+3-normalized chart of the Cayley paper. In particular every hypothetical
+physical point admits such a chart. All squareclasses in this paragraph
+are over the field of definition of the point. In the order
+\(x,x+1,x+t,x-1,x-t\), the five prescribed classes are
+\[
+ c,\quad r,\quad r,\quad rtc,\quad rc.
+\]
+They follow by factoring the four radicands as
+\((x+1)/r,(x+t)/r,t(x-1)/(rx),(x-t)/(rx)\).
+The product yields the genus-two quotient
+\[
+ H:\quad y^2=D x(x^2-1)(x^2-t^2),\qquad D=tc .
+\]
+In particular any ordinary point of the lift gives an ordinary point of
+\(H\). Here ordinary excludes the six branch values.
+
+Write \(J=\operatorname{Jac}(H)\). Use \(\omega_0=dx/y,\ \omega_1=x\,dx/y\)
+as the basis of holomorphic differentials. For a nontorsion rational divisor
+class \(U\in J(\mathbf Q)\), write \(R_U=\log_1(U)/\log_0(U)\in
+\mathbf P^1(\mathbf Q_3)\), pairing the abelian logarithm with this basis.
+For any abelian variety over a finite extension of \(\mathbf Q_p\), the
+local logarithm on an open formal subgroup extends by taking multiples
+and dividing by the multiplier. Compactness gives finite index and the
+kernel is exactly torsion. Consequently any two nontorsion classes in a
+rank-one rational group have the same projective logarithm.
+
+\paragraph{Local integration, including bad reduction.}
+We use abelian logarithms only on differences of points in a common smooth
+residue disk of a proper curve model over \(\mathbf Z_p\). On such a disk
+the components of the abelian logarithm of the Abel--Jacobi difference are
+the termwise primitives of the corresponding holomorphic differentials.
+For clarity, the Abel--Jacobi map on the smooth locus extends to the
+N\'eron model of the Jacobian by its mapping property. Subtracting the value
+at the chosen centre sends the formal disk to the formal group at zero.
+Composing with the formal logarithm gives the power series with the asserted
+differential and zero constant term, converging on that residue disk.
+One can also obtain the convergence from the integral formal group law:
+coefficients of its invariant differentials are integral, and integration
+introduces at most the denominators of the positive integers. The argument
+applies in a rescaled smooth chart on the same generic curve as well.
+
+\paragraph{Theorem.}
+If the ordinary lift has a rational point, the rank of \(J(\mathbf Q)\)
+is at least one. If the rank is one, there is exactly one abscissa \(x\)
+of such points, hence exactly 32 signed ordinary points on the lift.
+More precisely every nontorsion \(U\) determines the abscissa uniquely
+by the identity
+\[
+ 3R_U=\Theta_t(x),\qquad
+ \Theta_t(X)=X\frac{\displaystyle\sum_{j\ge0}
+             3a_j X^{2j}/(4j+3)}
+             {\displaystyle\sum_{j\ge0} a_j X^{2j}/(4j+1)},\quad
+ \sum_{j\ge0}a_j V^j=((1-V)(1-V/t^2))^{-1/2}.
+\]
+The function \(\Theta_t\) is a bijective isometry of
+\(9\mathbf Z_3\). In particular, for some integer \(m\ge1\),
+\[
+ v_3(R_U)=2m-1,\qquad
+ 3^{1-2m}R_U\equiv-1\pmod3,\qquad
+ 3R_U/x\in 1+81\mathbf Z_3 .
+\]
+If any of these valuation or unit constraints fails for a known nontorsion
+divisor, an ordinary rational lift forces rank at least two. The class
+\(U\) need not be a generator. A rank-one upper bound suffices to use
+the test as an exclusion.
+
+\paragraph{Proof.}
+The five classes force \(v_3(x)>0\). Negative valuation would give
+\([x+1]=[x]=[c]\ne[r]\) locally. Valuation zero gives \(x\equiv-1\)
+and \(x-1\equiv1\) contrary to \([x-1]=[rtc]\). Thus
+\(v_3(x)=2m\ge2\). On the smooth disk of \(W_0=(0,0)\) one has
+\[
+ x=D u^2,\qquad
+ y=Dt u\sqrt{(1-x^2)(1-x^2/t^2)}.
+\]
+This is an analytic coordinate with \(u\in3\mathbf Z_3\), since the
+square root with constant term one exists there and \(Dt\) is a unit.
+Writing \(P=(x,y)\), integration from \(W_0\) gives
+\[
+ \log_0([P-W_0])=\frac{2u}{t}\sum_{j\ge0}\frac{a_j x^{2j}}{4j+1},
+ \qquad
+ \log_1([P-W_0])=\frac{2ux}{t}\sum_{j\ge0}\frac{a_j x^{2j}}{4j+3}.
+\]
+Each \(a_j\) is 3-integral by the binomial expansion. For \(j\ge1\),
+\(4j-v_3(4j+1)\ge4\) and \(4j+1-v_3(4j+3)\ge4\), by direct inspection
+at \(j=1\) and \(4j+3<3^{4j-3}\) for \(j\ge2\).
+The bounds grow to infinity. On substituting \(x=9v\), both the denominator
+and numerator series for \(\Theta_t(x)/x\) are in
+\(1+81\mathbf Z_3\langle v\rangle\), with the angle brackets denoting
+restricted power series. Thus the first logarithm is nonzero for an ordinary
+point, proving the rank assertion. Also \(\Theta_t(9v)/9=v+81f(v)\)
+for an integral restricted series \(f\). It is an isometry by the
+1-Lipschitz property of \(f\), and onto by the contraction
+\(v\mapsto b-81f(v)\) for each target \(b\). The projective logarithm
+of the point is therefore determined by its abscissa and determines it in
+return. Rank one makes this ratio common to all nontorsion points.
+The leading unit is prescribed by \([x]=[c]\).
+All five nonzero independent choices of square root have two signs on the
+ordinary lift over such an abscissa. This proves the assertion.
+
+\paragraph{A stronger test using other points on the quotient.}
+Under the same rank-one and existence hypotheses let \(h=v_3(t-1)>0\).
+Then the six Weierstrass points and the pair over the unique abscissa above
+account for all of \(H(\mathbf Q)\) except possibly
+\begin{itemize}
+\item one more pair with \(v_3(x-1)=v_3(x-t)=h\), and
+\item points in the annulus \(0<v_3(x+1)<h\).
+\end{itemize}
+In particular \(h=1\) implies \(\#H(\mathbf Q)\le10\).
+These conclusions apply to points of \(H\) even when they fail the other
+four squareclass conditions on the lift.
+
+Indeed at infinity put \(s=1/x,\ Y=y/x^3\). This is the same local model
+at zero, replacing \(t,D\) by \(1/t,Dt^2\), with the differentials
+interchanged up to a common minus sign. A nonbranch point reducing to
+infinity would therefore have logarithm ratio of negative valuation,
+a contradiction.
+
+For a finite unit abscissa set \(e\in\{1,-1,t,-t\}\) to be one of
+the nearest roots and let \(e'\) be its partner of the same sign.
+When \(v_3(x-e)>h\), rescale
+\(x=e+3^h X,\ y=3^h Y\). The new equation is
+\[
+ Y^2=D X (X+(e-e')/3^h)\prod_{b\in\{0,1,-1,t,-t\}\setminus\{e,e'\}}
+       (e+3^h X-b).
+\]
+At \(X=0\) the right side has a simple zero, so in the smooth disk of
+the branch point the coordinate \(Y\) is a parameter. There
+\(dX/Y\) has integral expansion with unit constant coefficient, and
+\(x\,dX/Y\) has constant coefficient equal to \(e\) times that unit.
+The first integrals at nonzero \(Y\in3\mathbf Z_3\) have leading
+terms of unit coefficient and all higher terms are strictly smaller
+since \(j-1>v_3(j)\) for \(j\ge2\). Their ratio is \(e\bmod3\).
+This contradicts the required positive valuation.
+
+At \(x\equiv1\) the product \(D x(x+1)(x+t)\) is a nonsquare unit,
+so \(v_3(x-1)<h\) is impossible as \((x-t)/(x-1)\) would be a square.
+At \(x\equiv-1\) the analogous unit \(D x(x-1)(x-t)\) is a square.
+If both distances to the negative roots have valuation exactly \(h\),
+then \((x+1)/(1-t)\) reduces to the only element distinct from
+zero and one, so the product of this residue with its predecessor is a nonsquare,
+impossible. This leaves the indicated negative annulus.
+
+Finally the case of two equal positive-root valuations \(h\) has just
+one residue for \(X=(x-1)/3^h\) and two opposite residues for \(Y\).
+On each disk \((x-R_U)dX/Y\) has an integral expansion in \(X-X_0\)
+with unit constant coefficient at every centre \(X_0\) in the disk.
+Its integral between distinct rational points of the disk cannot vanish
+by the same inequality on denominators, whereas the rank-one hypothesis
+annihilates every rational divisor difference. Thus at most one point
+occurs per disk, and they are exchanged by the hyperelliptic involution.
+
+\paragraph{Independent example.}
+For \(t=127, c=-1105027\), the two nonbranch points
+\((99,928222680)\) and \((-225,7425781440)\) both lie in the disk
+of zero on \(H\). They give independent rational divisor classes by
+the isometry. The script \texttt{logarithm.py} verifies their coordinates
+and obtains \(3R\equiv124029,104022\pmod{3^{12}}\), respectively.
+It also checks the finite-precision isometries for four parameters.
+This example is on the quotient only. No assertion of lifting is made.

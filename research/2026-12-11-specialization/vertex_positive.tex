@@ -1,0 +1,36 @@
+\paragraph{Separation with positive ranks on both natural elliptic quotients.}
+The same vertex test excludes $c=113/720$ even though $D_{c,1}$
+has points everywhere locally and both natural elliptic quotients
+of Paper 4 have positive rank. Here
+\[
+ A^2-B^2=-7^2\cdot17\cdot607,\qquad
+ A^2-2B^2=-1024031
+\]
+with the last absolute value prime congruent to $-1$ modulo sixteen.
+The large-prime criterion therefore holds for $d=1$. The exact
+certificate \texttt{vertex\_positive.py} checks all odd primes up to
+$1600$ by exhibiting local witness pairs and checking each squareclass.
+Again the only possible odd twist primes are $5$ and $A=113$.
+Their symbols are $-1,+1$ at seven and $-1,-1$ at seventeen.
+Hence $d=1$, so $m_0=113$. But $m_3$ is a square modulo $113$
+for either choice $1,1024031$, whereas $720$ is a nonsquare.
+Taking $i=15$ gives $1+i=16$, contradicting the vertex condition.
+
+In order, the adjacent and diagonal models
+\[
+ E_j:\quad y^2=x\bigl(x^2+2(A^2+jB^2)x+(A^2-jB^2)^2\bigr),
+ \qquad j=1,2,
+\]
+have the following respective rational points:
+{\small
+\begin{align*}
+ P_1&=\left(\frac{106481761}{49},\frac{1364883212498}{343}\right),\\
+ P_2&=\left(-\frac{1108511737803301929409}{1330993601356225},
+ \frac{3428703376598096799770223792864}{48558353394654865086625}\right).
+\end{align*}}
+These points were found by PARI/GP and verified by exact substitution.
+They have infinite order by Nagell--Lutz. Indeed for the integral
+equation $y^2=x^3+ax^2+bx$, the transformation
+$X=9x+3a$, $Y=27y$ gives a short integral Weierstrass equation,
+and $X$ still has negative valuation at seven and five, respectively.
+No rank upper bound is needed.
